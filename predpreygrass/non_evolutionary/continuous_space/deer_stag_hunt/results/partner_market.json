@@ -1,0 +1,90 @@
+{
+ "touch_1": {
+  "episodes": 50,
+  "joint_catches": {
+   "adult": 721,
+   "middle": 884,
+   "fawn": 32
+  },
+  "repeat_partner_rate": 0.30482590103848506,
+  "pairs_that_co_catch": 1140,
+  "co_catches_per_pair_mean": 1.437719298245614,
+  "share_pairs_co_catching_twice_or_more": 0.29473684210526313,
+  "co_catches_per_pair_hist": {
+   "1": 804,
+   "2": 227,
+   "3": 72,
+   "4": 25,
+   "5": 9,
+   "6": 1,
+   "7": 2
+  },
+  "co_catch_cadence_km_median": 631.0,
+  "co_catch_intervals": {
+   "observed": 2422,
+   "censored": 853
+  },
+  "solo_income_per_step": 0.010628248760477493,
+  "joint_adult_gain_per_participant_mean": 1.4283068953288969,
+  "predator_alive_steps": 3533525.0
+ },
+ "touch_2": {
+  "episodes": 50,
+  "joint_catches": {
+   "adult": 1060,
+   "middle": 1011,
+   "fawn": 38
+  },
+  "repeat_partner_rate": 0.32147937411095306,
+  "pairs_that_co_catch": 1433,
+  "co_catches_per_pair_mean": 1.4731332868108862,
+  "share_pairs_co_catching_twice_or_more": 0.31612002791346827,
+  "co_catches_per_pair_hist": {
+   "1": 980,
+   "2": 305,
+   "3": 96,
+   "4": 37,
+   "5": 8,
+   "6": 5,
+   "7": 1,
+   "8": 1
+  },
+  "co_catch_cadence_km_median": 513.0,
+  "co_catch_intervals": {
+   "observed": 3284,
+   "censored": 935
+  },
+  "solo_income_per_step": 0.010229703816950372,
+  "joint_adult_gain_per_participant_mean": 1.433058705531047,
+  "predator_alive_steps": 3763252.0
+ },
+ "touch_3": {
+  "episodes": 50,
+  "joint_catches": {
+   "adult": 399,
+   "middle": 463,
+   "fawn": 18
+  },
+  "repeat_partner_rate": 0.2409090909090909,
+  "pairs_that_co_catch": 670,
+  "co_catches_per_pair_mean": 1.3164179104477611,
+  "share_pairs_co_catching_twice_or_more": 0.21641791044776118,
+  "co_catches_per_pair_hist": {
+   "1": 525,
+   "2": 102,
+   "3": 26,
+   "4": 14,
+   "5": 1,
+   "6": 1,
+   "8": 1
+  },
+  "co_catch_cadence_km_median": 1050.0,
+  "co_catch_intervals": {
+   "observed": 1129,
+   "censored": 632
+  },
+  "solo_income_per_step": 0.01129280109095328,
+  "joint_adult_gain_per_participant_mean": 1.4286473470824792,
+  "predator_alive_steps": 2956194.0
+ }
+}
