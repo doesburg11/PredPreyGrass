@@ -381,6 +381,101 @@ steps; diagnostic scripts in the session scratchpad, module code unchanged).
   heritable mean drops without selection on offspring rate. Early-death viability
   selection is the remaining candidate.
 
+## 11. Does the carnivore cohort policy keep moving? (pre-registered 2026-11-30, not yet run)
+
+**Why.** First step of a learning-progress (Oudeyer) line. The premise of that line
+is that selection settles the population: behaviour stops moving into new regions.
+Before building any learning-progress signal, this checks the premise on existing
+data. No training and no new simulation. The claim is narrow: it concerns the
+**birth-cohort mean policy on fixed probes**, not open-endedness in general.
+
+**Data.** Step 2c (`coevo_step2c`, §4), strategy ERL: `step2wide_8e28093` (expressed,
+selected genome) vs. `neutralwide_8e28093` (same inheritance, genome not expressed:
+drift only). Every run in `results.jsonl` is accounted for. It is either analysed or
+excluded with a reason: did not reach the 60k budget, missing lineage file, or too
+few births. Expected: 97 and 73 complete runs. Prey behaviour is not logged in these
+runs and is not covered.
+
+**Behaviour descriptor** (`analyze_open_endedness.py`). Each carnivore's genome
+network is applied to a fixed set of 2,340 probe observations for the 22-input
+layout. The probes are a restricted subset of possible inputs:
+- no prey, or one living, sheltered or carcass prey in one direction, at distance 1
+  or at the sense range;
+- one extra blocked side or none;
+- any previous move or none;
+- energy 0.25 or 0.75, and health 0.5 or 1.0.
+
+The blocked bit of the prey's direction follows the world's observation:
+- living prey at distance 1 stands on open ground, so the bit is 0;
+- sheltered prey at distance 1 is in a tree, so the bit is 1;
+- a carcass at distance 1 can lie in either, so both are probed;
+- prey seen at the sense range means the adjacent cell is open, so the bit is 0.
+
+A carnivore's descriptor is its action distribution on every probe. The distance
+between two groups is the mean, over probes, of the total variation distance between
+their mean action distributions.
+
+**Windows.**
+- Births from step 20,000 to 60,000, in twenty 2,000-step windows. Immigrants
+  (generation 0; immigration is still on at step 20,000) are excluded.
+- Each window uses a random subsample of exactly 300 carnivores (fixed seed), so
+  birth counts cannot drive the result. A run with fewer than 300 eligible births in
+  any window is excluded and reported.
+- Late period: windows starting at 40,000 or later. Final period: 50,000 or later.
+
+**Per run.**
+- **Novelty of window *t*:** distance to the nearest earlier window.
+- **Change:** distance to the previous window.
+- **Permutation null:** the same novelty after randomly shuffling window labels among
+  the subsampled carnivores (20 shuffles). This keeps counts and diversity but
+  removes temporal order.
+- **Excess novelty:** observed mean novelty / null mean novelty, for the late and the
+  final period.
+- **Return ratio:** late novelty / late change (near 1: new ground; small:
+  revisiting).
+
+**Confirmatory test (one hypothesis, one direction).** The verdict is **OPEN** only
+if all three hold; otherwise it is **NOT_SHOWN**:
+- the selected arm has greater excess late novelty than neutral (one-sided
+  Mann–Whitney, p < 0.05);
+- the same holds for excess final novelty (p < 0.05). This rules out movement that
+  stops right after 40k. It is an average over the final five windows, so it does
+  not show that movement continues up to the very last window;
+- the median excess late novelty ratio, selected/neutral, is ≥ 1.25.
+
+With fewer than 10 usable runs in an arm the verdict is **INSUFFICIENT_DATA**.
+NOT_SHOWN means only that faster-than-drift movement was not detected. It does
+**not** show stagnation or equivalence with drift.
+
+**Descriptive (no verdict).**
+- Median excess late and final novelty per arm.
+- Fraction of selected runs with excess late novelty > 1.25.
+- Median return ratio per arm. A selected median ≤ 0.5 is reported as "cycling".
+- Net displacement from the first to the last window.
+
+**Decision rule, agreed in advance.**
+- **OPEN:** the premise fails for carnivores. The learning-progress line does not
+  continue on this basis.
+- **NOT_SHOWN:** the premise is not contradicted for carnivores. That alone does not
+  start a build; a next step needs a new agreed proposal.
+- **INSUFFICIENT_DATA:** no conclusion; report and discuss.
+
+**Known limits.**
+- The probes are weighted uniformly, not by how often each situation occurs, and
+  cover only a subset of possible inputs.
+- A cohort mean can hide turnover between distinct policies. A shift in mixture
+  proportions can also move the mean without any new policy appearing.
+- The permutation null treats carnivores as exchangeable across windows. Relatives
+  born in the same window can make real windows differ more than the null even
+  without directional movement. This is one reason OPEN is judged against the
+  neutral arm (same inheritance) and not against the null alone.
+- 40k steps after the warm-up is short for a claim about open-endedness.
+- The neutral arm differs in ecology (canonical behaviour) and lost more runs
+  (27 vs. 3), so the arms are conditioned on survival differently. The conclusion
+  holds only for the included runs.
+- Step 2c's selected arm is known to climb in persistence (§4), so early change is
+  expected. The test looks only at the late and final periods.
+
 ## Corrections made along the way
 
 Each was caught before it became a conclusion; details are in README.md.
