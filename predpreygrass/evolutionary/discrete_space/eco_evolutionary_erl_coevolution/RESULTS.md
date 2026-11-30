@@ -381,7 +381,7 @@ steps; diagnostic scripts in the session scratchpad, module code unchanged).
   heritable mean drops without selection on offspring rate. Early-death viability
   selection is the remaining candidate.
 
-## 11. Does the carnivore cohort policy keep moving? (pre-registered 2026-11-30, not yet run)
+## 11. Does the carnivore cohort policy keep moving? (pre-registered 2026-11-30, run 2026-11-30: NOT_SHOWN)
 
 **Why.** First step of a learning-progress (Oudeyer) line. The premise of that line
 is that selection settles the population: behaviour stops moving into new regions.
@@ -459,6 +459,40 @@ NOT_SHOWN means only that faster-than-drift movement was not detected. It does
 - **NOT_SHOWN:** the premise is not contradicted for carnivores. That alone does not
   start a build; a next step needs a new agreed proposal.
 - **INSUFFICIENT_DATA:** no conclusion; report and discuss.
+
+**Result (2026-11-30, commit a97f01d9): NOT_SHOWN.** Usable runs: 97 selected and
+73 neutral. Excluded: 3 and 27 runs whose prey went extinct before 60k. No run was
+excluded for low births. Output: `coevo_step2c/open_endedness.json`.
+
+| | selected | neutral |
+|---|---|---|
+| median excess novelty, late (40–60k) | 3.44 | 3.11 |
+| median excess novelty, final (50–60k) | 3.35 | 3.02 |
+| median return ratio | 1.00 | 0.97 |
+| median net displacement, 20k → 60k | 0.10 | 0.17 |
+
+- Both one-sided tests were significant: late p = 0.001, final p = 0.010.
+- The median ratio, selected/neutral, was 1.11, below the pre-registered 1.25. The
+  verdict is therefore NOT_SHOWN.
+- Under the decision rule, the premise is not contradicted for carnivores. A next
+  step needs a new agreed proposal.
+
+**Reading (descriptive, hedged).**
+- In both arms the cohort mean policy on fixed probes moves at about 3× the
+  permutation null. Return ratios are near 1, consistent with little revisiting
+  under this metric (descriptive, not tested).
+- The neutral arm, where the genome is never expressed, moves similarly. Movement of
+  this size is therefore consistent with drift in a related population. The design
+  cannot say how much of the selected arm's movement is drift; the arms also differ
+  in ecology and survival.
+- Selected runs had about 10% higher median excess late novelty than neutral runs.
+  The difference is detectable but small.
+- The selected arm had lower net displacement (0.10 vs. 0.17). The mechanism was not
+  tested.
+- In short: for the birth-cohort mean policy on these fixed probes, there is no
+  evidence of movement meaningfully faster than drift in the late and final periods
+  (the final test is an average over five windows). This is not evidence of
+  stagnation either.
 
 **Known limits.**
 - The probes are weighted uniformly, not by how often each situation occurs, and
