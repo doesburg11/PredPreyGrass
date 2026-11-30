@@ -95,6 +95,12 @@ moves step by step toward predator–prey coevolution.
    test unpromising as designed. The signal scale and credit horizon suggest learning
    may be too weak and too short-horizon for a search strategy whose payoff comes many
    steps later. The full pre-registered comparison was not run.
+7. **No pre-registered evidence of faster-than-drift policy movement on either side (§11–12).** These
+   checks were pre-registered. On fixed probes, the carnivore cohort policy moved
+   only about 1.1× as much as a neutral arm (bar 1.25). The prey's innate policy
+   moved *less* than in-run neutral markers (excess ratio 0.90; the batch stopped at
+   interim). The second result is partly confounded by flatter innate prey logits.
+   The verdict was NOT_SHOWN both times. This is not evidence of stagnation.
 
 Against the project's three criteria: **sustainability** met (2); **Darwin/Baldwin loop**
 met for prey (3); **coevolution** not yet. Predators can evolve, and headroom exists
@@ -510,7 +516,7 @@ excluded for low births. Output: `coevo_step2c/open_endedness.json`.
 - Step 2c's selected arm is known to climb in persistence (§4), so early change is
   expected. The test looks only at the late and final periods.
 
-## 12. Does the prey's innate policy keep moving faster than a neutral marker? (pre-registered 2026-11-30, not yet run)
+## 12. Does the prey's innate policy keep moving faster than a neutral marker? (pre-registered 2026-11-30, run 2026-11-30: NOT_SHOWN, stopped at interim)
 
 **Why.** This follows §11. In this module the prey are the ERL agents: they carry a
 genome and also learn during life. §11 covered only the carnivores. This applies the
@@ -695,6 +701,84 @@ overhead. At 28 parallel workers that is roughly 4 hours. Disk use is about 1–
   the learned policy, which is reported only descriptively.
 - As in §11: a cohort mean can hide turnover between distinct policies, and 40k
   steps is short for a claim about open-endedness.
+
+**Result (2026-11-30, code 07d404a8, tag `prey_07d404a`): NOT_SHOWN, stopped at the
+registered interim.**
+- **Gate passed** (seeds 1 and 2, 3,000 steps): the full ecological state and the
+  main generator matched markers-off every step. Both birth paths occurred (with a
+  mate 16,417 / 4,406; without 13,124 / 4,747), and the prey log passed its
+  integrity check.
+- **Batch:** started 17:20, with 28 workers. The identity alarm against
+  `step2wide_8e28093` never fired. When seeds 1–50 had ended (19:04), the interim
+  ran and stopped the batch. Runs still in progress were terminated. Seeds 51–100
+  never ran to completion and are not used.
+- **Usable pairs:** 49. Seed 28 was excluded because its prey went extinct at step
+  1,806, as in the reference run.
+- **Output:** `coevo_step2c_prey/prey_open_endedness_interim.json`. 648 probes.
+
+| (medians over 49 runs) | A (innate) | markers (median of B1–B3) | learned at death |
+|---|---|---|---|
+| raw novelty, late (40–60k) | 0.016 | 0.026 | 0.017 |
+| raw novelty, final (50–60k) | 0.016 | 0.024 | 0.016 |
+| permutation-null novelty, late | 0.0041 | 0.0062 | 0.0050 |
+| excess novelty, late | 3.84 | 4.19 | 3.18 |
+| excess novelty, final | 4.04 | 4.17 | 3.35 |
+| return ratio | 0.99 | 0.97 | 0.98 |
+| net displacement, 20k → 60k | 0.07 | 0.14 | 0.07 |
+| action-logit spread (window mean) | 1.18 | 2.21 | 1.25 |
+| policy entropy (window mean) | 1.28 | 1.09 | 1.27 |
+| within-window diversity | 0.075 | 0.115 | 0.101 |
+
+- **Interim rule:** the median per-run ratio, excess late A / marker, was 0.90
+  (IQR 0.85–1.02), below 1.0. The one-sided p (A > marker) was 0.9998, above 0.5.
+  The registered stop applied: NOT_SHOWN.
+- **The other confirmatory conditions,** on the same 49 seeds, as numbers only:
+  - p_excess_final = 0.99;
+  - p_raw_late = 1.0;
+  - p_raw_final = 1.0.
+- **Descriptive:**
+  - The reverse one-sided p (marker > A) was 0.0002 for excess late and below 1e-14
+    for raw late. Raw late novelty of A was below the marker median in 49/49 runs;
+    excess late was below in 34/49.
+  - Every run had A's own excess late novelty above 1.25 (49/49). This is the
+    registered descriptive diagnostic, not the confirmatory A/marker size gate. The
+    median spread among the three markers was 0.90 in excess late.
+  - Learned weights: the median of the 49 per-run median ages at death was 64 steps;
+    at most 0.5% of records per run were censored.
+
+**Reading (descriptive, hedged).**
+- On this measure, the innate prey cohort policy did not move faster than neutral
+  markers riding the same pedigree. Its observed movement was *lower*. This is a
+  description, not a separate confirmatory verdict:
+  - raw late novelty about 0.64× the markers;
+  - excess novelty about 0.9×;
+  - half the net displacement.
+  
+  Both A and the markers move at roughly 4× their permutation nulls, so neither is
+  static. The difference from the markers is in the other direction from OPEN.
+- **A measurement confound limits what "less" means.**
+  - A's logits are about half as spread as the markers', and its policies are closer
+    to uniform (higher entropy). A softmax descriptor moves less for a given weight
+    change when logits are compressed.
+  - So the lower raw novelty may partly reflect a flatter innate policy, not only a
+    difference in underlying genome movement. The excess ratio (0.90) is less
+    exposed to this, because the null is computed on the same network, but it is
+    not immune to this scale effect.
+  - The design does not separate these two explanations. Constraining (stabilising)
+    selection on the innate network is consistent with both the lower movement and
+    the compressed logits, but it was not tested directly.
+- **Together with §11:** neither carnivores (ratio 1.11, below 1.25) nor prey (0.90)
+  show cohort-policy movement meaningfully faster than drift on these probes, over
+  40k steps after warm-up. As §11 already said, this is not evidence of stagnation.
+- **Under the agreed rule:** the premise of the learning-progress line is not
+  contradicted for prey either. No build follows from this alone; a next step needs
+  a new agreed proposal.
+
+**Limits specific to this result.**
+- The verdict rests on the interim (n = 49), as registered; there is no full-batch
+  verdict.
+- The diagnostics above were registered as descriptive. The logit-spread difference
+  is reported here, not used to adjust or exclude anything.
 
 ## Corrections made along the way
 
