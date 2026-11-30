@@ -95,12 +95,22 @@ moves step by step toward predator–prey coevolution.
    test unpromising as designed. The signal scale and credit horizon suggest learning
    may be too weak and too short-horizon for a search strategy whose payoff comes many
    steps later. The full pre-registered comparison was not run.
-7. **No pre-registered evidence of faster-than-drift policy movement on either side (§11–12).** These
-   checks were pre-registered. On fixed probes, the carnivore cohort policy moved
-   only about 1.1× as much as a neutral arm (bar 1.25). The prey's innate policy
-   moved *less* than in-run neutral markers (excess ratio 0.90; the batch stopped at
-   interim). The second result is partly confounded by flatter innate prey logits.
-   The verdict was NOT_SHOWN both times. This is not evidence of stagnation.
+7. **No pre-registered evidence of faster-than-drift policy movement in §11–12;
+   §13 did not meet its secondary decision rule.** On fixed probes, the carnivore
+   cohort policy moved only about 1.1× as much as a neutral arm (bar 1.25). The
+   prey's innate policy moved *less* than in-run neutral markers (excess ratio 0.90;
+   the batch stopped at interim). That second result is partly confounded by flatter
+   innate prey logits. Both verdicts were NOT_SHOWN.
+   
+   §13 was a secondary, data-informed MODES-style reanalysis of the same prey cohort.
+   Its rule was fixed before it ran. It found higher late novelty counts for the prey
+   genome than for the markers (33/49 runs, p = 0.011). Here novelty means discrete
+   types first crossing an occupancy threshold. The novelty *fraction* was not
+   detectably higher (28/49, p = 0.20), so the registered conjunction was NOT_SHOWN.
+   It does not establish faster, persistent or adaptive policy turnover.
+   
+   None of this is evidence of stagnation. This ends open-endedness analysis of the
+   step 2c data (hard stop).
 
 Against the project's three criteria: **sustainability** met (2); **Darwin/Baldwin loop**
 met for prey (3); **coevolution** not yet. Predators can evolve, and headroom exists
@@ -780,7 +790,7 @@ registered interim.**
 - The diagnostics above were registered as descriptive. The logit-spread difference
   is reported here, not used to adjust or exclude anything.
 
-## 13. Do discrete prey policy types turn over faster than neutral markers? MODES-style reanalysis (pre-registered 2026-11-30, not yet run)
+## 13. Do discrete prey policy types turn over faster than neutral markers? MODES-style reanalysis (pre-registered 2026-11-30, run 2026-11-30: NOT_SHOWN)
 
 **Why.** §11 and §12 measured the **cohort mean** policy. Both list the same limit: a mean
 can hide turnover between distinct policies. The MODES toolbox (Dolson, Vostinar, Wiser &
@@ -960,6 +970,66 @@ survival and has no in-run markers, so the pedigree-matched design does not tran
 - L1 and L2 probes leave out intermediate distances, health and energy variation.
 - As in §12, the registered test concerns the innate policy, not what prey actually do.
 - 40k steps is short for a claim about open-endedness.
+
+**Result (2026-11-30, code ac11d5a2, clean tree; run once): NOT_SHOWN.**
+- **Run:** 22:49, 2 min 18 s. Python 3.11.13, NumPy 2.4.6, SciPy 1.17.1. Output
+  `coevo_step2c_prey/prey_modes_result.json`. All 49 registered runs passed the
+  integrity checks.
+- **Ladder** (pooled singleton fraction): L0 0.94, L1 0.58, L2 0.27. The chosen level is
+  **L2 (16 probes)**.
+
+| condition (49 runs) | A > marker | p | met |
+|---|---|---|---|
+| 1. late novelty count | 33/49 | 0.011 | yes |
+| 2. late novelty fraction | 28/49 | 0.20 | **no** |
+| 3. median (A + 1)/(marker + 1), late novelty | 1.29 | bar 1.25 | yes |
+| 4. late novelty count, margin-masked | 31/49 | 0.043 | yes |
+
+Condition 2 failed, so the verdict is NOT_SHOWN. Reverse p (marker > A) was 0.995, 0.87
+and 0.98 for conditions 1, 2 and 4.
+
+| late medians (40–60k), L2 | A | marker median | learned |
+|---|---|---|---|
+| passing types per window | 46.7 | 36.5 | 44.3 |
+| change per window | 26.3 | 18.0 | 23.9 |
+| novelty per window | 11.9 | 8.0 | 10.1 |
+| novelty fraction | 0.24 | 0.20 | 0.23 |
+| entropy of passing types | 3.58 | 3.05 | 3.56 |
+| fraction of individuals in passing types | 0.68 | 0.83 | 0.58 |
+| masked: novelty / novelty fraction | 16.4 / 0.52 | 13.9 / 0.37 | — |
+
+- **Late novelty, A − marker:** median +3.5 per window (IQR −2.9 to +8.5).
+- **Passing types:** A had more than the marker median in 36/49 runs.
+- **Final period (50–60k), descriptive:**
+  - novelty 10.4 vs. 6.6;
+  - fraction 0.21 vs. 0.19.
+- **Top-1 minus top-2 logit margin** (median):
+  - A 0.36; markers 0.55–0.71; learned 0.42.
+  - Probes masked: A 16%, markers 8–10%.
+
+**Reading (descriptive, hedged).**
+- At L2, A had higher late novelty counts than the marker median in 33/49 runs (p =
+  0.011). Here "novelty" means the first observed crossing of the occupancy threshold,
+  not the first biological occurrence. This is the opposite direction to §12's
+  continuous cohort-mean measure, which concerns a different statistic. A mean can move
+  little while individuals occupy more observed argmax types.
+- The higher counts went together with more passing types and higher entropy. The
+  novelty *fraction* was not detectably higher. This pattern is consistent with a richer
+  spread over types rather than a faster rate of turnover. That reading is descriptive;
+  the design does not separate richness from turnover, and the registered conjunction
+  does not support OPEN.
+- A's top-action margins are smaller, which can make argmax types more sensitive to small
+  weight differences. Under masking the count condition still passed, but only narrowly
+  (p = 0.043). Masking does not remove margin effects (§13, Known limits).
+- **Under the agreed rule:** the registered A-over-marker pattern was not detected.
+  Whether turnover hidden by the cohort mean exists is not settled by this measure. This
+  is not evidence of stagnation.
+- **Hard stop reached.** This was the last open-endedness analysis of the step 2c data.
+  - Across §11–12, no pre-registered measure showed faster-than-drift policy movement
+    for carnivores or prey.
+  - §13 likewise did not meet its registered A-over-marker conjunction. It does not
+    resolve whether turnover hidden by the cohort mean exists.
+  - A next step needs a new agreed proposal.
 
 ## Corrections made along the way
 
