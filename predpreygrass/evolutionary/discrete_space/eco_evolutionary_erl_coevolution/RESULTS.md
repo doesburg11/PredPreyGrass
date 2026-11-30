@@ -510,6 +510,192 @@ excluded for low births. Output: `coevo_step2c/open_endedness.json`.
 - Step 2c's selected arm is known to climb in persistence (§4), so early change is
   expected. The test looks only at the late and final periods.
 
+## 12. Does the prey's innate policy keep moving faster than a neutral marker? (pre-registered 2026-11-30, not yet run)
+
+**Why.** This follows §11. In this module the prey are the ERL agents: they carry a
+genome and also learn during life. §11 covered only the carnivores. This applies the
+same premise check to the prey: does the birth-cohort innate policy keep moving into
+new regions faster than drift? As in §11, the claim concerns the **cohort mean
+policy on fixed probes**, not open-endedness in general. No training and no new
+mechanism. Only logging and passive markers are added.
+
+**Expectation, stated before running.** With mean prey lifespans of roughly 80 steps
+there are many prey generations in 40k steps. Stabilising selection on the innate
+action network, and learning that can compensate for innate errors, both predict
+that the selected genome moves *no faster* than the markers. My prior is
+NOT_SHOWN. Both outcomes are informative for the learning-progress line, as set out
+in the decision rule below.
+
+**Design: neutral markers inside the same runs.** The step 2c batch did not log prey
+genomes, so the selected arm is rerun with prey logging:
+- Same configuration as `step2wide_8e28093`: preset `step2`, overrides
+  `carnivore_obs=rich_memory` and `carnivore_founder_prev_std=3`, strategy ERL,
+  seeds 1–100, budget 60,000 steps. Output in `coevo_step2c_prey/`. The source
+  revision, resolved configuration and package versions are recorded with the
+  output.
+- **Every** prey, logged or not, carries three **marker genomes B1, B2, B3** from
+  initialisation on. Each is an action network of the same shape as the real
+  genome's action network A, and is never expressed. Founders draw each marker from
+  the same distribution as A's action sites (`founder_weight_std`). At every prey
+  birth each marker follows the parent and mate *already chosen* for A: crossover
+  with the mate's marker when there is a mate, otherwise a copy, then mutation with
+  the same per-site rate and size as A. Nothing is re-chosen or re-placed for the
+  markers.
+- A's own crossover and mutation are unchanged and keep drawing from the main
+  random-number generator exactly as now, including the draws for the evaluation
+  network.
+- The markers draw from a separate generator seeded with
+  `SeedSequence([run_seed, 0xB0B12])`, a fixed namespace that is not the run seed
+  itself, so its stream differs from the main stream. The main generator is never
+  used for markers.
+- The markers are a drift null **conditional on the realised pedigree**. They share
+  parents, reproductive skew, bottlenecks and ancestry with A, but have no direct
+  fitness effect. They are not a counterfactual population in which selection on A
+  was removed. Using three independent markers shows how much one marker
+  realisation varies; the confirmatory comparison uses their per-run median.
+
+**Logging.** A prey is logged if `splitmix64(agent_id + 0xB0B12) % 20 == 0`, where
+`splitmix64` is the standard 64-bit SplitMix64 finaliser (add `0x9E3779B97F4A7C15`,
+then the two xor-shift-multiply rounds with `0xBF58476D1CE4E5B9` and
+`0x94D049BB133111EB`, all modulo 2^64). This mixes the id thoroughly, so the rule is
+not periodic in the id, and it is deterministic with no random draws. That is about 800 logged births
+per 2,000-step window (about 500k prey per run). Per logged prey:
+- `agent_id`, `born_step`, `generation`, `death_step`, censored flag;
+- genome A action weights and bias (innate policy);
+- markers B1–B3 action weights and bias;
+- the live, learned action weights and bias at death, or at the budget for
+  survivors (censored).
+
+Each selected birth must have exactly one record, survivors included. A missing or
+corrupt log file is a data-integrity failure that must be fixed or rerun. It is not
+an exclusion.
+
+**Gate before the main batch (pass or stop).**
+- **Smoke test:** for 2 seeds at a 3,000-step budget, run with markers and logging on
+  and off. After initialisation and after every step, the full ecological state and
+  the main generator's state must be identical. The seeds and budget must include
+  prey births both with and without a mate. The log format and record counts are
+  checked too.
+- **Alarm during the batch:** every completed run must match its
+  `step2wide_8e28093` record exactly on `end_step`, `end_reason`, `final_agents`,
+  `final_carnivores`, `carnivore_births` and `carnivore_kills`. One mismatch stops
+  the batch for investigation. This alarm is a cheap check, not proof of identity.
+  The smoke test is the proof.
+
+**Behaviour descriptor.** As in §11, but with a prey probe set. The prey sees 7
+inputs in this order: a visual signal per direction N, S, E, W (1 at distance 1, 5/6,
+2/3, 1/2 at the sense range of 4, 0 for nothing; it does not say *what* is there),
+in-tree, health, energy. Probes: every combination of
+- visual signal 0, 0.5 or 1.0 in each of the 4 directions (81);
+- in-tree 0 or 1;
+- health 0.5 or 1.0;
+- energy 0.25 or 0.75.
+
+That is 648 probes, weighted uniformly. A network's descriptor is its softmax action
+distribution on every probe. The distance between two groups is the mean, over
+probes, of the total variation distance between their mean action distributions.
+
+**Windows and per-run metrics.** As in §11:
+- births in `[20,000, 60,000)` in twenty half-open 2,000-step windows, founders
+  (generation 0) excluded;
+- a random subsample of exactly 300 logged prey per window. The *same* 300 prey and
+  the *same* permutation shuffles are used for A and for each marker. The analysis
+  generator is seeded from `(analysis seed 12345, run seed)`. A run with fewer than
+  300 eligible logged births in any window is excluded and reported;
+- for A and for each marker separately:
+  - **raw novelty**: distance to the nearest earlier window, averaged over the late
+    (≥ 40k) and the final (≥ 50k) windows;
+  - **change**: distance to the previous window;
+  - **permutation null**: the same novelty after shuffling window labels (20
+    shuffles). As in §11's analyzer, each shuffle's novelty is first averaged over
+    the late (or final) windows, then the arithmetic mean over the 20 shuffles is
+    the null;
+  - **excess novelty**: raw / null.
+- The marker value per run is the median of the three markers for each metric.
+
+**Confirmatory test (one hypothesis, one direction).** A run is a usable pair if it
+reaches the budget, passes the births check, and has finite, positive late and final
+raw novelty and null novelty for A and all three markers. Nonfinite or zero values
+exclude the pair and are counted. Usable pairs are the same for every condition
+below.
+
+Tests use `scipy.stats.wilcoxon` on per-run log ratios, log(A) − log(marker),
+one-sided "greater", `zero_method="wilcox"`, default method. Version numbers are
+recorded. The verdict is **OPEN** only if all five hold; otherwise it is
+**NOT_SHOWN**:
+1. excess late novelty, A > marker (p < 0.05);
+2. excess final novelty, A > marker (p < 0.05);
+3. raw late novelty, A > marker (p < 0.05). Without this, A could "win" only through
+   a smaller permutation denominator while moving less in absolute terms;
+4. raw final novelty, A > marker (p < 0.05);
+5. the median over usable pairs of excess late A / excess late marker is ≥ 1.25. This
+   is a size gate on the observed median, not a confidence bound.
+
+With fewer than 10 usable pairs the verdict is **INSUFFICIENT_DATA**, which takes
+precedence over every other outcome. NOT_SHOWN means only that faster-than-marker
+movement was not detected. It does not show stagnation.
+
+**Interim check (pre-registered, once, futility only).** Seeds 1–50 are queued first.
+The check runs once all of seeds 1–50 have ended, whatever the completion order. It
+uses only those seeds; later results cannot change the interim decision. If there
+are fewer than 10 usable pairs, report INSUFFICIENT_DATA at interim, pause the
+batch (no new seeds are started; running ones may finish) and discuss before
+continuing. Otherwise
+stop if the median per-run ratio, excess late A / marker, is < 1.0 *and* the
+one-sided p for condition 1 is > 0.5. The verdict is then NOT_SHOWN (stopped at
+interim), with the same qualification. There is no early OPEN. Otherwise all 100 seeds
+run. There are no other peeks.
+
+**Descriptive (no verdict).**
+- Median raw novelty, null novelty and excess novelty, late and final, for A and
+  each marker; the spread among the three markers; the reverse one-sided p (marker
+  > A), as a number only.
+- Return ratio and net displacement for A and the markers.
+- **Saturation and diversity diagnostics** per window, for A and the markers: the
+  probe-averaged action-logit spread (max minus min logit, unaffected by a common
+  offset), policy entropy, and within-window policy diversity. These are reported and
+  never used to exclude runs after the fact.
+- **Learned policy:** the same novelty metrics on the live action network at death,
+  grouped by *birth* window, against its permutation null only. Age at death and
+  censoring are kept with each record. There is no drift null for learned weights,
+  and the weights at death mix innate policy with age and experience. Reported only.
+- Fraction of runs with excess late A > 1.25.
+
+**Decision rule, agreed in advance.**
+- **OPEN:** under this metric, the prey's innate cohort policy keeps moving faster
+  than neutral markers on the same pedigree. The premise of the learning-progress line
+  fails for prey on this measure. Together with §11, that would point a learning-progress
+  signal at carnivores first. It would not show continuing adaptation, new individual
+  policies, or that such a signal helps carnivores. Nor does §11's NOT_SHOWN show
+  that carnivores stagnate.
+- **NOT_SHOWN:** the premise is not contradicted for prey either. That alone does
+  not start a build; a next step needs a new agreed proposal.
+- **INSUFFICIENT_DATA:** no conclusion; report and discuss.
+- A failed gate or integrity failure is not a verdict: stop, investigate, report.
+
+**Cost.** 100 runs of about 55 minutes each (step 2c's timing), plus some logging
+overhead. At 28 parallel workers that is roughly 4 hours. Disk use is about 1–2 GB.
+
+**Known limits.**
+- The prey's visual input does not distinguish food, shelter, walls, prey or
+  carnivores, so the probes cover a narrow behavioural space. The probes are weighted
+  uniformly, leave out intermediate distances, and cover only a subset of possible inputs.
+- Independent per-site crossover prevents permanent physical linkage between A and
+  the markers. It does not remove pedigree associations: copies without a mate pass
+  both on together, and transient associations with selected backgrounds remain.
+- The markers share the realised pedigree, including any reduction in effective
+  population size caused by selection. A smaller effective size generally increases
+  neutral drift per generation. Its net effect on this bounded, normalised
+  cohort-policy statistic is not known in advance.
+- A softmax descriptor saturates for large logit differences. That can damp
+  measured movement and also change the within-window diversity behind the
+  permutation null, in either direction for A or the markers. The diagnostics above
+  are there to show this.
+- The confirmatory test is about the innate policy. What a prey actually does is
+  the learned policy, which is reported only descriptively.
+- As in §11: a cohort mean can hide turnover between distinct policies, and 40k
+  steps is short for a claim about open-endedness.
+
 ## Corrections made along the way
 
 Each was caught before it became a conclusion; details are in README.md.
