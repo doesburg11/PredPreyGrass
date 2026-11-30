@@ -88,6 +88,7 @@ def run_one(job: dict) -> dict:
     if world.carnivore_mode in GENOME_CARNIVORE_MODES:
         world.on_carnivore_death = lambda c, step: carn_rows.append(_carnivore_record(c, step, censored=False))
     sample_every = job["sample_every"]
+    prey_log = PreyLog(world, cfg.get("prey_log_mod", 0)) if cfg.get("prey_log_mod", 0) else None
 
     start = time.time()
     agent_ext = carnivore_ext = None
@@ -114,6 +115,11 @@ def run_one(job: dict) -> dict:
         end_reason = "carnivore_extinct"
     else:
         end_reason = "budget"
+
+    n_prey_logged = None
+    if prey_log is not None:
+        n_prey_logged = prey_log.finish(
+            Path(job["out_dir"]) / "prey_lineage" / f"{job['tag']}_{job['strategy']}_seed{job['seed']}.npz")
 
     ts_dir = Path(job["out_dir"]) / "timeseries"
     ts_dir.mkdir(parents=True, exist_ok=True)
@@ -150,6 +156,7 @@ def run_one(job: dict) -> dict:
         "carnivore_kills": world.carnivore_kills,
         "carnivore_steps": world.carnivore_steps,
         "carnivore_immigrants": world.carnivore_immigrants,
+        "n_prey_logged": n_prey_logged,
         "wall_seconds": round(time.time() - start, 1),
     }
 
@@ -220,6 +227,66 @@ def _carnivore_record(c, death_step: int, censored: bool) -> dict:
     for j in range(N_ACTIONS):
         row[f"b{j}"] = round(float(c.genome.action_bias[j]), 5)
     return row
+
+
+_MASK64 = (1 << 64) - 1
+PREY_LOG_NAMESPACE = 0xB0B12
+
+
+def splitmix64(x: int) -> int:
+    """Standard SplitMix64 finaliser (Steele, Lea & Flood 2014), modulo 2^64."""
+    z = (x + 0x9E3779B97F4A7C15) & _MASK64
+    z = ((z ^ (z >> 30)) * 0xBF58476D1CE4E5B9) & _MASK64
+    z = ((z ^ (z >> 27)) * 0x94D049BB133111EB) & _MASK64
+    return z ^ (z >> 31)
+
+
+def prey_logged(agent_id: int, mod: int) -> bool:
+    """§12 logging rule: deterministic, no random draws, not periodic in the id."""
+    return splitmix64(agent_id + PREY_LOG_NAMESPACE) % mod == 0
+
+
+class PreyLog:
+    """§12: one record per selected prey (deaths as they happen, survivors at the
+    end as censored): innate action network A, the neutral markers, and the live
+    (learned) action network at death. Installs `world.on_agent_death`; reads
+    state only, never draws random numbers."""
+
+    def __init__(self, world, mod: int):
+        if world.n_prey_markers <= 0:
+            raise ValueError("prey_log_mod needs prey_markers > 0")
+        self.world, self.mod, self.rows = world, int(mod), []
+        world.on_agent_death = lambda agent, step: self._record(agent, step, False)
+
+    def _record(self, agent, death_step: int, censored: bool):
+        if prey_logged(agent.agent_id, self.mod):
+            self.rows.append((agent.agent_id, agent.born_step, agent.generation, death_step, int(censored),
+                              agent.genome.action_weights.copy(), agent.genome.action_bias.copy(),
+                              agent.marker_w.copy(), agent.marker_b.copy(),
+                              agent.action_weights.copy(), agent.action_bias.copy()))
+
+    def finish(self, path: Path) -> int:
+        world = self.world
+        for agent in world.agents:
+            if agent.alive:
+                self._record(agent, world.current_step, True)
+        ids = [r[0] for r in self.rows]
+        expected = [i for i in range(world._next_agent_id) if prey_logged(i, self.mod)]
+        if sorted(ids) != expected:
+            raise RuntimeError(f"prey log integrity: {len(ids)} records vs {len(expected)} selected births")
+        cols = list(zip(*self.rows)) if self.rows else [[]] * 11
+        path.parent.mkdir(parents=True, exist_ok=True)
+        f32 = np.float32
+        np.savez_compressed(
+            path,
+            agent_id=np.array(cols[0], dtype=np.int64), born_step=np.array(cols[1], dtype=np.int64),
+            generation=np.array(cols[2], dtype=np.int64), death_step=np.array(cols[3], dtype=np.int64),
+            censored=np.array(cols[4], dtype=np.int8),
+            a_w=np.array(cols[5], dtype=f32), a_b=np.array(cols[6], dtype=f32),
+            m_w=np.array(cols[7], dtype=f32), m_b=np.array(cols[8], dtype=f32),
+            l_w=np.array(cols[9], dtype=f32), l_b=np.array(cols[10], dtype=f32),
+        )
+        return len(self.rows)
 
 
 def load_results(out_dir: Path) -> list[dict]:

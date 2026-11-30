@@ -30,6 +30,7 @@ See RESULTS.md section 11 for the pre-registered test and decision rule.
 from __future__ import annotations
 
 import argparse
+import fcntl
 import itertools
 import json
 from pathlib import Path
@@ -192,7 +193,15 @@ def window_metrics(desc: np.ndarray, n_windows: int, edges: list[int], late: int
 
 def run_records(results_jsonl: Path, tag: str, strategy: str) -> dict[int, dict]:
     recs: dict[int, dict] = {}
-    for line in results_jsonl.read_text().splitlines():
+    # Shared lock: study.append_result writes whole lines under an exclusive lock,
+    # so a reader never sees a half-written record while a batch is running.
+    with open(results_jsonl) as f:
+        fcntl.flock(f, fcntl.LOCK_SH)
+        try:
+            text = f.read()
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
+    for line in text.splitlines():
         if not line.strip():
             continue
         r = json.loads(line)

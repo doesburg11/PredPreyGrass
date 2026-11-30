@@ -143,6 +143,7 @@ TERRAIN_TREE = 2
 _DIRS = [(-1, 0), (1, 0), (0, 1), (0, -1)]  # N, S, E, W -- index matches action id
 
 STRATEGIES = ("ERL", "E", "L", "F", "B")
+MARKER_SEED_NAMESPACE = 0xB0B12  # §12 marker generator: SeedSequence([run_seed, this])
 CARNIVORE_MODES = ("fsa", "fsa_skip_sheltered", "genome", "genome_neutral", "genome_nonheritable", "mixed", "erl")
 GENOME_CARNIVORE_MODES = ("genome", "genome_neutral", "genome_nonheritable", "erl")
 
@@ -166,6 +167,9 @@ class Agent:
     # --- lineage-fitness bookkeeping (see metrics.lineage_record) ---
     born_step: int = 0
     offspring_count: int = 0
+    # --- §12 neutral markers (`prey_markers` > 0): never expressed; (k, obs_dim, n_actions) / (k, n_actions) ---
+    marker_w: np.ndarray | None = None
+    marker_b: np.ndarray | None = None
 
 
 @dataclass
@@ -223,6 +227,14 @@ class ErlWorld:
         self.carn_layout = CARN_OBS_LAYOUTS[config.get("carnivore_obs", "basic")]
         self.carn_obs_dim = self.carn_layout["dim"]
         self.obs_dim = OBS_DIM
+        # §12: passive neutral-marker action networks carried by every prey. They
+        # draw ONLY from their own generator (domain-separated from the run seed),
+        # so the main `self.rng` stream -- and therefore the run -- is unchanged.
+        self.n_prey_markers = int(config.get("prey_markers", 0))
+        self.marker_rng = (
+            np.random.default_rng(np.random.SeedSequence([int(config["seed"]), MARKER_SEED_NAMESPACE]))
+            if self.n_prey_markers else None
+        )
         self.grid_size = config["grid_size"]
         self.current_step = 0
         self._next_agent_id = 0
@@ -335,6 +347,10 @@ class ErlWorld:
             generation=0,
             born_step=self.current_step,
         )
+        if self.n_prey_markers:
+            std = self.cfg["founder_weight_std"]
+            agent.marker_w = self.marker_rng.normal(0.0, std, size=(self.n_prey_markers, self.obs_dim, N_ACTIONS))
+            agent.marker_b = self.marker_rng.normal(0.0, std, size=(self.n_prey_markers, N_ACTIONS))
         self._next_agent_id += 1
         self.agents.append(agent)
         self.occupant[(row, col)] = agent
@@ -884,10 +900,33 @@ class ErlWorld:
                 generation=agent.generation + 1,
                 born_step=self.current_step,
             )
+            if self.n_prey_markers:
+                child.marker_w, child.marker_b = self._child_markers(
+                    agent, mate, mutate_markers=self.strategy not in ("L", "F"))
             self._next_agent_id += 1
             newborns.append(child)
             self.occupant[(row, col)] = child
         self.agents.extend(newborns)
+
+    def _child_markers(self, parent: Agent, mate: Agent | None, mutate_markers: bool):
+        """§12: the markers follow the parent and mate ALREADY chosen for the real
+        genome -- the same operators as genome.crossover (per-site 50/50) and
+        genome.mutate (per-site rate, Gaussian std) on the action sites -- but
+        every draw comes from `self.marker_rng`, never `self.rng`."""
+        r = self.marker_rng
+        w, b = parent.marker_w.copy(), parent.marker_b.copy()
+        if mate is not None:
+            mask = r.random(w.shape) < 0.5
+            w[mask] = mate.marker_w[mask]
+            mask = r.random(b.shape) < 0.5
+            b[mask] = mate.marker_b[mask]
+        if mutate_markers:
+            rate, std = self.cfg["mutation_rate"], self.cfg["mutation_std"]
+            mask = r.random(w.shape) < rate
+            w[mask] += r.normal(0.0, std, size=int(mask.sum()))
+            mask = r.random(b.shape) < rate
+            b[mask] += r.normal(0.0, std, size=int(mask.sum()))
+        return w, b
 
     def _handle_carnivore_reproduction(self):
         newborns = []

@@ -221,7 +221,12 @@ config_step1 = scale_world_area({**config_step0, **STEP1_OVERRIDES}, STEP1_GRID_
 # Seeded network + sexual reproduction (decided 2026-09-29); step2_neutral is the
 # neutral-marker control (same inheritance, genome not expressed -- all carnivores
 # act with the canonical seed network), so its genome change is pure drift.
-config_step2 = {**config_step1, "carnivore_mode": "genome"}
+config_step2 = {
+    **config_step1, "carnivore_mode": "genome",
+    # §12 (off by default; no effect on the run when on -- see world.py/study.py):
+    "prey_markers": 0,  # number of passive neutral-marker action networks per prey
+    "prey_log_mod": 0,  # log prey with splitmix64(agent_id + 0xB0B12) % mod == 0; 0 = no prey log
+}
 config_step2_neutral = {**config_step1, "carnivore_mode": "genome_neutral"}
 # Matched control (after the pilot): same starting competence and phenotypic
 # variation as step2, but behavior is non-heritable (fresh seed+noise per birth).
