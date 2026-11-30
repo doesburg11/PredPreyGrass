@@ -710,8 +710,8 @@ registered interim.**
   integrity check.
 - **Batch:** started 17:20, with 28 workers. The identity alarm against
   `step2wide_8e28093` never fired. When seeds 1–50 had ended (19:04), the interim
-  ran and stopped the batch. Runs still in progress were terminated. Seeds 51–100
-  never ran to completion and are not used.
+  ran and stopped the batch. Runs still in progress were terminated. Of seeds
+  51–100, only 51–57 and 65 had finished by then. None of seeds 51–100 are used.
 - **Usable pairs:** 49. Seed 28 was excluded because its prey went extinct at step
   1,806, as in the reference run.
 - **Output:** `coevo_step2c_prey/prey_open_endedness_interim.json`. 648 probes.
@@ -779,6 +779,187 @@ registered interim.**
   verdict.
 - The diagnostics above were registered as descriptive. The logit-spread difference
   is reported here, not used to adjust or exclude anything.
+
+## 13. Do discrete prey policy types turn over faster than neutral markers? MODES-style reanalysis (pre-registered 2026-11-30, not yet run)
+
+**Why.** §11 and §12 measured the **cohort mean** policy. Both list the same limit: a mean
+can hide turnover between distinct policies. The MODES toolbox (Dolson, Vostinar, Wiser &
+Ofria 2019, *Artificial Life*; C++ in `devosoft/Empirical`, `include/emp/Evolve/OEE.hpp`)
+counts discrete types instead.
+
+We adapt MODES's change, novelty and diversity formulas to sampled birth-cohort policy
+types. We cannot reproduce its ancestry-based persistence filter. Instead we use a
+within-cohort occupancy threshold and compare the resulting statistics with
+pedigree-matched neutral markers.
+
+This is a reanalysis only: no new simulation, no training. It is a **secondary,
+data-informed analysis**. The endpoint and the masking were chosen after seeing §12, on a
+cohort fixed by §12's futility stop. Freezing it now limits further choices, but it is not
+an independent confirmation. Nominal p-values do not account for that history.
+
+**What was seen before writing this.**
+- The continuous §12 interim result on these same 49 runs (NOT_SHOWN).
+- Its diagnostics: A's logits are about half as spread as the markers' (1.18 vs. 2.21),
+  and A's within-window diversity is lower (0.075 vs. 0.115).
+- No discrete or argmax statistic of any network has been computed.
+
+**Expectation, stated before running.** Prior NOT_SHOWN, with low confidence. Margins near
+ties could make A's argmax types more volatile. Lower diversity and the occupancy filter
+can push A's counts either way (see Known limits).
+
+**Data (fixed in advance).**
+- `coevo_step2c_prey`, tag `prey_07d404a`, the fixed 49-run cohort of the §12 interim
+  (seeds 1–50, seed 28 excluded). Seeds 51–57 and 65 finished before the stop but are
+  **not** used.
+- §12's positivity criteria are not reapplied to discrete metrics. Zero counts are valid
+  observations. A missing or corrupt log is an integrity failure that stops the analysis;
+  it is never an exclusion. All conditions use the same runs.
+- The same individuals as §12, reproduced exactly:
+  - prey logs are read with `load_prey` and its integrity checks;
+  - eligible means generation > 0 and birth in 20k–60k;
+  - 2,000-step windows, 300 per window;
+  - `subsample_windows` in stored row order with `default_rng([12345, seed])`.
+- A and every marker use these same individuals.
+
+**Type (skeleton).**
+- Logits are pre-softmax, `obs @ W + b`, computed in float64. For each individual and each
+  network, the type is the string of argmax actions over a fixed probe set. Networks are
+  genome A, markers B1–B3, and the learned network at death (descriptive only). Ties go to
+  the lowest action index.
+- **Resolution ladder,** finest first:
+  - L0: all 648 §12 probes.
+  - L1: 32 probes: visual {0, 1}^4 × in_tree {0, 1}, at health 1.0 and energy 0.75.
+  - L2: 16 probes: visual {0, 1}^4, in_tree 0, at health 1.0 and energy 0.75.
+- **Choice rule (label-invariant, not outcome-independent).**
+  - For each level, take each run × window × network group of 300 individuals separately.
+    Networks are A, B1, B2 and B3, with unmasked types and the learned network excluded.
+  - Within each group, count the individuals whose type occurs exactly once in that group.
+    Matches across groups never count.
+  - The pooled singleton fraction = the sum of those counts over all groups, divided by
+    the total number of individuals over all groups.
+  - Use the finest level with pooled fraction ≤ 0.5. **One global level** applies to every
+    run and every condition.
+  - Before any per-network statistic, the script computes and records only these pooled
+    fractions and the chosen level.
+  - The rule sees the same type occupancy that drives novelty, and 3 of the 4 pooled
+    networks are markers.
+  - If no level qualifies: **DEGENERATE**.
+  - The ladder screens fragmentation only. A qualifying level can still collapse distinct
+    policies into one type. That limits a NOT_SHOWN reading, and no diagnostic can trigger
+    a different level.
+- **Margin-masked type** (sensitivity condition). Same level. A probe whose top-1 minus
+  top-2 logit is strictly < 0.1 gets `?`, which is an ordinary symbol.
+  - This suppresses distinctions between near-tied actions.
+  - It also creates action/`?` boundaries and is not invariant to logit scale.
+  - Passing it does not remove margin-related confounding.
+
+**Metrics per network, per run.** The set formulas follow `OEE.hpp` (lines 170–195), with
+one window as one time point.
+- **Filter.** A type passes the filter in window t if at least 2 of the 300 sampled
+  individuals carry it.
+  - This removes types represented by one sampled individual. It does not establish
+    persistence.
+  - F_t is the set of passing types.
+- **Archive.** Each network and each masking condition has its own archive.
+  - S_0 = F_0, from the 20k window, which yields no novelty value.
+  - For t ≥ 1, novelty is computed against S_{t−1}; then S_t = S_{t−1} ∪ F_t. Types are
+    kept permanently.
+- **Change_t** = |F_t \ F_{t−1}|.
+- **Novelty_t** = |F_t \ S_{t−1}|.
+- **Novelty fraction_t** = novelty_t / |F_t|, and 0 if F_t is empty. A zero therefore
+  combines "no passing types" with "passing types but none new".
+- **Ecology_t** = filtered birth-cohort type entropy: the Shannon entropy (natural log)
+  over the carriers of passing types, and 0 if F_t is empty.
+- **Late values** are computed per network: the mean over the ten windows starting at
+  40k–58k, as in §11–12. For the fraction, this is the mean of the ten window fractions.
+  The marker value per run is then the median of the three markers' late values. The final
+  period (50–60k) is descriptive only.
+- MODES's **complexity** metric is not computed. It needs informative sites, and there is
+  no agreed definition for real-valued weights.
+
+**Registered decision test (secondary analysis).**
+- Each condition uses an exact one-sided binomial sign test: H1 is P(A > marker) > 1/2
+  across runs. A run is a success only if A is strictly greater; ties count as
+  non-successes. Implemented with `scipy.stats.binomtest(k, n, 0.5, alternative="greater")`.
+- This avoids the symmetry assumption of the signed-rank test. The run-level comparison is
+  one A realisation against the median of three markers.
+- **OPEN** requires all four:
+  1. late novelty count: sign test p < 0.05;
+  2. late novelty fraction: sign test p < 0.05, on the plain paired values (no ratio, no
+     log);
+  3. late novelty count, median per-run r ≥ 1.25, where r = (A + 1) / (marker + 1). The +1
+     is one type per window, added after averaging the ten late windows. The gate concerns
+     this pseudocount-adjusted ratio (A ≥ 1.25·marker + 0.25), not a plain percentage. It
+     is an observed median, not a confidence bound;
+  4. late novelty count on margin-masked types: sign test p < 0.05.
+- Only the conjunction supports OPEN. Single conditions, other ladder levels, the final
+  period and reverse tests cannot support a verdict.
+
+**Order of verdicts:**
+1. Integrity failure: stop, no verdict.
+2. Otherwise DEGENERATE if no ladder level qualifies.
+3. Otherwise INSUFFICIENT_DATA if there are fewer than 10 runs.
+4. Otherwise OPEN if all four conditions hold.
+5. Otherwise NOT_SHOWN.
+
+There is no interim; the run takes minutes.
+
+**Descriptive (no verdict).**
+- Medians for A, the markers and the learned network:
+  - late and final change, novelty, novelty fraction and ecology;
+  - |F_t|;
+  - the fraction of carriers in passing types.
+- Unadjusted late novelty counts and the paired absolute differences, A − marker.
+- The reverse sign-test p (marker > A) for conditions 1, 2 and 4, as numbers only.
+- The pooled singleton fraction at every level.
+- The median top-1 minus top-2 margin for A and the markers.
+- The fraction of probes masked.
+
+**Decision rule, agreed in advance.**
+- **OPEN:** in this pre-specified secondary analysis, sampled innate prey policy types
+  cross the occupancy threshold for the first observed time more often for A than for the
+  marker median, under all registered conditions. This concerns a different statistic from
+  §12. It does not establish biological origination, persistent or adaptive turnover, or
+  continuing open-ended evolution. A next step needs a new agreed proposal.
+- **NOT_SHOWN:** the registered A-over-marker pattern was not detected. Measurement
+  collapse, the occupancy filter and limited power remain possible explanations. This is
+  not evidence of stagnation.
+- **DEGENERATE / INSUFFICIENT_DATA:** no conclusion; report.
+- **Hard stop:** whatever the outcome, this is the last open-endedness analysis of the
+  step 2c data. There is no further reanalysis (other levels, thresholds, filters, tests,
+  windows, carnivores) without a new agreed proposal.
+
+**Out of scope.** Carnivores. §11's neutral arm is a separate set of runs with different
+survival and has no in-run markers, so the pedigree-matched design does not transfer.
+
+**Implementation.**
+- A new script, `analyze_prey_modes.py`, reuses the probes, loader, windows and subsample
+  from `analyze_prey_open_endedness.py`.
+- Tests on synthetic data:
+  - change, novelty and archive counting against hand-computed cases;
+  - the filter;
+  - masking (strict <, `?` as a symbol);
+  - tie-breaking;
+  - level choice: grouping per network, and invariance to permuting network labels;
+  - the sign test with ties;
+  - the order of verdicts.
+- Code is reviewed before it runs.
+
+**Known limits.**
+- The occupancy filter couples novelty to richness, abundance distribution and sampling
+  detection.
+  - A type with cohort frequency p passes with probability 1 − (1 − p)^300 − 300p(1 − p)^299.
+  - Lower diversity can raise *or* lower passing-type counts, and the novelty fraction does
+    not remove this dependence.
+  - "Novel" means the first observed passing of the threshold, not the first biological
+    occurrence.
+- A window pools births over 2,000 steps. It is a birth cohort, not a simultaneous
+  population. Two independent transient mutants can pass; a lasting rare lineage can fail.
+- The argmax discards everything except the top action. Very different policies can share
+  a type.
+- L1 and L2 probes leave out intermediate distances, health and energy variation.
+- As in §12, the registered test concerns the innate policy, not what prey actually do.
+- 40k steps is short for a claim about open-endedness.
 
 ## Corrections made along the way
 
