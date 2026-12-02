@@ -9,7 +9,7 @@ o 0.5, e 0.1, a 0.02, as the ladder); shuffled arm consults a third party's repu
 (commit ceb583c5; 14 tests; Codex review, fixes applied; targeted re-review: one reporting gap not affecting
 40,000-step runs, fixed after the run). Output `screen_output.txt`, raw `screen_runs.json`. 8 runs, 40,000 steps.
 
-## Result: no reputation contrast
+## Result: no reputation-dependent helping contrast
 
 | c | arm | seed | end | late carnivores / prey | late mean g / mean b | late DISC / uncond / ALLD |
 | --- | --- | --- | --- | --- | --- | --- |
