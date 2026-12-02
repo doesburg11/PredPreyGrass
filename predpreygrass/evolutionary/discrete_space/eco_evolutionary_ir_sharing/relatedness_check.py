@@ -44,7 +44,7 @@ def one(job):
            "defect_end": st.get("defect"), "n_enc": len(w.ir_pairs)}
     if w.ir_pairs:
         P = np.array(w.ir_pairs)
-        gd, gr, kin = P[:, 1], P[:, 2], P[:, 3]
+        gd, gr, kin = P[:, 1], P[:, 2], P[:, 3]  # column 4 (informed) added later, used by info_density_check
         out["var_gd"] = float(gd.var())
         out["r"] = float(np.cov(gd, gr, bias=True)[0, 1] / gd.var()) if gd.var() > 0 else None
         out["po"], out["sib"] = float((kin == 1).mean()), float((kin == 2).mean())
