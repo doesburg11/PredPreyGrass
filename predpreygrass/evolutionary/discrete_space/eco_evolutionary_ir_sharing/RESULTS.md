@@ -65,3 +65,37 @@ disappearing by drift through population bottlenecks during the period around th
 (0.90-0.97, close to the founders' 0.9), so the screen's high helping does not by itself show selection for helping.
 In this setting the screen therefore could not test indirect reciprocity: defectors were gone before reputations
 could act on them.
+
+## Follow-up: defector invasion test (2026-12-02; screen, not registered)
+
+Agreed with the user after the drift check. `invasion_check.py` (commit 8414cfb6; readout fixed before the run):
+c = 1.0; at step 20,000 (end of immigration) each living carnivore becomes a defector (g = b = 0) with probability
+0.3 (7-80 carnivores per run); arms test, shuffled and neutral (genes not expressed, the drift reference); seeds 0-7;
+40,000 steps. Output `invasion_output.txt`, raw `invasion_runs.json`.
+
+| arm | runs past step 20,000 | alive at 40,000 | defectors gone (step of first sample without them) | defector share at 40,000 |
+| --- | --- | --- | --- | --- |
+| test | 6 | 5 | 6/6 (20,500-31,000; median about 24,000) | 0 in 5/5 |
+| shuffled | 7 | 7 | 7/7 (20,500-29,000; median about 23,500) | 0 in 7/7 |
+| neutral | 4 | 4 | 3/4 (29,000-33,000) | 0, 0, 0, 0.47 |
+
+Several runs (2 test, 1 shuffled, 4 neutral) went extinct during the warm-up, before any invasion; the two
+seeds shared by the test and neutral arms behave as in the drift check. One test run died at step 34,114, after
+its defectors were gone.
+
+**Reading (hedged).** Defectors introduced at about 30% were lost in every surviving run of the test and shuffled
+arms, with earlier observed loss times than in the neutral arm (first sample without defectors at 20,500-31,000 in test,
+20,500-29,000 in shuffled and 29,000-33,000 in the three neutral runs that lost them; one neutral run still had 47%
+defectors at step 40,000). This is consistent with selection against defectors when help is expressed. But the loss was about as fast with
+shuffled reputations as with real ones, so it does not depend on reputations: the prediction for indirect reciprocity
+(defectors falling in test, rising in shuffled) was not supported. Not tested: why defectors lose without reputations.
+A candidate is that helpers sit among related helpers (offspring are born next to the parent and the benefit goes to a
+neighbour within 2 cells), which would be kin selection or spatial assortment rather than indirect reciprocity. 4-7
+runs per arm reached the invasion point.
+
+## Outcome of the PPG line (2026-12-02)
+
+Screen, drift check and invasion test: in this PPG setting with b / c = 3 assumed, helping is maintained and invading
+defectors disappeared in every test and shuffled run that reached the invasion point, whereas the neutral arm lost
+them in 3 of 4 runs and kept 47% in the fourth. The setting does not isolate indirect reciprocity. Stopped
+(hard stop of the invasion test); further steps need a new decision by the user.

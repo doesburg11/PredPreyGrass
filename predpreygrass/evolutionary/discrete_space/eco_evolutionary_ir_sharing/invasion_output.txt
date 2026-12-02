@@ -1,0 +1,37 @@
+Defector invasion test (2026-12-02; screen, not registered). Same world as screen.py (c = 1.0, 40,000 steps,
+immigration until 20,000). At step 20,000 each living carnivore becomes a defector (g = b = 0) with probability 0.3.
+Arms: test (reputations), shuffled, neutral (genes not expressed: drift reference), seeds 0-7.
+Readout fixed before the run: defector share at steps 25,000 / 30,000 / 40,000 (living carnivores); runs where
+defectors are lost / reach a majority by 40,000; arm means over runs alive at 40,000. Prediction if reputations
+work as in the ladder: defector share falls in test, rises in shuffled, neutral in between (drift).
+Hard stop: this one screen.
+
+arm seed | end (step) | invaders | defector share (n) at 20k after invasion / 25k / 30k / 40k
+test     0 | budget (40000) | 25 | 0.31 (93) / 0.00 (177) / 0.00 (36) / 0.00 (219)
+test     1 | budget (40000) | 37 | 0.37 (101) / 0.00 (176) / 0.00 (90) / 0.00 (23)
+test     2 | extinct (2195) | None | n/a / n/a / n/a / n/a
+test     3 | extinct (34114) | 7 | 0.36 (22) / 0.00 (73) / 0.00 (108) / n/a
+test     4 | extinct (1844) | None | n/a / n/a / n/a / n/a
+test     5 | budget (40000) | 80 | 0.32 (251) / 0.00 (33) / 0.00 (52) / 0.00 (170)
+test     6 | budget (40000) | 15 | 0.27 (56) / 0.00 (174) / 0.00 (138) / 0.00 (226)
+test     7 | budget (40000) | 29 | 0.39 (80) / 0.13 (119) / 0.05 (60) / 0.00 (119)
+shuffled 0 | budget (40000) | 14 | 0.30 (46) / 0.03 (99) / 0.00 (68) / 0.00 (22)
+shuffled 1 | budget (40000) | 36 | 0.32 (122) / 0.00 (107) / 0.00 (88) / 0.00 (119)
+shuffled 2 | extinct (1672) | None | n/a / n/a / n/a / n/a
+shuffled 3 | budget (40000) | 53 | 0.37 (157) / 0.00 (234) / 0.00 (43) / 0.00 (50)
+shuffled 4 | budget (40000) | 71 | 0.35 (218) / 0.09 (79) / 0.00 (168) / 0.00 (210)
+shuffled 5 | budget (40000) | 15 | 0.26 (57) / 0.00 (97) / 0.00 (80) / 0.00 (74)
+shuffled 6 | budget (40000) | 14 | 0.24 (62) / 0.00 (82) / 0.00 (97) / 0.00 (154)
+shuffled 7 | budget (40000) | 14 | 0.32 (44) / 0.00 (235) / 0.00 (150) / 0.00 (175)
+neutral  0 | budget (40000) | 29 | 0.32 (91) / 0.41 (148) / 0.28 (89) / 0.00 (152)
+neutral  1 | budget (40000) | 79 | 0.34 (232) / 0.43 (46) / 0.00 (18) / 0.00 (227)
+neutral  2 | extinct (826) | None | n/a / n/a / n/a / n/a
+neutral  3 | budget (40000) | 51 | 0.28 (185) / 0.60 (50) / 0.71 (154) / 0.47 (139)
+neutral  4 | budget (40000) | 34 | 0.42 (81) / 0.19 (74) / 0.06 (134) / 0.00 (166)
+neutral  5 | extinct (1549) | None | n/a / n/a / n/a / n/a
+neutral  6 | extinct (1106) | None | n/a / n/a / n/a / n/a
+neutral  7 | extinct (987) | None | n/a / n/a / n/a / n/a
+
+test    : alive at 40k 5/8; mean defector share 0.000; lost 5, majority 0
+shuffled: alive at 40k 7/8; mean defector share 0.000; lost 7, majority 0
+neutral : alive at 40k 4/8; mean defector share 0.117; lost 3, majority 0
