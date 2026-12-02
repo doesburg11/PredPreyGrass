@@ -39,7 +39,7 @@ def one(job):
             end = "prey_extinct"
         elif cnt["carnivore"] == 0 and not w.immigration_active():
             end = "carnivore_extinct"
-        if w.current_step % EVERY == 0 or end != "budget":
+        if w.current_step % EVERY == 0 or end != "budget" or w.current_step == steps:
             series.append({"step": w.current_step, "prey": cnt["agent"], **w.ir_gene_stats(), **dict(w.ir_stats)})
         if end != "budget":
             break
@@ -52,6 +52,10 @@ def main(steps=STEPS):
     with Pool(len(jobs)) as pool:
         res = pool.map(one, jobs)
     (HERE / "screen_runs.json").write_text(json.dumps(res))
+    report(res, steps)
+
+
+def report(res, steps=STEPS):
     lines = [__doc__.split("\n\n")[0], "", f"{steps} steps; late = samples after step {steps // 2 + 10_000 if steps >= 40_000 else steps // 2}. "
              "Columns: c arm seed | end (step) | late mean carnivores, prey | late mean g, mean b | late disc / uncond / "
              "defector | encounters per bite, help per encounter (after warm-up) | sec"]
@@ -68,11 +72,14 @@ def main(steps=STEPS):
         dh = (s1["helped"] - s0["helped"]) if ok else 0
         lines.append(f"{r['c']:<4} {r['arm']:<8} {r['seed']} | {r['end']} ({r['end_step']}) | {m('n'):6.1f} {m('prey'):7.1f} | "
                      f"{m('mean_g'):.3f} {m('mean_b'):.3f} | {m('disc'):.2f} {m('uncond'):.2f} {m('defect'):.2f} | "
-                     (f"{de / max(db, 1):.3f} {dh / max(de, 1):.3f}" if ok else "  n/a   n/a") + f" | {r['sec']:.0f}")
+                     + (f"{de / max(db, 1):.3f} {dh / max(de, 1):.3f}" if ok else "  n/a   n/a") + f" | {r['sec']:.0f}")
     txt = "\n".join(lines) + "\n"
     (HERE / "screen_output.txt").write_text(txt)
     print(txt)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else STEPS)
+    if "--report" in sys.argv:
+        report(json.loads((HERE / "screen_runs.json").read_text()))
+    else:
+        main(int(sys.argv[1]) if len(sys.argv) > 1 else STEPS)

@@ -1,0 +1,14 @@
+IR sharing screen (not registered, not a test; agreed 2026-12-02): erl_coevolution step 1 (ERL prey, FSA
+carnivores, 150 x 150, immigration until 20k) with carnivore sharing by reputation (world.py), b / c = 3 assumed.
+Arms test / shuffled, c in C_VALUES, seeds SEEDS, STEPS steps. Pass (informal, screen): late mean g high and
+discriminators common in the test arm, mean g low in the shuffled arm. Hard stop: this one screen.
+
+40000 steps; late = samples after step 30000. Columns: c arm seed | end (step) | late mean carnivores, prey | late mean g, mean b | late disc / uncond / defector | encounters per bite, help per encounter (after warm-up) | sec
+0.5  test     0 | budget (40000) |  124.8   681.9 | 0.930 0.029 | 1.00 0.00 0.00 | 0.528 0.781 | 952
+0.5  test     1 | budget (40000) |  128.8   666.2 | 0.971 0.609 | 0.38 0.62 0.00 | 0.503 0.838 | 990
+0.5  shuffled 0 | budget (40000) |  115.8   611.6 | 0.995 0.065 | 1.00 0.00 0.00 | 0.512 0.888 | 951
+0.5  shuffled 1 | prey_extinct (739) |    nan     nan | nan nan | nan nan nan |   n/a   n/a | 21
+1.0  test     0 | budget (40000) |  118.0   652.4 | 0.986 0.039 | 1.00 0.00 0.00 | 0.527 0.848 | 956
+1.0  test     1 | budget (40000) |  109.0   630.2 | 0.974 0.514 | 0.48 0.52 0.00 | 0.523 0.857 | 940
+1.0  shuffled 0 | budget (40000) |  139.2   632.9 | 0.947 0.032 | 1.00 0.00 0.00 | 0.565 0.867 | 973
+1.0  shuffled 1 | budget (40000) |  100.5   662.1 | 0.987 0.909 | 0.00 1.00 0.00 | 0.523 0.886 | 927
