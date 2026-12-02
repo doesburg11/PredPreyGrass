@@ -1,0 +1,40 @@
+Kin check (2026-12-02; screen, not registered): invasion_check.py exactly, except ir_global = True: the recipient
+is drawn uniformly from all other living carnivores on the grid (not within radius 2). The encounter gate stays local
+(sharing only if a carnivore is within radius 2, so encounter frequency is unchanged); observers: carnivores within
+radius 2 of the donor, plus the recipient. Removes only local recipient targeting; births next to parents, local
+observation, feeding and competition remain.
+Readout as invasion_check.py, fixed before the run. Reading: if defector loss in the local runs came from local recipient
+targeting (help to likely relatives), defectors should now persist or rise in the shuffled arm; if reputations then
+work, they should fall in test (contrast test < shuffled). If defectors are still lost in both, local recipient
+targeting is not the explanation (other local channels are not tested).
+Hard stop: this one screen.
+
+arm seed | end (step) | invaders | defector share (n) at 20k after invasion / 25k / 30k / 40k
+test     0 | budget (40000) | 13 | 0.81 (47) / 1.00 (90) / 1.00 (141) / 1.00 (118)
+test     1 | extinct (20805) | 77 | 0.31 (256) / n/a / n/a / n/a
+test     2 | budget (40000) | 20 | 0.77 (69) / 1.00 (123) / 1.00 (131) / 1.00 (128)
+test     3 | budget (40000) | 54 | 0.90 (184) / 1.00 (92) / 1.00 (75) / 1.00 (155)
+test     4 | budget (40000) | 25 | 0.74 (99) / 1.00 (123) / 1.00 (160) / 1.00 (71)
+test     5 | budget (40000) | 60 | 0.89 (200) / 1.00 (130) / 1.00 (132) / 1.00 (121)
+test     6 | budget (40000) | 36 | 0.72 (130) / 1.00 (93) / 1.00 (144) / 1.00 (58)
+test     7 | budget (40000) | 13 | 0.30 (44) / 0.99 (131) / 1.00 (97) / 1.00 (31)
+shuffled 0 | budget (40000) | 34 | 0.77 (151) / 1.00 (93) / 1.00 (100) / 1.00 (117)
+shuffled 1 | budget (40000) | 22 | 0.95 (74) / 1.00 (209) / 1.00 (164) / 1.00 (124)
+shuffled 2 | budget (40000) | 55 | 0.94 (150) / 1.00 (115) / 1.00 (58) / 1.00 (62)
+shuffled 3 | extinct (1881) | None | n/a / n/a / n/a / n/a
+shuffled 4 | budget (40000) | 54 | 0.86 (176) / 1.00 (78) / 1.00 (103) / 1.00 (88)
+shuffled 5 | budget (40000) | 11 | 0.97 (39) / 1.00 (75) / 1.00 (87) / 1.00 (168)
+shuffled 6 | budget (40000) | 44 | 0.49 (155) / 1.00 (91) / 1.00 (120) / 1.00 (111)
+shuffled 7 | budget (40000) | 38 | 0.92 (144) / 1.00 (162) / 1.00 (187) / 1.00 (261)
+neutral  0 | budget (40000) | 63 | 0.62 (209) / 0.88 (8) / 1.00 (92) / 1.00 (16)
+neutral  1 | budget (40000) | 82 | 0.57 (258) / 0.27 (161) / 0.62 (89) / 1.00 (15)
+neutral  2 | extinct (31563) | 42 | 0.42 (140) / 0.32 (115) / 0.37 (65) / n/a
+neutral  3 | extinct (1854) | None | n/a / n/a / n/a / n/a
+neutral  4 | extinct (1358) | None | n/a / n/a / n/a / n/a
+neutral  5 | budget (40000) | 3 | 0.24 (17) / 0.21 (202) / 0.27 (91) / 0.00 (302)
+neutral  6 | extinct (20169) | 3 | 0.75 (4) / n/a / n/a / n/a
+neutral  7 | budget (40000) | 10 | 0.55 (20) / 0.70 (186) / 1.00 (97) / 1.00 (18)
+
+test    : alive at 40k 7/8; mean defector share 1.000; lost 0, majority 7
+shuffled: alive at 40k 7/8; mean defector share 1.000; lost 0, majority 7
+neutral : alive at 40k 4/8; mean defector share 0.750; lost 1, majority 3
