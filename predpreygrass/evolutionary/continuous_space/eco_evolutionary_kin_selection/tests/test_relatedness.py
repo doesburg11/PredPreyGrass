@@ -86,5 +86,22 @@ def test_catch_rows():
     r["catches"] = [[85, "adult", 0, 1, 12.0, True], [90, "fawn", 0, 4, 100.0, False], [95, "fawn", 5, None, None, False]]
     rows, alone = rel.catch_rows(r)
     assert alone == 1 and len(rows) == 2
-    assert rows[0][4] == 1 and rows[1][4] is None
-    assert rows[0][5][rel.NEUTRAL] > 0  # clones: positive product
+    assert rows[0][5] == 1 and rows[1][5] is None
+    assert rows[0][6][rel.NEUTRAL] > 0  # clones: positive product
+    assert rows[0][4] == 12  # the snapshot's 12 predators
+
+
+def test_catch_gate_excess():
+    # Recipients always the catcher's clone: excess about 1 + 1 / (n - 1);
+    # recipients from other families: excess about 0 on average.
+    kin, other = [], []
+    for seed in range(5):
+        a = record(families=6, spread=10, seed=seed)
+        a["catches"] = [[85, "fawn", 4 * f, 4 * f + 1, 5.0, False] for f in range(6)]
+        kin.append(a)
+        b = record(families=6, spread=10, seed=seed)
+        b["catches"] = [[85, "fawn", 4 * f, 4 * ((f + 1) % 6), 5.0, False] for f in range(6)]
+        other.append(b)
+    g = rel.catch_gate(kin, resamples=200)
+    assert g["events"] == 30 and g["r_catch_excess"] > 1.0
+    assert abs(rel.catch_gate(other, resamples=200)["r_catch_excess"]) < 0.4

@@ -101,9 +101,12 @@ def test_snapshots_and_catches():
     steps = [s for s, _ in record["samples"]]
     assert steps[0] == 0 and all(s % 40 == 0 for s in steps)
     assert record["catches"], "the busy world should have catches"
-    for step, kind, catcher, recipient, distance, co in record["catches"]:
+    for step, kind, catcher, recipient, distance, co, energy, share, gain, recipient_energy in record["catches"]:
         assert kind in ("fawn", "middle", "adult")
         assert recipient is None or (recipient != catcher and 0 <= distance <= 128.0)
+        assert 0 < energy <= 24.0 and share > 0 and 0 <= gain <= share + 1e-12
+        assert energy + gain <= 24.0 + 1e-9
+        assert (recipient_energy is None) == (recipient is None)
 
 
 def test_bad_kin_settings():

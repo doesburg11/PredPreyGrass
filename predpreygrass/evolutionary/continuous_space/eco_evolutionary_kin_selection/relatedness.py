@@ -110,16 +110,18 @@ def _standardised(g):
 
 def catch_rows(record, max_links=MAX_LINKS):
     """One row per catch event with a recipient: (physics step, kind,
-    distance, co-catcher, pedigree distance or None, z_c * z_r per gene),
-    z taken over the predators of the snapshot at or just before the catch
-    (the catcher and recipient's genomes against that population); and the
-    number of catch events without a recipient."""
+    distance, co-catcher, n, pedigree distance or None, z_c * z_r per gene),
+    z taken over the n predators of the snapshot at or just before the catch
+    plus the catcher and recipient (their genomes against that population;
+    all pairs of those n average exactly -1 / (n - 1)); and the number of
+    catch events without a recipient. Events may carry energy fields after
+    the first six (kin_tracking); they are not used here."""
     parent, genome = _record_tables(record)
     cache = {}
     samples = record["samples"]
     steps = [s for s, _ in samples]
     rows, alone = [], 0
-    for step, kind, catcher, recipient, distance, co in record["catches"]:
+    for step, kind, catcher, recipient, distance, co, *_ in record["catches"]:
         if recipient is None:
             alone += 1
             continue
@@ -128,7 +130,7 @@ def catch_rows(record, max_links=MAX_LINKS):
         uids = sorted(set(population) | {int(catcher), int(recipient)})
         g = np.stack([genome[u] for u in uids])
         z = dict(zip(uids, _standardised(g)))
-        rows.append((step, kind, distance, bool(co), pedigree_distance(int(catcher), int(recipient), parent, max_links, cache), z[int(catcher)] * z[int(recipient)]))
+        rows.append((step, kind, distance, bool(co), len(uids), pedigree_distance(int(catcher), int(recipient), parent, max_links, cache), z[int(catcher)] * z[int(recipient)]))
     return rows, alone
 
 
@@ -275,3 +277,36 @@ def gate_verdict(gate, min_excess=0.1):
     if ci is None or excess is None:
         return {"verdict": "no data", "needed_benefit_cost_ratio": None, "min_excess": min_excess}
     return {"verdict": "go" if ci[0] >= min_excess else "stop", "needed_benefit_cost_ratio": 1.0 / excess if excess > 0 else math.inf, "min_excess": min_excess}
+
+
+def catch_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_LINKS):
+    """Rung 1's relatedness (DESIGN.md): the excess r of actual catch
+    recipients to their catchers, z_c z_r + 1 / (n - 1) per event (the
+    product against the all-pairs mean of the same n predators), pooled over
+    events, with a 95% bootstrap interval over episodes (as bootstrap_gate)."""
+    per = []
+    for record in records:
+        total, count = 0.0, 0
+        for row in catch_rows(record, max_links)[0]:
+            n, value = row[4], row[-1][gene]
+            if n >= 2 and np.isfinite(value):
+                total += value + 1.0 / (n - 1)
+                count += 1
+        per.append((total, count))
+    per = np.array(per, dtype=float).reshape(-1, 2)
+
+    def stat(rows):
+        t = rows.sum(axis=0)
+        return t[0] / t[1] if t[1] else np.nan
+
+    point = stat(per)
+    rng = np.random.default_rng(seed)
+    draws = np.array([stat(per[rng.integers(0, len(per), len(per))]) for _ in range(resamples)]) if len(per) else np.empty(0)
+    draws = draws[np.isfinite(draws)]
+    return {
+        "gene": GENES[gene],
+        "episodes": len(per),
+        "events": int(per[:, 1].sum()) if len(per) else 0,
+        "r_catch_excess": float(point) if np.isfinite(point) else None,
+        "r_catch_excess_ci": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))] if len(draws) else None,
+    }

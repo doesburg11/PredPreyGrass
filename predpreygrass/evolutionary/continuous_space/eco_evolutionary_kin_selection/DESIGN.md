@@ -45,25 +45,25 @@ code changed), and reuses its environment by subclassing.
 | Rung | Adds | Gate to go on |
 | --- | --- | --- |
 | 0 | measurement only: family links, positions, catches | relatives cluster: near-pair excess r ≥ 0.1 (below) |
-| 1 | theory screen: Hamilton's rule with rung 0's r | some b / c in a range the world can pay gives r b > c with margin |
+| 1 | theory screen: Hamilton's rule with rung 0's catch-recipient r | the b / c needed, with margin, is one the world can carry (four checks, below) |
 | 2 | an unconditional helping gene, evolution only | helping rises above a neutral-gene control and fails with a global recipient |
 | 3 | birth placement: next to the parent vs at random | helping collapses when births are random (r ≈ 0) |
 | 4 | a visible tag and a conditional gene; tag decoupled from genes in some runs | kin recognition vs green beard told apart |
 | 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B) | the evolved pull to share with kin survives a selfish learner, with an inclusive-reward positive control |
 
-### Rung 1: theory screen (planned)
+### Rung 1: theory screen (pre-registered 2026-12-02)
 
-From rung 0's excess r among near pairs and among catch recipients, find the b / c
-at which r b > c. Check that b and c can be realised in the energy budget
-(a hunter holds 5-24 energy, a birth costs 5, a catch gives up to half the
-deer's energy). As in the stag hunt's section 4 and deer_food_sharing, a failed
-screen stops the ladder before any training.
+Pre-registered in full at the end of this file ("Rung 1"), before rung 0 has run. As in the stag
+hunt's section 4 and deer_food_sharing, a failed screen stops the ladder before
+any training.
 
 ### Rung 2: unconditional helping gene (planned)
 
 - After each catch, a hunter gives energy to the nearest other hunter within
   `kin_help_radius` (the recipient rung 0 already logs), with probability set
   by a heritable gene h. Cost c to the giver, benefit b to the recipient.
+- c = 0.5 energy and b = k c, with k swept around rung 1's k* (the grid is
+  set in rung 2's pre-registration).
 - Movement: rung 0's L-arm policy and its deer, frozen. Only h evolves, so the
   world the gene meets is the one rung 0 measured.
 - Controls, from ir_sharing: a neutral gene (drift); a recipient drawn from
@@ -146,7 +146,11 @@ for the same seed and actions (tested). Per episode it records:
 - every 80 physics steps (10 decisions), every hunter's position;
 - at every catch, for each catcher, the nearest other hunter within 128 units
   (deer_food_sharing's sharing radius): the recipient a rung-2 helping act
-  would pick, and whether it was a co-catcher.
+  would pick, and whether it was a co-catcher; and for rung 1, the catcher's
+  energy before the catch, its share of the deer, its gain after the energy
+  cap, and the recipient's energy. These fields were added before rung 0 ran;
+  they change no measure of the gate (the screen's gate statistic was the same
+  with and without them).
 
 ### Measures (`relatedness.py`)
 
@@ -211,3 +215,65 @@ so the screen population is small and unstable. Result: excess r near − r all
 d ≤ 4 among near pairs 0.36, far 0.31. Hedged reading: with these hand-coded
 hunters, relatives were not more related nearby than on average. Learned hunters
 move differently, so this says nothing about the gate.
+
+Rung 1 on the same screen (records rerun with the energy fields; the gate
+statistic was unchanged): catch-recipient excess r 0.009 (95% interval −0.066
+to 0.078), so r_low < 0 and k* is infinite; verdict stop (F1-F3 fail with an
+infinite k_run). F0 passed: 48% of catch events had a recipient. Median
+catcher gain 1.32; the cap never cut a gain.
+
+## Rung 1: can the helping act pay here? (pre-registered 2026-12-02, before rung 0 ran)
+
+### The act and the rule
+
+- **The rung-2 act:** at a catch, the catcher gives c energy and the
+  recipient, the nearest other hunter within 128 units (the one rung 0
+  records), gains b = k c.
+- **Hamilton's rule** with fitness taken as linear in energy: r b > c, that is
+  r k > 1, so k must exceed k* = 1 / r.
+- **Linear is a simplification.** Energy above the cap (24) is lost and
+  energy near 0 decides survival, so a unit of energy is worth different
+  amounts to different hunters. Rung 1 reports how often the cap bites, and
+  rung 2 tests the real thing.
+
+### Fixed in advance
+
+| setting | value | why |
+| --- | --- | --- |
+| r | r_low, the lower end of the 95% interval of the catch recipients' excess r on the neutral gene | the recipients the act would really pick; the lower end, to be cautious |
+| excess r per catch | z_c z_r + 1 / (n − 1) | the product against the all-pairs mean of the same n hunters (exactly −1 / (n − 1)) |
+| k* | 1 / r_low | Hamilton's threshold |
+| k_run | 1.25 k* | the k rung 2 needs for helping to pay with a margin |
+| c | 0.5 energy | a tenth of a birth's cost: enough for selection to act on |
+| bootstrap | 2000 resamples over episodes, seed 0 | as rung 0 |
+
+### Pass (all four, on the L arm's pooled 300 episodes)
+
+| check | condition | why |
+| --- | --- | --- |
+| F0, the act happens | at least 25% of catch events (one per catcher) have a recipient | otherwise selection on helping is too weak to beat drift |
+| F1, a transfer, not a food source | k_run ≤ 5 | ir_sharing assumed b / c = 3; above 5 the act mainly makes energy |
+| F2, rung 0's world still describes rung 2's | (k_run − 1) c ≤ the median catcher's gain at catches with a recipient | the act at most doubles a catch. Food creation itself cannot pass for kin selection: rung 2's global-recipient control creates the same energy |
+| F3, the benefit is not lost to the cap | in at least 75% of those events the recipient's headroom (24 − its energy) is at least k_run c | a benefit lost to the cap is no benefit |
+
+- **Pass:** rung 2 is pre-registered with c = 0.5 and k around k_run.
+- **Stop:** the ladder ends at rung 1, with the failing checks reported.
+  Nothing is retuned: not the margin, not c, not the radius.
+- B is reported alongside and does not decide.
+- Rung 1 counts only if rung 0's gate said go; it is computed on the same
+  records either way (`rung1.py`, run by `launchers/run_gate.sh`).
+
+### What the checks imply, worked out before any real run
+
+F1 alone needs r_low ≥ 1.25 / 5 = 0.25. F2 binds harder when catches are
+small: at the screen's median gain of 1.32, k_run ≤ 1 + 1.32 / 0.5 = 3.64, so
+r_low ≥ 0.34. The learned hunters' catches may be larger or smaller; that is
+measured, not assumed.
+
+### How this setting changed while it was written
+
+A first draft capped F2 at a quarter of the median gain. On the screen's
+gains that would have needed r_low ≥ 0.76, near-clones, and it guarded
+against something rung 2's control already covers. It was raised to one
+(the act at most doubles a catch) before any real data. The screen's verdict
+was stop under both, because its r_low is below 0.

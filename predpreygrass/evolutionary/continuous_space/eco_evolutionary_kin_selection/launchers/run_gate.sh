@@ -19,6 +19,11 @@ for arm in L B; do
       python -m "$M" checkpoint "$STAG/$run/checkpoint" 50 "$OUT/$run" --workers "$WORKERS"
     fi
   done
-  python -m "$M" analyse "$OUT/arm_${arm}" --from $(for k in 1 2 3 4 5 6; do echo "$OUT/main3_${arm}${k}"; done)
+  sources=$(for k in 1 2 3 4 5 6; do echo "$OUT/main3_${arm}${k}"; done)
+  python -m "$M" analyse "$OUT/arm_${arm}" --from $sources
+  # Rung 1's theory screen (DESIGN.md) on the same records; read only if
+  # rung 0's gate says go.
+  python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.rung1 "$OUT/arm_${arm}" --from $sources
 done
-echo "gate (decided by arm L):"; cat "$OUT/arm_L/gate.json"
+echo "rung 0 gate (decided by arm L):"; cat "$OUT/arm_L/gate.json"
+echo "rung 1 screen (decided by arm L; counts only if rung 0 says go):"; python -c "import json; r = json.load(open('$OUT/arm_L/rung1.json')); print(r['verdict'], r['checks'])"

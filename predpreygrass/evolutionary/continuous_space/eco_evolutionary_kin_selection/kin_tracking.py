@@ -17,7 +17,9 @@ the same actions an episode is the parent world's, step for step
 - every kin_sample_every physics steps, the position of every living predator;
 - at every catch, for each catching predator still alive, the nearest other
   living predator within kin_help_radius (the recipient a rung-2 helping act
-  would pick), whether that one was a co-catcher, and the deer's kind.
+  would pick), whether that one was a co-catcher, the deer's kind, and the
+  energies rung 1 needs: the catcher's energy before the catch, its share of
+  the deer, its gain after the energy cap, and the recipient's energy.
 
 kin_record() returns one episode's record (JSON-safe); relatedness.py
 analyses records. A founder copies a pool genome exactly, so its parent is
@@ -70,7 +72,9 @@ class KinTrackingDeerStagHunt(EvolvingDeerStagHunt):
         self.genome_of = {}  # uid -> genome (list)
         self.born_at = {}  # uid -> physics step
         self.samples = []  # [physics step, [[uid, x, y], ...]]
-        self.catch_events = []  # [physics step, kind, catcher, recipient or None, distance, co-catcher]
+        # [physics step, kind, catcher, recipient or None, distance, co-catcher,
+        #  catcher energy, catcher's share, catcher's gain, recipient energy or None]
+        self.catch_events = []
 
     def _new_uid(self, predator, parent, births):
         uid = self.next_uid
@@ -89,6 +93,7 @@ class KinTrackingDeerStagHunt(EvolvingDeerStagHunt):
             "physics_steps": self.time_step,
             "sample_every": self.sample_every,
             "help_radius": self.help_radius,
+            "energy_max": float(self.max_energy["predator"]),
             "parent": {str(u): p for u, p in self.parent.items()},
             "genome": {str(u): g for u, g in self.genome_of.items()},
             "born_at": {str(u): t for u, t in self.born_at.items()},
@@ -140,10 +145,14 @@ class KinTrackingDeerStagHunt(EvolvingDeerStagHunt):
     def _energy(self, catches, eaten, terminateds, truncateds, infos):
         # Catches are recorded with the positions after this step's moves,
         # before the catch's energy (and any starvation) is applied.
-        for hunters, _, kind in catches:
+        for hunters, deer_energy, kind in catches:
             catchers = [h for h in hunters if h.alive]
             ids = {h.id for h in catchers}
+            # As the parent's _energy: the share divides by every hunter of
+            # the catch, and the gain stops at the energy cap.
+            share = self.catch_efficiency * deer_energy / len(hunters)
             for catcher in catchers:
+                gain = min(self.max_energy["predator"], catcher.energy + share) - catcher.energy
                 best = None
                 for other in self.predators:
                     if other is catcher:
@@ -151,10 +160,13 @@ class KinTrackingDeerStagHunt(EvolvingDeerStagHunt):
                     distance = self.torus.distance(catcher.position, other.position)
                     if distance <= self.help_radius and (best is None or (distance, other.id) < best[:2]):
                         best = (distance, other.id, other)
+                energies = [float(catcher.energy), float(share), float(gain)]
                 if best is None:
-                    self.catch_events.append([self.time_step, kind, self.uid[catcher.id], None, None, False])
+                    self.catch_events.append([self.time_step, kind, self.uid[catcher.id], None, None, False, *energies, None])
                 else:
-                    self.catch_events.append([self.time_step, kind, self.uid[catcher.id], self.uid[best[1]], float(best[0]), best[1] in ids])
+                    self.catch_events.append(
+                        [self.time_step, kind, self.uid[catcher.id], self.uid[best[1]], float(best[0]), best[1] in ids, *energies, float(best[2].energy)]
+                    )
         super()._energy(catches, eaten, terminateds, truncateds, infos)
 
     def _physics_step(self, moves):
