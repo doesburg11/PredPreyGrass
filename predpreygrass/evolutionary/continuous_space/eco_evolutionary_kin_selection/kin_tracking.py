@@ -165,7 +165,16 @@ class KinTrackingDeerStagHunt(EvolvingDeerStagHunt):
                     self.catch_events.append([self.time_step, kind, self.uid[catcher.id], None, None, False, *energies, None])
                 else:
                     self.catch_events.append(
-                        [self.time_step, kind, self.uid[catcher.id], self.uid[best[1]], float(best[0]), best[1] in ids, *energies, float(best[2].energy)]
+                        [
+                            self.time_step,
+                            kind,
+                            self.uid[catcher.id],
+                            self.uid[best[1]],
+                            float(best[0]),
+                            best[1] in ids,
+                            *energies,
+                            float(best[2].energy),
+                        ]
                     )
         super()._energy(catches, eaten, terminateds, truncateds, infos)
 

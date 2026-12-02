@@ -11,7 +11,21 @@ def records(recipient_offset, recipient_energy=5.0, gain=3.0, share=3.0, alone=0
     for seed in range(n):
         r = record(families=6, spread=10, seed=seed)
         r["energy_max"] = 24.0
-        r["catches"] = [[85, "fawn", 4 * f, 4 * ((f + recipient_offset) % 6) + (1 if recipient_offset == 0 else 0), 5.0, False, 8.0, share, gain, recipient_energy] for f in range(6)]
+        r["catches"] = [
+            [
+                85,
+                "fawn",
+                4 * f,
+                4 * ((f + recipient_offset) % 6) + (1 if recipient_offset == 0 else 0),
+                5.0,
+                False,
+                8.0,
+                share,
+                gain,
+                recipient_energy,
+            ]
+            for f in range(6)
+        ]
         r["catches"] += [[85, "fawn", 1, None, None, False, 8.0, share, gain, None]] * alone
         out.append(r)
     return out

@@ -130,7 +130,17 @@ def catch_rows(record, max_links=MAX_LINKS):
         uids = sorted(set(population) | {int(catcher), int(recipient)})
         g = np.stack([genome[u] for u in uids])
         z = dict(zip(uids, _standardised(g)))
-        rows.append((step, kind, distance, bool(co), len(uids), pedigree_distance(int(catcher), int(recipient), parent, max_links, cache), z[int(catcher)] * z[int(recipient)]))
+        rows.append(
+            (
+                step,
+                kind,
+                distance,
+                bool(co),
+                len(uids),
+                pedigree_distance(int(catcher), int(recipient), parent, max_links, cache),
+                z[int(catcher)] * z[int(recipient)],
+            )
+        )
     return rows, alone
 
 
@@ -259,7 +269,13 @@ def bootstrap_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_
         return [float(np.percentile(values, 2.5)), float(np.percentile(values, 97.5))] if len(values) else None
 
     names = ("r_near", "r_far", "r_all", "r_near_minus_all", "r_near_minus_far")
-    out = {"gene": GENES[gene], "episodes": len(per), "near_pairs": int(per[:, 1].sum()), "far_pairs": int(per[:, 3].sum()), "all_pairs": int(per[:, 5].sum())}
+    out = {
+        "gene": GENES[gene],
+        "episodes": len(per),
+        "near_pairs": int(per[:, 1].sum()),
+        "far_pairs": int(per[:, 3].sum()),
+        "all_pairs": int(per[:, 5].sum()),
+    }
     for k, name in enumerate(names):
         out[name] = value(point[k])
         out[name + "_ci"] = interval(k)
@@ -276,7 +292,11 @@ def gate_verdict(gate, min_excess=0.1):
     excess = gate["r_near_minus_all"]
     if ci is None or excess is None:
         return {"verdict": "no data", "needed_benefit_cost_ratio": None, "min_excess": min_excess}
-    return {"verdict": "go" if ci[0] >= min_excess else "stop", "needed_benefit_cost_ratio": 1.0 / excess if excess > 0 else math.inf, "min_excess": min_excess}
+    return {
+        "verdict": "go" if ci[0] >= min_excess else "stop",
+        "needed_benefit_cost_ratio": 1.0 / excess if excess > 0 else math.inf,
+        "min_excess": min_excess,
+    }
 
 
 def catch_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_LINKS):

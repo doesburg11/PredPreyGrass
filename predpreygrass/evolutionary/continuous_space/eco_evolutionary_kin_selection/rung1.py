@@ -93,7 +93,14 @@ def screen(records, resamples=2000, seed=0):
     }
     out["checks"] = checks
     out["verdict"] = "pass" if all(checks.values()) else "stop"
-    out["settings"] = {"K_MAX": K_MAX, "MARGIN": MARGIN, "C": C, "MIN_RECIPIENT_SHARE": MIN_RECIPIENT_SHARE, "MAX_CREATED_SHARE": MAX_CREATED_SHARE, "MIN_HEADROOM_SHARE": MIN_HEADROOM_SHARE}
+    out["settings"] = {
+        "K_MAX": K_MAX,
+        "MARGIN": MARGIN,
+        "C": C,
+        "MIN_RECIPIENT_SHARE": MIN_RECIPIENT_SHARE,
+        "MAX_CREATED_SHARE": MAX_CREATED_SHARE,
+        "MIN_HEADROOM_SHARE": MIN_HEADROOM_SHARE,
+    }
     return out
 
 
@@ -102,7 +109,9 @@ def main():
     parser.add_argument("out")
     parser.add_argument("--from", dest="sources", nargs="+", required=True, metavar="DIR")
     args = parser.parse_args()
-    records = [json.loads(line) for d in args.sources for line in (Path(d) / "records.jsonl").read_text().splitlines() if line.strip()]
+    records = [
+        json.loads(line) for d in args.sources for line in (Path(d) / "records.jsonl").read_text().splitlines() if line.strip()
+    ]
     result = screen(records)
     Path(args.out).mkdir(parents=True, exist_ok=True)
     (Path(args.out) / "rung1.json").write_text(json.dumps(result, indent=1))

@@ -22,7 +22,20 @@ BUSY = {
 
 
 def state(env):
-    return [(a.id, a.position.x, a.position.y, a.velocity.x, a.velocity.y, a.energy, a.catch_ready_at, tuple(a.genome) if a.genome is not None else None) for s in ("predator", "deer") for a in env.animals[s]]
+    return [
+        (
+            a.id,
+            a.position.x,
+            a.position.y,
+            a.velocity.x,
+            a.velocity.y,
+            a.energy,
+            a.catch_ready_at,
+            tuple(a.genome) if a.genome is not None else None,
+        )
+        for s in ("predator", "deer")
+        for a in env.animals[s]
+    ]
 
 
 def play(env, seed, rng, episodes=1, hook=None):
@@ -32,7 +45,15 @@ def play(env, seed, rng, episodes=1, hook=None):
         while True:
             actions = {a: int(rng.integers(48)) for a in sorted(env.active)}
             obs, rewards, terms, truncs, infos = env.step(actions)
-            trace.append((state(env), sorted(rewards.items()), sorted(terms.items()), sorted(truncs.items()), sorted((a, o.tobytes()) for a, o in obs.items())))
+            trace.append(
+                (
+                    state(env),
+                    sorted(rewards.items()),
+                    sorted(terms.items()),
+                    sorted(truncs.items()),
+                    sorted((a, o.tobytes()) for a, o in obs.items()),
+                )
+            )
             if hook:
                 hook(env, infos)
             if terms["__all__"] or truncs["__all__"]:

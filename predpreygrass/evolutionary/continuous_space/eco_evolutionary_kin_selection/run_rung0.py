@@ -198,7 +198,9 @@ def main():
     s.add_argument("out")
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--set", nargs="*", default=[], metavar="KEY=JSON")
-    a = sub.add_parser("analyse", help="recompute summary.json and gate.json from records.jsonl (of OUT, or pooled over --from dirs)")
+    a = sub.add_parser(
+        "analyse", help="recompute summary.json and gate.json from records.jsonl (of OUT, or pooled over --from dirs)"
+    )
     a.add_argument("out")
     a.add_argument("--from", dest="sources", nargs="*", default=None, metavar="DIR")
     args = parser.parse_args()
@@ -218,9 +220,22 @@ def main():
                 records.append(record)
                 log.write(json.dumps(record) + "\n")
                 log.flush()
-                print(f"episode seed {record['seed']}: {record['outcome']}, {record['physics_steps']} steps, {len(record['parent'])} predators", flush=True)
+                print(
+                    f"episode seed {record['seed']}: {record['outcome']}, {record['physics_steps']} steps, {len(record['parent'])} predators",
+                    flush=True,
+                )
     summary, gate = write_outputs(records, args.out)
-    print(json.dumps({"outcomes": summary["outcomes"], "near": summary["near"], "far": summary["far"], "catch_recipients": summary["catch_recipients"]}, indent=1))
+    print(
+        json.dumps(
+            {
+                "outcomes": summary["outcomes"],
+                "near": summary["near"],
+                "far": summary["far"],
+                "catch_recipients": summary["catch_recipients"],
+            },
+            indent=1,
+        )
+    )
     print(json.dumps(gate, indent=1))
 
 
