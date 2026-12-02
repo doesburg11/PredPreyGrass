@@ -33,7 +33,7 @@ IR_SEED_NAMESPACE = 0x1A5EED
 B_OVER_C = 3.0
 IR_DEFAULTS = {
     "ir_sharing": False, "ir_arm": "test", "ir_c": 0.5, "ir_q": 0.8, "ir_o": 0.5, "ir_e": 0.1, "ir_a": 0.02,
-    "ir_radius": 2, "ir_neutral": False, "ir_invade_step": None, "ir_invade_frac": 0.3, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
+    "ir_radius": 2, "ir_neutral": False, "ir_global": False, "ir_invade_step": None, "ir_invade_frac": 0.3, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
 }
 
 
@@ -158,10 +158,16 @@ class IrWorld(ErlWorld):
 
     def _ir_share(self, donor: Carnivore):
         near = self._ir_near(donor)
-        if not near:
+        if not near:                        # encounter gate stays local (same encounter frequency in both designs)
             return
         cfg, rng = self.cfg, self.ir_rng
-        rec = near[int(rng.integers(0, len(near)))]
+        if cfg["ir_global"]:                # kin check: recipient uniform among all other living carnivores
+            pool = [c for c in self.carnivores if c.alive and c is not donor]
+            rec = pool[int(rng.integers(0, len(pool)))]
+            if rec not in near:
+                near = near + [rec]         # the recipient still observes (as in the local design)
+        else:
+            rec = near[int(rng.integers(0, len(near)))]
         self.ir_stats["encounters"] += 1
         g_, b_ = (1.0, 0.0) if cfg["ir_neutral"] else (donor.g, donor.b)   # neutral control: genes not expressed
         pr = g_

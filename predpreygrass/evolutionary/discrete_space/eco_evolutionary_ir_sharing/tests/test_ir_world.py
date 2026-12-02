@@ -182,3 +182,38 @@ def test_invasion_converts_fraction():
         w.step()
     assert w.ir_invaded == len([c for c in w.carnivores if c.alive]) > 0
     assert all((c.g, c.b) == (0.0, 0.0) for c in w.carnivores if c.alive)
+
+
+def _far(w, c, r, col):
+    w.occupant.pop((c.row, c.col)); c.row, c.col = r, col; w.occupant[(r, col)] = c
+
+
+def test_global_far_recipient_helped_observes_once_local_observer_updates():
+    w, d, r = _two(ir_q=1.0, ir_global=True)
+    near = Carnivore(carnivore_id=2000, row=5, col=4, energy=10.0, health=15.0)
+    near.g, near.b, near.views = 1.0, 0.0, {}
+    w.carnivores.append(near); w.occupant[(5, 4)] = near
+    _far(w, r, 40, 40)
+    dead = Carnivore(carnivore_id=2001, row=41, col=41, energy=10.0, health=15.0)
+    dead.g, dead.b, dead.views, dead.alive = 1.0, 0.0, {}, False
+    w.carnivores.append(dead)
+    seen = {"r": 0, "near": 0, "dead": 0}
+    for _ in range(400):
+        r.energy = near.energy = d.energy = 10.0
+        r.views, near.views = {}, {}
+        w._ir_share(d)
+        got = [k for k, c in (("r", r), ("near", near), ("dead", dead)) if c.energy > 10.0]
+        assert len(got) == 1 and got[0] != "dead"
+        seen[got[0]] += 1
+        assert near.views[d.carnivore_id] == 1          # local observer updates even when the recipient is far
+        if got[0] == "r":
+            assert r.views[d.carnivore_id] == 1
+    assert 150 < seen["r"] < 250 and seen["dead"] == 0
+
+
+def test_global_isolated_donor_no_encounter():
+    w, d, r = _two(ir_q=1.0, ir_global=True)
+    _far(w, r, 40, 40)
+    s = w.ir_rng.bit_generator.state
+    w._ir_share(d)
+    assert w.ir_rng.bit_generator.state == s and d.energy == 10.0 and r.energy == 10.0
