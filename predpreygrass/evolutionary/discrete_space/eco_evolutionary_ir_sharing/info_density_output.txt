@@ -1,0 +1,20 @@
+Information-density measurement (2026-12-02; measurement only, not registered; agreed with the user as the last
+step before closing the IR ladder). The invasion test's test arm with local recipients (as relatedness_check.py,
+seeds 0-7, up to step 25,000, logging only, no extra draws). Window steps 20,000-24,999:
+  informed share = share of sharing decisions in which the donor has ever (in its lifetime) observed an act by the
+    recipient (an upper bound; the ladder's comparison counts only the same step, a lower bound);
+  observers per act = observations of the donor by carnivores other than the recipient, per encounter (as in the ladder);
+  decisions per carnivore-step = encounters / living carnivores summed over the window's steps (ladder: 10).
+Compared with EvolvedCooperation ladder/side_info_density/probe_info.py (rung 17a2).
+
+seed | end | decisions | informed share (lifetime) | observers per act | decisions per carnivore-step | mean carnivores
+0 | budget | 11505 | 0.364 | 0.26 | 0.0195 | 118
+1 | budget | 10878 | 0.365 | 0.31 | 0.0198 | 110
+2 | extinct (2195) | n/a
+3 | budget | 12754 | 0.352 | 0.49 | 0.0229 | 111
+4 | extinct (1844) | n/a
+5 | budget | 13861 | 0.389 | 0.34 | 0.0215 | 129
+6 | budget | 14144 | 0.386 | 0.35 | 0.0214 | 132
+7 | budget | 11820 | 0.369 | 0.29 | 0.0211 | 112
+
+runs 6/8; mean informed share 0.371; mean observers per act 0.34; mean decisions per carnivore-step 0.0210

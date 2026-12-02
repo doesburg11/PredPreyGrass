@@ -148,6 +148,22 @@ test of Hamilton's rule.
 Limits: r measures assortment of g among interacting pairs, whatever its cause (descent or spatial clustering of like
 types); pedigree links cover only parents, offspring and siblings; a screen with 8 seeds and a 5,000-step window.
 
+## Follow-up: information density (2026-12-02; measurement only, not registered)
+
+`info_density_check.py` (commit 3b89bf44): the relatedness check's local runs (same seeds, logging only, no draws),
+window steps 20,000-24,999, compared with the IR ladder's rung 17a2 (EvolvedCooperation
+`ladder/side_info_density/probe_info.py`, 4 seeds, 1,000 steps). Output `info_density_output.txt`.
+
+| | ladder 17a2 | this port (6 runs) |
+| --- | --- | --- |
+| help decisions per individual per step | 10 | 0.020-0.023 |
+| observers per act, besides the recipient | 3.49 | 0.26-0.49 (mean 0.34) |
+| decisions where the donor had itself observed the recipient act | 0.82 (same step only: lower bound) | 0.35-0.39 (whole lifetime: upper bound) |
+
+**Reading (hedged).** Donors here have far less first-hand information about recipients than in the ladder, even
+comparing the ladder's lower bound with this port's upper bound. A plausible, untested reason why reputations had
+little to act on. The 37% informed share is likely raised by recipients being nearby relatives seen repeatedly.
+
 ## Outcome of the PPG line (2026-12-02)
 
 Screen, drift check and invasion test: in this PPG setting with b / c = 3 assumed, helping is maintained and invading
@@ -157,4 +173,4 @@ defectors took over in all surviving test and shuffled runs. Measured relatednes
 donor and recipient was high with local recipients (median r 0.88, above Hamilton's 1/3 in every run with data) and
 near 0 with global ones (median 0.08). This is consistent with kin selection or spatial assortment contributing to the
 maintenance of helping (r does not distinguish the two), and provides no evidence that reputations are required. The setting does not isolate indirect reciprocity. Stopped
-(hard stop of the relatedness measurement); further steps need a new decision by the user.
+(hard stop; the IR ladder closed 2026-12-02 after the information-density measurement); further steps need a new decision by the user.
