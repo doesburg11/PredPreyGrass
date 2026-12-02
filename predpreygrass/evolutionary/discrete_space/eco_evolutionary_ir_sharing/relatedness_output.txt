@@ -1,0 +1,33 @@
+Relatedness check (2026-12-02; measurement screen, not registered). Re-runs the invasion test's test arm
+(invasion_check.py: c = 1.0, 30% of living carnivores set to defectors at step 20,000) with local recipients
+(ir_global False, as invasion_check) and global recipients (ir_global True, as kin_check), seeds 0-7, up to step
+25,000, with logging only (no random draws; local runs must reproduce invasion_output's defector shares at 25,000).
+Logged: every sharing encounter in steps 20,000-24,999 (donor g, recipient g, pedigree link).
+Readout fixed before the run, per run with >= 50 encounters and donor g variance > 0:
+  r = regression of recipient g on donor g across encounters (Hamilton's relatedness in this trait);
+  shares of encounters between parent and offspring, and between siblings (same parent).
+Prediction if help to relatives explains the earlier results: local median r above c / b = 1/3 (Hamilton's rule with
+b / c = 3) and global r near 0. Limits: r measures assortment of the trait g among interacting pairs, whatever its
+cause (descent or spatial clustering); pedigree shares separate close kin only.
+Hard stop: this one measurement.
+
+arm seed | end (step) | encounters | r | parent-offspring | siblings | defector share at end
+local  0 | budget (25000) | 11505 | 0.908 | 0.469 | 0.093 | 0.000
+local  1 | budget (25000) | 10878 | 0.880 | 0.418 | 0.083 | 0.000
+local  2 | extinct (2195) | 0 | n/a | n/a | n/a | 0.000
+local  3 | budget (25000) | 12754 | 0.457 | 0.323 | 0.073 | 0.000
+local  4 | extinct (1844) | 0 | n/a | n/a | n/a | 0.000
+local  5 | budget (25000) | 13861 | 0.838 | 0.395 | 0.075 | 0.000
+local  6 | budget (25000) | 14144 | 0.914 | 0.407 | 0.093 | 0.000
+local  7 | budget (25000) | 11820 | 0.885 | 0.420 | 0.073 | 0.126
+global 0 | budget (25000) | 13607 | 0.074 | 0.012 | 0.006 | 1.000
+global 1 | extinct (20805) | 478 | 0.022 | 0.004 | 0.006 | n/a
+global 2 | budget (25000) | 15193 | 0.125 | 0.011 | 0.005 | 1.000
+global 3 | budget (25000) | 14035 | 0.088 | 0.012 | 0.005 | 1.000
+global 4 | budget (25000) | 14937 | 0.088 | 0.011 | 0.005 | 1.000
+global 5 | budget (25000) | 18286 | 0.049 | 0.010 | 0.004 | 1.000
+global 6 | budget (25000) | 15670 | 0.079 | 0.011 | 0.004 | 1.000
+global 7 | budget (25000) | 13998 | 0.099 | 0.013 | 0.005 | 0.992
+
+local : valid runs 6/8; median r 0.882 (range 0.457-0.914); runs with r > 1/3: 6; mean parent-offspring 0.405, siblings 0.082
+global: valid runs 8/8; median r 0.084 (range 0.022-0.125); runs with r > 1/3: 0; mean parent-offspring 0.010, siblings 0.005
