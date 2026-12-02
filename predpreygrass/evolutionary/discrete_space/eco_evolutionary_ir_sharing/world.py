@@ -186,7 +186,8 @@ class IrWorld(ErlWorld):
         if log is not None and log[0] <= self.current_step < log[1]:   # relatedness logging only (no draws)
             dp, rp = getattr(donor, "ir_parent", None), getattr(rec, "ir_parent", None)
             kin = 1 if (dp == rec.carnivore_id or rp == donor.carnivore_id) else 2 if (dp is not None and dp == rp) else 0
-            self.ir_pairs.append((self.current_step, donor.g, rec.g, kin, rec.carnivore_id in donor.views))
+            self.ir_pairs.append((self.current_step, donor.g, rec.g, kin, rec.carnivore_id in donor.views,
+                                  self.current_step - rec.born_step, rp == donor.carnivore_id, rp is None))
         helped = False
         if intends:
             self.ir_stats["intended"] += 1
