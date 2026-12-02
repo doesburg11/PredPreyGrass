@@ -33,7 +33,7 @@ IR_SEED_NAMESPACE = 0x1A5EED
 B_OVER_C = 3.0
 IR_DEFAULTS = {
     "ir_sharing": False, "ir_arm": "test", "ir_c": 0.5, "ir_q": 0.8, "ir_o": 0.5, "ir_e": 0.1, "ir_a": 0.02,
-    "ir_radius": 2, "ir_neutral": False, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
+    "ir_radius": 2, "ir_neutral": False, "ir_invade_step": None, "ir_invade_frac": 0.3, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
 }
 
 
@@ -59,6 +59,20 @@ class IrWorld(ErlWorld):
         self.ir_rng = np.random.default_rng(np.random.SeedSequence([int(cfg["seed"]), IR_SEED_NAMESPACE]))
         self.ir_stats = {"bites": 0, "encounters": 0, "intended": 0, "helped": 0, "unable": 0, "observations": 0}
         super().__init__(cfg, rng)
+
+    def step(self):
+        super().step()
+        if self.ir_on and self.cfg["ir_invade_step"] is not None and self.current_step == self.cfg["ir_invade_step"]:
+            self._ir_invade()
+
+    def _ir_invade(self):
+        """Invasion test: each living carnivore becomes a defector (g = b = 0) with probability ir_invade_frac
+        (one ir_rng draw per living carnivore, in list order); views are unchanged."""
+        self.ir_invaded = 0
+        for c in self.carnivores:
+            if c.alive and self.ir_rng.random() < self.cfg["ir_invade_frac"]:
+                c.g, c.b = 0.0, 0.0
+                self.ir_invaded += 1
 
     # ---- genes ----
     def _ir_founder_genes(self, c: Carnivore):

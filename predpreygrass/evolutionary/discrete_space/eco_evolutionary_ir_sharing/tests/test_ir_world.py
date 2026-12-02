@@ -174,3 +174,11 @@ def test_births_inherit_genes_and_no_offspring_count():
     kids = w.carnivores[n0:]
     assert len(kids) == 1 and (kids[0].g, kids[0].b) == (0.3, 0.7) and kids[0].views == {}
     assert p.offspring_count == 0 and w.carnivore_births == 1
+
+
+def test_invasion_converts_fraction():
+    w = IrWorld({**SMALL, "ir_sharing": True, "ir_invade_step": 50, "ir_invade_frac": 1.0}, np.random.default_rng(3))
+    for _ in range(50):
+        w.step()
+    assert w.ir_invaded == len([c for c in w.carnivores if c.alive]) > 0
+    assert all((c.g, c.b) == (0.0, 0.0) for c in w.carnivores if c.alive)
