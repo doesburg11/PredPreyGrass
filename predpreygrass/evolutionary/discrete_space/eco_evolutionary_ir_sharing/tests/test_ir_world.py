@@ -217,3 +217,14 @@ def test_global_isolated_donor_no_encounter():
     s = w.ir_rng.bit_generator.state
     w._ir_share(d)
     assert w.ir_rng.bit_generator.state == s and d.energy == 10.0 and r.energy == 10.0
+
+
+def test_logging_changes_nothing():
+    cfg = {**SMALL, "ir_sharing": True}
+    a = IrWorld(dict(cfg), np.random.default_rng(3))
+    b = IrWorld({**cfg, "ir_log": (0, 10**9)}, np.random.default_rng(3))
+    for _ in range(800):
+        a.step(); b.step()
+    assert _state(a) == _state(b) and a.ir_rng.random() == b.ir_rng.random()
+    assert len(b.ir_pairs) == a.ir_stats["encounters"] > 0 and a.ir_pairs == []
+    assert all(k in (0, 1, 2) for *_, k in b.ir_pairs)

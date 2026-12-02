@@ -33,7 +33,7 @@ IR_SEED_NAMESPACE = 0x1A5EED
 B_OVER_C = 3.0
 IR_DEFAULTS = {
     "ir_sharing": False, "ir_arm": "test", "ir_c": 0.5, "ir_q": 0.8, "ir_o": 0.5, "ir_e": 0.1, "ir_a": 0.02,
-    "ir_radius": 2, "ir_neutral": False, "ir_global": False, "ir_invade_step": None, "ir_invade_frac": 0.3, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
+    "ir_radius": 2, "ir_neutral": False, "ir_global": False, "ir_log": None, "ir_invade_step": None, "ir_invade_frac": 0.3, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
 }
 
 
@@ -58,6 +58,7 @@ class IrWorld(ErlWorld):
             assert abs(sum(cfg["ir_start"]) - 1.0) < 1e-9
         self.ir_rng = np.random.default_rng(np.random.SeedSequence([int(cfg["seed"]), IR_SEED_NAMESPACE]))
         self.ir_stats = {"bites": 0, "encounters": 0, "intended": 0, "helped": 0, "unable": 0, "observations": 0}
+        self.ir_pairs = []
         super().__init__(cfg, rng)
 
     def step(self):
@@ -88,6 +89,7 @@ class IrWorld(ErlWorld):
         if self.ir_rng.random() < self.cfg["ir_mu"]:
             b = min(1.0, max(0.0, b + self.ir_rng.normal(0.0, self.cfg["ir_sigma"])))
         child.g, child.b, child.views = g, b, {}
+        child.ir_parent = parent.carnivore_id     # logging only (no draws)
 
     def _spawn_carnivore(self) -> bool:
         ok = super()._spawn_carnivore()
@@ -180,6 +182,11 @@ class IrWorld(ErlWorld):
             if donor.views.get(target.carnivore_id, 1) == 0:
                 pr = b_
         intends = rng.random() < pr
+        log = cfg["ir_log"]
+        if log is not None and log[0] <= self.current_step < log[1]:   # relatedness logging only (no draws)
+            dp, rp = getattr(donor, "ir_parent", None), getattr(rec, "ir_parent", None)
+            kin = 1 if (dp == rec.carnivore_id or rp == donor.carnivore_id) else 2 if (dp is not None and dp == rp) else 0
+            self.ir_pairs.append((self.current_step, donor.g, rec.g, kin))
         helped = False
         if intends:
             self.ir_stats["intended"] += 1
