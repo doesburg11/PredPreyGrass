@@ -14,7 +14,7 @@ which it subclasses and never edits.
 | 2 | unconditional helping gene, evolution only, frozen L policy | planned |
 | 3 | births next to the parent vs at random | planned |
 | 4 | kin recognition vs green beard (visible tag) | planned |
-| 5 | a learned share action (PPO), with an inclusive-reward control | planned |
+| 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B); gene vs selfish learner | planned |
 
 **Rung 0 gate** (pre-registered in DESIGN.md): on the final checkpoints of
 `main3_L1-6`, 50 episodes each, the 95% interval of the excess r near − r all

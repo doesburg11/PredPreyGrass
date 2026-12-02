@@ -49,7 +49,7 @@ code changed), and reuses its environment by subclassing.
 | 2 | an unconditional helping gene, evolution only | helping rises above a neutral-gene control and fails with a global recipient |
 | 3 | birth placement: next to the parent vs at random | helping collapses when births are random (r ≈ 0) |
 | 4 | a visible tag and a conditional gene; tag decoupled from genes in some runs | kin recognition vs green beard told apart |
-| 5 | learning: a share action under PPO (arms L and B) | learned sharing directed at kin, against an inclusive-reward positive control |
+| 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B) | the evolved pull to share with kin survives a selfish learner, with an inclusive-reward positive control |
 
 ### Rung 1: theory screen (planned)
 
@@ -86,12 +86,49 @@ like mine"). In some runs the tag is inherited apart from the helping gene,
 so non-helpers can carry it. Recognition of real kin should survive that; a
 green beard should be exploited.
 
-### Rung 5: learning (planned)
+### Rung 5: nature, nurture and both (planned)
 
-A share action for PPO hunters, arms L and B. Selfish reward alone should not
-favour sharing. A positive control adds an inclusive-fitness reward (own
-reward + r × the recipient's), to show learning can find kin-directed sharing
-when the reward allows it.
+**Question.** Does an evolved pull to share with kin survive a learner that is
+rewarded for being selfish?
+
+**The conflict.** The two levels are optimised for different things:
+
+- the learner (PPO) maximises the hunter's own reward, its own energy and
+  births. Sharing costs it, so learning alone should learn not to share;
+- the helping gene is selected on inclusive fitness: help to relatives turns
+  into births of relatives, who carry the same gene. Rungs 2-4 show whether
+  it can spread when nothing learns.
+
+**Arms**, as in the stag hunt module (nature, nurture, both):
+
+| Arm | Sharing comes from | Expected under kin selection |
+| --- | --- | --- |
+| E, nature only | the helping gene h alone; no learning (rung 2's setting, frozen movement) | h rises, if rungs 0-2 passed |
+| L, nurture only | PPO learns a share action; h inherited, not expressed | sharing learned away (selfish reward) |
+| B, both | PPO plus h, which adds β · h to the share action's logit (as genes.py adds its bias to the movement logits) | the open question: h rises while the policy learns to cancel it, or h's pull survives |
+
+- **The share action:** a second, binary action (share or not) taken at a
+  catch, with the recipient fixed as in rungs 0-2 (the nearest hunter within
+  `kin_help_radius`), so the learner chooses whether, not whom.
+- **Movement** is learned in L and B as in the stag hunt's section 3, with
+  deer learning alongside; E keeps rung 2's frozen movement. Whether E's
+  movement should be frozen at L's or B's policy is decided in the
+  pre-registration.
+- **Positive control (nurture can do it):** an L run whose reward is own
+  reward + r × the recipient's, r taken from rung 0. If even this does not
+  learn kin-directed sharing, a failure of L or B says nothing about kin
+  selection.
+
+**Measures** (to be fixed in the pre-registration): the share rate at catches;
+the relatedness of actual recipients (rung 0's catch-recipient measure, now for
+real acts); h's trajectory against a neutral-gene control in E and B; and, in
+B, a bias-off evaluation (h's pull switched off at evaluation, as the stag
+hunt's section 3.5) to see whether the policy learned to oppose it.
+
+**Warning from the stag hunt.** In its section 3 the innate bias and the
+learned policy pulled in opposite directions, and the policy came to lean on
+the bias rather than replace it. Rung 5 should expect a mixed result of that
+kind and say in advance how it would be read.
 
 ## Rung 0: does continuous movement keep relatives together? (pre-registered 2026-12-02)
 
