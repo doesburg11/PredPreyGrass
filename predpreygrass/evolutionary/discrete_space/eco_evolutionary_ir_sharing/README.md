@@ -6,7 +6,7 @@ bite a carnivore meets another carnivore within 2 cells and may help it (cost c,
 according to heritable genes g (help someone good) and b (help someone bad) and its private view of the recipient's
 standing. `world.py` (`IrWorld`, a subclass of `ErlWorld`; with `ir_sharing` off it equals `ErlWorld` exactly).
 
-## Status: stopped (2026-12-02), all checks screens, not registered
+## Status: CLOSED (2026-12-02, the user's decision, together with the whole IR ladder); all checks screens, not registered
 
 | check | script | result |
 | --- | --- | --- |

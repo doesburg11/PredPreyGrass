@@ -197,3 +197,12 @@ donor and recipient was high with local recipients (median r 0.88, above Hamilto
 near 0 with global ones (median 0.08). This is consistent with kin selection or spatial assortment contributing to the
 maintenance of helping (r does not distinguish the two), and provides no evidence that reputations are required. The setting does not isolate indirect reciprocity. Stopped
 (hard stop; the IR ladder closed 2026-12-02 after the information-density measurement); further steps need a new decision by the user.
+
+**Closing decision (2026-12-02, the user's decision).** The ladder is closed. Reasons: the core question is answered
+for this project (indirect reciprocity is maintained in a dense abstract world; in the predator-prey-grass world it
+showed no detectable role in five checks); making reputations work there would need further added ingredients
+(observation at a distance, gossip, higher density), and the benefit of help would still have to be assumed, since the
+modelled ecological benefit was about 1.2-1.3 times the cost. Not pursued: 17c (emergence from zero), learning
+predators, and a final PPG screen with random recipients and more information, the one cheap check left of whether
+sparse information was the obstacle. The more promising direction for cooperation in the predator-prey-grass world is
+the one this line ended on: help to neighbours consistent with kin selection or spatial assortment (see the EvolvedCooperation kin ladder).
