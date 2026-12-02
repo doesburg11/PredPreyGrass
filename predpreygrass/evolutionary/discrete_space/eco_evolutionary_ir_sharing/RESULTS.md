@@ -76,8 +76,8 @@ c = 1.0; at step 20,000 (end of immigration) each living carnivore becomes a def
 | arm | runs past step 20,000 | alive at 40,000 | defectors gone (step of first sample without them) | defector share at 40,000 |
 | --- | --- | --- | --- | --- |
 | test | 6 | 5 | 6/6 (20,500-31,000; median about 24,000) | 0 in 5/5 |
-| shuffled | 7 | 7 | 7/7 (20,500-29,000; median about 23,500) | 0 in 7/7 |
-| neutral | 4 | 4 | 3/4 (29,000-33,000) | 0, 0, 0, 0.47 |
+| shuffled | 7/8 | 7 | 7/7 (20,500-29,000; median about 23,500) | 0 in 7/7 |
+| neutral | 4/8 | 4 | 3/4 (29,000-33,000) | 0, 0, 0, 0.47 |
 
 Several runs (2 test, 1 shuffled, 4 neutral) went extinct during the warm-up, before any invasion; the two
 seeds shared by the test and neutral arms behave as in the drift check. One test run died at step 34,114, after
@@ -93,9 +93,40 @@ A candidate is that helpers sit among related helpers (offspring are born next t
 neighbour within 2 cells), which would be kin selection or spatial assortment rather than indirect reciprocity. 4-7
 runs per arm reached the invasion point.
 
+## Follow-up: kin check, recipient drawn from the whole grid (2026-12-02; screen, not registered)
+
+Agreed with the user after the invasion test. `kin_check.py` (commit 5a2b62fc; readout fixed before the run):
+`invasion_check.py` exactly, except `ir_global = True`: after a carcass bite, sharing still happens only if another
+carnivore is within 2 cells (encounter frequency unchanged), but the recipient is drawn uniformly from all other living
+carnivores on the grid. Observers: carnivores within 2 cells of the donor, plus the recipient. The flag was on for the
+whole run, warm-up included. Output `kin_output.txt`, raw `kin_runs.json`.
+
+| arm | alive at 40,000 | defector share at step 19,500 (before conversion) | defector share at 40,000 | first post-conversion sample at 100% defectors |
+| --- | --- | --- | --- | --- |
+| test | 7/8 | 0.60-0.89 in 6 runs alive then; 0 in 2 | 1.00 in 7/7 | 21,000-25,500 |
+| shuffled | 7/8 | 0.71-0.89 in 6 runs; 0 in 1 (7 carnivores) | 1.00 in 7/7 | 20,500-24,500 |
+| neutral | 4/8 | 0.04-0.57 | 1.00, 1.00, 1.00, 0 | 25,500-40,000 (3 runs) |
+
+One test run went extinct at step 20,805, one shuffled and two neutral runs during the warm-up, one neutral run at
+20,169 and one at 31,563.
+
+**Reading (hedged).** With the recipient drawn from the whole grid, defectors were already the majority before the
+conversion in most runs with help expressed, and reached 100% in all 14 test and shuffled runs that survived to step
+40,000, generally earlier than in the neutral reference (ranges overlap at 25,500). In the two surviving runs with no defectors observed at the 19,500 pre-conversion sample
+(test seed 7, shuffled seed 6), the converted defectors still took over, which is the closest this screen comes to a
+clean invasion test. Real and shuffled reputations again behaved alike. So the screen found no evidence that reputations
+maintained helping under global recipient sampling; with local recipients (invasion test) defectors were lost,
+with global recipients they won. This is consistent with local recipient targeting contributing to the maintenance of helping;
+kin selection or spatial assortment remain unmeasured hypotheses for why. Limits: a screen with
+8 seeds per arm; relatedness was not measured; only recipient choice changed (births next to the parent, local
+observation, feeding and competition remain local); because the flag was on from the start, this is mainly a
+collapse of helping during the warm-up rather than a clean invasion test.
+
 ## Outcome of the PPG line (2026-12-02)
 
 Screen, drift check and invasion test: in this PPG setting with b / c = 3 assumed, helping is maintained and invading
 defectors disappeared in every test and shuffled run that reached the invasion point, whereas the neutral arm lost
-them in 3 of 4 runs and kept 47% in the fourth. The setting does not isolate indirect reciprocity. Stopped
-(hard stop of the invasion test); further steps need a new decision by the user.
+them in 3 of 4 runs and kept 47% in the fourth. The kin check (recipient drawn from the whole grid) reversed this:
+defectors took over in all surviving test and shuffled runs. This is consistent with a role for local recipient
+targeting (kin selection or spatial assortment, not measured), with no evidence for a role of reputations. The setting does not isolate indirect reciprocity. Stopped
+(hard stop of the kin check); further steps need a new decision by the user.
