@@ -122,11 +122,39 @@ kin selection or spatial assortment remain unmeasured hypotheses for why. Limits
 observation, feeding and competition remain local); because the flag was on from the start, this is mainly a
 collapse of helping during the warm-up rather than a clean invasion test.
 
+## Follow-up: relatedness measured directly (2026-12-02; measurement screen, not registered)
+
+Agreed with the user after the kin check. `relatedness_check.py` (commit cc905ff3; readout fixed before the run):
+the invasion test's test arm (c = 1.0, 30% of living carnivores set to defectors at step 20,000), with local
+recipients (as `invasion_check.py`) and global recipients (as `kin_check.py`), seeds 0-7, up to step 25,000. Logging
+only, with no random draws (a test checks that logging changes nothing; the local runs reproduced the invasion test's
+extinctions and defector shares at step 25,000). For every sharing encounter in steps 20,000-24,999: donor g,
+recipient g, and pedigree link. r = regression of recipient g on donor g across encounters. Output
+`relatedness_output.txt`, raw `relatedness_runs.json`.
+
+| recipient | runs with data | median r (range) | runs with r > 1/3 | parent-offspring encounters | sibling encounters |
+| --- | --- | --- | --- | --- | --- |
+| local (within 2 cells) | 6/8 (2 extinct in the warm-up) | 0.88 (0.46-0.91) | 6/6 | 41% (mean) | 8% |
+| global (whole grid) | 8/8 | 0.08 (0.02-0.13) | 0/8 | 1% | 0.5% |
+
+**Reading (hedged).** The prediction fixed before the run was met: with local recipients r exceeded c / b = 1/3
+(Hamilton's threshold for the assumed b / c = 3) in every run with data, with global recipients it was near 0. About
+half of local encounters were between parent and offspring or siblings. Together with the invasion test (defectors lost
+with local recipients) and the kin check (defectors took over with global recipients), this is consistent with assortment between relatives
+or like types (kin selection or spatial assortment; r does not distinguish descent from spatial clustering) contributing
+to the maintenance of helping, and provides no evidence that reputations are required. Because r measures trait
+assortment rather than pure pedigree relatedness, r > 1/3 is a comparison with the assumed c / b, not by itself a
+test of Hamilton's rule.
+Limits: r measures assortment of g among interacting pairs, whatever its cause (descent or spatial clustering of like
+types); pedigree links cover only parents, offspring and siblings; a screen with 8 seeds and a 5,000-step window.
+
 ## Outcome of the PPG line (2026-12-02)
 
 Screen, drift check and invasion test: in this PPG setting with b / c = 3 assumed, helping is maintained and invading
 defectors disappeared in every test and shuffled run that reached the invasion point, whereas the neutral arm lost
 them in 3 of 4 runs and kept 47% in the fourth. The kin check (recipient drawn from the whole grid) reversed this:
-defectors took over in all surviving test and shuffled runs. This is consistent with a role for local recipient
-targeting (kin selection or spatial assortment, not measured), with no evidence for a role of reputations. The setting does not isolate indirect reciprocity. Stopped
-(hard stop of the kin check); further steps need a new decision by the user.
+defectors took over in all surviving test and shuffled runs. Measured relatedness between
+donor and recipient was high with local recipients (median r 0.88, above Hamilton's 1/3 in every run with data) and
+near 0 with global ones (median 0.08). This is consistent with kin selection or spatial assortment contributing to the
+maintenance of helping (r does not distinguish the two), and provides no evidence that reputations are required. The setting does not isolate indirect reciprocity. Stopped
+(hard stop of the relatedness measurement); further steps need a new decision by the user.
