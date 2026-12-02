@@ -36,3 +36,32 @@ differed by seed but not by arm, consistent with drift in b while g stays high. 
 
 **Stopped at the screen (hard stop agreed 2026-12-02).** With b / c = 3 assumed, the PPG port did not reproduce the
 ladder's contrast (shuffled controls collapsing). No registered run. Next steps need a new decision by the user.
+
+## Follow-up: why defectors disappear (drift check, 2026-12-02; screen, not registered)
+
+Agreed with the user after the screen. `drift_check.py` (commits after bd589387): c = 1.0, test arm, seeds 0-3,
+genes expressed vs **not expressed** (`ir_neutral`: every donor acts as a discriminator; genes inherited and mutated
+as before), 40,000 steps. Output `drift_output.txt`, raw `drift_runs.json`.
+
+| genes | seed | end | min carnivores before step 20,000 | last sample with defectors | late mean g |
+| --- | --- | --- | --- | --- | --- |
+| expressed | 0 | 40,000 | 0 | 21,000 | 0.987 |
+| expressed | 1 | 40,000 | 2 | 19,500 | 0.975 |
+| expressed | 2 | extinct 2,195 | 0 | 600 | – |
+| expressed | 3 | extinct 39,501 | 3 | 20,000 | 0.968 |
+| not expressed | 0 | 40,000 | 1 | 17,400 | 0.911 |
+| not expressed | 1 | 40,000 | 0 | 19,500 | 0.965 |
+| not expressed | 2 | extinct 826 | 2 | 826 | – |
+| not expressed | 3 | 40,000 | 1 | 18,900 | 0.903 |
+
+(A minimum of 0 means the carnivores died out during the warm-up and immigration refounded them.)
+
+**Reading (hedged).** The defector class was lost about as early in the neutral condition as with genes
+expressed: in every run that passed the warm-up, the last defectors were seen between steps 17,400 and 21,000, around
+the end of immigration at step 20,000. During the warm-up the carnivores repeatedly fell to 0-3 individuals, so a type
+that is 10% of the immigrants is easily lost and is only resupplied by immigration. This is consistent with defectors
+disappearing by drift through population bottlenecks during the period around the end of immigration, not with selection against them; with
+4 seeds per arm, weak selection either way cannot be excluded. Late mean g was also high without expression
+(0.90-0.97, close to the founders' 0.9), so the screen's high helping does not by itself show selection for helping.
+In this setting the screen therefore could not test indirect reciprocity: defectors were gone before reputations
+could act on them.

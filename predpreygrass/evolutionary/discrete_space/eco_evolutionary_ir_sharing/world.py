@@ -19,7 +19,8 @@ Sharing (only addition; `ir_sharing` False = ErlWorld exactly, no extra draws):
 - standing norm, private views: every other carnivore within ir_radius of the donor observes with probability o and
   sets its view of the donor to good if the donor helped or if the observer sees the recipient as bad, else bad;
   the recorded view is flipped with probability a (assessment error). Views default to good (newborns, strangers).
-All sharing draws use a separate generator (seed namespace), so the switch adds no draws to the world's own stream.
+With `ir_neutral` the genes are inherited and mutated but not expressed (every donor acts as (1, 0)): a drift
+control for the gene classes. All sharing draws use a separate generator (seed namespace), so the switch adds no draws to the world's own stream.
 """
 from __future__ import annotations
 
@@ -32,7 +33,7 @@ IR_SEED_NAMESPACE = 0x1A5EED
 B_OVER_C = 3.0
 IR_DEFAULTS = {
     "ir_sharing": False, "ir_arm": "test", "ir_c": 0.5, "ir_q": 0.8, "ir_o": 0.5, "ir_e": 0.1, "ir_a": 0.02,
-    "ir_radius": 2, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
+    "ir_radius": 2, "ir_neutral": False, "ir_mu": 0.05, "ir_sigma": 0.05, "ir_start": (0.1, 0.8, 0.1),
 }
 
 
@@ -148,7 +149,8 @@ class IrWorld(ErlWorld):
         cfg, rng = self.cfg, self.ir_rng
         rec = near[int(rng.integers(0, len(near)))]
         self.ir_stats["encounters"] += 1
-        pr = donor.g
+        g_, b_ = (1.0, 0.0) if cfg["ir_neutral"] else (donor.g, donor.b)   # neutral control: genes not expressed
+        pr = g_
         if rng.random() < cfg["ir_q"]:
             if cfg["ir_arm"] == "test":
                 target = rec
@@ -156,7 +158,7 @@ class IrWorld(ErlWorld):
                 others = [c for c in self.carnivores if c.alive and c is not donor and c is not rec]
                 target = others[int(rng.integers(0, len(others)))] if others else rec
             if donor.views.get(target.carnivore_id, 1) == 0:
-                pr = donor.b
+                pr = b_
         intends = rng.random() < pr
         helped = False
         if intends:

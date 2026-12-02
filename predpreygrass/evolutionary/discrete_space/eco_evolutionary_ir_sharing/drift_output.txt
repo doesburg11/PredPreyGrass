@@ -1,0 +1,16 @@
+Why do defectors disappear? Drift check (2026-12-02; screen, not registered). Same as screen.py (c = 1.0, test arm,
+seeds 0-3) with genes expressed vs not expressed (`ir_neutral`: everyone acts as a discriminator; genes inherited
+and mutated exactly as before). If the defector class is lost about as often and as early in the neutral runs, the
+loss in the screen is consistent with drift through population bottlenecks rather than selection against
+defectors. Reports, per run: minimum carnivores before step 20,000, first sample with no defectors, defector share
+at steps 5k / 20k / 40k. Hard stop: this one check.
+
+expressed seed | end (step) | min carnivores before 20k | first step with no defectors (and never back after 20k?) | defector share at 5k / 20k / 40k | late mean g
+expressed 0 | budget (40000) | 0 | 1000 (back) | 0.00 0.05 0.00 | 0.987
+expressed 1 | budget (40000) | 2 | 1000 (gone) | 0.00 0.00 0.00 | 0.975
+expressed 2 | extinct (2195) | 0 | 700 (gone) |  n/a  n/a  n/a | nan
+expressed 3 | extinct (39501) | 3 | 800 (gone) | 0.03 0.05  n/a | 0.968
+neutral  0 | budget (40000) | 1 | 2100 (gone) | 0.05 0.00 0.00 | 0.911
+neutral  1 | budget (40000) | 0 | 900 (gone) | 0.11 0.00 0.00 | 0.965
+neutral  2 | extinct (826) | 2 | None (gone) |  n/a  n/a  n/a | nan
+neutral  3 | budget (40000) | 1 | 400 (gone) | 0.57 0.00 0.00 | 0.903
