@@ -164,6 +164,29 @@ window steps 20,000-24,999, compared with the IR ladder's rung 17a2 (EvolvedCoop
 comparing the ladder's lower bound with this port's upper bound. A plausible, untested reason why reputations had
 little to act on. The 37% informed share is likely raised by recipients being nearby relatives seen repeatedly.
 
+## Follow-up: recipient age (2026-12-02; logging only, not registered)
+
+Asked by the user: is the help to relatives mostly parents helping newborns next to them? `age_check.py` (commit
+945d40e8): the relatedness check's local runs (same seeds, logging only, no draws), steps 20,000-24,999; for every
+sharing encounter the recipient's age (steps since birth) and the direction of the family link. 6 runs (2 extinct in
+the warm-up). Output `age_output.txt`.
+
+| encounters | share of all encounters (mean) | recipient age 0-4 / 5-19 / 20-99 / 100-499 / 500+ steps | median recipient age |
+| --- | --- | --- | --- |
+| all | 1 | 0.08 / 0.08 / 0.27 / 0.49 / 0.08 | 125-133 |
+| parent helps offspring | 0.22 (0.18-0.26) | 0.25 / 0.20 / 0.34 / 0.21 / 0.00 | 23-28 |
+| offspring helps parent | 0.18 (0.14-0.21) | (parents, not tabulated) | |
+| siblings | 0.08 (0.07-0.09) | 0.06 / 0.08 / 0.35 / 0.49 / 0.02 | |
+
+The living population's median age at step 25,000 was 115-269 steps.
+
+**Reading (hedged).** The newborn explanation is only partly supported: 45% of parent-to-offspring help went to
+offspring younger than 20 steps, but 55% to older offspring (21% at 100-499 steps); help ran almost as often from
+offspring to parent (18% of encounters) as the reverse (22%); and about half of sibling help occurred at ages 100 or more (51%; 49% at
+100-499, 2% at 500+). So relatives were often neighbours at older ages. Why they stay close (similar movement towards the same
+prey, little dispersal, or something else) was not measured. Ages count from birth; how long each pair stayed adjacent
+was not recorded.
+
 ## Outcome of the PPG line (2026-12-02)
 
 Screen, drift check and invasion test: in this PPG setting with b / c = 3 assumed, helping is maintained and invading

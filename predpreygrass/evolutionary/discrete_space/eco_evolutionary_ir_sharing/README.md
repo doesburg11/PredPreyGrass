@@ -16,6 +16,7 @@ standing. `world.py` (`IrWorld`, a subclass of `ErlWorld`; with `ir_sharing` off
 | kin check | `kin_check.py` | recipient drawn from the whole grid: defectors took over in all surviving test and shuffled runs |
 | relatedness | `relatedness_check.py` | r (recipient g on donor g) median 0.88 local vs 0.08 global; about half of local encounters close kin |
 | information density | `info_density_check.py` | 0.02 decisions per carnivore-step, 0.34 observers per act, 37% of decisions informed (lifetime), vs ladder 10, 3.5, 82% (same step) |
+| recipient age | `age_check.py` | relatives were helped across the observed age bins: parent-to-offspring help 45% to offspring under 20 steps, 55% older; offspring help parents almost as often (18% vs 22% of encounters) |
 
 Summary (hedged): in this setting helping is consistent with being maintained by kin selection or spatial assortment
 (help to nearby relatives), with no evidence that reputations are required. Not distinguished: shared descent vs.
