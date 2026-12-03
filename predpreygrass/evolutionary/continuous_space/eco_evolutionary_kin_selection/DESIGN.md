@@ -358,3 +358,79 @@ events with a family member; the mean number of family members per catch.
 1. Family = pedigree distance d ≤ 4 within the episode.
 2. The recipient is drawn uniformly from the family members (as the grid's kin
    tag arm), not the closest one.
+
+## Follow-up B: does helping family evolve here? (DRAFT, not yet pre-registered)
+
+Drafted 2026-12-03 after Follow-up A passed (family members related r about
+0.75, so helping them would pay at b / c ≈ 1.75). Follow-up A showed helping
+*could* pay. This asks whether a helping gene actually *spreads* when help
+goes to family, and not when it goes to anyone. Status: draft for the user's
+review; frozen only when the user agrees it, before any code is written.
+
+### The world
+
+- `KinTrackingDeerStagHunt` (rung 0) with the final `main3_L1-6` policies,
+  **frozen** (hunters and deer; no learning), as in the planned rung 2.
+- **Consecutive episodes in one environment**, as in training: each episode's
+  founders are the previous episode's survivors, so families carry over
+  between episodes (kin_tracking links a founder to the hunter it copies, with
+  0 births). 200 episodes per run, 8000 physics steps each.
+- A new heritable **helping gene h** in [0, 1]: the probability of helping at a
+  catch. It is kept **outside** the genome the policy observes (so the frozen
+  policies see exactly what they were trained on), inherited at birth with
+  N(0, 0.05) mutation, clipped, and drawn from its own random generator.
+  Founders of the first episode: h = 0.5.
+- **The act:** at each catch, each catcher, with probability h, gives c = 0.5
+  energy and the recipient gains b = k c (capped at the energy maximum), with
+  **k = 1.75** (Follow-up A's k_run for the L arm). No recipient: no help, no
+  cost.
+
+### Arms
+
+| arm | recipient | expected if kin selection works |
+| --- | --- | --- |
+| **family** | a living hunter with pedigree distance d ≤ 4 (as Follow-up A), drawn uniformly | h rises |
+| **global** | any other living hunter, drawn uniformly | h falls (same energy created, no relatedness) |
+| **neutral** | none: h is inherited and mutated but never acts | drift reference |
+
+One run per checkpoint per arm: 3 arms × 6 checkpoints = 18 runs, same
+environment seed per checkpoint across arms.
+
+### Readout (fixed before running)
+
+Per run: the population mean of h at the end of each episode; **h_late** =
+its mean over episodes 151-200. Also: helps per catch, the r of actual
+recipients (as Follow-up A), hunters alive, and episodes ending without
+hunters.
+
+### Gate
+
+Paired by checkpoint, on runs whose hunters survive to episode 200:
+
+- **Kin selection supported** if all hold:
+  1. family h_late > neutral h_late in at least 5 of the 6 checkpoints;
+  2. global h_late < neutral h_late in at least 5 of the 6;
+  3. the mean over checkpoints of family − global h_late is at least 0.1.
+- **Not supported** if family h_late ≤ neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+### Limits, stated before running
+
+- **Frozen policies** were trained without helping; hunters cannot learn to
+  seek or avoid family. This tests genetic evolution of helping only.
+- **Recognition is idealised:** family members are found anywhere.
+- **k is set from Follow-up A**, not produced by the ecology; helping creates
+  0.37 energy per act, about a third of a median catch.
+- Hunter populations are small (about ten), so drift is strong; the neutral
+  arm measures it.
+- 200 episodes may hold only a modest number of generations; the readout
+  reports generations reached.
+
+### Open choices for the user
+
+1. **k = 1.75** (Follow-up A's margin-adjusted threshold) or a more generous
+   **k = 3** (as the grid and ir_sharing assumed). 1.75 is the stricter test.
+2. **200 episodes per run** (roughly 1.5-2 hours for all 18 runs on the
+   workstation, estimated from rung 0's speed).
+3. **Starting h = 0.5** (room to rise or fall) rather than 0 (emergence from
+   scratch, slower and noisier).
