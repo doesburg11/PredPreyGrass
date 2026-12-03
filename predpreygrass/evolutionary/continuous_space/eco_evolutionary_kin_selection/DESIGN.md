@@ -461,6 +461,11 @@ enough across consecutive episodes for helping to pay, and so which label
 2026-12-03**, frozen as drafted with the user's agreement before any code was
 written.
 
+**Result (2026-12-03): go to follow-up D with d ≤ 1, k = 2.27.** Parent and
+child stay related r 0.58 (0.55 to 0.61) across episodes; B's label gives
+0.32. Three labels pass; d ≤ 1 needs the smallest k. See
+[RESULTS.md](RESULTS.md#follow-up-c-2026-12-03-a-parent-and-child-label-keeps-r-high-enough-go-to-follow-up-d).
+
 ### The world
 
 - Follow-up B's **neutral arm**, unchanged: `HelpingDeerStagHunt` with the
