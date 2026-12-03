@@ -85,6 +85,10 @@ close together.
 
 ### Rung 4: kin recognition vs green beard (planned)
 
+Moved to the grid after this ladder stopped:
+[eco_evolutionary_kin_recognition](../../discrete_space/eco_evolutionary_kin_recognition/)
+(pre-registered and run 2026-12-03: kin recognition supported).
+
 A heritable visible tag and a conditional helping gene ("help if the tag is
 like mine"). In some runs the tag is inherited apart from the helping gene,
 so non-helpers can carry it. Recognition of real kin should survive that; a

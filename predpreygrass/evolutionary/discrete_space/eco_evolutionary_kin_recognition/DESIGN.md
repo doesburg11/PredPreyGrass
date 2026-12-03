@@ -8,6 +8,9 @@ moved to the discrete grid because the continuous ladder stopped at rung 0
 any code was written. The settings, arms, readout and gate below are frozen;
 a change after this point is recorded in a dated note, not made silently.
 
+**Result (2026-12-03):** kin recognition supported; see [RESULTS.md](RESULTS.md).
+The text below is the design as frozen before the run.
+
 ## Question
 
 `eco_evolutionary_ir_sharing` (closed 2026-12-02) found that help to a nearby
