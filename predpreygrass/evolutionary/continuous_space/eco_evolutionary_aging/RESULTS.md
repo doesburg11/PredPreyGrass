@@ -75,3 +75,63 @@ plot [results/step1/step1_summary.png](results/step1/step1_summary.png).
 
 Step 1 is closed at the hard stop. A re-run of T1/T3 with a wider activation
 range would need a new pre-registration.
+
+## Step 1b: wider activation range (2026-12-04)
+
+Pre-registration in [DESIGN.md](DESIGN.md), committed before the runs
+(ea4e12d9). One change from step 1: activation ages span 0-1600 (n_genes
+2000, bin width 40, μ unchanged). 20 runs: U_low, U_high, D_low, D_high × 5
+seeds, 400 000 steps each, none extinct. U and D_low were at K on every
+logged step, D_high on 99.6-99.7%. Data:
+[results/step1b/summary.json](results/step1b/summary.json), plot
+[results/step1b/step1b_summary.png](results/step1b/step1b_summary.png).
+
+### Verdicts
+
+| test | prediction | verdict |
+| --- | --- | --- |
+| T1b | mutation-accumulation pattern in U_low and U_high | **met** 10/10: Spearman ρ 0.33-0.41 (U_low) and 0.16-0.22 (U_high), all p < 1e-11; first-bin ratio 0.001-0.064; A50 exists in every run |
+| T2b | higher uniform m brings onset forward (births regulation) | **met** 5/5, now with finite values on both sides: U_high − U_low = −358, −384, −280, −341, −359 |
+| T3b | Abrams: with regulation via deaths, m barely shifts onset | **met**: mean D_high − D_low = +4.8 (paired differences +9.1, +2.2, +1.0, +12.9, −1.3; SD 6.0), bound 0.25 × 344 = 86 |
+
+### A50 by arm
+
+| arm | A50 per seed | mean age at death | extrinsic share of deaths | density cull active |
+| --- | --- | --- | --- | --- |
+| U_low (m 0.005) | 507, 518, 435, 499, 524 | 173-179 | 0.87-0.89 | 0% of steps |
+| U_high (m 0.02) | 149, 134, 155, 158, 165 | 48 | 0.95-0.96 | 0% |
+| D_low (m 0.005, deaths) | 76, 74, 95, 76, 83 | 23.8 | 0.12 | 100% |
+| D_high (m 0.02, deaths) | 85, 76, 96, 89, 81 | 24.1 | 0.48 | 99.4% |
+
+### What this shows
+
+- With a range that covers the low-m lifespan, the toy model shows all three
+  registered patterns. Hazard genes acting early stay near zero frequency,
+  and genes acting after the age by which most animals are already dead
+  drift up to the control frequency (top-left panel of the plot).
+- **T2b:** under density regulation via births, a fourfold higher uniform
+  extrinsic mortality brought the onset age forward from about 500 to about
+  150. The theory screen expected U_low at roughly 400-700 and U_high at
+  100-150; U_low fell inside that range and U_high slightly above it.
+- **T3b:** under density regulation via deaths at all ages, the same change
+  in m moved onset by +4.8 on average, against −344 under births regulation.
+  This matches the Abrams (1993) argument in this model: when the density
+  cull dominates mortality at all ages, extra uniform extrinsic mortality
+  mostly replaces cull deaths (the extrinsic share rose from 0.12 to 0.48)
+  and leaves A50 and the mean age at death nearly unchanged (23.8 vs 24.1).
+- U_high's A50 is somewhat higher than in step 1 (134-165 vs 115-135). The
+  bin width changed (40 vs 20) and the gene architecture differs (2000 genes
+  drawn from the same seed), so the two steps are not directly comparable.
+- **Caveat:** neutral controls had not reached mutation-drift equilibrium,
+  especially at m = 0.005 (newborn control frequency 0.12-0.19 vs 0.34-0.46
+  at m = 0.02), and A50 is a ratio to the controls. U_low's late bins are
+  noisier for the same reason (wide band in the plot).
+
+Step 1b is closed at the hard stop. Together with step 1's T4, the toy
+reproduces mutation accumulation, the effect of uniform extrinsic mortality
+under births regulation, its cancellation under deaths regulation, and (step 1,
+T4) later onset under one condition-dependent rule that also raises total
+extrinsic mortality. It makes no claim about PPG. The hypothesis for step 2
+is that these regimes matter there too; testing it means measuring where density regulation acts in PPG and how
+condition-dependent each species' deaths are, and setting the activation
+range from measured lifespans.
