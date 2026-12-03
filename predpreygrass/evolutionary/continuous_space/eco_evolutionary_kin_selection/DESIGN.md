@@ -1,0 +1,283 @@
+# eco_evolutionary_kin_selection: design
+
+A ladder from the continuous PredPreyGrass world towards kin selection: one new
+mechanism per rung, and a gate at each rung that decides whether the next one is
+built. Written 2026-12-02. Rung 0 is built. Rungs 1-5 are planned, not
+pre-registered: each one gets its own pre-registration (settings, runs, tests,
+stop rule) here before its code is written.
+
+**Result (2026-12-03):** the rung 0 gate and the rung 1 screen both said stop,
+so the ladder ends at rung 0. See [RESULTS.md](RESULTS.md). The text below is
+the design as written before the run, not changed afterwards.
+
+## Why
+
+- **Kin selection** (Hamilton 1964): a helping act that costs the helper c and
+  gives the recipient b can spread when r b > c, where r is the genetic
+  relatedness of recipient to helper, measured against the population.
+- **The open question from the discrete world.** `eco_evolutionary_ir_sharing`
+  (closed 2026-12-02) found helping kept up by help to nearby relatives (r 0.88
+  among local pairs vs 0.08 global), with no evidence that reputations were
+  needed. It could not tell shared descent apart from like types just
+  clustering in space. This ladder is built so that rung 4 can.
+- **Why continuous space is a real test, not a copy.** In the grid, offspring
+  stay near parents for a long time. Here hunters move up to 5 units per
+  physics step on an 800 × 800 torus, and founders are scattered at random at
+  every reset. Families may mix too fast for local relatedness to build up. If
+  so, the ladder stops at rung 0, and that is a result in itself.
+
+## Base world
+
+[eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
+not changed:
+
+- hunters carry four heritable genes (`a_hunter`, `a_young`, `a_adult`,
+  `neutral`); a newborn copies its parent's genes plus N(0, 0.05) per gene
+  (asexual);
+- a newborn appears 2 body radii (32 units) from its parent;
+- each episode's founders are the previous episode's survivors (or recent
+  births after an extinction), placed at random positions;
+- at most 50 hunters; episodes of 8000 physics steps;
+- section 3's runs (`main3_L1-6`, `main3_B1-6`) give learned hunters and deer
+  that coexist, trained together.
+
+This module never edits that module (its `run_main_3.sh` refuses to run if its
+code changed), and reuses its environment by subclassing.
+
+## The ladder
+
+| Rung | Adds | Gate to go on |
+| --- | --- | --- |
+| 0 | measurement only: family links, positions, catches | relatives cluster: near-pair excess r ≥ 0.1 (below) |
+| 1 | theory screen: Hamilton's rule with rung 0's catch-recipient r | the b / c needed, with margin, is one the world can carry (four checks, below) |
+| 2 | an unconditional helping gene, evolution only | helping rises above a neutral-gene control and fails with a global recipient |
+| 3 | birth placement: next to the parent vs at random | helping collapses when births are random (r ≈ 0) |
+| 4 | a visible tag and a conditional gene; tag decoupled from genes in some runs | kin recognition vs green beard told apart |
+| 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B) | the evolved pull to share with kin survives a selfish learner, with an inclusive-reward positive control |
+
+### Rung 1: theory screen (pre-registered 2026-12-02)
+
+Pre-registered in full at the end of this file ("Rung 1"), before rung 0 has run. As in the stag
+hunt's section 4 and deer_food_sharing, a failed screen stops the ladder before
+any training.
+
+### Rung 2: unconditional helping gene (planned)
+
+- After each catch, a hunter gives energy to the nearest other hunter within
+  `kin_help_radius` (the recipient rung 0 already logs), with probability set
+  by a heritable gene h. Cost c to the giver, benefit b to the recipient.
+- c = 0.5 energy and b = k c, with k swept around rung 1's k* (the grid is
+  set in rung 2's pre-registration).
+- Movement: rung 0's L-arm policy and its deer, frozen. Only h evolves, so the
+  world the gene meets is the one rung 0 measured.
+- Controls, from ir_sharing: a neutral gene (drift); a recipient drawn from
+  the whole population (the kin check: helping should not spread); an invasion
+  test with non-helpers seeded at 30%.
+- The strong test: sweep b / c and compare where helping starts to spread with
+  rung 1's prediction.
+
+### Rung 3: birth placement (planned)
+
+The same as rung 2 with newborns placed at random. That switch acts directly
+on r. Kin selection predicts helping fails. A sub-rung can add local
+competition among kin (Taylor 1992), which can cancel the gain from staying
+close together.
+
+### Rung 4: kin recognition vs green beard (planned)
+
+A heritable visible tag and a conditional helping gene ("help if the tag is
+like mine"). In some runs the tag is inherited apart from the helping gene,
+so non-helpers can carry it. Recognition of real kin should survive that; a
+green beard should be exploited.
+
+### Rung 5: nature, nurture and both (planned)
+
+**Question.** Does an evolved pull to share with kin survive a learner that is
+rewarded for being selfish?
+
+**The conflict.** The two levels are optimised for different things:
+
+- the learner (PPO) maximises the hunter's own reward, its own energy and
+  births. Sharing costs it, so learning alone should learn not to share;
+- the helping gene is selected on inclusive fitness: help to relatives turns
+  into births of relatives, who carry the same gene. Rungs 2-4 show whether
+  it can spread when nothing learns.
+
+**Arms**, as in the stag hunt module (nature, nurture, both):
+
+| Arm | Sharing comes from | Expected under kin selection |
+| --- | --- | --- |
+| E, nature only | the helping gene h alone; no learning (rung 2's setting, frozen movement) | h rises, if rungs 0-2 passed |
+| L, nurture only | PPO learns a share action; h inherited, not expressed | sharing learned away (selfish reward) |
+| B, both | PPO plus h, which adds β · h to the share action's logit (as genes.py adds its bias to the movement logits) | the open question: h rises while the policy learns to cancel it, or h's pull survives |
+
+- **The share action:** a second, binary action (share or not) taken at a
+  catch, with the recipient fixed as in rungs 0-2 (the nearest hunter within
+  `kin_help_radius`), so the learner chooses whether, not whom.
+- **Movement** is learned in L and B as in the stag hunt's section 3, with
+  deer learning alongside; E keeps rung 2's frozen movement. Whether E's
+  movement should be frozen at L's or B's policy is decided in the
+  pre-registration.
+- **Positive control (nurture can do it):** an L run whose reward is own
+  reward + r × the recipient's, r taken from rung 0. If even this does not
+  learn kin-directed sharing, a failure of L or B says nothing about kin
+  selection.
+
+**Measures** (to be fixed in the pre-registration): the share rate at catches;
+the relatedness of actual recipients (rung 0's catch-recipient measure, now for
+real acts); h's trajectory against a neutral-gene control in E and B; and, in
+B, a bias-off evaluation (h's pull switched off at evaluation, as the stag
+hunt's section 3.5) to see whether the policy learned to oppose it.
+
+**Warning from the stag hunt.** In its section 3 the innate bias and the
+learned policy pulled in opposite directions, and the policy came to lean on
+the bias rather than replace it. Rung 5 should expect a mixed result of that
+kind and say in advance how it would be read.
+
+## Rung 0: does continuous movement keep relatives together? (pre-registered 2026-12-02)
+
+### Record
+
+`kin_tracking.KinTrackingDeerStagHunt` is the stag hunt environment plus
+bookkeeping. It draws no random numbers, so episodes equal the parent world's
+for the same seed and actions (tested). Per episode it records:
+
+- every hunter's parent: a birth link (1 birth) or, for a founder, the
+  survivor whose genome it copies (0 births); none when the founder pool came
+  from outside, as in evaluation, where founders are drawn from a checkpoint's
+  pooled gene pool;
+- genomes and birth steps;
+- every 80 physics steps (10 decisions), every hunter's position;
+- at every catch, for each catcher, the nearest other hunter within 128 units
+  (deer_food_sharing's sharing radius): the recipient a rung-2 helping act
+  would pick, and whether it was a co-catcher; and for rung 1, the catcher's
+  energy before the catch, its share of the deer, its gain after the energy
+  cap, and the recipient's energy. These fields were added before rung 0 ran;
+  they change no measure of the gate (the screen's gate statistic was the same
+  with and without them).
+
+### Measures (`relatedness.py`)
+
+- **Pedigree distance d:** births from one hunter to the other through their
+  most recent common ancestor (parent-child 1, siblings 2, cousins 4).
+  Reported: shares of pairs with d = 1, d ≤ 2, d ≤ 4.
+- **Genetic r on the neutral gene:** over pairs, the mean of z_i z_j, with z
+  standardised over the hunters alive in the same snapshot. The neutral gene
+  is never expressed, so its similarity comes from descent alone.
+- **The excess:** r over near pairs (< 128 units) minus r over all pairs of
+  the same snapshots. All pairs average about −1 / (n − 1) in a snapshot of n
+  hunters (−0.09 at n = 12), so the excess removes that small-population
+  offset. It is the r that enters Hamilton's rule for help given to the
+  nearest hunter, against a random hunter.
+- Also reported, not tested: r by distance bin (0-64, 64-128, 128-200,
+  200-400, ≥ 400); near pairs by time since reset (0-1000, 1000-2000,
+  2000-4000, ≥ 4000 steps); catch recipients (all, co-catchers, bystanders);
+  r far (≥ 400) and near minus far. Near minus far is not the gate: with few
+  families, far pairs come out negative and inflate it (found while testing).
+
+### Runs
+
+- The final checkpoints of section 3's main runs, `main3_L1-6` and
+  `main3_B1-6`, each with its own learned deer.
+- 50 episodes per checkpoint, seeds 0-49, played exactly as the stag hunt's
+  `evaluate.py` plays them (`run_rung0.py checkpoint`).
+- Pooled per arm: 300 episodes for L, 300 for B.
+
+### Gate
+
+- **Statistic:** the excess r near − r all on the neutral gene, pooled over the
+  arm's episodes, with a 95% bootstrap interval over episodes (2000 resamples,
+  seed 0).
+- **Go:** the L arm's interval lies at or above 0.1. The L arm decides because
+  rung 2 freezes the L policy. Then Hamilton's rule can hold among near pairs
+  for b / c ≤ 10.
+- **Stop:** otherwise. The ladder ends at rung 0 and the result is reported.
+  Rung 3's birth-placement switch is not used to rescue it.
+- B is reported alongside, and does not decide.
+
+### Limits, stated before running
+
+- Evaluation founders come from a pooled gene pool, so founder-to-founder
+  pedigree is unknown (founders start new lineages). Only births within the
+  episode build pedigree; the neutral gene still carries older shared descent.
+- A founder's parent (in screen mode and training) is found by matching its
+  genome to the pool's rows exactly. Rows only match when they share an
+  ancestor, unless the mutation rate is zero or all four genes sit at the bound.
+- The snapshot interval (80 steps) and radii (128, 400) are fixed here and not
+  tuned.
+
+### Screen (done 2026-12-02, not the gate)
+
+To check the pipeline without trained policies, `run_rung0.py screen` plays
+hand-coded hunters (straight at the nearest deer in view, else cruise) and
+hand-coded deer (flee, graze, cruise) in the touch world with lone touches
+catching every young deer, 12 hunters and 20 deer. That setting was the third
+tried in a 3-episode check; the first two lost hunters or deer within a few
+hundred steps. In 30 consecutive episodes (seed 0) only 4 coexisted to the end,
+so the screen population is small and unstable. Result: excess r near − r all
+−0.015 (95% interval −0.060 to 0.027), r near −0.148, r all −0.133; pedigree
+d ≤ 4 among near pairs 0.36, far 0.31. Hedged reading: with these hand-coded
+hunters, relatives were not more related nearby than on average. Learned hunters
+move differently, so this says nothing about the gate.
+
+Rung 1 on the same screen (records rerun with the energy fields; the gate
+statistic was unchanged): catch-recipient excess r 0.009 (95% interval −0.066
+to 0.078), so r_low < 0 and k* is infinite; verdict stop (F1-F3 fail with an
+infinite k_run). F0 passed: 48% of catch events had a recipient. Median
+catcher gain 1.32; the cap never cut a gain.
+
+## Rung 1: can the helping act pay here? (pre-registered 2026-12-02, before rung 0 ran)
+
+### The act and the rule
+
+- **The rung-2 act:** at a catch, the catcher gives c energy and the
+  recipient, the nearest other hunter within 128 units (the one rung 0
+  records), gains b = k c.
+- **Hamilton's rule** with fitness taken as linear in energy: r b > c, that is
+  r k > 1, so k must exceed k* = 1 / r.
+- **Linear is a simplification.** Energy above the cap (24) is lost and
+  energy near 0 decides survival, so a unit of energy is worth different
+  amounts to different hunters. Rung 1 reports how often the cap bites, and
+  rung 2 tests the real thing.
+
+### Fixed in advance
+
+| setting | value | why |
+| --- | --- | --- |
+| r | r_low, the lower end of the 95% interval of the catch recipients' excess r on the neutral gene | the recipients the act would really pick; the lower end, to be cautious |
+| excess r per catch | z_c z_r + 1 / (n − 1) | the product against the all-pairs mean of the same n hunters (exactly −1 / (n − 1)) |
+| k* | 1 / r_low | Hamilton's threshold |
+| k_run | 1.25 k* | the k rung 2 needs for helping to pay with a margin |
+| c | 0.5 energy | a tenth of a birth's cost: enough for selection to act on |
+| bootstrap | 2000 resamples over episodes, seed 0 | as rung 0 |
+
+### Pass (all four, on the L arm's pooled 300 episodes)
+
+| check | condition | why |
+| --- | --- | --- |
+| F0, the act happens | at least 25% of catch events (one per catcher) have a recipient | otherwise selection on helping is too weak to beat drift |
+| F1, a transfer, not a food source | k_run ≤ 5 | ir_sharing assumed b / c = 3; above 5 the act mainly makes energy |
+| F2, rung 0's world still describes rung 2's | (k_run − 1) c ≤ the median catcher's gain at catches with a recipient | the act at most doubles a catch. Food creation itself cannot pass for kin selection: rung 2's global-recipient control creates the same energy |
+| F3, the benefit is not lost to the cap | in at least 75% of those events the recipient's headroom (24 − its energy) is at least k_run c | a benefit lost to the cap is no benefit |
+
+- **Pass:** rung 2 is pre-registered with c = 0.5 and k around k_run.
+- **Stop:** the ladder ends at rung 1, with the failing checks reported.
+  Nothing is retuned: not the margin, not c, not the radius.
+- B is reported alongside and does not decide.
+- Rung 1 counts only if rung 0's gate said go; it is computed on the same
+  records either way (`rung1.py`, run by `launchers/run_gate.sh`).
+
+### What the checks imply, worked out before any real run
+
+F1 alone needs r_low ≥ 1.25 / 5 = 0.25. F2 binds harder when catches are
+small: at the screen's median gain of 1.32, k_run ≤ 1 + 1.32 / 0.5 = 3.64, so
+r_low ≥ 0.34. The learned hunters' catches may be larger or smaller; that is
+measured, not assumed.
+
+### How this setting changed while it was written
+
+A first draft capped F2 at a quarter of the median gain. On the screen's
+gains that would have needed r_low ≥ 0.76, near-clones, and it guarded
+against something rung 2's control already covers. It was raised to one
+(the act at most doubles a catch) before any real data. The screen's verdict
+was stop under both, because its r_low is below 0.

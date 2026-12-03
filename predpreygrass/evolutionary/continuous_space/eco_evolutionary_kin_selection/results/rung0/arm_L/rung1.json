@@ -1,0 +1,39 @@
+{
+ "relatedness": {
+  "gene": "neutral",
+  "episodes": 300,
+  "events": 69310,
+  "r_catch_excess": 0.06603168955226585,
+  "r_catch_excess_ci": [
+   0.05416783669019298,
+   0.07693296538742249
+  ]
+ },
+ "r_low": 0.05416783669019298,
+ "k_star": 18.46113969290283,
+ "k_run": 23.076424616128538,
+ "c": 0.5,
+ "catch_events": 191988,
+ "events_with_recipient": 69310,
+ "recipient_share": 0.36101214659249536,
+ "median_catcher_gain": 1.1338629321462352,
+ "energy_created_per_act": 11.038212308064269,
+ "headroom_share": 1.0,
+ "capped_share": 0.0,
+ "median_energy_lost_to_cap": 0.0,
+ "checks": {
+  "F0_act_happens": true,
+  "F1_transfer_not_food": false,
+  "F2_ecology_kept": false,
+  "F3_benefit_not_capped": true
+ },
+ "verdict": "stop",
+ "settings": {
+  "K_MAX": 5.0,
+  "MARGIN": 1.25,
+  "C": 0.5,
+  "MIN_RECIPIENT_SHARE": 0.25,
+  "MAX_CREATED_SHARE": 1.0,
+  "MIN_HEADROOM_SHARE": 0.75
+ }
+}
