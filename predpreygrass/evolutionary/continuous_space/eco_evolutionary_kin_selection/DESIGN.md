@@ -448,3 +448,88 @@ Paired by checkpoint, on runs whose hunters survive to episode 200:
 - h_late averages the episode-end mean h over episodes 151-200 that end with
   hunters alive; a run with none counts as missing, so it cannot satisfy a
   check.
+
+## Follow-up C: which family label keeps relatives related across episodes? (draft 2026-12-03)
+
+Drafted 2026-12-03 after Follow-up B was not supported. In B, the recipients
+of family help (d ≤ 4 over the environment's lifetime) were related only r
+0.18-0.38, against Follow-up A's 0.75 within single episodes; at b / c = 1.75
+helping needs r above 0.57. This is a **screen, not evolution**, like
+Follow-up A: it asks which family label, if any, keeps a recipient related
+enough across consecutive episodes for helping to pay, and so which label
+(and k) a follow-up D evolution run would use. Status: **draft**, not frozen.
+
+### The world
+
+- Follow-up B's **neutral arm**, unchanged: `HelpingDeerStagHunt` with the
+  final `main3_L1-6` policies frozen, 200 consecutive episodes, episode k
+  with seed k, the first episode's founders from the checkpoint's gene pool
+  and later ones from the previous survivors. h never acts, so the episodes
+  are the rung 0 world's (tested in B).
+- Nothing acts. At each catch, for each catcher still alive, the screen
+  records, for every candidate label, the hunters alive that the label
+  counts as family and their excess r with the catcher.
+
+### Candidate labels
+
+| label | family member: another living hunter with | note |
+| --- | --- | --- |
+| **d ≤ 1** | pedigree distance ≤ 1 over the lifetime | parent, child, and copies (founder links count 0 births) |
+| **d ≤ 2** | ≤ 2 over the lifetime | adds siblings, grandparents |
+| **d ≤ 3** | ≤ 3 over the lifetime | |
+| **d ≤ 4** | ≤ 4 over the lifetime | Follow-up B's label (reference) |
+| **episode d ≤ 4** | ≤ 4 counting birth links only, so families restart each episode | Follow-up A's label, now in B's world |
+
+### Measure (as Follow-up A and B)
+
+Per catcher event with at least one family member under a label: the mean
+over the members of z_c z_m + 1 / (n − 1), z the neutral gene standardised
+over the hunters alive (n of them, catcher included), as B logged its
+recipients' r. This is the expected r of a uniformly drawn recipient.
+
+**Window: episodes 151-200**, the window of B's readout (r fell over the
+first episodes). Units for the bootstrap: episode × checkpoint (300), 2000
+resamples, seed 0; r_low is the lower end of the 95% interval of the pooled
+r_label.
+
+### Checks per label (Follow-up A's, unchanged)
+
+- F0, the act happens: at least 25% of catcher events have a family member;
+- F1, a transfer, not a food source: k_run = 1.25 / r_low ≤ 5;
+- F2, the ecology is kept: (k_run − 1) c ≤ the median catcher gain over all
+  catch events in the window, c = 0.5.
+
+### Outcome
+
+- **Go to follow-up D** if at least one label passes all three. D uses the
+  passing label with the **smallest k_run** (ties: the broader label), with
+  k = its k_run, and is otherwise Follow-up B unchanged (arms family, global
+  with the same k, neutral; same gate). D is pre-registered separately.
+- **Stop** if no label passes: in this world no family label keeps
+  recipients related enough across episodes for helping to pay at a feasible
+  b / c.
+
+Also reported, not gated: r_label over episodes 1-10, 11-50 and 51-150 (the
+fall seen in B); the share of hunters alive in each label's family; family
+members per event; each checkpoint separately.
+
+### Limits, stated before drafting the code
+
+- **The neutral world only.** r is measured without helping; helping could
+  change who survives and so the families. D tests that.
+- **Labels are idealised:** members are found anywhere, by exact pedigree.
+- **Copies count as family.** A founder copied from a survivor is at d = 0
+  from it, so d ≤ 1 includes the survivor's copies; this is how B counted.
+- **r is relative to the hunters alive**, as in A and B; with ten to twenty
+  hunters from few families it can be high for close kin by construction.
+- The episode label (families restart at each episode) is a bookkeeping
+  label; whether a hunter could plausibly recognise it is not addressed.
+
+### Choices to confirm before freezing
+
+1. The five labels above.
+2. Window 151-200, pooled over `main3_L1-6`.
+3. D uses the passing label with the smallest k_run.
+
+Cost: one 200-episode run per checkpoint (6 runs, about 1.5 hours on the
+workstation, like B), no new training.
