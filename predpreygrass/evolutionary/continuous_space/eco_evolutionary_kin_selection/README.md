@@ -5,7 +5,15 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-03): closed, stop at rung 0
+## Status (2026-12-03): ladder closed at rung 0; follow-up A passes
+
+**Follow-up A** (pre-registered, same records): helping aimed at a **family
+member anywhere** rather than the nearest hunter would pay. Family members
+are related r 0.75 (95% interval 0.72 to 0.79, L arm), so b / c ≈ 1.75 is
+enough; all three checks pass. See [RESULTS.md](RESULTS.md#follow-up-a-2026-12-03-a-family-label-would-make-helping-pay-pass).
+A continuous-space build with family labels is the next step to pre-register.
+
+The ladder itself:
 
 Both gates said stop ([RESULTS.md](RESULTS.md)). Relatives stay somewhat
 closer than average, but the L arm's excess r near − r all is 0.058 (95%
@@ -74,5 +82,6 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |
 | [rung1.py](rung1.py) | rung 1's theory screen on rung 0's records |
+| [follow_a.py](follow_a.py) | follow-up A: the family-label screen on rung 0's records |
 | [launchers/run_gate.sh](launchers/run_gate.sh) | the rung 0 gate and rung 1 screen over `main3_L1-6` and `main3_B1-6` |
 | [tests/](tests/) | same episodes as the parent world; family links; pedigree and r on synthetic records; the gate |

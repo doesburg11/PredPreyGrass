@@ -1,0 +1,61 @@
+{
+ "family_d": 4,
+ "episodes": 300,
+ "catch_events": 191988,
+ "events_with_family": 148660,
+ "family_share": 0.7743192282851011,
+ "mean_family_members": 3.4981703215390825,
+ "relatedness": {
+  "d1": {
+   "r_family": 0.8080954678322465,
+   "r_family_ci": [
+    0.779428233265297,
+    0.8361177731788719
+   ],
+   "events": 141406
+  },
+  "d2": {
+   "r_family": 0.5645061803977933,
+   "r_family_ci": [
+    0.5236750221543907,
+    0.6024898544299323
+   ],
+   "events": 100554
+  },
+  "d_le_4": {
+   "r_family": 0.7510010652891488,
+   "r_family_ci": [
+    0.7156644112318306,
+    0.7856473516519175
+   ],
+   "events": 148660
+  },
+  "any": {
+   "r_family": 0.7470672987775406,
+   "r_family_ci": [
+    0.7105107199647903,
+    0.7819276492710018
+   ],
+   "events": 148660
+  }
+ },
+ "r_low": 0.7156644112318306,
+ "k_star": 1.3973029597472362,
+ "k_run": 1.7466286996840452,
+ "c": 0.5,
+ "median_catcher_gain": 1.0127404082178537,
+ "energy_created_per_act": 0.3733143498420226,
+ "checks": {
+  "F0_act_happens": true,
+  "F1_transfer_not_food": true,
+  "F2_ecology_kept": true
+ },
+ "verdict": "pass",
+ "settings": {
+  "FAMILY_D": 4,
+  "MIN_FAMILY_SHARE": 0.25,
+  "K_MAX": 5.0,
+  "MARGIN": 1.25,
+  "C": 0.5
+ }
+}

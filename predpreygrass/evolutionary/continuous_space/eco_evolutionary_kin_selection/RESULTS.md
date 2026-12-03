@@ -142,3 +142,59 @@ measured.
   only covers births within the episode; the neutral gene carries older
   descent. One snapshot interval (80 steps) and fixed radii (128, 400), as
   pre-registered.
+
+## Follow-up A (2026-12-03): a family label would make helping pay: pass
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up A") before any number
+was computed. Same records as rung 0, no new simulation. The act: at a catch,
+the catcher helps a **family member anywhere** (pedigree distance d ≤ 4 within
+the episode, drawn uniformly), not the nearest hunter. Run on the user's
+workstation with `follow_a.py` from commit c00839f; outputs in
+[results/follow_a/](results/follow_a/).
+
+| | L (decides) | B |
+| --- | --- | --- |
+| catch events with a family member alive | 77% (148,660 of 191,988) | 79% (161,525 of 204,410) |
+| family members per such catch (mean) | 3.5 | 3.3 |
+| **r_family** (d ≤ 4), 95% interval | **0.75 (0.72 to 0.79)** | 0.83 (0.80 to 0.86) |
+| r, parent and child (d = 1) | 0.81 (0.78 to 0.84) | 0.86 (0.84 to 0.89) |
+| r, d = 2 (siblings, grandparent) | 0.56 (0.52 to 0.60) | 0.65 (0.62 to 0.69) |
+| k* = 1 / r_low | 1.40 | 1.25 |
+| k_run = 1.25 k* | 1.75 | 1.57 |
+| median catcher gain | 1.01 | 1.08 |
+| energy created per act, (k_run − 1) c | 0.37 | 0.28 |
+
+| check | L | B |
+| --- | --- | --- |
+| F0, the act happens (≥ 25% of catches) | pass | pass |
+| F1, a transfer, not a food source (k_run ≤ 5) | pass | pass |
+| F2, the ecology is kept (created ≤ median gain) | pass | pass |
+| verdict | **pass** | pass |
+
+Hedged reading: in this world, family members are highly related (r about
+0.75 against the population of hunters alive), although hunters near each
+other are not (rung 0: excess about 0.06). The difference is that families
+spread out: most of a hunter's relatives are not its neighbours. Helping
+aimed at family would pay at b / c ≈ 1.75, a small benefit that creates about
+a third of a median catch. So, by Hamilton's rule with linear fitness, a
+family label could make helping pay in continuous space where nearness could
+not.
+
+Limits:
+
+- **A screen, not evolution.** It says helping *could* pay, not that it
+  evolves. Rung 2-style runs (a helping gene with family labels, and a
+  global-recipient control) are needed for that.
+- **Relative r is high partly by construction.** r is measured against the
+  roughly ten hunters alive, which come from a few families, and inheritance
+  mutates genes only slightly. So parent-child r (0.81) is above the textbook
+  0.5. That is the right r for Hamilton's rule in this population, but it is
+  specific to it.
+- **Families are within-episode only.** Founders have no recorded parents, so
+  older kinship is missed (`any` ≈ `d ≤ 4`: families are shallow).
+- **Recognition is idealised:** the label finds family anywhere, as in the
+  grid's kin tag arm.
+- Rung 1's F3 (room for the benefit) was not checkable; the cap almost never
+  bit in rung 1.
+- The median gain here is over all catch events (1.01), as pre-registered;
+  rung 1 used catches with a recipient (1.13).

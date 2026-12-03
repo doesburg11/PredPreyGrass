@@ -294,6 +294,9 @@ found that recognising a family label kept helping up with recipients drawn
 from the whole grid. Status: **pre-registered 2026-12-03**, agreed with the
 user before any number was computed (`follow_a.py`).
 
+**Result (2026-12-03): pass** (r_family 0.75, L arm); see RESULTS.md.
+The text below is the design as frozen before the run.
+
 ### Why this is a new question, not a rescue
 
 Rung 0 and rung 1 asked whether the **nearest** hunter at a catch is related
