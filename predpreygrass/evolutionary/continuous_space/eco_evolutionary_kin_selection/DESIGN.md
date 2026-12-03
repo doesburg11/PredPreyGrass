@@ -449,7 +449,7 @@ Paired by checkpoint, on runs whose hunters survive to episode 200:
   hunters alive; a run with none counts as missing, so it cannot satisfy a
   check.
 
-## Follow-up C: which family label keeps relatives related across episodes? (draft 2026-12-03)
+## Follow-up C: which family label keeps relatives related across episodes? (pre-registered 2026-12-03)
 
 Drafted 2026-12-03 after Follow-up B was not supported. In B, the recipients
 of family help (d ≤ 4 over the environment's lifetime) were related only r
@@ -457,7 +457,9 @@ of family help (d ≤ 4 over the environment's lifetime) were related only r
 helping needs r above 0.57. This is a **screen, not evolution**, like
 Follow-up A: it asks which family label, if any, keeps a recipient related
 enough across consecutive episodes for helping to pay, and so which label
-(and k) a follow-up D evolution run would use. Status: **draft**, not frozen.
+(and k) a follow-up D evolution run would use. Status: **pre-registered
+2026-12-03**, frozen as drafted with the user's agreement before any code was
+written.
 
 ### The world
 
@@ -525,7 +527,7 @@ members per event; each checkpoint separately.
 - The episode label (families restart at each episode) is a bookkeeping
   label; whether a hunter could plausibly recognise it is not addressed.
 
-### Choices to confirm before freezing
+### Choices made at pre-registration (2026-12-03, the user's decision)
 
 1. The five labels above.
 2. Window 151-200, pooled over `main3_L1-6`.
@@ -533,3 +535,15 @@ members per event; each checkpoint separately.
 
 Cost: one 200-episode run per checkpoint (6 runs, about 1.5 hours on the
 workstation, like B), no new training.
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_c.py`: `ScreeningDeerStagHunt` subclasses B's world in the neutral
+  arm and measures at the same point B helped (each living catcher, at the
+  catch, before the meal), over the same hunters alive.
+- The episode label follows birth links only: a founder's link to the hunter
+  it copies ends the line, so a founder starts a new family (tested).
+- r per event uses B's formula; an event whose neutral gene has no variance
+  counts for the share (F0) but not for r.
+- The median gain (F2) is over the catch events kin_tracking records in
+  episodes 151-200, as Follow-up A over its records.
