@@ -553,13 +553,14 @@ workstation, like B), no new training.
 - The median gain (F2) is over the catch events kin_tracking records in
   episodes 151-200, as Follow-up A over its records.
 
-## Follow-up D: does helping parents and children evolve here? (draft 2026-12-03)
+## Follow-up D: does helping parents and children evolve here? (pre-registered 2026-12-03)
 
 Drafted 2026-12-03 after Follow-up C said go. C found that parent and child
 (lifetime d ≤ 1) stay related r 0.58 (0.55 to 0.61) across consecutive
 episodes, so helping them should pay at b / c = 2.27; Follow-up B's label
 (d ≤ 4) gave only 0.32. D is **Follow-up B with C's label and k, nothing
-else changed**. Status: **draft**, not frozen.
+else changed**. Status: **pre-registered 2026-12-03**, frozen as drafted with
+the user's agreement before any code was written.
 
 ### What changes from Follow-up B
 
@@ -626,9 +627,19 @@ stays untouched. Tests: the family pool takes d ≤ 1 only, the act uses
 k = 2.27, and the neutral arm equals B's neutral arm step for step. Run on
 the workstation like B (18 workers, about 1.5-2 hours).
 
-### Choices to confirm before freezing
+### Choices made at pre-registration (2026-12-03, the user's decision)
 
 1. Family label d ≤ 1 and k = 2.27 in both helping arms (C's choice rule).
 2. Everything else as B: 200 episodes, h0 = 0.5, one run per checkpoint,
    B's gate.
 3. The neutral arm rerun (expected identical to B's).
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_d.py`: `ParentChildHelpingDeerStagHunt` overrides B's family pool
+  (d ≤ 1 by B's `family_distance`) and B's act with K = 2.27; the act's code
+  and order of random draws are otherwise B's. The runs use B's `report`
+  and gate unchanged.
+- With `--b-dir`, the neutral runs are compared row for row with B's
+  neutral runs and the result is appended to `output.txt` and
+  `summary.json`. The comparison is reported, not gated.
