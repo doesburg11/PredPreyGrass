@@ -1,0 +1,147 @@
+# eco_evolutionary_aging: design
+
+Inspired by Primer, *Simulating the Evolution of Aging* (2025). Natural
+selection weakens with age, because extrinsic causes may already have killed
+the animal. Two mechanisms follow:
+
+- **Mutation accumulation (MA):** late-acting harmful alleles keep arising by
+  mutation and drift up, because selection against them is weak.
+- **Antagonistic pleiotropy (AP):** alleles with an early reproductive
+  benefit and a later (or constant) mortality cost can be favoured.
+
+PPG is a natural testbed because predators and prey die of different
+extrinsic causes: prey are mostly eaten, predators mostly starve.
+
+**Main hypothesis (for the PPG steps):** prey evolve earlier or steeper
+senescence than predators. **Caveat** (Abrams 1993; Caswell 2007): in a
+density-regulated population, uniform extrinsic mortality need not bring
+senescence forward. Whether it does depends on where density regulation acts.
+Condition-dependent extrinsic mortality can even slow senescence (Williams
+1957; Abrams 1993; Chen & Maklakov 2012). Step 1 tests both points in a
+model where the answer is known in advance.
+
+## Genome (genes.py, `AgingGenome`, one instance per species)
+
+- Haploid, asexual. Bool vector: False = normal, True = mutant aging allele.
+- Each gene has an `activation_age` (steps), uniform on 0..max_activation_age,
+  and a per-step hazard uniform on [0, max_hazard) when mutant and active.
+- About 10% are neutral controls (hazard 0): the drift baseline.
+- Per step, intrinsic survival = prod(1 − hazard[active mutant genes]); a
+  death from it has cause `senescence`.
+- At birth the child copies the parent and each allele flips with
+  probability μ (both directions). n_genes × μ = 0.1 new mutations per birth.
+- The architecture is fixed by `arch_seed`, so arms share it within a seed.
+
+## Ladder
+
+| step | what | status |
+| --- | --- | --- |
+| 1 | minimal non-RL model (minimal_sim.py): MA as in Primer; uniform vs condition-dependent extrinsic mortality; regulation via births vs via deaths (Abrams) | pre-registered below |
+| 2 | PPG continuous, frozen policy (inference only), persistent gene pool, MA only, predators vs prey, controls as baseline | not built |
+| 3 | add an AP allele (e.g. lower birth energy threshold + hazard) | not built |
+| 4 | learning on: PPO keeps training while the genome evolves; optionally age in the observation (Baldwin link) | not built |
+
+Step 2 and later fork `eco_evolutionary_continuous_traits` (per-agent genome,
+inheritance with mutation, a gene pool pooled across workers and saved with
+checkpoints), adding `AgingGenome` next to it and a `senescence` death cause.
+
+### Carrying genes across episodes (step 2 onward)
+
+- The env keeps `self.gene_pool[species]` and does not clear it in `reset()`.
+  At episode end it stores the living animals; after an extinction the last
+  non-empty pool is kept. Pools are saved to disk with each checkpoint, as in
+  continuous_traits' `gene_pools.json`, because Ray restarts lose env state.
+- **Ages must carry over too.** If founders restart at age 0 and episodes are
+  short compared with lifespans, late-acting genes never switch on. Selection
+  would then vanish because of truncation, not extrinsic mortality, and that
+  would confound MA. So either founders carry (genome, age) pairs across the
+  reset, or episodes are much longer than lifespans. The choice gets made and
+  checked at step 2: report the age distribution at the end of episodes
+  against the activation-age range.
+- Every env runner is a separate island: replicates, with optional migration
+  through a shared Ray actor.
+
+## Step 1: minimal model (pre-registered 2026-12-03, before the main runs)
+
+Model: see the minimal_sim.py docstring. K = 1000, maturity age 5, n_genes
+1000, max activation age 400, max hazard 0.02, 10% controls, μ = 1e-4,
+400 000 steps, demographic logs after a 200 000-step burn-in. Births
+regulation uses birth_prob 0.1; deaths regulation uses birth_prob 0.05, so
+total mortality there sits above m at both levels and the cull is always
+active. A smoke test showed m = 0.04 with birth_prob 0.05 could not hold K,
+so m is set to {0.005, 0.02}. Condition strength c = 1: an animal with
+intrinsic hazard h faces extrinsic risk m(1 + h / 0.02).
+
+Arms, 5 seeds each (seed s uses arch_seed s and history seed s in every arm,
+so arms are paired):
+
+| arm | extrinsic | m | regulation |
+| --- | --- | --- | --- |
+| U_low | uniform | 0.005 | births |
+| U_high | uniform | 0.02 | births |
+| D_low | uniform | 0.005 | deaths |
+| D_high | uniform | 0.02 | deaths |
+| C_high | condition | 0.02 | births |
+| C_low | condition | 0.005 | births (exploratory, no test) |
+
+Measure: the pooled genomes of all **newborns of the last 20 000 steps**
+(inherited frequencies before any mortality, so arms with different age
+structures are compared on the same footing). For the hazard genes: mean
+mutant frequency per activation-age bin (width 20; the last bin is 380-400
+inclusive) over the mean newborn frequency of all controls. **A50** is the
+activation age at which that ratio first reaches 0.5 (linear interpolation
+between bin centres). A lower A50 means senescence genes are tolerated from
+an earlier age: earlier senescence. A run with no crossing is
+**right-censored** (A50 beyond 400). Directional tests (T2, T4) count a
+finite A50 as below a censored one, and a seed where both are censored as
+not met. T1 needs a finite A50. T3 needs every U and D A50 finite, or it is
+not met (reported as not evaluable). A run that went extinct or had no
+newborns in the window has an invalid endpoint, which is never read as
+censored: every test involving it is not met. The A50 of the final living
+census is reported alongside.
+
+Tests:
+
+- **T1, MA reproduced** (Primer): in all 10 U_low and U_high runs, the
+  Spearman correlation between activation age and final frequency over the
+  hazard genes is > 0 with p < 0.01, A50 exists, and the first bin (activation
+  age 0-20) has a ratio < 0.25.
+- **T2, higher uniform extrinsic mortality brings senescence forward when
+  density acts on births:** A50(U_high) < A50(U_low) in 5/5 seeds.
+- **T3, Abrams cancellation when density acts on deaths at all ages:**
+  |mean over seeds of A50(D_high) − A50(D_low)| is below 0.25 ×
+  |mean over seeds of A50(U_high) − A50(U_low)|.
+- **T4, condition-dependent extrinsic mortality delays senescence:**
+  A50(C_high) > A50(U_high) in 5/5 seeds. Also reported: each arm's share of
+  deaths that are extrinsic, because the condition rule raises total
+  extrinsic mortality somewhat as well.
+
+Reported with T3: the paired D differences and their SD (the test bounds
+only the mean, so large opposing effects could cancel), and the share of
+logged steps on which the density cull was active. With T4: the condition
+rule with these settings is p_ext = min(1, 0.02 + h), which directly raises
+selection against active aging alleles. T4 tests that particular
+vulnerability rule, not condition dependence at matched total mortality.
+q(x) by cause is a competing-risk probability (senescence is drawn first),
+not a raw hazard.
+
+Exploratory, no test: C_low vs C_high (can more condition-dependent
+predation *slow* senescence?), l(x), q(x) split by cause, the evolved
+intrinsic hazard curve, generations elapsed.
+
+What a result means for PPG: if T1-T4 hold, the toy behaves as theory says,
+and step 2 can ask which regime each PPG species is in. That means measuring
+how condition-dependent predation and starvation are, and where density
+regulation acts (births, i.e. energy for reproduction, vs deaths). Step 1 makes
+no claim about PPG itself. If T1 fails, the toy or its parameters are wrong:
+fix the model before step 2, without more arms.
+
+Amended 2026-12-03 after Codex review, before any main run: the endpoint
+moved from the final living census to newborn frequencies; the activation
+age of 400 joined the last bin; newborns entered the at-risk census at age 0;
+censoring rules added; saved configs are checked before skipping or
+analysing. The only runs made so far were 3000-step smoke tests (pipeline
+check, outcome not used).
+
+Hard stop for step 1: one main run of these 30 runs. If a test fails, report
+it, check for a bug, and do not re-tune the parameters to make it pass.

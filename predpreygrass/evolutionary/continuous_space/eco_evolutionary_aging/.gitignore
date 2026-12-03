@@ -1,0 +1,2 @@
+# Raw step runs (large); summary.json and plots are committed.
+results/**/*.npz
