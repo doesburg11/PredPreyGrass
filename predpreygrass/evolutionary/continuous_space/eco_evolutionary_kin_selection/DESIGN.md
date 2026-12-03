@@ -367,6 +367,10 @@ Drafted 2026-12-03 after Follow-up A passed (family members related r about
 goes to family, and not when it goes to anyone. Status: **pre-registered
 2026-12-03**, agreed with the user before any code was written.
 
+**Result (2026-12-03): not supported.** Family h_late was above neutral in
+1 of 6 checkpoints; helping fell in the family arm as in the global arm. See
+[RESULTS.md](RESULTS.md#follow-up-b-2026-12-03-helping-family-does-not-evolve-here-not-supported).
+
 ### The world
 
 - `KinTrackingDeerStagHunt` (rung 0) with the final `main3_L1-6` policies,

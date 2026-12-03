@@ -5,13 +5,20 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-03): ladder closed at rung 0; follow-up A passes
+## Status (2026-12-03): ladder closed at rung 0; follow-up A passes, follow-up B not supported
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
 are related r 0.75 (95% interval 0.72 to 0.79, L arm), so b / c ≈ 1.75 is
 enough; all three checks pass. See [RESULTS.md](RESULTS.md#follow-up-a-2026-12-03-a-family-label-would-make-helping-pay-pass).
-A continuous-space build with family labels is the next step to pre-register.
+
+**Follow-up B** (pre-registered, new runs): a heritable helping gene with
+family recipients (d ≤ 4) on the frozen L policies, 200 consecutive episodes,
+against global-recipient and neutral arms. **Not supported**: helping fell to
+about 0.06 with family recipients as with global ones (family above neutral
+in 1 of 6 checkpoints). Recipients' r was only 0.18-0.38, far below
+Follow-up A's 0.75, likely because families merge across episodes. See
+[RESULTS.md](RESULTS.md#follow-up-b-2026-12-03-helping-family-does-not-evolve-here-not-supported).
 
 The ladder itself:
 
@@ -67,6 +74,10 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 # Rung 1's screen on rung 0 records (run_gate.sh does this per arm)
 python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.rung1 OUT --from DIR [DIR ...]
 
+# Follow-up B: 3 arms x the given checkpoints, 200 consecutive episodes each
+# (writes OUT/<arm>_<checkpoint>.json, then summary.json and output.txt)
+python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.follow_b OUT --checkpoints CKPT [CKPT ...] --workers 18
+
 # Recompute summary.json and gate.json, optionally pooling runs
 python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.run_rung0 analyse OUT [--from DIR ...] [--workers N]
 ```
@@ -76,12 +87,13 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
-| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints: stop |
-| [results/](results/) | screen (`screen_seed0/`) and gate (`rung0/`) outputs |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass) and B (not supported) |
+| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` and `follow_b/` outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |
 | [rung1.py](rung1.py) | rung 1's theory screen on rung 0's records |
 | [follow_a.py](follow_a.py) | follow-up A: the family-label screen on rung 0's records |
+| [follow_b.py](follow_b.py) | follow-up B: `HelpingDeerStagHunt`, the helping gene with family, global and neutral arms, and its gate |
 | [launchers/run_gate.sh](launchers/run_gate.sh) | the rung 0 gate and rung 1 screen over `main3_L1-6` and `main3_B1-6` |
 | [tests/](tests/) | same episodes as the parent world; family links; pedigree and r on synthetic records; the gate |

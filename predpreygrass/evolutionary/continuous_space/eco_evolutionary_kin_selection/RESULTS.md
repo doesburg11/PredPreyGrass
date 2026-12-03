@@ -198,3 +198,69 @@ Limits:
   bit in rung 1.
 - The median gain here is over all catch events (1.01), as pre-registered;
   rung 1 used catches with a recipient (1.13).
+
+## Follow-up B (2026-12-03): helping family does not evolve here: not supported
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up B") before any code was
+written. A heritable helping gene h (start 0.5) on the frozen `main3_L1-6`
+policies, 200 consecutive episodes per run; at each catch the catcher helps
+with probability h, giving c = 0.5 for b = 1.75 c. Three arms per checkpoint:
+**family** (recipient: a hunter with pedigree d ≤ 4, anywhere), **global**
+(any other hunter) and **neutral** (h never acts). Run on the user's
+workstation with `follow_b.py` from commit e1f5527 (18 runs, about 1.5 hours);
+outputs in [results/follow_b/](results/follow_b/). The per-run records (about
+850 kB) stay on the workstation under `runs/follow_b/`.
+
+h_late is the mean over episodes 151-200 of the end-of-episode mean of h:
+
+| checkpoint | family | global | neutral | family recipients' r | max generation |
+| --- | --- | --- | --- | --- | --- |
+| main3_L1 | 0.077 | 0.044 | 0.605 | 0.38 | 687 |
+| main3_L2 | 0.062 | 0.067 | 0.907 | 0.18 | 645 |
+| main3_L3 | 0.069 | 0.043 | 0.909 | 0.27 | 650 |
+| main3_L4 | 0.071 | 0.046 | 0.207 | 0.24 | 683 |
+| main3_L5 | **0.855** | 0.063 | 0.844 | 0.18 | 618 |
+| main3_L6 | 0.058 | 0.073 | 0.085 | 0.22 | 496 |
+
+| gate check | needed | result |
+| --- | --- | --- |
+| family > neutral | ≥ 5 of 6 | 1 of 6 |
+| global < neutral | ≥ 5 of 6 | 6 of 6 |
+| mean family − global | ≥ 0.1 | 0.14 (driven by L5 alone) |
+| family ≤ neutral (the "not supported" rule) | ≥ 3 of 6 | 5 of 6 |
+| verdict | | **not supported** |
+
+Hunters survived in nearly every late episode (45-50 of 50 per run), so no
+run was missing.
+
+Hedged reading: helping was selected against in **both** helping arms. It
+fell to about 0.05-0.08 when help went to anyone, as expected, and also when
+it went to family, in 5 of 6 checkpoints. The neutral arm shows strong drift
+(h_late from 0.09 to 0.91), so "family ≤ neutral" partly reflects where drift
+happened to take the neutral gene; but family and global ended at the same
+low level, which drift alone does not explain. The one family run that stayed
+high (L5) matched its neutral run, and its h swung widely along the way
+(about 0.05 at episode 50, 0.92 at episode 150): drift, not selection.
+
+The likely reason, from the readout but not separately tested: the
+recipients' r was much lower than Follow-up A's. Recipients of family help
+were related r 0.18-0.38 (at b / c = 1.75, Hamilton's rule needs r above
+0.57), against Follow-up A's 0.75. In the first episodes it was higher (L1:
+0.65 over episodes 1-10), then fell. A plausible cause is that families now
+span episodes: founders are copies of the previous survivors and their link
+counts 0 births, so after a few episodes most hunters alive are within
+d ≤ 4 of each other, and a family label no longer singles out the closer
+relatives. Follow-up A measured families within single episodes, so it could
+not see this.
+
+Limits:
+
+- **Frozen policies**, trained without helping; hunters cannot learn to seek
+  family. This tests genetic evolution only.
+- **The family label's reach (d ≤ 4) was fixed from Follow-up A**, where
+  families were within one episode. A tighter label (d ≤ 1 or 2), which
+  would keep r high across episodes, was not tested.
+- **One run per checkpoint and arm** with small populations (about ten to
+  twenty hunters); drift is large.
+- The cause above (families merging across episodes) is an interpretation of
+  the recipient r trend, not a measured result.
