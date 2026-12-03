@@ -105,3 +105,44 @@ def test_catch_gate_excess():
     g = rel.catch_gate(kin, resamples=200)
     assert g["events"] == 30 and g["r_catch_excess"] > 1.0
     assert abs(rel.catch_gate(other, resamples=200)["r_catch_excess"]) < 0.4
+
+
+def reference_pairs(r):
+    """A plain loop over pairs, the way relatedness computed them before it
+    was vectorised."""
+    parent = {int(u): [None if p[0] is None else int(p[0]), int(p[1])] for u, p in r["parent"].items()}
+    genome = {int(u): np.asarray(g, dtype=float) for u, g in r["genome"].items()}
+    rows = []
+    for step, alive in r["samples"]:
+        if len(alive) < 2:
+            continue
+        uids = [int(u) for u, _, _ in alive]
+        g = np.stack([genome[u] for u in uids])
+        z = (g - g.mean(axis=0)) / np.sqrt(g.var(axis=0))
+        for i in range(len(alive)):
+            for j in range(i + 1, len(alive)):
+                distance = rel.torus_distance(alive[i][1], alive[i][2], alive[j][1], alive[j][2], r["width"], r["height"])
+                rows.append((step, distance, rel.pedigree_distance(uids[i], uids[j], parent), z[i] * z[j]))
+    return rows
+
+
+def test_vectorised_pairs_match_the_reference_loop():
+    r = record(families=7, spread=150, seed=3)
+    # Some samples wrap the torus edge, and one snapshot has a single hunter.
+    r["samples"][1][1][0][1] = 799.0
+    r["samples"][1][1][1][1] = 1.0
+    r["samples"].append([480, r["samples"][0][1][:1]])
+    fast = rel.pair_rows(r)
+    slow = reference_pairs(r)
+    assert len(fast) == len(slow)
+    for (t1, x1, d1, z1), (t2, x2, d2, z2) in zip(fast, slow):
+        assert t1 == t2 and d1 == d2
+        assert abs(x1 - x2) < 1e-9
+        assert np.allclose(z1, z2, rtol=0, atol=1e-12)
+
+
+def test_analyse_with_workers_equals_one_process():
+    records = [record(families=5, spread=40, seed=s) for s in range(4)]
+    one = rel.analyse(records, workers=1, resamples=100)
+    two = rel.analyse(records, workers=2, resamples=100)
+    assert one == two

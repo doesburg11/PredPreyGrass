@@ -80,24 +80,58 @@ def _record_tables(record):
     return parent, genome
 
 
-def pair_rows(record, max_links=MAX_LINKS):
-    """One row per pair of living predators per snapshot: (physics step,
-    distance, pedigree distance or None, z_i * z_j per gene (len(GENES),
-    nan where the snapshot's variance is below VAR_FLOOR))."""
+def episode_pairs(record, max_links=MAX_LINKS):
+    """Every pair of living predators in every snapshot of one record, as
+    arrays: step (P,), distance (P,), pedigree distance d (P,; -1 for None)
+    and products z_i * z_j per gene (P, len(GENES); nan where the snapshot's
+    variance is below VAR_FLOOR). Vectorised per snapshot; pedigree
+    distances are cached per pair, since the same pairs recur from snapshot
+    to snapshot."""
     parent, genome = _record_tables(record)
-    cache = {}
-    rows = []
+    width, height = record["width"], record["height"]
+    ancestry_cache, pair_cache = {}, {}
+    steps, distances, ds, products = [], [], [], []
     for step, alive in record["samples"]:
-        if len(alive) < 2:
+        n = len(alive)
+        if n < 2:
             continue
         uids = [int(u) for u, _, _ in alive]
-        g = np.stack([genome[u] for u in uids])
-        z = _standardised(g)
-        for i in range(len(alive)):
-            for j in range(i + 1, len(alive)):
-                distance = torus_distance(alive[i][1], alive[i][2], alive[j][1], alive[j][2], record["width"], record["height"])
-                rows.append((step, distance, pedigree_distance(uids[i], uids[j], parent, max_links, cache), z[i] * z[j]))
-    return rows
+        xy = np.array([[x, y] for _, x, y in alive], dtype=float)
+        z = _standardised(np.stack([genome[u] for u in uids]))
+        i, j = np.triu_indices(n, 1)
+        dx = np.abs(xy[i, 0] - xy[j, 0])
+        dy = np.abs(xy[i, 1] - xy[j, 1])
+        distances.append(np.hypot(np.minimum(dx, width - dx), np.minimum(dy, height - dy)))
+        products.append(z[i] * z[j])
+        d = np.empty(len(i), dtype=np.int64)
+        for k, (a, b) in enumerate(zip(i.tolist(), j.tolist())):
+            key = (uids[a], uids[b]) if uids[a] < uids[b] else (uids[b], uids[a])
+            value = pair_cache.get(key, False)
+            if value is False:
+                value = pedigree_distance(key[0], key[1], parent, max_links, ancestry_cache)
+                pair_cache[key] = value
+            d[k] = -1 if value is None else value
+        ds.append(d)
+        steps.append(np.full(len(i), step, dtype=np.int64))
+    return _concat([{"step": t, "distance": x, "d": d, "products": z} for t, x, d, z in zip(steps, distances, ds, products)])
+
+
+def _concat(pairs):
+    if not pairs:
+        return {
+            "step": np.empty(0, dtype=np.int64),
+            "distance": np.empty(0),
+            "d": np.empty(0, dtype=np.int64),
+            "products": np.empty((0, len(GENES))),
+        }
+    return {key: np.concatenate([p[key] for p in pairs]) for key in pairs[0]}
+
+
+def pair_rows(record, max_links=MAX_LINKS):
+    """episode_pairs as a list of rows (physics step, distance, pedigree
+    distance or None, products per gene)."""
+    p = episode_pairs(record, max_links)
+    return [(int(t), float(x), None if d < 0 else int(d), z) for t, x, d, z in zip(p["step"], p["distance"], p["d"], p["products"])]
 
 
 def _standardised(g):
@@ -144,32 +178,24 @@ def catch_rows(record, max_links=MAX_LINKS):
     return rows, alone
 
 
-def _bin(value, edges):
-    for k in range(len(edges) - 1):
-        if edges[k] <= value < edges[k + 1]:
-            return k
-    return None
-
-
 def _label(edges, k):
     hi = edges[k + 1]
     return f"{edges[k]:g}-{'inf' if math.isinf(hi) else f'{hi:g}'}"
 
 
-def _summary(group):
-    """Counts and fractions of a list of pair rows (distance at [1] or [2]
-    is not used here; pedigree distance at index -2, products at -1)."""
-    n = len(group)
+def _summary_arrays(d, products):
+    """Counts and fractions of pairs given their pedigree distances d (-1 for
+    None) and products per gene."""
+    n = len(d)
     if not n:
         return {"pairs": 0}
-    d = [row[-2] for row in group]
-    products = np.stack([row[-1] for row in group])
+    known = d >= 0
     out = {
-        "pairs": n,
-        "share_parent_child": sum(x == 1 for x in d) / n,
-        "share_d_le_2": sum(x is not None and x <= 2 for x in d) / n,
-        "share_d_le_4": sum(x is not None and x <= 4 for x in d) / n,
-        "share_any_pedigree": sum(x is not None for x in d) / n,
+        "pairs": int(n),
+        "share_parent_child": float(np.count_nonzero(d == 1) / n),
+        "share_d_le_2": float(np.count_nonzero(known & (d <= 2)) / n),
+        "share_d_le_4": float(np.count_nonzero(known & (d <= 4)) / n),
+        "share_any_pedigree": float(np.count_nonzero(known) / n),
     }
     for k, name in enumerate(GENES):
         column = products[:, k]
@@ -178,30 +204,47 @@ def _summary(group):
     return out
 
 
-def summarise_records(records, max_links=MAX_LINKS):
+def _summary(group):
+    """_summary_arrays for a list of rows (pedigree distance at index -2,
+    products at -1), as catch_rows gives."""
+    if not group:
+        return {"pairs": 0}
+    d = np.array([-1 if row[-2] is None else row[-2] for row in group], dtype=np.int64)
+    return _summary_arrays(d, np.stack([row[-1] for row in group]))
+
+
+def _bins(values, edges):
+    """Bin index per value, edges[k] <= v < edges[k + 1]; -1 outside."""
+    k = np.searchsorted(np.asarray(edges, dtype=float), values, side="right") - 1
+    k[(k < 0) | (k >= len(edges) - 1)] = -1
+    return k
+
+
+def summarise_records(records, max_links=MAX_LINKS, pairs=None):
     """Pair and catch summaries over episodes: by distance bin, by time bin
-    for near pairs, near vs far, and catch recipients."""
-    pairs = []
-    catches = []
-    alone = 0
+    for near pairs, near vs far, and catch recipients. pairs: the records'
+    episode_pairs, if already computed."""
+    pairs = [episode_pairs(r, max_links) for r in records] if pairs is None else pairs
+    p = _concat(pairs)
+    catches, alone = [], 0
     for record in records:
-        pairs += pair_rows(record, max_links)
         rows, n = catch_rows(record, max_links)
         catches += rows
         alone += n
-    by_distance = {}
-    for k in range(len(DISTANCE_EDGES) - 1):
-        by_distance[_label(DISTANCE_EDGES, k)] = _summary([r for r in pairs if _bin(r[1], DISTANCE_EDGES) == k])
-    by_time_near = {}
-    for k in range(len(TIME_EDGES) - 1):
-        by_time_near[_label(TIME_EDGES, k)] = _summary([r for r in pairs if r[1] < NEAR and _bin(r[0], TIME_EDGES) == k])
+
+    def pick(mask):
+        return _summary_arrays(p["d"][mask], p["products"][mask])
+
+    near = p["distance"] < NEAR
+    distance_bin = _bins(p["distance"], DISTANCE_EDGES)
+    time_bin = _bins(p["step"].astype(float), TIME_EDGES)
     return {
         "episodes": len(records),
-        "by_distance": by_distance,
-        "near_by_time": by_time_near,
-        "near": _summary([r for r in pairs if r[1] < NEAR]),
-        "far": _summary([r for r in pairs if r[1] >= FAR]),
-        "all": _summary(pairs),
+        "by_distance": {_label(DISTANCE_EDGES, k): pick(distance_bin == k) for k in range(len(DISTANCE_EDGES) - 1)},
+        "near_by_time": {_label(TIME_EDGES, k): pick(near & (time_bin == k)) for k in range(len(TIME_EDGES) - 1)},
+        "near": pick(near),
+        "far": pick(p["distance"] >= FAR),
+        "all": pick(np.ones(len(near), dtype=bool)),
         "catch_recipients": _summary(catches),
         "catch_recipients_cocatcher": _summary([r for r in catches if r[3]]),
         "catch_recipients_bystander": _summary([r for r in catches if not r[3]]),
@@ -209,44 +252,23 @@ def summarise_records(records, max_links=MAX_LINKS):
     }
 
 
-def episode_contrasts(records, gene=NEUTRAL, max_links=MAX_LINKS):
-    """Per episode: (r near, r far, near pairs, far pairs) on one gene;
-    None for an r without pairs (or with a degenerate variance)."""
-    out = []
-    for record in records:
-        near, far = [], []
-        for _, distance, _, product in pair_rows(record, max_links):
-            value = product[gene]
-            if not np.isfinite(value):
-                continue
-            if distance < NEAR:
-                near.append(value)
-            elif distance >= FAR:
-                far.append(value)
-        out.append((float(np.mean(near)) if near else None, float(np.mean(far)) if far else None, len(near), len(far)))
-    return out
-
-
-def bootstrap_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_LINKS):
+def bootstrap_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_LINKS, pairs=None):
     """The rung-0 gate statistics (DESIGN.md) on one gene: pooled r over
     near pairs, far pairs and all pairs of the same snapshots, the excess
     r near - r all (the gate) and r near - r far, with 95% bootstrap
     intervals over episodes (episodes resampled with replacement, pairs
     pooled within a resample). r all is about -1 / (n - 1) in a snapshot of
-    n predators, so the excess removes that small-population offset."""
+    n predators, so the excess removes that small-population offset. pairs:
+    the records' episode_pairs, if already computed."""
+    pairs = [episode_pairs(r, max_links) for r in records] if pairs is None else pairs
     per = []
-    for record in records:
-        sums = np.zeros(6)  # near sum, n; far sum, n; all sum, n
-        for _, distance, _, product in pair_rows(record, max_links):
-            value = product[gene]
-            if not np.isfinite(value):
-                continue
-            sums[4:] += (value, 1)
-            if distance < NEAR:
-                sums[0:2] += (value, 1)
-            elif distance >= FAR:
-                sums[2:4] += (value, 1)
-        per.append(sums)
+    for p in pairs:
+        value = p["products"][:, gene]
+        ok = np.isfinite(value)
+        near = ok & (p["distance"] < NEAR)
+        far = ok & (p["distance"] >= FAR)
+        # near sum, n; far sum, n; all sum, n
+        per.append([value[near].sum(), near.sum(), value[far].sum(), far.sum(), value[ok].sum(), ok.sum()])
     per = np.array(per, dtype=float).reshape(-1, 6)
 
     def stats(rows):
@@ -330,3 +352,25 @@ def catch_gate(records, gene=NEUTRAL, resamples=2000, seed=0, max_links=MAX_LINK
         "r_catch_excess": float(point) if np.isfinite(point) else None,
         "r_catch_excess_ci": [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))] if len(draws) else None,
     }
+
+
+def _episode_pairs_job(args):
+    return episode_pairs(*args)
+
+
+def analyse(records, workers=1, max_links=MAX_LINKS, resamples=2000, seed=0):
+    """summarise_records and bootstrap_gate (neutral gene) from one pass of
+    episode_pairs per record, spread over `workers` processes when above 1.
+    Returns (summary, gate)."""
+    if workers > 1 and len(records) > 1:
+        from concurrent.futures import ProcessPoolExecutor
+        from multiprocessing import get_context
+
+        jobs = [(r, max_links) for r in records]
+        with ProcessPoolExecutor(min(workers, len(records)), mp_context=get_context("spawn")) as pool:
+            pairs = list(pool.map(_episode_pairs_job, jobs, chunksize=max(1, len(records) // (4 * workers))))
+    else:
+        pairs = [episode_pairs(r, max_links) for r in records]
+    summary = summarise_records(records, max_links, pairs=pairs)
+    gate = bootstrap_gate(records, max_links=max_links, resamples=resamples, seed=seed, pairs=pairs)
+    return summary, gate

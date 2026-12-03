@@ -55,7 +55,7 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.rung1 OUT --from DIR [DIR ...]
 
 # Recompute summary.json and gate.json, optionally pooling runs
-python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.run_rung0 analyse OUT [--from DIR ...]
+python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.run_rung0 analyse OUT [--from DIR ...] [--workers N]
 ```
 
 ## Files

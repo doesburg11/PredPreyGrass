@@ -12,6 +12,8 @@ Two modes:
       python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.run_rung0 \\
           checkpoint <checkpoint dir> <episodes> <out dir> [--workers N]
 
+  --workers sets the processes for playing and for the analysis.
+
 - screen (no trained policies; tests the pipeline, not the gate): hunters
   and deer move by hand-coded rules (screen_predator_logits,
   screen_deer_logits), in the module's touch world. The genes are inherited
@@ -26,7 +28,8 @@ Writes <out dir>/records.jsonl (one kin record per episode, with the
 episode's seed, outcome and physics steps), summary.json
 (relatedness.summarise_records) and gate.json (relatedness.bootstrap_gate
 on the neutral gene, and gate_verdict). `analyse OUT --from DIR ...` pools
-several runs' records (the gate pools each arm's six runs).
+several runs' records (the gate pools each arm's six runs); `--workers N`
+spreads the analysis over N processes.
 """
 
 import argparse
@@ -169,12 +172,11 @@ def run_checkpoint(checkpoint, episodes, workers):
 # --- Output ----------------------------------------------------------------
 
 
-def write_outputs(records, out):
+def write_outputs(records, out, workers=1):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    summary = relatedness.summarise_records(records)
+    summary, gate = relatedness.analyse(records, workers=workers)
     summary["outcomes"] = {o: sum(r["outcome"] == o for r in records) for o in sorted({r["outcome"] for r in records})}
-    gate = relatedness.bootstrap_gate(records)
     gate.update(relatedness.gate_verdict(gate))
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
     (out / "gate.json").write_text(json.dumps(gate, indent=1))
@@ -198,11 +200,13 @@ def main():
     s.add_argument("out")
     s.add_argument("--seed", type=int, default=0)
     s.add_argument("--set", nargs="*", default=[], metavar="KEY=JSON")
+    s.add_argument("--workers", type=int, default=1, help="processes for the analysis")
     a = sub.add_parser(
         "analyse", help="recompute summary.json and gate.json from records.jsonl (of OUT, or pooled over --from dirs)"
     )
     a.add_argument("out")
     a.add_argument("--from", dest="sources", nargs="*", default=None, metavar="DIR")
+    a.add_argument("--workers", type=int, default=1, help="processes for the analysis")
     args = parser.parse_args()
 
     if args.mode == "analyse":
@@ -224,7 +228,7 @@ def main():
                     f"episode seed {record['seed']}: {record['outcome']}, {record['physics_steps']} steps, {len(record['parent'])} predators",
                     flush=True,
                 )
-    summary, gate = write_outputs(records, args.out)
+    summary, gate = write_outputs(records, args.out, args.workers)
     print(
         json.dumps(
             {

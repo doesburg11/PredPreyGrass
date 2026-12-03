@@ -20,7 +20,7 @@ for arm in L B; do
     fi
   done
   sources=$(for k in 1 2 3 4 5 6; do echo "$OUT/main3_${arm}${k}"; done)
-  python -m "$M" analyse "$OUT/arm_${arm}" --from $sources
+  python -m "$M" analyse "$OUT/arm_${arm}" --from $sources --workers "$WORKERS"
   # Rung 1's theory screen (DESIGN.md) on the same records; read only if
   # rung 0's gate says go.
   python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selection.rung1 "$OUT/arm_${arm}" --from $sources
