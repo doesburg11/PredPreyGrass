@@ -235,3 +235,25 @@ def test_invalid_endpoint_never_counts_as_censored():
     t4 = rs.evaluate(summaries)["T4_condition_vs_uniform"]
     assert not t4["met"]
     assert all("invalid" in v["note"] for v in t4["per_seed_C_minus_U_at_high_m"].values())
+
+
+def test_design_1b_config_and_bins():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import run_step1 as rs
+
+    d = rs.DESIGNS["1b"]
+    assert set(d["arms"]) == {"U_low", "U_high", "D_low", "D_high"}
+    c = rs.expected_config("D_high", 3, design="1b")
+    assert (c["max_activation_age"], c["n_genes"], c["mu"], c["age_log_max"]) == (1600, 2000, 1e-4, 2000)
+    assert (c["m"], c["regulation"], c["birth_prob"], c["seed"], c["arch_seed"]) == (0.02, "deaths", 0.05, 3, 3)
+    assert c["n_genes"] * c["mu"] == pytest.approx(0.2)
+    edges = ms.activation_bin_edges(1600, d["bin"])
+    assert edges[0] == 0 and list(edges[-2:]) == [1560, 1601] and len(edges) == 41
+    # A step-1 run is refused under design 1b.
+    with pytest.raises(ValueError):
+        rs.check_config({"config": rs.expected_config("U_low", 0)}, "U_low", 0, design="1b")
+    # T4 is reported as not run, not as a failure, when C arms are absent.
+    _, summaries = summaries_with({arm: [100.0, 100.0, 100.0, 100.0, 100.0] for arm in d["arms"]})
+    for s in rs.SEEDS:
+        summaries["U_low"][s]["A50"] = 500.0
+    tests = rs.evaluate(summaries)
+    assert tests["T4_condition_vs_uniform"]["met"] is None and tests["T2_uniform_m_births"]["met"]

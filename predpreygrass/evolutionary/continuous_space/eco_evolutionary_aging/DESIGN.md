@@ -143,5 +143,48 @@ censoring rules added; saved configs are checked before skipping or
 analysing. The only runs made so far were 3000-step smoke tests (pipeline
 check, outcome not used).
 
-Hard stop for step 1: one main run of these 30 runs. If a test fails, report
+Hard stop for step 1: one main run of these 30 runs.
+
+## Step 1b: wider activation range (pre-registered 2026-12-03, before any 1b run)
+
+Why: in step 1, U_low animals outlived the 0-400 activation range
+(l(400) ≈ 0.1), so they had no A50. T1 failed 5/10 and T3 could not be
+computed (RESULTS.md). Step 1 keeps its verdicts. Step 1b is a new test with
+one change in the design: the range now covers the low-m lifespan, and
+gene count and mutation rate are scaled with it.
+
+Changes from step 1 (everything else identical, same seeds 0-4):
+
+- max_activation_age 1600 (was 400). With extrinsic death alone, U_low has
+  l(920) ≈ 0.01 and l(1380) ≈ 0.001, so the range reaches past the age by
+  which almost every animal is dead.
+- n_genes 2000 (was 1000) and bin width 40 (was 20), so a bin holds about
+  45 hazard genes, as in step 1.
+- μ stays 1e-4 per gene, so per-gene mutation and drift dynamics are as in
+  step 1. New mutations per birth double to 0.2. (A draft halved μ to keep
+  0.1 per birth; Codex pointed out that U_low controls would then reach only
+  about 0.09, making A50 depend more on short-run mutation dynamics.
+  Changed before any 1b run.)
+- age_log_max 2000.
+- Arms U_low, U_high, D_low and D_high only (20 runs). T4 was met in step 1
+  and is not re-tested; C_low (exploratory) is not run.
+
+Theory screen (a rough expectation, not a test): in step 1, U_high crossed
+at A50 ≈ 115-135, where extrinsic survivorship is e^(−0.02·125) ≈ 0.08. At
+the same survivorship level U_low would cross near 500. Expect U_low A50 of
+roughly 400-700, U_high about 100-150, and D arms about 60-100.
+
+Tests (definitions as in step 1, including the censoring and
+invalid-endpoint rules, with bin width 40):
+
+- **T1b**: all 10 U_low and U_high runs: Spearman ρ > 0 with p < 0.01, A50
+  exists, first bin (activation age 0-40) ratio < 0.25.
+- **T2b**: A50(U_high) < A50(U_low) in 5/5 seeds.
+- **T3b**: |mean of A50(D_high) − A50(D_low)| < 0.25 × |mean of
+  A50(U_high) − A50(U_low)|. The paired D differences and their SD are
+  reported.
+
+No interim check: the whole run takes about an hour. Hard stop: one main run
+of these 20 runs. If U_low again has no A50, report it; there is no step 1c
+without the user. If a test fails, report
 it, check for a bug, and do not re-tune the parameters to make it pass.
