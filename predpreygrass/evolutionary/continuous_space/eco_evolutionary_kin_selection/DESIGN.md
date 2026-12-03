@@ -6,6 +6,10 @@ built. Written 2026-12-02. Rung 0 is built. Rungs 1-5 are planned, not
 pre-registered: each one gets its own pre-registration (settings, runs, tests,
 stop rule) here before its code is written.
 
+**Result (2026-12-03):** the rung 0 gate and the rung 1 screen both said stop,
+so the ladder ends at rung 0. See [RESULTS.md](RESULTS.md). The text below is
+the design as written before the run, not changed afterwards.
+
 ## Why
 
 - **Kin selection** (Hamilton 1964): a helping act that costs the helper c and

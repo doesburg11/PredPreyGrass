@@ -5,16 +5,21 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-02): rungs 0 and 1 built and screened; gate not yet run
+## Status (2026-12-03): closed, stop at rung 0
+
+Both gates said stop ([RESULTS.md](RESULTS.md)). Relatives stay somewhat
+closer than average, but the L arm's excess r near − r all is 0.058 (95%
+interval 0.049 to 0.067), below the 0.1 needed. Rung 1 agrees: helping would
+need b / c ≈ 23, which fails F1 and F2.
 
 | rung | what | status |
 | --- | --- | --- |
-| 0 | measure whether relatives stay close (pedigree and neutral-gene r by distance) | built, tested; screen done; gate waits for the section 3 checkpoints |
-| 1 | theory screen: Hamilton's rule with the catch recipients' r, four feasibility checks | pre-registered, built (`rung1.py`), tested; runs with the rung 0 gate |
-| 2 | unconditional helping gene, evolution only, frozen L policy | planned |
-| 3 | births next to the parent vs at random | planned |
-| 4 | kin recognition vs green beard (visible tag) | planned |
-| 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B); gene vs selfish learner | planned |
+| 0 | measure whether relatives stay close (pedigree and neutral-gene r by distance) | **stop**: excess 0.058 (L), 0.054 (B) |
+| 1 | theory screen: Hamilton's rule with the catch recipients' r, four feasibility checks | **stop**: k_run 23.1 (L); F1 and F2 fail |
+| 2 | unconditional helping gene, evolution only, frozen L policy | not built |
+| 3 | births next to the parent vs at random | not built |
+| 4 | kin recognition vs green beard (visible tag) | not built |
+| 5 | nature, nurture and both: helping gene (E), learned share action (L), both (B); gene vs selfish learner | not built |
 
 **Rung 0 gate** (pre-registered in DESIGN.md): on the final checkpoints of
 `main3_L1-6`, 50 episodes each, the 95% interval of the excess r near − r all
@@ -63,6 +68,8 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints: stop |
+| [results/](results/) | screen (`screen_seed0/`) and gate (`rung0/`) outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |
