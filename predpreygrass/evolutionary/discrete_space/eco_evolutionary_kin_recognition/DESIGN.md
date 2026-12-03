@@ -1,12 +1,12 @@
-# eco_evolutionary_kin_recognition: design (DRAFT, not yet pre-registered)
+# eco_evolutionary_kin_recognition: design (pre-registered 2026-12-03)
 
 Rung 4 of the kin selection ladder
 ([eco_evolutionary_kin_selection](../../continuous_space/eco_evolutionary_kin_selection/DESIGN.md)),
 moved to the discrete grid because the continuous ladder stopped at rung 0
 (relatives there were not related enough nearby; see its RESULTS.md). Written
-2026-12-03. Status: draft for the user's review. Nothing here is fixed until
-the user agrees it; then the settings, arms, readout and gate are frozen
-before any code runs.
+2026-12-03. Status: **pre-registered 2026-12-03**, agreed with the user before
+any code was written. The settings, arms, readout and gate below are frozen;
+a change after this point is recorded in a dated note, not made silently.
 
 ## Question
 
@@ -109,14 +109,9 @@ Per run that is alive at step 20,000:
 - 8 seeds per arm, and some runs die during the warm-up (2-4 of 8 in
   ir_sharing). This is a screen-sized test.
 
-## Open choices for the user
+## Choices made at pre-registration (2026-12-03, the user's decision)
 
-1. Switching the recipient rule at step 20,000 (a clean invasion test) rather
-   than from step 0 (the kin check did that, and helping collapsed during the
-   warm-up). Proposed: at 20,000.
-2. Label mutation 0.05 per birth (as the helping gene's). Lower makes families
-   bigger and less related; higher makes them smaller and more often without a
-   matching recipient.
-3. Whether to add a sixth arm, **local with births placed at random**, which
-   breaks the link between descent and space from the other side (the
-   continuous ladder's planned rung 3).
+1. The recipient rule switches at step 20,000, together with the conversion
+   (a clean invasion test), not from step 0.
+2. Family labels split at 5% of births (as the helping gene's mutation rate).
+3. No sixth arm (local recipients with births placed at random): not run here.
