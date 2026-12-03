@@ -80,7 +80,10 @@ def verdict(res):
     end = {}
     for a in ARMS:
         end[a] = [s[-1][2] for r in res if r["arm"] == a and r["end"] == "budget" for s in [r["series"]] if s[-1][0] == STEPS]
-    frac = lambda a, f: (sum(f(x) for x in end[a]) / len(end[a])) if end[a] else 0.0
+
+    def frac(a, f):
+        return (sum(f(x) for x in end[a]) / len(end[a])) if end[a] else 0.0
+
     lost = {a: frac(a, lambda x: x < LOST) >= SHARE for a in ARMS}
     won = {a: frac(a, lambda x: x > WON) >= SHARE for a in ARMS}
     controls = lost["local"] and won["global"]
@@ -103,7 +106,9 @@ def verdict(res):
 
 
 def report(res, out):
-    f = lambda x, p=3: "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{p}f}"
+    def f(x, p=3):
+        return "n/a" if x is None or (isinstance(x, float) and np.isnan(x)) else f"{x:.{p}f}"
+
     L = [
         __doc__.split("\n\n")[0],
         "",
@@ -112,7 +117,10 @@ def report(res, out):
     ]
     for r in sorted(res, key=lambda r: (ARMS.index(r["arm"]), r["seed"])):
         d = {t: (n, x) for t, n, x in r["series"]}
-        at = lambda t: f"{d[t][1]:.2f} ({d[t][0]})" if t in d and d[t][0] > 0 else "n/a"
+
+        def at(t, d=d):
+            return f"{d[t][1]:.2f} ({d[t][0]})" if t in d and d[t][0] > 0 else "n/a"
+
         st = r["stats"]
         hps = st["helped"] / st["carnivore_steps"] if st["carnivore_steps"] else None
         nm = st["no_match"] / st["encounters"] if st["encounters"] else None
