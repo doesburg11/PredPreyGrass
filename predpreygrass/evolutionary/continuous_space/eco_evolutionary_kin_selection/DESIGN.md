@@ -359,13 +359,13 @@ events with a family member; the mean number of family members per catch.
 2. The recipient is drawn uniformly from the family members (as the grid's kin
    tag arm), not the closest one.
 
-## Follow-up B: does helping family evolve here? (DRAFT, not yet pre-registered)
+## Follow-up B: does helping family evolve here? (pre-registered 2026-12-03)
 
 Drafted 2026-12-03 after Follow-up A passed (family members related r about
 0.75, so helping them would pay at b / c ≈ 1.75). Follow-up A showed helping
 *could* pay. This asks whether a helping gene actually *spreads* when help
-goes to family, and not when it goes to anyone. Status: draft for the user's
-review; frozen only when the user agrees it, before any code is written.
+goes to family, and not when it goes to anyone. Status: **pre-registered
+2026-12-03**, agreed with the user before any code was written.
 
 ### The world
 
@@ -426,11 +426,21 @@ Paired by checkpoint, on runs whose hunters survive to episode 200:
 - 200 episodes may hold only a modest number of generations; the readout
   reports generations reached.
 
-### Open choices for the user
+### Choices made at pre-registration (2026-12-03, the user's decision)
 
-1. **k = 1.75** (Follow-up A's margin-adjusted threshold) or a more generous
-   **k = 3** (as the grid and ir_sharing assumed). 1.75 is the stricter test.
-2. **200 episodes per run** (roughly 1.5-2 hours for all 18 runs on the
-   workstation, estimated from rung 0's speed).
-3. **Starting h = 0.5** (room to rise or fall) rather than 0 (emergence from
-   scratch, slower and noisier).
+1. k = 1.75 (Follow-up A's k_run for the L arm).
+2. 200 episodes per run.
+3. h starts at 0.5.
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_b.py`. The help is applied at the catch, before the catch's own
+  energy is added, because the parent world adds gains, costs and starvation
+  in one method; a catcher needs at least c before its meal.
+- Family is pedigree d ≤ 4 over the environment's whole lifetime (a founder's
+  link to the hunter it copies counts 0 births), so families span episodes.
+- h, help decisions and recipient draws use their own generator, so the
+  neutral arm's episodes are exactly the rung 0 world's (tested).
+- h_late averages the episode-end mean h over episodes 151-200 that end with
+  hunters alive; a run with none counts as missing, so it cannot satisfy a
+  check.
