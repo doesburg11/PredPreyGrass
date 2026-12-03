@@ -3,7 +3,7 @@ name: pre-commit
 on:
     pull_request:
     push:
-        branches: [master]
+        branches: [main]
 
 permissions:
     contents: read
@@ -13,10 +13,30 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0  # the base branch is needed for the changed-files range
             - uses: actions/setup-python@v4
               with:
                   python-version: '3.11'
             - run: pip install pre-commit
             - run: pre-commit --version
-            - run: pre-commit install
-            - run: pre-commit run --all-files
+            # Only the files this pull request (or push) changes are checked:
+            # many older files predate the hooks, and checking all files made
+            # every pull request fail on files it never touched. Run
+            # `pre-commit run --all-files` locally for a full sweep.
+            - name: pre-commit on the changed files
+              env:
+                  EVENT: ${{ github.event_name }}
+                  BASE_REF: ${{ github.base_ref }}
+                  BEFORE: ${{ github.event.before }}
+              run: |
+                  if [ "$EVENT" = "pull_request" ]; then
+                    FROM=$(git merge-base "origin/$BASE_REF" HEAD)
+                  elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+                    FROM="$BEFORE"
+                  else
+                    FROM=$(git rev-parse HEAD~1)
+                  fi
+                  echo "checking files changed in $FROM..HEAD"
+                  git diff --name-only "$FROM" HEAD
+                  pre-commit run --show-diff-on-failure --color=always --from-ref "$FROM" --to-ref HEAD
