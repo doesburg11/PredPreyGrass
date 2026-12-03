@@ -285,3 +285,74 @@ gains that would have needed r_low ≥ 0.76, near-clones, and it guarded
 against something rung 2's control already covers. It was raised to one
 (the act at most doubles a catch) before any real data. The screen's verdict
 was stop under both, because its r_low is below 0.
+
+## Follow-up A: can a family label make helping pay here? (DRAFT, not yet pre-registered)
+
+Drafted 2026-12-03, after the ladder closed at rung 0 and after the grid's
+rung 4 ([eco_evolutionary_kin_recognition](../../discrete_space/eco_evolutionary_kin_recognition/RESULTS.md))
+found that recognising a family label kept helping up with recipients drawn
+from the whole grid. Status: draft for the user's review; frozen only when the
+user agrees it, before any number is computed.
+
+### Why this is a new question, not a rescue
+
+Rung 0 and rung 1 asked whether the **nearest** hunter at a catch is related
+enough. They said no, and that stands; nothing here retunes their settings.
+This screen asks about a **different act**: the catcher helps a **family
+member anywhere** in the world (recognised by a family label, as in the grid's
+kin tag arm), not the nearest hunter. It uses the same records, so it costs no
+new simulation.
+
+### The act
+
+At each catch, the catcher gives c = 0.5 energy and a family member alive at
+that moment, chosen uniformly, gains b = k c. A **family member** is another
+hunter with pedigree distance d ≤ 4 within the episode (births through the
+most recent common ancestor: parent and child 1, siblings 2, cousins 4).
+Founders have no recorded parents in these records (their pool came from
+outside), so families are only those built by births during the episode.
+
+### Records and statistic
+
+- The rung 0 records of `main3_L1-6` (300 episodes; decides) and `main3_B1-6`
+  (300; reported alongside), as already run (`runs/rung0/` on the user's
+  workstation).
+- For each catch event: the catcher's family members in the position
+  snapshot at or just before the catch. Excess r of that catch = the mean over
+  those members of z_c z_m + 1 / (n − 1), with z the neutral gene standardised
+  over the snapshot's n hunters plus the catcher (as rung 1).
+- r_family: the mean excess over catch events that have at least one family
+  member; 95% bootstrap interval over episodes (2000 resamples, seed 0);
+  r_low its lower end.
+
+### Pass (all three, on the L arm)
+
+As rung 1, with k* = 1 / r_low and k_run = 1.25 k*:
+
+| check | condition |
+| --- | --- |
+| F0, the act happens | at least 25% of catch events have a family member alive |
+| F1, a transfer, not a food source | k_run ≤ 5 |
+| F2, the ecology is kept | (k_run − 1) c ≤ the median catcher gain over all catch events |
+
+- Rung 1's F3 (the recipient has room for the benefit) is **not** checked: the
+  records hold the energy of the nearest hunter only, not of family members
+  elsewhere. In rung 1 the cap almost never bit (headroom share 0.98-1.0).
+- With rung 0's median gain (1.13), F2 alone needs k_run ≤ 3.27, so r_low ≥
+  about 0.38. Worked out before computing.
+- **Pass:** a continuous-space family-label build (a helping gene, family
+  labels, a global-recipient control) is worth pre-registering.
+- **Stop:** the continuous world is settled for kin selection with these
+  ingredients; nothing is retuned (not d ≤ 4, not c, not the margin).
+
+### Also reported (not part of the gate)
+
+r_family by d = 1, d = 2, d ≤ 4 and any pedigree link; the share of catch
+events with a family member; the mean number of family members per catch.
+
+### Open choices for the user
+
+1. **Family = d ≤ 4.** Wider (any link) gives more recipients but less
+   related ones; narrower (d ≤ 2) the reverse.
+2. **Recipient uniform among family members** (as the grid's kin tag arm),
+   rather than the closest family member.
