@@ -552,3 +552,83 @@ workstation, like B), no new training.
   counts for the share (F0) but not for r.
 - The median gain (F2) is over the catch events kin_tracking records in
   episodes 151-200, as Follow-up A over its records.
+
+## Follow-up D: does helping parents and children evolve here? (draft 2026-12-03)
+
+Drafted 2026-12-03 after Follow-up C said go. C found that parent and child
+(lifetime d ≤ 1) stay related r 0.58 (0.55 to 0.61) across consecutive
+episodes, so helping them should pay at b / c = 2.27; Follow-up B's label
+(d ≤ 4) gave only 0.32. D is **Follow-up B with C's label and k, nothing
+else changed**. Status: **draft**, not frozen.
+
+### What changes from Follow-up B
+
+| | Follow-up B | Follow-up D |
+| --- | --- | --- |
+| family recipient | living hunter at lifetime d ≤ 4 | living hunter at lifetime **d ≤ 1** (parent, child, or a co-copy at d = 0) |
+| k (b = k c) | 1.75 | **2.27** (C's k_run for d ≤ 1), in both helping arms |
+
+Everything else is B's, unchanged: the frozen final `main3_L1-6` policies;
+200 consecutive episodes per run, episode k with seed k; the helping gene h
+outside the observed genome, start 0.5, inherited with N(0, 0.05) mutation,
+its own generator (help seed 0); the act at each catch (each living catcher
+helps with probability h, gives c = 0.5 if it has it, the recipient gains
+k c capped, drawn uniformly from the arm's pool; no recipient, no cost); the
+arms **family**, **global** (any other living hunter, same k) and
+**neutral**; 3 arms × 6 checkpoints = 18 runs.
+
+The neutral arm is rerun, not reused. Its episodes and h do not depend on
+the label or k, so it should reproduce B's neutral runs exactly; the
+readout checks that.
+
+### Readout and gate (B's, unchanged)
+
+h_late = the mean over episodes 151-200 of the end-of-episode population
+mean of h (episodes ending with hunters alive). Also reported: helps per
+catcher event, the r of actual recipients, generations reached, and whether
+the neutral runs match B's.
+
+- **Kin selection supported** if all hold, paired by checkpoint:
+  1. family h_late > neutral h_late in at least 5 of the 6 checkpoints;
+  2. global h_late < neutral h_late in at least 5 of the 6;
+  3. the mean over checkpoints of family − global h_late is at least 0.1.
+- **Not supported** if family h_late ≤ neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+### Expectation, stated before running
+
+Per act, with C's r: the family arm's inclusive gain is about
+r b − c = 0.58 × 1.14 − 0.5 ≈ +0.16 energy; the global arm's about −0.5.
+So h should fall in the global arm, as in B, and rise in the family arm,
+but the family arm's advantage is small against the drift B's neutral arm
+showed (h_late from 0.09 to 0.91).
+
+### Limits, stated before running
+
+- **Frozen policies**, trained without helping; hunters cannot learn to seek
+  family. Genetic evolution only.
+- **Recognition is idealised:** parents and children are found anywhere.
+- **The label includes co-copies** (founders copied from the same survivor,
+  d = 0), as C measured; part of the family is clones.
+- **Weak selection against strong drift:** small populations (about ten to
+  twenty hunters), one run per checkpoint; a true effect could still come
+  out inconclusive.
+- **k is from C's screen** and creates 0.63 energy per act, about two thirds
+  of a median catch: helping is partly a food source, in both helping arms.
+- r was measured in the world without helping; helping may change who
+  survives.
+
+### Implementation (planned)
+
+`follow_d.py` subclasses Follow-up B's `HelpingDeerStagHunt`, overriding only
+the family pool (d ≤ 1, using B's `family_distance`) and k; `follow_b.py`
+stays untouched. Tests: the family pool takes d ≤ 1 only, the act uses
+k = 2.27, and the neutral arm equals B's neutral arm step for step. Run on
+the workstation like B (18 workers, about 1.5-2 hours).
+
+### Choices to confirm before freezing
+
+1. Family label d ≤ 1 and k = 2.27 in both helping arms (C's choice rule).
+2. Everything else as B: 200 episodes, h0 = 0.5, one run per checkpoint,
+   B's gate.
+3. The neutral arm rerun (expected identical to B's).
