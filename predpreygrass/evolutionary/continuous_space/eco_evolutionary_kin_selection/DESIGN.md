@@ -286,13 +286,13 @@ against something rung 2's control already covers. It was raised to one
 (the act at most doubles a catch) before any real data. The screen's verdict
 was stop under both, because its r_low is below 0.
 
-## Follow-up A: can a family label make helping pay here? (DRAFT, not yet pre-registered)
+## Follow-up A: can a family label make helping pay here? (pre-registered 2026-12-03)
 
 Drafted 2026-12-03, after the ladder closed at rung 0 and after the grid's
 rung 4 ([eco_evolutionary_kin_recognition](../../discrete_space/eco_evolutionary_kin_recognition/RESULTS.md))
 found that recognising a family label kept helping up with recipients drawn
-from the whole grid. Status: draft for the user's review; frozen only when the
-user agrees it, before any number is computed.
+from the whole grid. Status: **pre-registered 2026-12-03**, agreed with the
+user before any number was computed (`follow_a.py`).
 
 ### Why this is a new question, not a rescue
 
@@ -350,9 +350,8 @@ As rung 1, with k* = 1 / r_low and k_run = 1.25 k*:
 r_family by d = 1, d = 2, d ≤ 4 and any pedigree link; the share of catch
 events with a family member; the mean number of family members per catch.
 
-### Open choices for the user
+### Choices made at pre-registration (2026-12-03, the user's decision)
 
-1. **Family = d ≤ 4.** Wider (any link) gives more recipients but less
-   related ones; narrower (d ≤ 2) the reverse.
-2. **Recipient uniform among family members** (as the grid's kin tag arm),
-   rather than the closest family member.
+1. Family = pedigree distance d ≤ 4 within the episode.
+2. The recipient is drawn uniformly from the family members (as the grid's kin
+   tag arm), not the closest one.
