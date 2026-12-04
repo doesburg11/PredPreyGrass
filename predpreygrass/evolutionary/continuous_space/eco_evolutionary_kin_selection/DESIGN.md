@@ -762,3 +762,99 @@ shared.
   every check that uses it: it never counts towards conditions 1 and 2 or
   the "not supported" rule, and condition 3 needs H for all six
   checkpoints.
+
+## Follow-up F: why does helping parents pay? (draft 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up E (kin selection supported). In E's
+family arm 83% of help went to parents, related to the catcher only r 0.25
+on the neutral gene (all recipients about 0.28). With b = 2.27 c, Hamilton's
+rule on that r says helping should not pay (0.28 × 1.135 − 0.5 < 0), yet the
+helping gene was kept up. F is a **screen, not a new evolution test**: it
+reruns E's family arm with more logging and asks which of three candidate
+explanations accounts for the result. Status: **draft**, not frozen.
+
+### Candidate explanations
+
+1. **Gene-level relatedness.** The helping gene h is inherited along the
+   same lines but is itself selected; relatives may share h more than the
+   neutral gene shows.
+2. **Energy is worth more to the recipient than to the catcher.** Births
+   happen when a hunter's energy reaches the threshold, so a transfer can
+   bring a birth forward for the recipient more than it delays one for the
+   catcher (help comes just before the catcher's meal).
+3. **Siblings.** Helped parents go on to produce offspring, who are the
+   catcher's siblings.
+
+### The world
+
+Follow-up E's **family arm**, unchanged: `LoggingParentChildHelping`, the six
+`main3_L1-6` checkpoints, help seeds 1-4, 200 episodes: 24 runs. The extra
+log draws no random numbers, so every run must reproduce E's family run
+exactly (checked: per-episode rows equal E's; a mismatch voids that run).
+
+### Measures
+
+All on episodes 151-200 (E's window), pooled over the 24 runs; 95%
+bootstrap intervals over run × episode units (2000 resamples, seed 0).
+
+**(1) r on h.** For each help, r_h = z_c z_m + 1 / (n − 1) with z the
+helping gene h standardised over the hunters alive (as the neutral-gene r,
+same hunters). Also r_neutral as in E, for the same helps.
+
+**(2) and (3) The help's effect on births, from the help draw.** Whether a
+catcher with a family member alive tries to help is a draw against its h,
+so, given h, helping is assigned at random. For each catcher event with at
+least one family member alive, record whether help happened (treated) or
+the draw said no (untreated), the catcher's h, and over the next W = 1000
+physics steps (or to the episode's end, whichever comes first):
+
+- B_catcher: births by the catcher;
+- B_family: births by the hunters in its family pool at the event (all of
+  them, so that treated and untreated events are measured the same way),
+  and the part of those births that are the catcher's siblings (births by
+  its parent, or a co-copy of it).
+
+Effects are treated − untreated differences, compared within ten bins of h
+(deciles over the events) and averaged with the bins' event counts as
+weights, so that h's link to lineage does not bias them:
+Δ_catcher (expected negative) and Δ_family, Δ_siblings (expected
+positive). Events cut short by the episode end count with the steps they
+had, as for both groups.
+
+Also reported: at each help, whether the recipient was within c·k of the
+threshold before (the help can make a birth) and whether the catcher, after
+its meal, ended below the threshold by less than c (the cost delayed a
+birth); recipient and catcher energy before the help.
+
+### Which explanations account for the result (fixed before running)
+
+- **(1) accounts** if the lower 95% bound of the helps' mean r_h is at least
+  1 / k = 0.44 (helping pays by Hamilton's rule on h).
+- **(2)+(3) account** if the birth balance r̄ Δ_family + Δ_catcher has a 95%
+  interval above 0, with r̄ the helps' mean r_neutral (helping pays in
+  births with the neutral-gene r). **(3) is the main channel** if
+  r̄ Δ_siblings alone is above −Δ_catcher (point estimates).
+- Each is reported separately; more than one can account. If none does,
+  the result is recorded as unexplained by these three.
+
+### Limits, stated before drafting the code
+
+- A screen on the runs E already made; it explains, it does not retest.
+- **W = 1000 steps** is a choice: births later than that are missed, in
+  both groups.
+- **Randomisation holds only given h**: binning by h removes most of h's
+  link to lineage, not all.
+- Family births are counted over the whole pool, not just the recipient,
+  because untreated events have no recipient; this dilutes Δ_family when
+  the pool has several members (mean pool about 1.7).
+- r is relative to the hunters alive, as in A-E.
+
+### Cost
+
+24 runs, one round on the workstation (about 2-3 hours with 24 workers).
+
+### Choices to confirm before freezing
+
+1. The family arm only (24 runs); the global arm is not rerun.
+2. W = 1000 physics steps.
+3. The three criteria above.
