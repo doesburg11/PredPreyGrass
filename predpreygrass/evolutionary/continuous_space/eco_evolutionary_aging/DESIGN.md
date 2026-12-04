@@ -248,3 +248,12 @@ the step-2c pre-registration.
 
 Amended before any 2b run: PREY bin width 40 (was 37.5; bin widths must
 be integers in activation_bin_edges).
+
+Clarified 2026-12-04 after the main runs started, before any result was
+seen (Codex review of the analysis code): (b) uses the step-1 rules (an
+invalid endpoint is not met; a missing A50 on a valid endpoint is
+right-censored, so a finite A50 counts as earlier and two censored ones as
+not met). (c) is computed whenever every endpoint is valid with a finite
+A50, whatever the Spearman tests say, and is not evaluable otherwise.
+"Fails only on (a)" means (a) fails while (b) and (c) are both met; only
+then is the μ = 1e-3 repeat allowed.

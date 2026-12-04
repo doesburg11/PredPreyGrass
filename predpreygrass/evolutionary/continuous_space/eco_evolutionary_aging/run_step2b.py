@@ -73,8 +73,24 @@ def run(out, mu, workers, overrides=None):
             print(status, path, flush=True)
 
 
+def _pair(pred, prey):
+    """(b) for one seed: prey earlier than predators. Invalid endpoint: not
+    met. A missing A50 on a valid endpoint is right-censored (beyond the
+    range): a finite A50 counts as earlier, two censored ones as not met."""
+    if not (pred["endpoint_valid"] and prey["endpoint_valid"]):
+        return False
+    a_pred = np.inf if pred["A50"] is None else pred["A50"]
+    a_prey = np.inf if prey["A50"] is None else prey["A50"]
+    if np.isinf(a_pred) and np.isinf(a_prey):
+        return False
+    return bool(a_prey < a_pred)
+
+
 def evaluate(summaries):
-    """The registered pass rule (a)-(c). summaries: {arm: {seed: summary}}."""
+    """The registered pass rule (a)-(c). summaries: {arm: {seed: summary}}.
+    (c) is computed whenever every endpoint is valid with a finite A50,
+    whatever the Spearman tests say. The mu = 1e-3 repeat is allowed only
+    when (a) fails while (b) and (c) are both met."""
     a_runs = {
         f"{arm}_s{seed}": bool(
             s["endpoint_valid"] and s["A50"] is not None and s["spearman_rho"] > 0 and s["spearman_p"] < 0.01
@@ -83,13 +99,11 @@ def evaluate(summaries):
         for seed, s in summaries[arm].items()
     }
     a = all(a_runs.values())
-    pairs = {}
-    for seed in SEEDS:
-        pred, prey = summaries["PRED"][seed]["A50"], summaries["PREY"][seed]["A50"]
-        pairs[seed] = None if pred is None or prey is None else bool(prey < pred)
-    b = all(v is True for v in pairs.values())
-    c, detail = False, None
-    if a:
+    pairs = {seed: _pair(summaries["PRED"][seed], summaries["PREY"][seed]) for seed in SEEDS}
+    b = all(pairs.values())
+    finite = all(summaries[arm][s]["endpoint_valid"] and summaries[arm][s]["A50"] is not None for arm in ARMS for s in SEEDS)
+    c, detail = None, None
+    if finite:
         pred = np.array([summaries["PRED"][s]["A50"] for s in SEEDS])
         prey = np.array([summaries["PREY"][s]["A50"] for s in SEEDS])
         sd = max(pred.std(ddof=1), prey.std(ddof=1))
@@ -99,10 +113,9 @@ def evaluate(summaries):
     return {
         "a_valid_pattern": {"met": a, "per_run": a_runs},
         "b_prey_earlier": {"met": b, "per_seed": pairs},
-        "c_separation": {"met": c, "detail": detail},
+        "c_separation": {"met": c, "detail": detail, "note": "" if finite else "not evaluable: an A50 is missing or an endpoint invalid"},
         "pass": bool(a and b and c),
-        # (a) failed while no seed pair contradicts (b); (c) needs (a).
-        "failed_only_on_a": bool(not a and all(v is not False for v in pairs.values())),
+        "repeat_at_mu_1e-3_allowed": bool(not a and b and c is True),
     }
 
 
