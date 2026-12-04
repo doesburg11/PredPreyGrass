@@ -619,7 +619,7 @@ parent-and-child recognition, a fixed transfer with k = 2.27, four
 replicates per checkpoint, and a cost that was nearly free (E) or mostly
 never collected (G: 77% of family debt unpaid). Relatedness on the helping
 gene was only 0.27, no higher than on a neutral gene, so this is a weak,
-almost-free form of kin selection, not costly altruism. Open threads:
+almost-free form of kin selection, not costly altruism. Against the human-cooperation-site definition (a real cost, spread from rare, a control) it does not count: h started at 0.5, not rare, and the cost in births was about zero; the site lists it as a reference row marked not met. Open threads:
 whether helpers that die in debt would have bred again (the true cost of
 the debt); help to relatives other than parents and children; a cost that
 is clearly paid; recognition that evolves or is learned; policies trained
