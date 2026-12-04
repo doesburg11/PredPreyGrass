@@ -26,7 +26,7 @@ ends (Lee 2003)?
   herself, drawn with probability proportional to its age-specific
   fertility multiplier (below); none with multiplier > 0, no birth. Births only
   into vacancies of the mother's island (as in step 2e). No sexes.
-- Every animal dies at age L_max = 1500.
+- Every animal dies on reaching age L_max = 1500 (oldest age lived 1499).
 - Fertility schedules (birth_prob multiplier by age a):
   - STOP: 1 up to age 600, 0 after.
   - GRADUAL: 1 up to 300, falling linearly to 0 at 900. Same expected
@@ -110,11 +110,11 @@ failed pair still counts in the 7/8 count).
   ≥ 0.05.
 - H4 Lee (assay, transfers off): for every newborn of the last 20k
   steps (stored genomes; newborns, so not shaped by who survived), the
-  post-fertility intrinsic survival = product over ages 601-1500 of the
+  post-fertility intrinsic survival = product over ages 601-1499 of the
   survival probability from hazard loci with activation age above 600
   only (so it measures aging after fertility ends; no extrinsic risk, no
   transfers; deterministic). KIN's seed mean above OFF's in ≥ 7/8 pairs.
-  Loci activating after 1500 never act. A50 and full 601-1500 survival
+  Loci activating at 1500 or later never act. A50 and full 601-1500 survival
   descriptive only.
 
 H1 and H2 must both be met for H3, H4 and H5 to be interpreted. H5 and H3
