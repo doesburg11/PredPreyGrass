@@ -348,3 +348,16 @@ def test_force_of_selection_episode_counts_censoring():
     assert births.tolist() == [0, 1, 1, 0, 0, 0]
     at_risk, _, _ = fos.episode_counts(episode, "prey", 5, founders=False)
     assert at_risk.tolist() == [1, 1, 1, 0, 0, 0]
+
+
+def test_force_of_selection_refuses_unregistered_dataset(tmp_path):
+    import json as _json
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import force_of_selection as fos
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.measure_ppg import CT05
+    (tmp_path / "settings.json").write_text(_json.dumps({"checkpoint": CT05, "episodes": 200, "seed_base": 2000}))
+    with pytest.raises(ValueError):
+        fos.check_registered(tmp_path, [{"episode": 0}])
+    fos.check_registered(tmp_path, [{"episode": e} for e in range(200)])
+    (tmp_path / "settings.json").write_text(_json.dumps({"checkpoint": CT05, "episodes": 200, "seed_base": 9000}))
+    with pytest.raises(ValueError):
+        fos.check_registered(tmp_path, [{"episode": e} for e in range(200)])

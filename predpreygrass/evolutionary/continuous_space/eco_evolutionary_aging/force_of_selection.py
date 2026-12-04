@@ -23,6 +23,25 @@ import numpy as np
 SPECIES = ("predator", "prey")
 N_BOOT = 2000
 MIN_BIRTHS = 200
+# The registered step-2d dataset (DESIGN.md).
+REGISTERED = {"episodes": 200, "seed_base": 2000}
+
+
+def check_registered(out, episodes):
+    """Refuse to issue T2d unless out holds exactly the registered run:
+    CT-05's final checkpoint, 200 episodes with ids 0-199 (seeds 2000-2199),
+    each once."""
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.measure_ppg import CT05
+
+    settings = json.loads((Path(out) / "settings.json").read_text())
+    problems = [f"{k} {settings.get(k)!r} != {v!r}" for k, v in REGISTERED.items() if settings.get(k) != v]
+    if Path(settings.get("checkpoint", "")).resolve() != Path(CT05).resolve():
+        problems.append(f"checkpoint {settings.get('checkpoint')!r} is not CT-05's final checkpoint")
+    ids = sorted(e["episode"] for e in episodes)
+    if ids != list(range(REGISTERED["episodes"])):
+        problems.append(f"episode ids are not exactly 0-{REGISTERED['episodes'] - 1} once each ({len(ids)} episodes)")
+    if problems:
+        raise ValueError("not the registered step-2d dataset: " + "; ".join(problems))
 
 
 def episode_counts(episode, species, max_age, founders=True):
@@ -45,7 +64,12 @@ def episode_counts(episode, species, max_age, founders=True):
 
 
 def schedule(at_risk, deaths, births):
-    """(L, m, S) from pooled counts."""
+    """(L, m, S) from pooled counts. Age x is the number of decisions
+    since birth at the decision's end; an animal dying during decision x
+    is at risk at x and leaves L only from x + 1, and a birth during x
+    counts in m(x) over the same at-risk set. L and m share this
+    convention, so their product, and S, are those of an attained-age
+    census."""
     q = np.divide(deaths, at_risk, out=np.zeros_like(deaths), where=at_risk > 0)
     survive = np.cumprod(1.0 - q)
     L = np.concatenate([[1.0], survive[:-1]])
@@ -74,9 +98,11 @@ def ages_from(counts, index):
     return out
 
 
-def analyze(out, n_boot=N_BOOT, seed=0):
+def analyze(out, n_boot=N_BOOT, seed=0, registered=True):
     out = Path(out)
     episodes = [json.loads(line) for p in sorted(out.glob("worker_*.jsonl")) for line in p.open()]
+    if registered:
+        check_registered(out, episodes)
     if any("births" not in life for e in episodes for life in e["lives"]):
         raise ValueError("these episodes have no parent ages; rerun measure_ppg.py")
     max_age = max(e["decisions"] for e in episodes)
@@ -113,14 +139,15 @@ def analyze(out, n_boot=N_BOOT, seed=0):
     test = {}
     for key in ("a50", "a10"):
         diffs = np.array(boot[key], dtype=float)
-        lo, hi = np.nanpercentile(diffs, [2.5, 97.5])
+        finite = diffs[~np.isnan(diffs)]
+        lo, hi = np.percentile(finite, [2.5, 97.5]) if len(finite) else (np.nan, np.nan)
         k = 0 if key == "a50" else 1
         pred, prey = point["predator"][k], point["prey"][k]
         test[key] = {
             "prey_minus_predator": None if pred is None or prey is None else prey - pred,
-            "ci95": [float(lo), float(hi)],
+            "ci95": None if np.isnan(lo) else [float(lo), float(hi)],
             "bootstrap_missing": int(np.isnan(diffs).sum()),
-            "met": bool(pred is not None and prey is not None and prey < pred and hi < 0 and not np.isnan(diffs).any()),
+            "met": bool(pred is not None and prey is not None and prey < pred and not np.isnan(diffs).any() and hi < 0),
         }
     valid = all(result["species"][s]["births"] >= MIN_BIRTHS for s in SPECIES)
     result["T2d"] = {"met": bool(valid and test["a50"]["met"] and test["a10"]["met"]), "valid_births": valid, **test}
@@ -164,8 +191,9 @@ def _plot(out, curves, result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("out")
+    parser.add_argument("--unregistered", action="store_true", help="smoke tests only: skip the registered-dataset check (no valid T2d)")
     args = parser.parse_args()
-    analyze(args.out)
+    analyze(args.out, registered=not args.unregistered)
 
 
 if __name__ == "__main__":
