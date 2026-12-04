@@ -1,5 +1,15 @@
 # base_environment_continuous
 
+<p align="center">
+  <img src="../../../../assets/images/gifs/arena_no_walls.gif" alt="Animation of predators (hunters) hunting prey (antelopes) that graze clusters of grass" width="480">
+</p>
+
+*About 240 decisions (1,900 physics steps) of `add_walls` without walls,
+with the policies trained in run T (speed actions, fixed energy cost), in
+the development repository: predators hunt prey, and prey graze clusters of
+grass. The two shaded cones are the view of one predator (blue, 150°) and
+one prey (grey, 240°); both wrap across the arena's edges.*
+
 A continuous-space Predator-Prey-Grass environment for RLlib: predators
 (hunters) and prey (antelopes) move with steering physics on an 800 × 800
 torus, prey graze grass clusters that move as they are grazed, both
@@ -27,6 +37,101 @@ quirks, so the results obtained there remain valid here.
 [SPEC.md](SPEC.md) records every rule. Section 9 lists the quirks, each
 with a `fix_*` setting in `config/config_env.py` that removes it (all off by
 default; `environment.FIXES` turns them all on).
+
+## How the environment was built
+
+The [PredPreyGrassContinuous](https://github.com/doesburg11/PredPreyGrassContinuous)
+repository added one ingredient per module on top of Aquarium, trained with
+RLlib's new API stack (RLModule + Learner):
+
+- `dying_prey`: Aquarium PPO training with permanent prey deaths.
+- `add_grass`: stationary grass, food rewards, delayed regrowth, and
+  nearest-visible-grass inputs for prey.
+- `add_energy`: metabolic energy: decay, food from grass and catches,
+  starvation for both species, and an own-energy input.
+- `add_reproduction`: births at an energy threshold, populations that change
+  during an episode, PredPreyGrass's starting populations, its sparse
+  +10-per-birth reward, and grass in clusters that move as prey graze them.
+- `add_walls`: walls that block movement and sight (off in the milestone
+  world), actions at full speed, half speed or stopped with movement energy
+  costs, and observations computed once per decision.
+- `add_group_hunting`: `add_walls` (walls off) plus catches as a contest
+  between the summed energy of nearby predators and the prey's energy,
+  shared among the hunters.
+- `base_environment_continuous`: this environment, the milestone world of
+  `add_walls` without Aquarium.
+
+### Grass: from static patches to moving clusters
+
+Grass consists of patches that prey eat when they come close. An eaten
+patch disappears and regrows after a delay. In `add_grass` and `add_energy`
+patches are scattered at random and always regrow in the same spot, so the
+food landscape stays fixed for a whole episode. From `add_reproduction` on
+(and here) grass grows in **clusters that move**, driven by the prey
+themselves through two mechanisms modeled on vegetation ecology:
+
+- **Seed dispersal:** an eaten patch regrows next to a surviving patch of
+  its own cluster. Grass spreads where it survives and retreats where it is
+  eaten, so a cluster creeps away from heavy grazing.
+- **Overgrazing:** a cluster grazed completely bare dies back and, after a
+  delay, regrows in a different, unoccupied part of the arena.
+
+Together these create a shifting food landscape: prey must keep finding
+food, and predators can learn where prey gather. Each mechanism has its own
+switch in [`grass.py`](grass.py), alongside scattered placement and random
+regrowth, so static and moving grass can be compared.
+
+### Population dynamics within an episode
+
+<p align="center">
+  <img src="../../../../assets/images/readme/add_reproduction_population_single_episode.png" alt="Predator and prey counts at each simulation step: predators range from 2 to 12 on the orange left axis, prey from 1 to 46 on the blue right axis" width="900">
+</p>
+
+*Exact counts over 8,002 physics steps in an evaluation of the
+`add_reproduction` run `2026-10-07_09-38-10_103867`, checkpoint 990, seed 0.
+Orange: predators, left axis. Blue: prey, right axis. The axes use different
+scales; line heights and crossings do not represent equal populations.
+Counts include the initial state and every subsequent physics step, with no
+averaging.*
+
+The populations show irregular predator–prey oscillations resembling a
+Lotka–Volterra pattern: prey can grow when food is available and predator
+numbers are low, while predator growth follows successful feeding. Near the
+end of this episode, prey peak around step 7,000 and predators around step
+7,500. Grass availability, energy reserves, starvation and threshold-based
+reproduction modify the feedback; this single rollout does not establish a
+classical Lotka–Volterra cycle.
+
+Prey turn over much faster than predators. The saved first evaluation
+episode for this checkpoint recorded 458 prey births and 449 catches,
+compared with 36 predator births and 35 predator starvation deaths. Prey
+feed directly on grass; predators receive 50% of a caught prey's energy and
+reproduce at an energy threshold of 12, versus 8 for prey. Energy reserves
+delay predator starvation after prey decline. Predator counts therefore
+change less often, even while individual predators are replaced. They still
+range from 2 to 12 in the plotted rollout, compared with 1 to 46 prey: a
+sixfold predator change, so their smaller absolute swings should not be
+mistaken for constant numbers.
+
+### The arms race in `add_walls`
+
+With realistic movement costs, prey a little faster than their predators
+and grass spread over many small clusters, predators and prey kept
+improving against each other for about 2,000 iterations of training while
+staying evenly matched, the "Red Queen" pattern, before the race levelled
+off. The result held in five independent `add_walls` runs (its RESULTS,
+sections 22 to 25). This is the world this environment reproduces; the
+sections below repeat the test here.
+
+<p align="center">
+  <img src="../../../../assets/images/readme/add_walls_arms_race.png" alt="Line chart over 3,000 training iterations: predators' catch risk against all prey rises from 2.1 to about 3.5, prey's catch risk against all predators falls from 4.4 to about 2.7, and each checkpoint against its own training partner stays around 3 to 4; after about 2,200 iterations all three level off" width="760">
+</p>
+
+*Tournament over runs AW-17 and AW-18: every predator checkpoint plays every
+prey checkpoint. Orange: the predators of a checkpoint against all prey
+(rising: better hunters). Blue: the prey of a checkpoint against all
+predators (falling: better at escaping). Green: each checkpoint against its
+own training partner (flat: still evenly matched).*
 
 ## Files
 
@@ -82,7 +187,8 @@ OpenCV (mp4v); on a machine without a display, set `SDL_VIDEODRIVER=dummy`.
 ## How the equivalence was checked
 
 - In the development repository, `tests/test_equivalence.py` records
-  trajectories of `add_walls`'s environment with random actions, replays
+  trajectories of `add_walls`'s environment with random actions (in a
+  separate process, since both modules use the same file names), replays
   the same actions here and compares every decision bit for bit:
   observations, rewards, flags, infos and the full state, including the
   random-number generators. 61 episodes, about 12,500 decisions, covering
@@ -91,7 +197,9 @@ OpenCV (mp4v); on a machine without a display, set `SDL_VIDEODRIVER=dummy`.
 - Here, [`tests/test_regression.py`](tests/test_regression.py) checks the
   same trajectories without `add_walls` or Aquarium, against a digest of
   every decision of `add_walls`'s results
-  ([`tests/data/reference_digests.json`](tests/data/reference_digests.json)).
+  ([`tests/data/reference_digests.json`](tests/data/reference_digests.json),
+  a SHA-256 digest per decision written by the development repository's
+  `tests/make_fixture.py`).
   It also passes with this repository's NumPy 1.26 and Torch 2.13 (the
   development repository uses NumPy 2.4 and Torch 2.14).
 - Run AW-21's trained policies played the same 50 seeded episodes in both
