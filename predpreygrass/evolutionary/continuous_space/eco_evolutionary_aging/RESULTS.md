@@ -349,3 +349,40 @@ and ages carried across episode resets; proposed activation ranges (a
 design suggestion from 2d's a10 values, not a result) are about 0-2000
 decisions for predators and 0-500 for prey. That is a new
 pre-registration and your decision.
+
+## Step 2e: toy with PPG's islands and episode resets (2026-12-04)
+
+[island_sim.py](island_sim.py), [run_step2e.py](run_step2e.py), design in
+DESIGN.md (step 2e, with the founder-order amendment made before any
+result). 8 islands; every 1243 steps each island is reset to F founders
+that keep genome and age (PRED K 13, F 6; PREY K 34, F 8); each founder
+comes from the pooled survivors with probability d, else from its own
+island. Same genome, bins and pass rules (a)-(c) as step 2b; 8 seeds per
+arm; migration d = 0.25 and 1.0.
+
+### Verdict: screen passed at both migration rates
+
+| d | PRED A50 mean (range) | PREY A50 mean (range) | (a) | (b) prey earlier | (c) max SD vs half difference |
+| --- | --- | --- | --- | --- | --- |
+| 0.25 | 659 (536-774) | 98 (79-117) | 16/16 | 8/8 | 91 < 280 |
+| 1.0 | 718 (590-832) | 118 (99-132) | 16/16 | 8/8 | 77 < 300 |
+
+Registered decision: smallest passing migration d = 0.25, so a step 2c
+with resets and ages carried across them is supported by the toy.
+
+- Senescence caused 18-31% of predator and 25-37% of prey deaths (for
+  comparison, a separate result: in the step-2b per-island runs senescence
+  caused 80-91% of predator deaths). Reset culls caused about
+  15% of predator and 4% of prey deaths. No run went extinct.
+- Neutral control loci sat at mean frequency 0.31-0.44 (PRED) and
+  0.45-0.56 (PREY); hazard loci were compared against these controls by
+  the registered first-bin rule (a).
+
+### What this shows
+
+Within this toy, episode resets with ages carried over, plus a quarter of
+founders drawn from all islands, were enough for an onset pattern like the
+fully mixed pool (2b-pool: PRED 846, PREY 111). Prey onset is close to
+2b-pool; predator onset is earlier, which may reflect the reset culls
+removing some old animals; this was not tested. The toy has no behaviour,
+energy or space, so it says that 2c is feasible, not what 2c will show.

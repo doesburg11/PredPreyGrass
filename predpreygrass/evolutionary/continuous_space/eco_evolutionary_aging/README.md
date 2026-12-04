@@ -40,14 +40,18 @@ ahead falls to half at age 85 decisions in prey and 341 in predators (to
 10% at 254 and 930). Selection against an age-specific hazard therefore
 fades earlier in prey, which under Hamilton's model supports the module's
 main hypothesis of earlier senescence in prey (T2d met; predators' values are biased low by
-the episode length, which works against the test). Step 2c, evolving aging
-in PPG itself, would need migration between islands and is not built
-without your decision.
+the episode length, which works against the test).
+
+Step 2e added PPG's islands and episode resets to the toy (founders keep
+their age; a share d of founders drawn from all islands). It passed at
+d = 0.25 and d = 1.0 (PRED A50 about 660-720, PREY about 100-120, 8/8
+seeds), so step 2c, evolving aging in PPG itself with migration
+d = 0.25, looks feasible. It is not built yet.
 
 | step | what | status |
 | --- | --- | --- |
 | 1 | minimal NumPy model ([minimal_sim.py](minimal_sim.py)): mutation accumulation; uniform vs condition-dependent extrinsic mortality; density regulation via births vs deaths (Abrams 1993) | done: T2, T4 met; T1 not met; T3 not evaluable. Step 1b (range 0-1600): T1b, T2b, T3b met |
-| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed at 11/24 animals per island (asexual, sexual), passed with 8 islands mixed; 2d: force of selection fades ~4x faster in prey (met); 2c not built |
+| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed at 11/24 animals per island (asexual, sexual), passed with 8 islands mixed; 2d: force of selection fades ~4x faster in prey (met); 2e: toy with islands + resets passed at migration 0.25; 2c not built |
 | 3 | antagonistic-pleiotropy allele | not built |
 | 4 | learning on (PPO) while the genome evolves | not built |
 
