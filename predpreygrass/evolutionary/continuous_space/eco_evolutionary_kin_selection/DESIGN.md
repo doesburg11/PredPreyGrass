@@ -763,7 +763,7 @@ shared.
   the "not supported" rule, and condition 3 needs H for all six
   checkpoints.
 
-## Follow-up F: why does helping parents pay? (draft 2026-12-04)
+## Follow-up F: why does helping parents pay? (pre-registered 2026-12-04)
 
 Drafted 2026-12-04 after Follow-up E (kin selection supported). In E's
 family arm 83% of help went to parents, related to the catcher only r 0.25
@@ -771,7 +771,8 @@ on the neutral gene (all recipients about 0.28). With b = 2.27 c, Hamilton's
 rule on that r says helping should not pay (0.28 × 1.135 − 0.5 < 0), yet the
 helping gene was kept up. F is a **screen, not a new evolution test**: it
 reruns E's family arm with more logging and asks which of three candidate
-explanations accounts for the result. Status: **draft**, not frozen.
+explanations accounts for the result. Status: **pre-registered 2026-12-04**,
+frozen as drafted with the user's agreement before any code was written.
 
 ### Candidate explanations
 
@@ -853,8 +854,26 @@ birth); recipient and catcher energy before the help.
 
 24 runs, one round on the workstation (about 2-3 hours with 24 workers).
 
-### Choices to confirm before freezing
+### Choices made at pre-registration (2026-12-04, the user's decision)
 
 1. The family arm only (24 runs); the global arm is not rerun.
 2. W = 1000 physics steps.
 3. The three criteria above.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_f.py`: `TracingParentChildHelping` subclasses E's world. The trace
+  draws no random numbers: it reads the family pool and energies before
+  E's act, reads the outcome from E's counters after it, takes the
+  recipient (for r_h) from E's r computation, and checks the catcher's
+  post-meal energy after the step's energy update. Per-episode rows equal
+  E's (tested on the screen world; on the real runs, `--e-dir` compares
+  them with E's files and voids a run that differs).
+- An event's treated flag is "a help happened"; untreated is "the draw
+  against h said no". Events where the draw said yes but no help happened
+  (catcher poorer than c) are left out, as pre-registered.
+- Births are counted in (event step, event step + W], capped at the
+  episode's last step; the steps observed are kept per event.
+- The h deciles are fixed once on all events in the window; the bootstrap
+  resamples run × episode units with those edges. A decile without both
+  treated and untreated events is left out of the weighted average.
