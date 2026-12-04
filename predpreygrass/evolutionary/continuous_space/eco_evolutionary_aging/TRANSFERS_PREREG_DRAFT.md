@@ -126,6 +126,17 @@ c 0.001, 0.002, 0.005) take the one with the largest finite KIN ratio
   a factor 1.5 between arms, report that to the user before running (the
   answer would be close to known in advance).
 
+## Theory screen result and chosen parameters (2026-12-04, before the main runs)
+
+Screen passed (results/transfers/pilot/screen.json): r_desc 0.74,
+r_local 0.66, r_eff 0.24; early phase 2 blocks per seed. The KIN ratio
+does not depend on duration (STOP: 1/(c·T)); duration tie broken to the
+shorter (conservative, agreed with the user): duration 20, c 0.001.
+Ratios KIN 69, KIN_G 24, NO_STOP 5.8, SHUFFLED 0 (factors 2.9 and 12,
+above 1.5). The futility rule is evaluated first in the analysis (all
+runs finish, ~40 min, so it saves no compute); if it triggers, no 2M
+verdicts are given.
+
 ## Hypotheses (frequency = carrier share among newborns over the last 200k steps)
 
 Pairs are same-seed comparisons; a tie, extinction or invalid run counts

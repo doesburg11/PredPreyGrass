@@ -127,3 +127,17 @@ def test_blocks_sum_to_aggregates_and_early_phase():
     assert len(shares) == len(b["at_risk"])
     assert all(x >= 0.10 for x in shares[:n])
     assert n == len(shares) or shares[n] < 0.10
+
+
+def test_compare_rules():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.run_transfers import MAIN_SEEDS, compare
+
+    runs = {}
+    for s in MAIN_SEEDS:
+        runs[("KIN", s)] = {"extinct_at": None, "x": 0.6}
+        runs[("OFF", s)] = {"extinct_at": None, "x": 0.4}
+    runs[("KIN", 0)]["extinct_at"] = 5  # failed pair, excluded from the mean
+    r = compare(runs, "KIN", "OFF", "x", 0.10)
+    assert r["wins"] == 7 and r["mean_diff"] == pytest.approx(0.2) and r["met"]
+    runs[("KIN", 1)]["x"] = 0.4  # tie -> failure
+    assert not compare(runs, "KIN", "OFF", "x", 0.10)["met"]

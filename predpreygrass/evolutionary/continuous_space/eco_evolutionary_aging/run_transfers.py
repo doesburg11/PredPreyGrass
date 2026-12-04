@@ -17,7 +17,13 @@ from pathlib import Path
 
 import numpy as np
 
-from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.transfer_sim import TransferConfig, fertility, simulate
+from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.transfer_sim import (
+    ARMS,
+    TransferConfig,
+    fertility,
+    post_fertility_survival,
+    simulate,
+)
 
 PILOT_SEEDS = (100, 101)
 GRID_DURATION = (20, 50, 100)
@@ -204,6 +210,108 @@ def screen(out):
     print(json.dumps({k: v for k, v in res.items() if k != "grid"}, indent=2))
 
 
+MAIN_SEEDS = tuple(range(8))
+CHOSEN = {"benefit_duration": 20, "cost": 0.001}  # theory screen 2026-12-04 (tie in duration -> shorter)
+MIN_DIFF = {"H1": ("KIN", "OFF", 0.10), "H2": ("KIN", "SHUFFLED", 0.10), "H5": ("KIN", "KIN_G", 0.05), "H3": ("KIN", "NO_STOP", 0.05)}
+
+
+def _main_one(task):
+    out, arm, seed = task
+    cfg = TransferConfig(arm=arm, seed=seed, **CHOSEN)
+    r = simulate(cfg)
+    pfs = post_fertility_survival(r["newborn_genomes"], r["activation_age"], r["hazard"], cfg.help_age, cfg.L_max - 1)
+    b = r["blocks"]
+    shares = []
+    for at_risk, deaths in zip(b["at_risk"], b["deaths"]):
+        covered = bool((at_risk[: cfg.help_age + 1] > 0).all())
+        shares.append(float(life_table(at_risk, deaths)[cfg.help_age]) if covered else None)
+    res = {
+        "arm": arm,
+        "seed": seed,
+        "config": r["config"],
+        "extinct_at": r["extinct_at"],
+        "tl_futility": r["tl_futility"],
+        "tl_final": r["tl_final"],
+        "tl_counts": r["tl_counts"],
+        "transfers": r["transfers"],
+        "h4_post_fertility_survival_mean": float(pfs.mean()) if len(pfs) else None,
+        "h4_newborns": int(len(pfs)),
+        "block_tl": [c[0] / c[1] if c[1] else None for c in b["tl"].tolist()],
+        "block_share_reaching_help_age": shares,
+    }
+    (Path(out) / f"{arm}_s{seed}.json").write_text(json.dumps(res) + "\n")
+    return arm, seed
+
+
+def run_main(out, workers):
+    Path(out).mkdir(parents=True, exist_ok=True)
+    tasks = [(out, arm, s) for s in MAIN_SEEDS for arm in ARMS]
+    with ProcessPoolExecutor(workers) as pool:
+        for arm, seed in pool.map(_main_one, tasks):
+            print(f"{arm} seed {seed} done", flush=True)
+
+
+def _valid(r, key, alive_until=None):
+    """Valid value and no extinction (before step alive_until if given)."""
+    v = r.get(key)
+    ext = r["extinct_at"]
+    alive = ext is None or (alive_until is not None and ext >= alive_until)
+    return alive and v is not None and np.isfinite(v)
+
+
+def compare(runs, a, b, key, min_diff=None, alive_until=None):
+    """Paired comparison a > b over MAIN_SEEDS; failed pair: tie, extinction,
+    invalid value. Mean difference over valid pairs only."""
+    wins, diffs, per_seed = 0, [], {}
+    for s in MAIN_SEEDS:
+        ra, rb = runs[(a, s)], runs[(b, s)]
+        if _valid(ra, key, alive_until) and _valid(rb, key, alive_until):
+            d = ra[key] - rb[key]
+            diffs.append(d)
+            per_seed[s] = d
+            wins += d > 0
+        else:
+            per_seed[s] = None
+    mean = float(np.mean(diffs)) if diffs else None
+    met = wins >= 7 and mean is not None and (min_diff is None or mean >= min_diff)
+    return {"wins": int(wins), "mean_diff": mean, "per_seed_diff": per_seed, "met": bool(met)}
+
+
+def analyze_main(out):
+    out = Path(out)
+    runs = {}
+    for arm in ARMS:
+        for s in MAIN_SEEDS:
+            runs[(arm, s)] = json.loads((out / f"{arm}_s{s}.json").read_text())
+    for r in runs.values():
+        if r["config"]["benefit_duration"] != CHOSEN["benefit_duration"] or r["config"]["cost"] != CHOSEN["cost"]:
+            raise SystemExit("run does not use the registered parameters")
+    fut = compare(runs, "KIN", "OFF", "tl_futility", alive_until=TransferConfig().futility_window[1])
+    res = {"futility": {**fut, "stop": fut["wins"] < 6}}
+    if res["futility"]["stop"]:
+        res["verdict"] = "futility at halfway (KIN not above OFF in >= 6/8 at 1M); no 2M verdicts"
+    else:
+        h = {name: compare(runs, a, b, "tl_final", d) for name, (a, b, d) in MIN_DIFF.items()}
+        h["H4"] = compare(runs, "KIN", "OFF", "h4_post_fertility_survival_mean")
+        res["hypotheses"] = h
+        res["main_met"] = h["H1"]["met"] and h["H2"]["met"]
+        res["interpretable"] = {k: (h[k]["met"] if res["main_met"] else None) for k in ("H3", "H4", "H5")}
+    res["descriptive"] = {
+        arm: {
+            "tl_final": [runs[(arm, s)]["tl_final"] for s in MAIN_SEEDS],
+            "tl_futility": [runs[(arm, s)]["tl_futility"] for s in MAIN_SEEDS],
+            "h4": [runs[(arm, s)]["h4_post_fertility_survival_mean"] for s in MAIN_SEEDS],
+            "extinct": [s for s in MAIN_SEEDS if runs[(arm, s)]["extinct_at"] is not None],
+            "transfers_given_mean": float(np.mean([runs[(arm, s)]["transfers"]["given"] for s in MAIN_SEEDS])),
+            "block_tl_mean": np.nanmean(np.array([[np.nan if x is None else x for x in runs[(arm, s)]["block_tl"]] for s in MAIN_SEEDS]), axis=0).tolist(),
+            "block_share_600_mean": np.nanmean(np.array([[np.nan if x is None else x for x in runs[(arm, s)]["block_share_reaching_help_age"]] for s in MAIN_SEEDS]), axis=0).tolist(),
+        }
+        for arm in ARMS
+    }
+    (out / "summary.json").write_text(json.dumps(res, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in res.items() if k != "descriptive"}, indent=2))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -212,13 +320,22 @@ def main():
     p.add_argument("--workers", type=int, default=2)
     s = sub.add_parser("screen")
     s.add_argument("out")
+    m = sub.add_parser("run")
+    m.add_argument("out")
+    m.add_argument("--workers", type=int, default=16)
+    a = sub.add_parser("analyze")
+    a.add_argument("out")
     args = parser.parse_args()
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     if args.command == "pilot":
         pilot(args.out, args.workers)
-    else:
+    elif args.command == "screen":
         screen(args.out)
+    elif args.command == "run":
+        run_main(args.out, args.workers)
+    else:
+        analyze_main(args.out)
 
 
 if __name__ == "__main__":
