@@ -151,6 +151,8 @@ def analyze(out, n_boot=N_BOOT, seed=0, registered=True):
         }
     valid = all(result["species"][s]["births"] >= MIN_BIRTHS for s in SPECIES)
     result["T2d"] = {"met": bool(valid and test["a50"]["met"] and test["a10"]["met"]), "valid_births": valid, **test}
+    if not registered:
+        result["T2d"] = {"met": None, "note": "unregistered dataset (smoke test): no T2d verdict", **test}
     (out / "force_of_selection.json").write_text(json.dumps(result, indent=2) + "\n")
     np.savez(out / "force_of_selection.npz", **{f"{s}_{n}": v for s in SPECIES for n, v in zip("LmS", curves[s])})
     _plot(out, curves, result)
