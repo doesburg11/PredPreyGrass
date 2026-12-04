@@ -6,9 +6,12 @@ AgingGenome (one architecture for both species) and an age in decisions
 that survive episode resets. Speed/vision/FOV traits do not evolve: every
 founder and newborn gets an independent draw from CT-05's fixed gene pool.
 
-Per decision: ages + 1, then each animal dies of senescence with
-probability 1 - survival(genome, age), then the environment step (moves,
-catches, starvation, births). Newborns inherit the parent's AgingGenome
+Per decision: the environment step (moves, catches, starvation, births),
+then every animal alive before it ages by 1 and dies of senescence with
+probability 1 - survival(genome, age); newborns start at age 0 and age
+from the next decision. Run length and the newborn window are in
+decisions per island (lockstep by episode index; the run ends at the
+first episode end at which the mean island has played `decisions`). Newborns inherit the parent's AgingGenome
 with mutation, age 0. At each episode end the main process draws the next
 founders (6 predators, 8 prey) per species from the survivors with
 island_sim._draw_founders (migration d), keeping genome and age; a
@@ -40,7 +43,9 @@ CAUSES_PPG = ("senescent", "caught", "starved", "cull")
 @dataclass
 class PPGAgingConfig:
     n_islands: int = 8
-    episodes: int = 1600
+    decisions: int = 2_000_000  # per island (mean); each island must reach min_decisions
+    min_decisions: int = 1_000_000
+    max_episodes: int = 4000
     migration: float = 0.25
     n_genes: int = 2000
     max_activation_age: int = 2000
@@ -49,7 +54,7 @@ class PPGAgingConfig:
     mu: float = 1e-4
     arch_seed: int = 0
     seed: int = 0
-    window_fraction: float = 0.2  # newborns of the last 20% of episodes
+    window_fraction: float = 0.2  # newborns of the last 20% of decisions, per island
     age_log_max: int = 4000
     checkpoint: str = CT05
     min_predators: float = 4.0  # demographic stop: mean predators per island below this ...
@@ -139,7 +144,7 @@ def _island_worker(conn, k, cfg_dict):
         msg = conn.recv()
         if msg is None:
             break
-        episode, founders, log_newborns = msg
+        episode, founders, played_before, window_from = msg
         stats = {
             s: {
                 "at_risk": np.zeros(amax + 1, dtype=np.int64),
@@ -160,28 +165,15 @@ def _island_worker(conn, k, cfg_dict):
                 age[a.id] = int(fa[i])
         decisions, pred_sum = 0, 0
         while env.predators and env.prey:
-            living = env.predators + env.prey
-            ids = [a.id for a in living]
-            for aid in ids:
-                age[aid] += 1
-            G = np.array([g[aid] for aid in ids])
-            A = np.array([age[aid] for aid in ids])
-            senescent = rng.random(len(ids)) >= genome.survival_prob(G, A)
-            for a, aid in zip(living, ids):
-                stats[a.species]["at_risk"][min(age[aid], amax)] += 1
-            dead = [aid for aid, d in zip(ids, senescent) if d]
-            for a, aid in zip(living, ids):
-                if aid in dead:
-                    stats[a.species]["deaths"]["senescent"][min(age[aid], amax)] += 1
-            env.remove_senescent(dead)
-            if not env.predators or not env.prey:
-                break
-            obs = {a: o for a, o in obs.items() if a in env.active}
             before = {a.id: a.species for a in env.predators + env.prey}
+            for aid in before:
+                age[aid] += 1
+                stats[before[aid]]["at_risk"][min(age[aid], amax)] += 1
             obs, _, terms, truncs, infos = env.step(sample_actions(modules, obs, generator, env))
             decisions += 1
             now = {a.id for a in env.predators + env.prey}
-            for aid in now - before.keys():  # newborns
+            newborns = [a.id for a in env.predators + env.prey if a.id not in before]  # birth order
+            for aid in newborns:
                 parent = infos[aid]["parent"]
                 sp = before[parent]
                 child = genome.inherit(g[parent][None], rng)[0]
@@ -189,16 +181,31 @@ def _island_worker(conn, k, cfg_dict):
                 age[aid] = 0
                 stats[sp]["births"] += 1
                 stats[sp]["at_risk"][0] += 1
-                if log_newborns:
+                if played_before + decisions >= window_from:
                     stats[sp]["newborn_sum"] += child
                     stats[sp]["newborn_count"] += 1
-            for aid in before.keys() - now:  # caught or starved
+            for aid in [a for a in before if a not in now]:  # caught or starved
                 cause = "starved" if infos.get(aid, {}).get("starved") else "caught"
                 stats[before[aid]]["deaths"][cause][min(age[aid], amax)] += 1
+            ended = bool(terms.get("__all__") or truncs.get("__all__"))
+            if True:
+                # Senescence after the step, for animals alive before it
+                # (also on the episode's last decision, before founders are drawn).
+                olds = [a for a in env.predators + env.prey if a.id in before]
+                ids = [a.id for a in olds]
+                if ids:
+                    G = np.array([g[i] for i in ids])
+                    A = np.array([age[i] for i in ids])
+                    senescent = rng.random(len(ids)) >= genome.survival_prob(G, A)
+                    dead = [i for i, d in zip(ids, senescent) if d]
+                    for a in olds:
+                        if a.id in dead:
+                            stats[a.species]["deaths"]["senescent"][min(age[a.id], amax)] += 1
+                    env.remove_senescent(dead)
             pred_sum += len(env.predators)
-            if terms.get("__all__") or truncs.get("__all__"):
+            if ended or not env.predators or not env.prey:
                 break
-            obs = {a: o for a, o in obs.items() if not (terms.get(a) or truncs.get(a))}
+            obs = env._observations()  # fresh, after senescent removals
         survivors = {}
         for s, animals in (("predator", env.predators), ("prey", env.prey)):
             ids = [a.id for a in animals]
@@ -260,18 +267,20 @@ def simulate(cfg, out_dir=None, progress=True):
         }
         for s in SPECIES
     }
-    window_from = int(round(cfg.episodes * (1 - cfg.window_fraction)))
+    window_from = cfg.decisions * (1 - cfg.window_fraction)
+    played = np.zeros(cfg.n_islands)
     log = {"decisions": [], "mean_predators": [], "seconds": []}
     invalid, low_streak, start = None, 0, time.time()
     last_survivors = None
-    for e in range(cfg.episodes):
+    for e in range(cfg.max_episodes):
         for k, pipe in enumerate(pipes):
-            pipe.send((e, founders[k], e >= window_from))
+            pipe.send((e, founders[k], played[k], window_from))
         results = [pipe.recv() for pipe in pipes]
         survivors = {}
         decs, preds = [], []
         for k, surv, stats, decisions, mean_pred in results:
             survivors[k] = surv
+            played[k] += decisions
             decs.append(decisions)
             preds.append(mean_pred)
             for s in SPECIES:
@@ -290,6 +299,11 @@ def simulate(cfg, out_dir=None, progress=True):
         if low_streak >= cfg.min_predators_episodes:
             invalid = f"demographic stop at episode {e}"
             break
+        if any(sum(len(survivors[k][s][1]) for k in survivors) == 0 for s in SPECIES):
+            invalid = "a species extinct on all islands at episode %d" % e
+            break
+        if played.mean() >= cfg.decisions or e == cfg.max_episodes - 1:
+            break  # no further reset: no founder draw, no culls
         founders, extinct = draw_all_founders(rng, survivors, cfg, counts)
         if extinct:
             invalid = f"{extinct} extinct on all islands at episode {e}"
@@ -308,7 +322,11 @@ def simulate(cfg, out_dir=None, progress=True):
                 if culled > 0:
                     tot[s]["deaths"]["cull"][min(a_, amax)] += culled
         if progress and (e + 1) % 10 == 0:
-            print(f"episode {e + 1}/{cfg.episodes}, {log['seconds'][-1] / 60:.1f} min, mean decisions {np.mean(decs):.0f}, predators {np.mean(preds):.1f}", flush=True)
+            print(f"episode {e + 1}, decisions/island {played.mean():.0f}/{cfg.decisions}, {log['seconds'][-1] / 60:.1f} min, mean decisions {np.mean(decs):.0f}, predators {np.mean(preds):.1f}", flush=True)
+    if invalid is None and played.mean() < cfg.decisions:
+        invalid = f"max_episodes {cfg.max_episodes} reached before {cfg.decisions} decisions"
+    if invalid is None and played.min() < cfg.min_decisions:
+        invalid = f"an island played only {played.min():.0f} decisions"
     for pipe in pipes:
         pipe.send(None)
     for p in procs:
@@ -333,6 +351,8 @@ def simulate(cfg, out_dir=None, progress=True):
         "is_control": genome.is_control,
         "species": result,
         "log": log,
+        "decisions_per_island": played.tolist(),
+        "episodes_played": len(log["decisions"]),
     }
 
 
@@ -341,14 +361,14 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     r = sub.add_parser("run")
     r.add_argument("out")
-    r.add_argument("--episodes", type=int, required=True)
+    r.add_argument("--decisions", type=int, default=2_000_000)
     r.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    cfg = PPGAgingConfig(episodes=args.episodes, seed=args.seed)
+    cfg = PPGAgingConfig(decisions=args.decisions, seed=args.seed)
     res = simulate(cfg)
     import pickle
 

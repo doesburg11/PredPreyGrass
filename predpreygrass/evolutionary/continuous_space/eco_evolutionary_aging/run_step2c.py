@@ -21,7 +21,7 @@ from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.run_step
 
 BIN = 40
 SEEDS = (0, 1, 2, 3)
-EPISODES = 1600  # smoke test 2026-12-04: 8.9 s/episode, ~1250 decisions/episode, ~2M decisions per island
+DECISIONS = 2_000_000  # per island; smoke test 2026-12-04: 8.9 s/episode, ~1250 decisions/episode -> ~1600 episodes, ~4 h
 GATE_ARMS = {
     # step-2e demography, 2c genome architecture (common 0-2000)
     "PRED": dict(K=13, founders=6, m=0.0017),
@@ -63,6 +63,7 @@ def evaluate_2c(summaries, seeds=SEEDS):
                 x is not None
                 and x["endpoint_valid"]
                 and x["A50"] is not None
+                and np.isfinite(x["A50"])
                 and np.isfinite(x["first_bin_ratio"])
                 and x["first_bin_ratio"] < 0.25
                 and x["spearman_rho"] > 0
@@ -72,7 +73,7 @@ def evaluate_2c(summaries, seeds=SEEDS):
     pairs = {s: bool(summaries["PRED"].get(s) and summaries["PREY"].get(s) and _pair(summaries["PRED"][s], summaries["PREY"][s])) for s in seeds}
     b = all(pairs.values())
     c, detail = None, None
-    finite = all(summaries[arm].get(s) and summaries[arm][s]["endpoint_valid"] and summaries[arm][s]["A50"] is not None for arm in ("PRED", "PREY") for s in seeds)
+    finite = all(summaries[arm].get(s) and summaries[arm][s]["endpoint_valid"] and summaries[arm][s]["A50"] is not None and np.isfinite(summaries[arm][s]["A50"]) for arm in ("PRED", "PREY") for s in seeds)
     if finite:
         pred = np.array([summaries["PRED"][s]["A50"] for s in seeds])
         prey = np.array([summaries["PREY"][s]["A50"] for s in seeds])
