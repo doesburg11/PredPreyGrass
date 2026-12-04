@@ -277,8 +277,32 @@ def test_sexual_no_mutation_means_no_senescence():
 
 
 def test_sexual_needs_a_second_mature_animal():
-    r = ms.simulate(cfg(reproduction="sexual", K=1, m=0.0, steps=50, burn_in=0, newborn_window=10))
+    # Deaths regulation leaves room for births, so only the missing father
+    # can stop the lone founder from breeding.
+    r = ms.simulate(cfg(reproduction="sexual", K=1, m=0.0, birth_prob=1.0, regulation="deaths", mu=0.0, steps=50, burn_in=0, newborn_window=10))
     assert int(r["newborn_count"]) == 0
+    r = ms.simulate(cfg(reproduction="asexual", K=1, m=0.0, birth_prob=1.0, regulation="deaths", mu=0.0, steps=50, burn_in=0, newborn_window=10))
+    assert int(r["newborn_count"]) > 0
+
+
+def test_sexual_father_is_never_the_mother():
+    # Two animals with distinct genomes: every child mixes both (with mu = 0
+    # a selfed child would copy one parent exactly).
+    g = small_genome(mu=0.0)
+    rng = np.random.default_rng(1)
+    mature = np.array([0, 1])
+    for mother in (0, 1):
+        for _ in range(50):
+            pick = rng.integers(0, len(mature) - 1, size=1)
+            father = mature[pick + (pick >= np.searchsorted(mature, [mother]))]
+            assert father[0] != mother
+
+
+def test_step2b_sex_refuses_unregistered_mu():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import run_step2b
+    with pytest.raises(ValueError):
+        run_step2b.expected_config("PRED", 0, 1e-3, design="sex")
+    assert run_step2b.expected_config("PRED", 0, 1e-4, design="sex")["reproduction"] == "sexual"
 
 
 def test_sexual_population_stays_at_most_K_and_replays():

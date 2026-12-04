@@ -40,6 +40,8 @@ DESIGNS = {"asex": {}, "sex": {"reproduction": "sexual"}}
 
 
 def expected_config(arm, seed, mu, overrides=None, design="asex"):
+    if design == "sex" and mu != 1e-4:
+        raise ValueError("step 2b-sex is registered at mu = 1e-4 only")
     return dict(COMMON, **ARMS[arm], **DESIGNS[design], mu=mu, seed=seed, arch_seed=seed, **(overrides or {}))
 
 
