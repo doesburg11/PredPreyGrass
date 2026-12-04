@@ -10,6 +10,7 @@ about one PPG grid step), the age unit for step 2:
   ``starved``, or ``censored`` (alive when the episode ended);
 - energy and energy rank among its living conspecifics at its last decision
   before death (condition dependence of each cause);
+- each birth's parent, as the parent's age at the birth (step 2d);
 - per decision: population sizes and whether each species sat at its
   population cap (births blocked: density regulation acting on births).
 
@@ -53,7 +54,7 @@ def play(env, modules, seed):
     obs, _ = env.reset(seed=seed)
     caps = {s: env.max_population[s] for s in SPECIES}
     living = {a.id: a for a in env.predators + env.prey}
-    lives = {a.id: {"species": a.species, "birth": 0, "founder": True} for a in living.values()}
+    lives = {a.id: {"species": a.species, "birth": 0, "founder": True, "births": []} for a in living.values()}
     decision, rows = 0, []
     while True:
         # Species and energy of every living animal before this decision.
@@ -62,7 +63,10 @@ def play(env, modules, seed):
         decision += 1
         now = {a.id: a for a in env.predators + env.prey}
         for aid in now.keys() - living.keys():  # born during this decision
-            lives[aid] = {"species": now[aid].species, "birth": decision, "founder": False}
+            lives[aid] = {"species": now[aid].species, "birth": decision, "founder": False, "births": []}
+            # The parent's age at this birth (step 2d).
+            parent = lives[infos[aid]["parent"]]
+            parent["births"].append(decision - parent["birth"])
         for aid in living.keys() - now.keys():  # died during this decision
             life = lives[aid]
             starved = bool(infos.get(aid, {}).get("starved"))
@@ -100,7 +104,7 @@ def worker(task):
     )
     from predpreygrass.evolutionary.continuous_space.eco_evolutionary_continuous_traits.environment import PredPreyGrassContinuous
 
-    k, checkpoint, out, episodes = task
+    k, checkpoint, out, episodes, seed_base = task
     torch.set_num_threads(1)
     env = PredPreyGrassContinuous(checkpoint_env_config(checkpoint))
     use_gene_pool(env, load_gene_pool(checkpoint))
@@ -108,18 +112,18 @@ def worker(task):
     path = Path(out) / f"worker_{k}.jsonl"
     with open(path, "w", encoding="utf-8") as f:
         for e in episodes:
-            lives, rows, decisions = play(env, modules, seed=1000 + e)
+            lives, rows, decisions = play(env, modules, seed=seed_base + e)
             outcome = "time_limit" if env.predators and env.prey else ("prey_extinct" if env.predators else ("predators_extinct" if env.prey else "both_extinct"))
             f.write(json.dumps({"episode": e, "decisions": decisions, "outcome": outcome, "lives": list(lives.values()), "rows": rows}) + "\n")
             f.flush()
     return k
 
 
-def run(out, episodes, workers, checkpoint):
+def run(out, episodes, workers, checkpoint, seed_base=1000):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "settings.json").write_text(json.dumps({"checkpoint": checkpoint, "episodes": episodes, "workers": workers}, indent=2) + "\n")
-    tasks = [(k, checkpoint, str(out), list(range(k, episodes, workers))) for k in range(workers)]
+    (out / "settings.json").write_text(json.dumps({"checkpoint": checkpoint, "episodes": episodes, "workers": workers, "seed_base": seed_base}, indent=2) + "\n")
+    tasks = [(k, checkpoint, str(out), list(range(k, episodes, workers)), seed_base) for k in range(workers)]
     with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
         for k in pool.map(worker, tasks):
             print(f"worker {k} done", flush=True)
@@ -213,13 +217,14 @@ def main():
     r.add_argument("--episodes", type=int, default=64)
     r.add_argument("--workers", type=int, default=8)
     r.add_argument("--checkpoint", default=CT05)
+    r.add_argument("--seed-base", type=int, default=1000, help="episode e uses seed seed_base + e (step 2a: 1000, step 2d: 2000)")
     a = sub.add_parser("analyze")
     a.add_argument("out")
     args = parser.parse_args()
     if args.command == "run":
         for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
             os.environ.setdefault(name, "1")
-        run(args.out, args.episodes, args.workers, args.checkpoint)
+        run(args.out, args.episodes, args.workers, args.checkpoint, args.seed_base)
     else:
         analyze(args.out)
 

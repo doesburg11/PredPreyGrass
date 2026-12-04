@@ -36,13 +36,16 @@ ARMS = {
 BINS = {"PRED": 150, "PREY": 40}
 # "asex": step 2b; "sex": step 2b-sex (DESIGN.md). Only "sex" sets
 # reproduction, so step-2b results keep matching their saved configs.
-DESIGNS = {"asex": {}, "sex": {"reproduction": "sexual"}}
+DESIGNS = {"asex": {}, "sex": {"reproduction": "sexual"}, "pool": {}}
+# step 2b-pool: all 8 islands fully mixed (8 x the step-2b K).
+POOL_K = {"PRED": 88, "PREY": 192}
 
 
 def expected_config(arm, seed, mu, overrides=None, design="asex"):
-    if design == "sex" and mu != 1e-4:
-        raise ValueError("step 2b-sex is registered at mu = 1e-4 only")
-    return dict(COMMON, **ARMS[arm], **DESIGNS[design], mu=mu, seed=seed, arch_seed=seed, **(overrides or {}))
+    if design in ("sex", "pool") and mu != 1e-4:
+        raise ValueError(f"step 2b-{design} is registered at mu = 1e-4 only")
+    arm_settings = dict(ARMS[arm], **({"K": POOL_K[arm]} if design == "pool" else {}))
+    return dict(COMMON, **arm_settings, **DESIGNS[design], mu=mu, seed=seed, arch_seed=seed, **(overrides or {}))
 
 
 def run_path(out, arm, seed):
@@ -51,7 +54,7 @@ def run_path(out, arm, seed):
 
 def _check(result, arm, seed, mu, overrides=None, design="asex"):
     want = expected_config(arm, seed, mu, overrides, design)
-    if design == "asex" and result["config"].get("reproduction", "asexual") != "asexual":
+    if design in ("asex", "pool") and result["config"].get("reproduction", "asexual") != "asexual":
         raise ValueError(f"{arm} seed {seed}: not an asexual run")
     have = result["config"]
     bad = {k: (have.get(k), v) for k, v in want.items() if have.get(k) != v}
@@ -137,8 +140,8 @@ def analyze(out, mu, overrides=None, design="asex"):
             results[(arm, seed)] = r
             summaries[arm][seed] = run_summary(r, BINS[arm])
     verdict = evaluate(summaries)
-    if design == "sex":
-        verdict["repeat_at_mu_1e-3_allowed"] = False  # no repeat registered for 2b-sex
+    if design in ("sex", "pool"):
+        verdict["repeat_at_mu_1e-3_allowed"] = False  # no repeat registered
     for arm in ARMS:
         for seed in SEEDS:
             t = summaries[arm][seed]["deaths_by_cause"]

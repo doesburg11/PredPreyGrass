@@ -311,3 +311,40 @@ def test_sexual_population_stays_at_most_K_and_replays():
     assert len(a["final_ages"]) <= 60
     assert np.array_equal(a["final_freqs"], b["final_freqs"])
 
+
+
+def test_step2b_pool_config():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import run_step2b
+    pred = run_step2b.expected_config("PRED", 0, 1e-4, design="pool")
+    prey = run_step2b.expected_config("PREY", 0, 1e-4, design="pool")
+    assert (pred["K"], prey["K"]) == (88, 192) and "reproduction" not in pred
+    assert run_step2b.expected_config("PRED", 0, 1e-4)["K"] == 11
+    with pytest.raises(ValueError):
+        run_step2b.expected_config("PRED", 0, 1e-3, design="pool")
+
+
+def test_force_of_selection_schedule_constant_rates():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import force_of_selection as fos
+    # Constant death 0.1 and birth 0.2 per age: S(a) = (1 - 0.1)^a.
+    n = 200
+    at_risk = 1000 * 0.9 ** np.arange(n)
+    deaths = 0.1 * at_risk
+    births = 0.2 * at_risk
+    L, m, S = fos.schedule(at_risk, deaths, births)
+    assert np.allclose(m, 0.2) and np.isclose(L[0], 1.0) and np.isclose(L[1], 0.9)
+    assert np.allclose(S[:50], 0.9 ** np.arange(50), atol=1e-6)
+    assert fos.first_age_at_or_below(S, 0.5) == 7  # 0.9^7 = 0.478
+
+
+def test_force_of_selection_episode_counts_censoring():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging import force_of_selection as fos
+    episode = {"lives": [
+        {"species": "prey", "birth": 0, "end": 3, "cause": "caught", "founder": True, "births": [1, 2]},
+        {"species": "prey", "birth": 2, "end": 4, "cause": "censored", "founder": False, "births": []},
+    ]}
+    at_risk, deaths, births = fos.episode_counts(episode, "prey", 5)
+    assert at_risk.tolist() == [2, 2, 2, 1, 0, 0]
+    assert deaths.tolist() == [0, 0, 0, 1, 0, 0]
+    assert births.tolist() == [0, 1, 1, 0, 0, 0]
+    at_risk, _, _ = fos.episode_counts(episode, "prey", 5, founders=False)
+    assert at_risk.tolist() == [1, 1, 1, 0, 0, 0]

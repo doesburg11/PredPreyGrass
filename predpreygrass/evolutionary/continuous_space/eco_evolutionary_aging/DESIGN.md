@@ -296,3 +296,65 @@ No μ repeat and no other variant. Hard stop: one run of these 16 runs. If
 the screen passes, step 2c (the PPG run) needs sexual reproduction in
 continuous_traits, its own pre-registration and the user's go. If it
 fails, step 2 stops again and is reported.
+
+## Step 2b-pool: theory screen at pooled population size (pre-registered 2026-12-04, before any 2b-pool run)
+
+Why: both 2b screens failed at 11 and 24 animals per island (RESULTS.md).
+This screen asks whether migration between islands could rescue the
+approach. Its best case is full mixing of all 8 islands, so K is set to
+8 × the step-2b K: PRED 88, PREY 192. Everything else as in step 2b
+(asexual, as PPG is; μ = 1e-4; same arms, ranges, bins, run length,
+seeds and pass rule (a)-(c) with the step-2b clarifications). No μ repeat,
+no other variant, one run of 16 runs.
+
+What a result means: a fail closes the migration lever (real migration
+mixes less than this), and evolving a Primer-style hazard genome in PPG at
+its current population sizes is not pursued further. A pass shows only that
+fully mixed islands escape the load in the toy; step 2c with migration would
+then need its own pre-registration, a check of how strongly islands mix,
+and the user's go.
+
+## Step 2d: Hamilton's force of selection measured in PPG (pre-registered 2026-12-04, before any 2d run)
+
+Why: theory predicts senescence from demography alone (Hamilton 1966).
+This needs no aging genome, so the small-population problem of step 2b does
+not arise. It uses PPG's real ecology, including energy-driven births.
+
+Data: [measure_ppg.py](measure_ppg.py) as in step 2a (CT-05 final checkpoint, policies
+and gene pool frozen), extended to log each birth's parent, and so the
+parent's age at each birth. 200 episodes, episode seeds 2000-2199 (step 2a
+used 1000-1063).
+
+Measures per species, ages in decisions, all animals pooled (founders count
+from age 0, like newborns, and start with the same energy):
+
+- L(x): Kaplan-Meier probability of being alive at the start of age x,
+  censored at episode end.
+- m(x): births by parents aged x over animals at risk at age x.
+- S(a) = Σ_{x≥a} L(x) m(x) / Σ_{x≥0} L(x) m(x): the share of expected
+  lifetime reproduction still ahead at age a. Up to scaling this is
+  Hamilton's force of selection on a hazard acting at age a, with r = 0
+  (populations do not grow across episodes).
+- a50 and a10: the first ages at which S(a) ≤ 0.5 and ≤ 0.1.
+
+Uncertainty: 2000 bootstrap resamples of whole episodes; 95% percentile
+intervals.
+
+Test (T2d): selection fades earlier for prey: a50(prey) < a50(predator)
+and a10(prey) < a10(predator), with both bootstrap 95% intervals of the
+difference (prey − predator) entirely below 0. Validity: at least 200 births
+per species; otherwise the test is not met.
+
+Known bias: no animal is observed beyond the episode length (about 1243
+decisions), and predators often live that long (37% are censored in step
+2a). Reproduction beyond that age is missed, which makes predators' S(a)
+fall too early. The bias works against T2d, so a pass is conservative on
+the direction. a10(predator) within 10% of the longest observed age is
+reported as limited by the episode length.
+
+Expected: the direction is very likely, given step 2a's survivorship. The
+main value of this step is quantitative: the ages at which selection fades,
+the shape of m(x) (e.g. delayed first births in predators), and the
+activation range a step 2c would need. Exploratory: S(a) with founders
+excluded. One run;
+no re-run with other settings.
