@@ -648,3 +648,348 @@ the workstation like B (18 workers, about 1.5-2 hours).
 - With `--b-dir`, the neutral runs are compared row for row with B's
   neutral runs and the result is appended to `output.txt` and
   `summary.json`. The comparison is reported, not gated.
+
+## Follow-up E: is helping parents and children more than drift? (pre-registered 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up D. D's gate said not supported (family
+above neutral in 3 of 6 checkpoints), but the misses were against neutral
+runs that drifted to 0.84-0.91, while family stayed above global in 6 of 6
+(not gated). D had one drift path per checkpoint and arm. E repeats D with
+**four replicate runs per checkpoint and arm**, so that each arm is
+compared as an average over drift paths. Status: **pre-registered
+2026-12-04**, frozen as drafted with the user's agreement before any code was
+written.
+
+**Result (2026-12-04): kin selection supported.** H family > H neutral in 5
+of 6 checkpoints, H global < H neutral in 6 of 6, mean H family − H neutral
+0.16. See
+[RESULTS.md](RESULTS.md#follow-up-e-2026-12-04-helping-parents-and-children-beats-drift-kin-selection-supported).
+
+### The world
+
+Follow-up D's, unchanged: `ParentChildHelpingDeerStagHunt` (family
+recipient at lifetime d ≤ 1, k = 2.27 in both helping arms, c = 0.5), the
+frozen final `main3_L1-6` policies, 200 consecutive episodes per run with
+episode k on seed k, h started at 0.5 and inherited with N(0, 0.05)
+mutation.
+
+**Replicates differ only in the help seed** (the generator for h's
+mutations, the help draws and the recipient draws): seeds **1, 2, 3, 4**.
+Seed 0 is D's and is not reused, so E is independent of the runs already
+seen. The physics and policies use the same episode seeds as in B and D;
+in the neutral arm only h's drift path changes between replicates.
+
+Runs: 3 arms × 6 checkpoints × 4 seeds = **72**.
+
+### Readout
+
+Per run, h_late (as B and D). Per checkpoint and arm, **H** = the mean of
+the four replicates' h_late (runs whose late episodes all end without
+hunters count as missing; a checkpoint with fewer than 3 replicates left in
+an arm counts as failing the checks that use it).
+
+Also reported, not gated, to answer D's open question (recipients related
+only about 0.27, against Follow-up C's 0.58):
+
+- each help's recipient by relation: parent, child, co-copy (d = 0), and
+  the recipient r by relation;
+- the family pool size at each catch and the share of catcher events with
+  no family member alive;
+- the per-replicate h_late, generations reached, and helps per catcher
+  event.
+
+### Gate
+
+Per checkpoint, on the replicate means H:
+
+- **Kin selection supported** if all hold:
+  1. H family > H neutral in at least 5 of the 6 checkpoints;
+  2. H global < H neutral in at least 5 of the 6;
+  3. the mean over checkpoints of H family − H neutral is at least 0.1.
+- **Not supported** if H family ≤ H neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+Compared with B and D, condition 3 now measures family against neutral
+(drift), not against global, because D already showed family above global.
+
+### Expectation, stated before drafting the code
+
+From D: family h_late 0.51-0.89, global about 0.05, neutral 0.09-0.91 (one
+path each). If helping parents and children is favoured, H family should
+sit near D's family values and H neutral near the middle (about 0.5) once
+four drift paths are averaged.
+
+### Limits, stated before drafting the code
+
+- Everything in D's limits: frozen policies; idealised recognition; co-copies
+  in the family label; helping partly a food source (0.63 energy per act).
+- **Four replicates still leave drift.** A neutral replicate mean has a
+  spread of roughly 0.15 (D's neutral spread about 0.3, halved by four
+  runs); a true but small advantage could still come out inconclusive.
+- Replicates share the checkpoint and episode seeds, so they are not
+  independent ecologies, only independent paths of h.
+
+### Implementation (planned)
+
+`follow_e.py` subclasses Follow-up D's world, adds the help seed and the
+recipient-relation log, and writes `OUT/<arm>_<checkpoint>_s<seed>.json`;
+`follow_b.py` and `follow_d.py` stay untouched. Tests: seed 0 reproduces D
+exactly; different seeds change the neutral arm's h but not its episodes;
+relation counting; the gate on synthetic numbers. Run on the workstation
+with 18 workers: 72 runs, about 6-8 hours, longer while the machine is
+shared.
+
+### Choices made at pre-registration (2026-12-04, the user's decision)
+
+1. Four replicates, help seeds 1-4 (D's seed 0 not reused).
+2. The gate above: replicate means; condition 3 is family − neutral ≥ 0.1.
+3. The relation and pool-size readout, not gated.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_e.py`: `LoggingParentChildHelping` subclasses D's world. The log
+  (family pool size at each catcher event, each recipient's relation and r)
+  draws no random numbers and runs before D's act, which is otherwise D's
+  code with the same draws in the same order; seed 0 reproduces D step for
+  step in all three arms (tested). Different seeds give the same neutral
+  episodes and different h (tested).
+- Relation: through the shared ancestor that gives the smallest distance
+  (ties: the one closer to the catcher), "copy" when d = 0, "parent" when
+  that ancestor is 1 birth above the catcher and 0 above the recipient
+  (the parent or a co-copy of it), "child" the reverse; anything else is
+  "other" (only the global arm).
+- A missing H (fewer than 3 replicates with an h_late) counts as failing
+  every check that uses it: it never counts towards conditions 1 and 2 or
+  the "not supported" rule, and condition 3 needs H for all six
+  checkpoints.
+
+## Follow-up F: why does helping parents pay? (pre-registered 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up E (kin selection supported). In E's
+family arm 83% of help went to parents, related to the catcher only r 0.25
+on the neutral gene (all recipients about 0.28). With b = 2.27 c, Hamilton's
+rule on that r says helping should not pay (0.28 × 1.135 − 0.5 < 0), yet the
+helping gene was kept up. F is a **screen, not a new evolution test**: it
+reruns E's family arm with more logging and asks which of three candidate
+explanations accounts for the result. Status: **pre-registered 2026-12-04**,
+frozen as drafted with the user's agreement before any code was written.
+
+**Result (2026-12-04):** (1) relatedness on h does not account (r_h 0.27);
+(2)+(3) the help's effect on births does (birth balance +0.12, 0.08 to
+0.16), mainly through siblings: the help costs the catcher no births and
+adds births to its parent. See
+[RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).
+
+### Candidate explanations
+
+1. **Gene-level relatedness.** The helping gene h is inherited along the
+   same lines but is itself selected; relatives may share h more than the
+   neutral gene shows.
+2. **Energy is worth more to the recipient than to the catcher.** Births
+   happen when a hunter's energy reaches the threshold, so a transfer can
+   bring a birth forward for the recipient more than it delays one for the
+   catcher (help comes just before the catcher's meal).
+3. **Siblings.** Helped parents go on to produce offspring, who are the
+   catcher's siblings.
+
+### The world
+
+Follow-up E's **family arm**, unchanged: `LoggingParentChildHelping`, the six
+`main3_L1-6` checkpoints, help seeds 1-4, 200 episodes: 24 runs. The extra
+log draws no random numbers, so every run must reproduce E's family run
+exactly (checked: per-episode rows equal E's; a mismatch voids that run).
+
+### Measures
+
+All on episodes 151-200 (E's window), pooled over the 24 runs; 95%
+bootstrap intervals over run × episode units (2000 resamples, seed 0).
+
+**(1) r on h.** For each help, r_h = z_c z_m + 1 / (n − 1) with z the
+helping gene h standardised over the hunters alive (as the neutral-gene r,
+same hunters). Also r_neutral as in E, for the same helps.
+
+**(2) and (3) The help's effect on births, from the help draw.** Whether a
+catcher with a family member alive tries to help is a draw against its h,
+so, given h, helping is assigned at random. For each catcher event with at
+least one family member alive, record whether help happened (treated) or
+the draw said no (untreated), the catcher's h, and over the next W = 1000
+physics steps (or to the episode's end, whichever comes first):
+
+- B_catcher: births by the catcher;
+- B_family: births by the hunters in its family pool at the event (all of
+  them, so that treated and untreated events are measured the same way),
+  and the part of those births that are the catcher's siblings (births by
+  its parent, or a co-copy of it).
+
+Effects are treated − untreated differences, compared within ten bins of h
+(deciles over the events) and averaged with the bins' event counts as
+weights, so that h's link to lineage does not bias them:
+Δ_catcher (expected negative) and Δ_family, Δ_siblings (expected
+positive). Events cut short by the episode end count with the steps they
+had, as for both groups.
+
+Also reported: at each help, whether the recipient was within c·k of the
+threshold before (the help can make a birth) and whether the catcher, after
+its meal, ended below the threshold by less than c (the cost delayed a
+birth); recipient and catcher energy before the help.
+
+### Which explanations account for the result (fixed before running)
+
+- **(1) accounts** if the lower 95% bound of the helps' mean r_h is at least
+  1 / k = 0.44 (helping pays by Hamilton's rule on h).
+- **(2)+(3) account** if the birth balance r̄ Δ_family + Δ_catcher has a 95%
+  interval above 0, with r̄ the helps' mean r_neutral (helping pays in
+  births with the neutral-gene r). **(3) is the main channel** if
+  r̄ Δ_siblings alone is above −Δ_catcher (point estimates).
+- Each is reported separately; more than one can account. If none does,
+  the result is recorded as unexplained by these three.
+
+### Limits, stated before drafting the code
+
+- A screen on the runs E already made; it explains, it does not retest.
+- **W = 1000 steps** is a choice: births later than that are missed, in
+  both groups.
+- **Randomisation holds only given h**: binning by h removes most of h's
+  link to lineage, not all.
+- Family births are counted over the whole pool, not just the recipient,
+  because untreated events have no recipient; this dilutes Δ_family when
+  the pool has several members (mean pool about 1.7).
+- r is relative to the hunters alive, as in A-E.
+
+### Cost
+
+24 runs, one round on the workstation (about 2-3 hours with 24 workers).
+
+### Choices made at pre-registration (2026-12-04, the user's decision)
+
+1. The family arm only (24 runs); the global arm is not rerun.
+2. W = 1000 physics steps.
+3. The three criteria above.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_f.py`: `TracingParentChildHelping` subclasses E's world. The trace
+  draws no random numbers: it reads the family pool and energies before
+  E's act, reads the outcome from E's counters after it, takes the
+  recipient (for r_h) from E's r computation, and checks the catcher's
+  post-meal energy after the step's energy update. Per-episode rows equal
+  E's (tested on the screen world; on the real runs, `--e-dir` compares
+  them with E's files and voids a run that differs).
+- An event's treated flag is "a help happened"; untreated is "the draw
+  against h said no". Events where the draw said yes but no help happened
+  (catcher poorer than c) are left out, as pre-registered.
+- Births are counted in (event step, event step + W], capped at the
+  episode's last step; the steps observed are kept per event.
+- The h deciles are fixed once on all events in the window; the bootstrap
+  resamples run × episode units with those edges. A decile without both
+  treated and untreated events is left out of the weighted average.
+
+## Follow-up G: does helping survive a cost paid in births? (pre-registered 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up F. F found that, within 1000 steps, a
+help cost the catcher no births and added 0.29 births to its family, so
+helping paid in births. Why the cost was free is not settled (see the
+correction under F in RESULTS.md): energy order hardly matters (the cap,
+24, is twice the birth threshold, 12); the frozen policies observe their
+own energy and may compensate; or the window was short. G removes these
+escapes by making the cost a **birth debt**, and asks whether helping
+parents and children is still favoured. Status: **pre-registered
+2026-12-04**, frozen as drafted with the user's agreement before any code was
+written.
+
+**Result (2026-12-04):** gate A **no** (H family debt ≥ H family E in 6 of 6,
+mean E − debt −0.15); gate B **kin selection supported** (family debt >
+neutral in 6 of 6, global debt < neutral in 6 of 6, mean family − neutral
+0.31). Caveat: 77% of the family arm's debt was never paid (58% lost at
+death, 19% still owed at episode end). See
+[RESULTS.md](RESULTS.md#follow-up-g-2026-12-04-helping-survives-a-cost-booked-as-a-birth-debt-but-most-of-the-debt-is-never-paid).
+
+### The change: the cost as a birth debt
+
+Follow-up E's world (parent-and-child recipients at lifetime d ≤ 1,
+b = k c with k = 2.27, c = 0.5, frozen `main3_L1-6` policies, 200
+consecutive episodes, help seeds 1-4), with one change in both helping arms:
+
+- At a help, the catcher's **energy is not reduced**; instead its debt
+  grows by c. The recipient still gains k c at once.
+- Just before each birth check, a hunter with debt whose energy has reached
+  the birth threshold pays all its debt from its energy; it gives birth only
+  if its energy is still at or above the threshold (now or later). So each
+  help delays the catcher's next birth by exactly c of energy, which is the
+  same as raising its threshold by its debt.
+- Debt is personal: not inherited, and lost if the hunter dies.
+
+Because energy is not reduced at the help, the policies (which observe
+energy) cannot react to the cost, and the cap cannot absorb it.
+
+### Arms and runs
+
+| arm | new runs | reference from Follow-up E (same seeds) |
+| --- | --- | --- |
+| **family, debt** | 24 (6 checkpoints × seeds 1-4) | family (cost in energy) |
+| **global, debt** | 24 | global (cost in energy) |
+| neutral | none: the cost scheme does not touch it | E's neutral runs, reused |
+
+48 new runs. E's runs are reused as references because the code that made
+them is unchanged; the neutral arm draws and acts exactly as in E.
+
+### Readout
+
+Per run h_late; per checkpoint and arm, H = the mean over the four
+replicates (missing as in E). Also reported: debt paid per birth, the share
+of debt lost at death, births per hunter, helps per catcher event.
+
+### Gate (fixed before running)
+
+Two questions, each answered separately:
+
+- **A. Does moving the cost into births lower helping?** Yes if H family
+  (debt) < H family (E) in at least 5 of the 6 checkpoints and the mean over
+  checkpoints of H family (E) − H family (debt) is at least 0.1. No if
+  H family (debt) ≥ H family (E) in at least 3 of the 6. Otherwise
+  inconclusive.
+- **B. Is helping parents and children still favoured with a birth cost?**
+  Supported if H family (debt) > H neutral (E) in at least 5 of 6, H global
+  (debt) < H neutral (E) in at least 5 of 6, and the mean of H family (debt)
+  − H neutral (E) is at least 0.1 (E's gate, on the debt arms). Not
+  supported if H family (debt) ≤ H neutral (E) in at least 3 of 6.
+  Otherwise inconclusive.
+
+Reading, fixed now: A no and B supported means helping pays even when it
+fully costs births, so F's "free cost" was not needed. A yes and B not
+supported means the free cost was what made helping pay. Other
+combinations are reported as they come.
+
+### Limits, stated before drafting the code
+
+- **Debt removes the survival cost.** In E a help lowered energy and could
+  bring starvation nearer; with debt it cannot, and debt is lost at death.
+  The debt arms are harsher on births and softer on survival.
+- **The policies see more energy than the hunter can spend on births**
+  while it carries debt; they were trained without debt.
+- Frozen policies, idealised recognition, k = 2.27 and four replicates per
+  checkpoint, as in E.
+
+### Cost
+
+48 runs, two rounds on the workstation (about 4-6 hours with 24 workers).
+
+### Choices made at pre-registration (2026-12-04, the user's decision)
+
+1. The birth-debt rule above, in both helping arms.
+2. E's family, global and neutral runs reused as references.
+3. The two gates A and B, and the reading.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_g.py`: `DebtHelping` subclasses E's world. After E's act, if a
+  help happened, the c that E took from the catcher is given back (an exact
+  float round trip) and booked as debt; the recipient's gain, the draws and
+  the relation log are E's. A catcher still needs at least c energy to
+  help, as in E.
+- The debt is paid in `_reproduce`, before the parent world's birth check,
+  by every living hunter whose energy is at or above the threshold; it is
+  paid even if the population cap then blocks the birth.
+- Debt is cleared at each reset (founders are new uids, copies without
+  debt); the episode row reports debt incurred, paid, still owed by the
+  living and lost at death.

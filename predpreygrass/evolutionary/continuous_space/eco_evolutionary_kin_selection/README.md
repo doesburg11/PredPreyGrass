@@ -5,7 +5,24 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported
+## Status (2026-12-04): LINE CLOSED; ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings), G survives a birth-debt cost
+
+**Line closed (2026-12-04, the user's decision after follow-up G).** No
+follow-up H. What is shown: a helping gene aimed at parents and children
+spreads in the ecological world against neutral and global-recipient
+controls (E: 5/6 and 6/6; G with a birth-debt cost: 6/6 and 6/6), and it
+pays through the helper's relatives, mainly its parent's births (the
+helper's siblings), so Hamilton's rule holds in births (F). The scope is
+narrow: frozen policies (only the helping gene evolves), idealised
+parent-and-child recognition, a fixed transfer with k = 2.27, four
+replicates per checkpoint, and a cost that was nearly free (E) or mostly
+never collected (G: 77% of family debt unpaid). Relatedness on the helping
+gene was only 0.27, no higher than on a neutral gene, so this is a weak,
+almost-free form of kin selection, not costly altruism. Open threads:
+whether helpers that die in debt would have bred again (the true cost of
+the debt); help to relatives other than parents and children; a cost that
+is clearly paid; recognition that evolves or is learned; policies trained
+with helping switched on.
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
@@ -32,6 +49,29 @@ in 3 of 6 checkpoints (5 needed); the three misses are against neutral runs
 that drifted to 0.84-0.91. Not gated: helping stayed far above the global
 arm in 6 of 6 (0.51-0.89 against about 0.05). See
 [RESULTS.md](RESULTS.md#follow-up-d-2026-12-04-helping-parents-and-children-the-gate-says-not-supported).
+
+**Follow-up E** (pre-registered, new runs): D with four replicate seeds per
+checkpoint and arm, compared on replicate means. **Kin selection
+supported**: family above neutral in 5 of 6 checkpoints, global below
+neutral in 6 of 6, mean family − neutral 0.16. Most help went to parents
+(83%), related only r 0.25 on the neutral gene; why helping still paid is
+open. See
+[RESULTS.md](RESULTS.md#follow-up-e-2026-12-04-helping-parents-and-children-beats-drift-kin-selection-supported).
+
+**Follow-up F** (pre-registered screen on E's family runs): why helping paid.
+Not relatedness on the helping gene (0.27, like the neutral gene). In
+births, the help costs the catcher about nothing within 1000 steps (why is
+not settled; see the correction in RESULTS.md) and adds 0.29 births within 1000 steps to its family, nearly all by
+its parent: the catcher's siblings. So Hamilton's rule holds in births
+(balance +0.12, 0.08 to 0.16), though not in energy. See
+[RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).
+
+**Follow-up G** (pre-registered, 48 runs): E's helping arms with the help
+cost booked as a birth debt. Helping did not fall (family debt ≥ E in 6 of
+6) and kin selection is still supported (family > neutral 6 of 6, global <
+neutral 6 of 6, mean +0.31). But 77% of the family debt was never paid
+(helpers mostly died first), so the cost was mostly not collected. See
+[RESULTS.md](RESULTS.md#follow-up-g-2026-12-04-helping-survives-a-cost-booked-as-a-birth-debt-but-most-of-the-debt-is-never-paid).
 
 The ladder itself:
 
@@ -100,8 +140,8 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
-| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D) and D (not supported) |
-| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_d/` outputs |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D), D (not supported), E (supported), F (explained by siblings) and G (survives a birth debt) |
+| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_g/` outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |
@@ -109,6 +149,9 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | [follow_a.py](follow_a.py) | follow-up A: the family-label screen on rung 0's records |
 | [follow_c.py](follow_c.py) | follow-up C: the family label screen across episodes on B's neutral world |
 | [follow_d.py](follow_d.py) | follow-up D: B's helping world with parent-and-child recipients and k = 2.27 |
+| [follow_e.py](follow_e.py) | follow-up E: D with four replicate seeds per checkpoint, the recipient-relation log and its gate |
+| [follow_f.py](follow_f.py) | follow-up F: E's family arm rerun with a trace; r on h and the help's effect on births |
+| [follow_g.py](follow_g.py) | follow-up G: E's helping arms with the cost as a birth debt, and gates A and B against E |
 | [follow_b.py](follow_b.py) | follow-up B: `HelpingDeerStagHunt`, the helping gene with family, global and neutral arms, and its gate |
 | [launchers/run_gate.sh](launchers/run_gate.sh) | the rung 0 gate and rung 1 screen over `main3_L1-6` and `main3_B1-6` |
 | [tests/](tests/) | same episodes as the parent world; family links; pedigree and r on synthetic records; the gate |

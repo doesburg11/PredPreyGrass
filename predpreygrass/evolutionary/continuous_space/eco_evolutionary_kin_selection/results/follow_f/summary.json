@@ -1,0 +1,122 @@
+{
+ "result": {
+  "point": {
+   "D_catcher": 0.04641745947603368,
+   "D_family": 0.2882160656658919,
+   "D_siblings": 0.2738098974895541,
+   "r_h": 0.26726385459652285,
+   "r_neutral": 0.24790070003408818,
+   "balance": 0.11786642391567902,
+   "sibling_balance": 0.11429512473995607
+  },
+  "ci": {
+   "D_catcher": [
+    0.0054696198280186625,
+    0.08433266098012952
+   ],
+   "D_family": [
+    0.20147096016045915,
+    0.37800332837897166
+   ],
+   "D_siblings": [
+    0.18620538966325773,
+    0.36394361485552434
+   ],
+   "r_h": [
+    0.2529735022721699,
+    0.2823271300216236
+   ],
+   "r_neutral": [
+    0.23362008101042936,
+    0.2621392529817028
+   ],
+   "balance": [
+    0.07751489398489217,
+    0.1552758411007662
+   ],
+   "sibling_balance": [
+    0.07457507002111236,
+    0.15159899686029613
+   ]
+  },
+  "checks": {
+   "1_gene_level_r": false,
+   "2_3_birth_balance": true,
+   "3_siblings_main_channel": true
+  },
+  "events": 785547,
+  "treated": 551516,
+  "untreated": 234031,
+  "helps_near_threshold": 0.14538109501809557,
+  "helps_blocking_catcher": 0.013056738154468773,
+  "h_decile_edges": [
+   0.38781,
+   0.524583,
+   0.617504,
+   0.692114,
+   0.758173,
+   0.817853,
+   0.866761,
+   0.913019,
+   0.9677912000000001
+  ],
+  "units": 1200
+ },
+ "e_match": {
+  "family_main3_L1_s1": true,
+  "family_main3_L1_s2": true,
+  "family_main3_L1_s3": true,
+  "family_main3_L1_s4": true,
+  "family_main3_L2_s1": true,
+  "family_main3_L2_s2": true,
+  "family_main3_L2_s3": true,
+  "family_main3_L2_s4": true,
+  "family_main3_L3_s1": true,
+  "family_main3_L3_s2": true,
+  "family_main3_L3_s3": true,
+  "family_main3_L3_s4": true,
+  "family_main3_L4_s1": true,
+  "family_main3_L4_s2": true,
+  "family_main3_L4_s3": true,
+  "family_main3_L4_s4": true,
+  "family_main3_L5_s1": true,
+  "family_main3_L5_s2": true,
+  "family_main3_L5_s3": true,
+  "family_main3_L5_s4": true,
+  "family_main3_L6_s1": true,
+  "family_main3_L6_s2": true,
+  "family_main3_L6_s3": true,
+  "family_main3_L6_s4": true
+ },
+ "runs_used": [
+  "family_main3_L1_s1",
+  "family_main3_L1_s2",
+  "family_main3_L1_s3",
+  "family_main3_L1_s4",
+  "family_main3_L2_s1",
+  "family_main3_L2_s2",
+  "family_main3_L2_s3",
+  "family_main3_L2_s4",
+  "family_main3_L3_s1",
+  "family_main3_L3_s2",
+  "family_main3_L3_s3",
+  "family_main3_L3_s4",
+  "family_main3_L4_s1",
+  "family_main3_L4_s2",
+  "family_main3_L4_s3",
+  "family_main3_L4_s4",
+  "family_main3_L5_s1",
+  "family_main3_L5_s2",
+  "family_main3_L5_s3",
+  "family_main3_L5_s4",
+  "family_main3_L6_s1",
+  "family_main3_L6_s2",
+  "family_main3_L6_s3",
+  "family_main3_L6_s4"
+ ],
+ "W": 1000,
+ "window": [
+  151,
+  200
+ ]
+}
