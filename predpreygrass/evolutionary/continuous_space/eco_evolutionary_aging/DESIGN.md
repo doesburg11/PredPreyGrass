@@ -257,3 +257,42 @@ not met). (c) is computed whenever every endpoint is valid with a finite
 A50, whatever the Spearman tests say, and is not evaluable otherwise.
 "Fails only on (a)" means (a) fails while (b) and (c) are both met; only
 then is the μ = 1e-3 repeat allowed.
+
+## Step 2b-sex: theory screen with sexual reproduction (pre-registered 2026-12-04, before any 2b-sex run)
+
+Why: the asexual screen failed (RESULTS.md, step 2b). Hazard alleles
+accumulated at every age, consistent with Muller's ratchet in small
+asexual populations. Recombination is the textbook remedy: it can rebuild
+the least-loaded genotype, so selection can purge early-acting alleles
+even at small N. The user asked for this screen.
+
+One change from step 2b: `reproduction = "sexual"` in minimal_sim.py.
+Haploid, no separate sexes. Each mother (chosen as before: mature, with
+birth_prob 0.1, births only into vacancies) gets a father drawn uniformly
+from the other mature animals; a mother with no other mature animal does
+not breed. Each gene of the child comes from either parent with
+probability 1/2 (free recombination, the most favourable case for purging),
+then mutates with μ. The asexual code path is unchanged (checked to replay
+bit-identically against the previous code).
+
+Everything else as in step 2b: arms PRED (K 11, m 0.0017, range 0-6000,
+bins 150) and PREY (K 24, m 0.010, range 0-1500, bins 40), n_genes 2000,
+μ = 1e-4, 2 000 000 steps, burn-in 1 000 000, newborn window 200 000,
+seeds 0-7 paired. Same pass rule (a)-(c), with the step-2b clarifications
+(censoring and invalid endpoints as in step 1; (c) computed whenever every
+endpoint is valid with a finite A50).
+
+Rough expectation, not a test: with births regulation an allele with
+hazard h active from age a costs about s ≈ e^(−m·a) · h / (m + h), and
+drift dominates below s ≈ 1/(2K). For h = 0.01 this puts the edge near
+2.9/m: about 1700 (PRED) and 290 (PREY). In step 1b, A50 fell well below
+the same heuristic, so A50 may be much earlier than this. The direction
+(PREY earlier) is what the screen checks.
+
+Reported alongside: senescence share of deaths, first-bin ratio and mean
+age at death against the asexual screen (descriptive).
+
+No μ repeat and no other variant. Hard stop: one run of these 16 runs. If
+the screen passes, step 2c (the PPG run) needs sexual reproduction in
+continuous_traits, its own pre-registration and the user's go. If it
+fails, step 2 stops again and is reported.

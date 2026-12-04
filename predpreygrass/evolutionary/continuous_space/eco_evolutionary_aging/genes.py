@@ -63,6 +63,17 @@ class AgingGenome:
         flips = rng.random(parents.shape) < self.mu
         return parents ^ flips
 
+    def recombine(self, mothers, fathers, rng):
+        """Children of (mother, father) pairs, (k, n_genes) each: every gene
+        comes from either parent with probability 1/2 (free recombination,
+        haploid), then flips with probability mu as in inherit."""
+        mothers = np.asarray(mothers, dtype=bool)
+        fathers = np.asarray(fathers, dtype=bool)
+        if mothers.shape != fathers.shape:
+            raise ValueError("mothers and fathers must have the same shape")
+        from_mother = rng.random(mothers.shape) < 0.5
+        return self.inherit(np.where(from_mother, mothers, fathers), rng)
+
     def survival_prob(self, genomes, ages):
         """Per-step intrinsic survival of each genome at its age.
 

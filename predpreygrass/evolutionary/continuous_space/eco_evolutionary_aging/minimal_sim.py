@@ -54,6 +54,9 @@ class SimConfig:
     m: float = 0.01
     condition_strength: float = 1.0  # c in the condition rule
     regulation: str = "births"  # "births" | "deaths"
+    # "asexual": a child copies its parent; "sexual": haploid, no separate
+    # sexes, father a random other mature animal, free recombination.
+    reproduction: str = "asexual"
     birth_prob: float = 0.1
     maturity_age: int = 5
     n_genes: int = 1000
@@ -74,6 +77,8 @@ class SimConfig:
             raise ValueError(f"unknown extrinsic mode {self.extrinsic!r}")
         if self.regulation not in ("births", "deaths"):
             raise ValueError(f"unknown regulation {self.regulation!r}")
+        if self.reproduction not in ("asexual", "sexual"):
+            raise ValueError(f"unknown reproduction {self.reproduction!r}")
         if self.K < 1 or self.steps < 1 or not 0 <= self.burn_in < self.steps:
             raise ValueError("need K >= 1, steps >= 1 and 0 <= burn_in < steps")
         if not 0.0 <= self.m <= 1.0 or not 0.0 <= self.birth_prob <= 1.0:
@@ -144,8 +149,23 @@ def simulate(cfg):
             vacancies = cfg.K - len(ages)
             if len(candidates) > vacancies:
                 candidates = rng.choice(candidates, size=vacancies, replace=False)
+        if len(candidates) and cfg.reproduction == "sexual":
+            # Each mother needs another mature animal as father; a candidate
+            # without one does not breed.
+            mature = np.flatnonzero(ages >= cfg.maturity_age)
+            if len(mature) < 2:
+                candidates = candidates[:0]
+            else:
+                pick = rng.integers(0, len(mature) - 1, size=len(candidates))
+                position = np.searchsorted(mature, candidates)
+                fathers = mature[pick + (pick >= position)]  # skip the mother herself
         if len(candidates):
-            children = genome.inherit(genomes[candidates], rng)
+            if cfg.reproduction == "sexual":
+                children = genome.recombine(genomes[candidates], genomes[fathers], rng)
+                child_generation = np.maximum(generation[candidates], generation[fathers]) + 1
+            else:
+                children = genome.inherit(genomes[candidates], rng)
+                child_generation = generation[candidates] + 1
             if logging:
                 # Newborns enter the census at age 0 (exposed only to the
                 # density cull this step; age 1 is their first full step).
@@ -155,7 +175,7 @@ def simulate(cfg):
                 newborn_count += len(candidates)
             genomes = np.concatenate([genomes, children])
             ages = np.concatenate([ages, np.zeros(len(candidates), dtype=np.int64)])
-            generation = np.concatenate([generation, generation[candidates] + 1])
+            generation = np.concatenate([generation, child_generation])
         if logging:
             regulation_log["steps_logged"] += 1
             regulation_log["steps_full"] += int(len(ages) >= cfg.K)

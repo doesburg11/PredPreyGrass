@@ -34,18 +34,23 @@ ARMS = {
     "PREY": dict(K=24, m=0.010, max_activation_age=1500, age_log_max=3000),
 }
 BINS = {"PRED": 150, "PREY": 40}
+# "asex": step 2b; "sex": step 2b-sex (DESIGN.md). Only "sex" sets
+# reproduction, so step-2b results keep matching their saved configs.
+DESIGNS = {"asex": {}, "sex": {"reproduction": "sexual"}}
 
 
-def expected_config(arm, seed, mu, overrides=None):
-    return dict(COMMON, **ARMS[arm], mu=mu, seed=seed, arch_seed=seed, **(overrides or {}))
+def expected_config(arm, seed, mu, overrides=None, design="asex"):
+    return dict(COMMON, **ARMS[arm], **DESIGNS[design], mu=mu, seed=seed, arch_seed=seed, **(overrides or {}))
 
 
 def run_path(out, arm, seed):
     return Path(out) / f"{arm}_s{seed}.npz"
 
 
-def _check(result, arm, seed, mu, overrides=None):
-    want = expected_config(arm, seed, mu, overrides)
+def _check(result, arm, seed, mu, overrides=None, design="asex"):
+    want = expected_config(arm, seed, mu, overrides, design)
+    if design == "asex" and result["config"].get("reproduction", "asexual") != "asexual":
+        raise ValueError(f"{arm} seed {seed}: not an asexual run")
     have = result["config"]
     bad = {k: (have.get(k), v) for k, v in want.items() if have.get(k) != v}
     if bad:
@@ -53,21 +58,21 @@ def _check(result, arm, seed, mu, overrides=None):
 
 
 def _run_one(job):
-    out, arm, seed, mu, overrides = job
+    out, arm, seed, mu, overrides, design = job
     path = run_path(out, arm, seed)
     if path.exists():
-        _check(ms.load_result(path), arm, seed, mu, overrides)
+        _check(ms.load_result(path), arm, seed, mu, overrides, design)
         return str(path), "skipped"
-    result = ms.simulate(ms.SimConfig(**expected_config(arm, seed, mu, overrides)))
+    result = ms.simulate(ms.SimConfig(**expected_config(arm, seed, mu, overrides, design)))
     tmp = path.with_name(path.stem + ".tmp.npz")
     ms.save_result(result, tmp)
     tmp.replace(path)
     return str(path), "done"
 
 
-def run(out, mu, workers, overrides=None):
+def run(out, mu, workers, overrides=None, design="asex"):
     Path(out).mkdir(parents=True, exist_ok=True)
-    jobs = [(str(out), arm, seed, mu, overrides) for seed in SEEDS for arm in ARMS]
+    jobs = [(str(out), arm, seed, mu, overrides, design) for seed in SEEDS for arm in ARMS]
     with ProcessPoolExecutor(workers) as pool:
         for path, status in pool.map(_run_one, jobs):
             print(status, path, flush=True)
@@ -119,25 +124,32 @@ def evaluate(summaries):
     }
 
 
-def analyze(out, mu, overrides=None):
+def analyze(out, mu, overrides=None, design="asex"):
     out = Path(out)
     results, summaries = {}, {}
     for arm in ARMS:
         summaries[arm] = {}
         for seed in SEEDS:
             r = ms.load_result(run_path(out, arm, seed))
-            _check(r, arm, seed, mu, overrides)
+            _check(r, arm, seed, mu, overrides, design)
             results[(arm, seed)] = r
             summaries[arm][seed] = run_summary(r, BINS[arm])
     verdict = evaluate(summaries)
+    if design == "sex":
+        verdict["repeat_at_mu_1e-3_allowed"] = False  # no repeat registered for 2b-sex
+    for arm in ARMS:
+        for seed in SEEDS:
+            t = summaries[arm][seed]["deaths_by_cause"]
+            n = sum(t.values())
+            summaries[arm][seed]["senescence_share"] = t["senescence"] / n if n else None
     arms = {
         arm: {
             key: [summaries[arm][s][key] for s in SEEDS]
-            for key in ("A50", "spearman_rho", "spearman_p", "first_bin_ratio", "control_mean_freq", "mean_age_at_death", "final_mean_generation", "extinct_at")
+            for key in ("A50", "spearman_rho", "spearman_p", "first_bin_ratio", "control_mean_freq", "senescence_share", "mean_age_at_death", "final_mean_generation", "extinct_at")
         }
         for arm in ARMS
     }
-    payload = {"mu": mu, "verdict": verdict, "arms": arms, "runs": {arm: {str(s): summaries[arm][s] for s in SEEDS} for arm in ARMS}}
+    payload = {"design": design, "mu": mu, "verdict": verdict, "arms": arms, "runs": {arm: {str(s): summaries[arm][s] for s in SEEDS} for arm in ARMS}}
     (out / "summary.json").write_text(json.dumps(payload, indent=2, default=float) + "\n")
     _plot(out, results, summaries)
     print(json.dumps({"mu": mu, "verdict": verdict, "arms": arms}, indent=2, default=float))
@@ -168,6 +180,7 @@ def main():
     parser.add_argument("command", choices=("run", "analyze"))
     parser.add_argument("out")
     parser.add_argument("--mu", type=float, default=1e-4)
+    parser.add_argument("--design", choices=tuple(DESIGNS), default="asex")
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--steps", type=int, default=None, help="smoke test only (not the registered screen)")
     args = parser.parse_args()
@@ -177,9 +190,9 @@ def main():
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     if args.command == "run":
-        run(args.out, args.mu, args.workers, overrides)
+        run(args.out, args.mu, args.workers, overrides, args.design)
     else:
-        analyze(args.out, args.mu, overrides)
+        analyze(args.out, args.mu, overrides, args.design)
 
 
 if __name__ == "__main__":

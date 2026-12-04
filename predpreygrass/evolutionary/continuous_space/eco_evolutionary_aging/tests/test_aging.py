@@ -257,3 +257,33 @@ def test_design_1b_config_and_bins():
         summaries["U_low"][s]["A50"] = 500.0
     tests = rs.evaluate(summaries)
     assert tests["T4_condition_vs_uniform"]["met"] is None and tests["T2_uniform_m_births"]["met"]
+
+
+def test_recombine_takes_each_gene_from_a_parent():
+    g = small_genome(mu=0.0)
+    rng = np.random.default_rng(0)
+    mothers = np.zeros((500, g.n_genes), dtype=bool)
+    fathers = np.ones((500, g.n_genes), dtype=bool)
+    children = g.recombine(mothers, fathers, rng)
+    assert abs(children.mean() - 0.5) < 0.02  # half from each parent
+    same = np.ones((3, g.n_genes), dtype=bool)
+    assert g.recombine(same, same, rng).all()
+
+
+def test_sexual_no_mutation_means_no_senescence():
+    r = ms.simulate(cfg(reproduction="sexual", mu=0.0))
+    assert r["deaths"]["senescence"].sum() == 0
+    assert not r["final_freqs"].any()
+
+
+def test_sexual_needs_a_second_mature_animal():
+    r = ms.simulate(cfg(reproduction="sexual", K=1, m=0.0, steps=50, burn_in=0, newborn_window=10))
+    assert int(r["newborn_count"]) == 0
+
+
+def test_sexual_population_stays_at_most_K_and_replays():
+    a = ms.simulate(cfg(reproduction="sexual", seed=3))
+    b = ms.simulate(cfg(reproduction="sexual", seed=3))
+    assert len(a["final_ages"]) <= 60
+    assert np.array_equal(a["final_freqs"], b["final_freqs"])
+
