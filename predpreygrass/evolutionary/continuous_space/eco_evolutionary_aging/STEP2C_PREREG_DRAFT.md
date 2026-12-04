@@ -2,8 +2,8 @@
 
 Status: DRAFT v2 for the user's review, 2026-12-04 (Codex review of v1
 applied). Nothing built or run.
-Next: user approval, build, smoke test (speed) and toy gate; then the
-open values marked SMOKE are fixed before any registered run.
+Built (ppg_aging.py, run_step2c.py; Codex review + re-review applied);
+smoke test done; toy gate running.
 
 ## Question
 
@@ -46,9 +46,14 @@ in prey vs 341 in predators) and as the island toy reproduced (step 2e)?
   only genome and age carry over. The base environment's archive
   resurrection is disabled. A species extinct on all islands at once:
   run invalid.
-- Steps: SMOKE. Target as close as feasible to 2e's 2M steps per island
-  (about 1600 episodes); minimum 1M per island. If 1M per island does not
-  fit in 3 days on 16 cores, STOP and report (not built further).
+- Steps (fixed after the smoke test, 2026-12-04: 8.9 s per episode with
+  8 islands, about 1250 decisions per episode, so about 4 h per run): the
+  run ends at the first episode end at which the mean island has played
+  2M decisions; every island must have played at least 1M (else invalid);
+  at most 4000 episodes (else invalid). Senescence is applied after each
+  environment step, including an episode's last decision. The newborn
+  window is per island: births once that island has played 1.6M decisions
+  (last 20%).
 - Toy gate before the PPG runs: rerun the step-2e toy with exactly this
   architecture (common 0-2000, bins 40), d = 0.25, the chosen duration and
   4 seeds, with 2e's PRED/PREY demography; it must pass the pass rule
