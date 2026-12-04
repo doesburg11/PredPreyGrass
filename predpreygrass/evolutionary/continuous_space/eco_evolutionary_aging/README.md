@@ -25,14 +25,18 @@ predators mostly starve, essentially always among the weakest, prey are mostly c
 populations are about 11 predators and 24 prey per island. Step 2b ran the
 toy at those sizes and failed its pre-registered screen. Hazard alleles
 accumulated at every age, senescence caused most deaths, and the screen gave no
-interpretable onset age to compare, consistent with mutational meltdown in small asexual
-populations. Step 2c (the PPG run) is not built. Any next step changes the
+interpretable onset age to compare. A second screen with sexual
+reproduction and free recombination (step 2b-sex) failed the same way, so the
+result does not support Muller's ratchet as a sufficient explanation. A candidate explanation,
+not tested, is drift load: each further hazard allele costs less the more
+an animal already carries, and 11-24 animals cannot hold back alleles of
+small cost. Step 2c (the PPG run) is not built. Any next step changes the
 design and needs a new decision.
 
 | step | what | status |
 | --- | --- | --- |
 | 1 | minimal NumPy model ([minimal_sim.py](minimal_sim.py)): mutation accumulation; uniform vs condition-dependent extrinsic mortality; density regulation via births vs deaths (Abrams 1993) | done: T2, T4 met; T1 not met; T3 not evaluable. Step 1b (range 0-1600): T1b, T2b, T3b met |
-| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screen failed (meltdown at 11/24 animals per island); 2c not built |
+| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed, asexual and sexual (load at 11/24 animals per island); 2c not built |
 | 3 | antagonistic-pleiotropy allele | not built |
 | 4 | learning on (PPO) while the genome evolves | not built |
 

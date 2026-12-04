@@ -184,7 +184,8 @@ The μ = 1e-3 repeat requires (b) and (c) to be met, so it is not allowed.
   (PRED seed 0) and 0.14 (PREY seed 1) per step.
 - Neutral controls reached about 0.5, consistent with their being near
   mutation-drift equilibrium by the end of the runs.
-- This pattern is consistent with mutational meltdown through Muller's
+- (Superseded by step 2b-sex below, where recombination did not help.)
+  This pattern is consistent with mutational meltdown through Muller's
   ratchet: in a small asexual population, the class carrying the fewest
   harmful alleles is lost by drift and cannot be rebuilt without
   recombination or back-mutation at that locus. Lifespans then shorten,
@@ -202,3 +203,52 @@ Changes that might avoid this all alter the design and would need your
 decision and a new screen. They include larger effective populations
 (migration between islands, or bigger worlds), a lower mutation rate,
 sexual reproduction with recombination, and smaller hazard effects.
+
+## Step 2b-sex: theory screen with sexual reproduction (2026-12-04)
+
+Pre-registration in [DESIGN.md](DESIGN.md) (a81304f6), committed before
+the runs. As step 2b, but with haploid sexual reproduction and free
+recombination. Data: [results/step2b_sex/summary.json](results/step2b_sex/summary.json),
+plot [results/step2b_sex/step2b_screen.png](results/step2b_sex/step2b_screen.png).
+
+### Verdict: screen failed, step 2 stops
+
+| criterion | result |
+| --- | --- |
+| (a) valid endpoint, finite A50, Spearman ρ > 0 with p < 0.01, all 16 runs | **not met**: 0/16. One PREY run went extinct (seed 5, step 1 402 396) |
+| (b) A50(PREY) < A50(PRED) in 8/8 seed pairs | **not met**: 7/8 (seed 5 invalid) |
+| (c) separation | **not evaluable** |
+
+### Sexual vs asexual (means over valid runs)
+
+| | first-bin ratio | senescence share of deaths | mean age at death |
+| --- | --- | --- | --- |
+| PRED asexual (step 2b) | 0.70 | 0.86 | 82 |
+| PRED sexual | 0.75 | 0.86 | 81 |
+| PREY asexual (step 2b) | 0.46 | 0.68 | 32 |
+| PREY sexual | 0.46 | 0.70 | 31 |
+
+### What this shows
+
+- **Recombination made no visible difference.** Hazard alleles were
+  again often frequent at the earliest activation ages (first-bin ratios
+  0.58-0.96 in PRED, 0.08-0.67 in PREY), senescence again
+  caused most deaths, and Spearman ρ was again near zero (−0.05 to 0.06).
+  The "A50" values (75 and 20) are again first-bin artifacts.
+- **So the result does not support Muller's ratchet as a sufficient
+  explanation of the step-2b failure.** It does not rule out ratchet
+  effects, but free recombination did not rescue the screen.
+- **A candidate explanation (not tested): drift load with diminishing
+  returns.** Hazards add up across genes, and lifespan falls roughly as
+  1/(total hazard). Each further allele therefore costs less the more
+  hazard an animal already carries (about h / (H + m + h)). In a
+  population of 11-24 animals, drift can fix alleles whose cost is below
+  about 1/(2K) ≈ 0.02-0.05. So load may build up until the marginal cost of
+  another allele falls to that level, whether or not genes recombine. The
+  pre-registered expectation (s ≈ e^(−m·a) · h / (m + h)) treated each
+  allele alone and missed this interaction.
+- **For PPG:** recombination alone is not enough at these population sizes
+  in the toy. The levers this explanation points to are a larger effective
+  population (migration between islands, bigger worlds) and fewer, larger
+  hazard effects (a smaller genomic mutation rate, 0.2 per birth here). Each
+  would be a new design needing your decision and a new screen.
