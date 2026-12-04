@@ -1,4 +1,4 @@
-# base_environment_continuous
+# Predator-Prey-Grass continuous base environment
 
 <p align="center">
   <img src="../../../../assets/images/gifs/arena_no_walls.gif" alt="Animation of predators (hunters) hunting prey (antelopes) that graze clusters of grass" width="480">
