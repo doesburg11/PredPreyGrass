@@ -135,3 +135,70 @@ extrinsic mortality. It makes no claim about PPG. The hypothesis for step 2
 is that these regimes matter there too; testing it means measuring where density regulation acts in PPG and how
 condition-dependent each species' deaths are, and setting the activation
 range from measured lifespans.
+
+## Step 2a: lifespans and causes of death in PPG (2026-12-04, measurement)
+
+CT-05's final checkpoint, both policies and the gene pool frozen, no aging
+genes, 64 episodes (all to the time limit, about 1243 decisions each). Table
+in [DESIGN.md](DESIGN.md) (step 2a); data
+[results/step2a/summary.json](results/step2a/summary.json). In short:
+predators mostly starve, essentially always among the lowest-energy animals
+at that moment (mean energy rank 0.002), and
+37% are still alive when the episode ends (median age at death 257 decisions,
+l(x) ≈ 0.1 near 1260). Prey are mostly caught, and caught prey are not
+weaker than average (energy rank 0.58; median age at death 55). Populations
+are small (harmonic mean 11 predators and 24 prey per island) and almost
+never at their caps.
+
+## Step 2b: theory screen at PPG population sizes (2026-12-04)
+
+Pre-registration in [DESIGN.md](DESIGN.md) (7ffb0a4c, with the bin-width
+amendment and the pass-rule clarification in ee429e29, both before any
+result was seen). The step-1 toy with K = 11, m = 0.0017 (PRED) and K = 24,
+m = 0.010 (PREY), 8 seeds each, 2 000 000 steps, μ = 1e-4. Data:
+[results/step2b_mu1e-4/summary.json](results/step2b_mu1e-4/summary.json),
+plot [results/step2b_mu1e-4/step2b_screen.png](results/step2b_mu1e-4/step2b_screen.png).
+
+### Verdict: screen failed, step 2 stops here
+
+| criterion | result |
+| --- | --- |
+| (a) valid endpoint, finite A50, Spearman ρ > 0 with p < 0.01, all 16 runs | **not met**: 1/16 (PRED seed 5). One PREY run went extinct (seed 5, step 731 726) |
+| (b) A50(PREY) < A50(PRED) in 8/8 seed pairs | **not met**: 7/8 (seed 5 invalid) |
+| (c) separation | **not evaluable** (an endpoint invalid) |
+
+The μ = 1e-3 repeat requires (b) and (c) to be met, so it is not allowed.
+
+### What this shows
+
+- **The hazard alleles accumulated at all ages, including the earliest.**
+  First-bin ratios (activation ages 0-150 for PRED, 0-40 for PREY) were
+  0.41-0.98 and 0.23-0.65, against 0.001-0.064 at K = 1000 in step 1b.
+  The "A50" values of 75 and 20 are the first bin centres: the ratio was
+  already above 0.5 there, so they mark no onset age. Spearman ρ was near
+  zero (−0.02 to 0.07): no age pattern.
+- **Senescence took over as the main cause of death**: 80-91% of deaths in
+  PRED and 65-73% in PREY. Mean age at death fell to 52-116 (PRED) and
+  28-36 (PREY), against about 590 and 100 expected from extrinsic
+  mortality alone. The mean evolved intrinsic hazard at age 10 was 0.03
+  (PRED seed 0) and 0.14 (PREY seed 1) per step.
+- Neutral controls reached about 0.5, consistent with their being near
+  mutation-drift equilibrium by the end of the runs.
+- This pattern is consistent with mutational meltdown through Muller's
+  ratchet: in a small asexual population, the class carrying the fewest
+  harmful alleles is lost by drift and cannot be rebuilt without
+  recombination or back-mutation at that locus. Lifespans then shorten,
+  which weakens selection on still more genes. The screen did not test
+  this mechanism directly.
+- **For PPG:** the continuous_traits animals also reproduce asexually, and
+  each island holds about 11 predators and 24 prey. The toy screen
+  suggests that a Primer-style hazard genome with these settings could melt
+  down there too, rather than show a predator-vs-prey contrast in onset. It
+  does not establish what PPG would do (the screen is only a necessary
+  condition). Per the
+  registration, step 2c is not built.
+
+Changes that might avoid this all alter the design and would need your
+decision and a new screen. They include larger effective populations
+(migration between islands, or bigger worlds), a lower mutation rate,
+sexual reproduction with recombination, and smaller hazard effects.

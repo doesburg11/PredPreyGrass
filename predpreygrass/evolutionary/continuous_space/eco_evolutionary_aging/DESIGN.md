@@ -37,7 +37,7 @@ model where the answer is known in advance.
 | step | what | status |
 | --- | --- | --- |
 | 1 | minimal non-RL model (minimal_sim.py): MA as in Primer; uniform vs condition-dependent extrinsic mortality; regulation via births vs via deaths (Abrams) | done (RESULTS.md): step 1 T2, T4 met; step 1b T1b-T3b met |
-| 2 | PPG continuous, frozen policy (inference only), persistent gene pool, MA only, predators vs prey, controls as baseline | not built |
+| 2 | PPG continuous, frozen policy (inference only), persistent gene pool, MA only, predators vs prey, controls as baseline | 2a measured; 2b theory screen FAILED (meltdown at PPG population sizes), 2c not built |
 | 3 | add an AP allele (e.g. lower birth energy threshold + hazard) | not built |
 | 4 | learning on: PPO keeps training while the genome evolves; optionally age in the observation (Baldwin link) | not built |
 
