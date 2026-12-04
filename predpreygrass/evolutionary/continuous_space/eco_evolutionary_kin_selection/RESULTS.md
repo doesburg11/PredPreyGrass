@@ -394,3 +394,85 @@ Limits: frozen policies (genetic evolution only); idealised recognition;
 the label includes co-copies (clones); one run per checkpoint with ten to
 twenty hunters, so drift is large; k = 2.27 makes helping partly a food
 source (0.63 energy per act).
+
+## Follow-up E (2026-12-04): helping parents and children beats drift: kin selection supported
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up E") before any code was
+written: Follow-up D's world (parent-and-child recipients, k = 2.27) with
+**four replicate runs per checkpoint and arm**, help seeds 1-4 (D's seed 0
+not reused), 72 runs. Run on the user's workstation with `follow_e.py` from
+commit de9e88f (about 6.6 hours); outputs in
+[results/follow_e/](results/follow_e/). The per-run records (about 7.5 MB)
+stay on the workstation under `runs/follow_e/`.
+
+H is the mean over the four replicates of h_late (the mean over episodes
+151-200 of the end-of-episode mean of h). Every replicate had an h_late.
+
+| checkpoint | H family | H global | H neutral | family replicates | neutral replicates |
+| --- | --- | --- | --- | --- | --- |
+| main3_L1 | **0.763** | 0.048 | 0.573 | 0.51, 0.71, 0.93, 0.91 | 0.69, 0.73, 0.61, 0.25 |
+| main3_L2 | 0.781 | 0.055 | 0.811 | 0.90, 0.65, 0.78, 0.80 | 0.72, 0.85, 0.85, 0.83 |
+| main3_L3 | **0.654** | 0.059 | 0.485 | 0.61, 0.32, 0.92, 0.78 | 0.30, 0.52, 0.28, 0.84 |
+| main3_L4 | **0.604** | 0.054 | 0.287 | 0.33, 0.56, 0.86, 0.66 | 0.15, 0.25, 0.43, 0.33 |
+| main3_L5 | **0.744** | 0.050 | 0.558 | 0.85, 0.57, 0.75, 0.81 | 0.64, 0.42, 0.66, 0.52 |
+| main3_L6 | **0.641** | 0.056 | 0.491 | 0.09, 0.87, 0.81, 0.79 | 0.90, 0.82, 0.15, 0.10 |
+
+(Bold: H family > H neutral. Global replicates were 0.04-0.09 in all 24
+runs.)
+
+| gate check | needed | result |
+| --- | --- | --- |
+| H family > H neutral | ≥ 5 of 6 | 5 of 6 (not L2) |
+| H global < H neutral | ≥ 5 of 6 | 6 of 6 |
+| mean H family − H neutral (all six) | ≥ 0.1 | 0.16 |
+| H family ≤ H neutral (the "not supported" rule) | ≥ 3 of 6 | 1 of 6 |
+| verdict | | **kin selection supported** |
+
+Hedged reading: in this continuous world, with frozen policies and an
+idealised family label, a helping gene aimed at parents and children was
+kept up above drift (H family 0.60-0.78, against H neutral 0.29-0.81) while
+the same gene aimed at anyone was driven down to about 0.05 in every run.
+The energy the act creates is the same in both helping arms, so the
+difference comes from who receives it. The margins are modest: L2 failed,
+condition 3 cleared 0.1 by 0.06, and single replicates still spread widely
+(family 0.09 to 0.93), so one run per checkpoint, as in D, was too few.
+
+Readout on D's open question (all episodes, pooled; not gated):
+
+| | family arm | global arm |
+| --- | --- | --- |
+| helps per catcher event | 0.56 | 0.07 |
+| recipients: parent / child / co-copy / not family | 83% / 17% / 0.03% / 0 | 7% / 6% / 0 / 88% |
+| recipient r: parent / child | 0.25 / 0.45 | 0.63 / 0.64 |
+| mean family members alive at a catch | 1.66 | 1.22 |
+| catches with no family member alive | 10% | 17% |
+| max generation | 622 | 744 |
+
+- **Most help goes to parents** (83%), and helped parents are related to the
+  catcher only r 0.25 on the neutral gene, helped children 0.45. So the
+  average recipient r is about 0.28, close to D's 0.21-0.32 and well below
+  Follow-up C's 0.58 for the same label in the world without helping. In the
+  global arm, the few parents and children it happened to help were related
+  about 0.63, as C measured. Helping relatives seems to change which
+  relatives there are: in the family arm, family members alive at a catch
+  are more numerous (1.66 against 1.22) and, as parents, less similar on the
+  neutral gene. Why is not settled by this readout.
+- **Hamilton's rule with this r does not account for the result:**
+  0.28 × 1.14 − 0.5 < 0, yet h was kept up. Possible reasons, none tested:
+  the neutral gene's r understates relatedness at the h locus, which is
+  selected and copied along the same lines; the value of energy is not
+  linear (a unit helps a hungry parent breed more than it costs a fed
+  catcher); or help to parents pays through the siblings they then produce.
+- Co-copies were almost never helped, so the clone caveat of C and D is
+  negligible here.
+
+Limits:
+
+- **Frozen policies**, trained without helping: genetic evolution only.
+- **Recognition is idealised:** parents and children are found anywhere.
+- **Replicates share checkpoints and episode seeds;** they are independent
+  paths of h, not independent ecologies.
+- **k = 2.27** makes helping partly a food source (0.63 energy per act); the
+  global arm controls for this, but only at the same k.
+- This supports kin selection *in this setup*; it is the first gate in the
+  continuous ladder to pass on evolution rather than on a screen.

@@ -660,6 +660,11 @@ compared as an average over drift paths. Status: **pre-registered
 2026-12-04**, frozen as drafted with the user's agreement before any code was
 written.
 
+**Result (2026-12-04): kin selection supported.** H family > H neutral in 5
+of 6 checkpoints, H global < H neutral in 6 of 6, mean H family − H neutral
+0.16. See
+[RESULTS.md](RESULTS.md#follow-up-e-2026-12-04-helping-parents-and-children-beats-drift-kin-selection-supported).
+
 ### The world
 
 Follow-up D's, unchanged: `ParentChildHelpingDeerStagHunt` (family
