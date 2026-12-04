@@ -127,6 +127,7 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | [follow_d.py](follow_d.py) | follow-up D: B's helping world with parent-and-child recipients and k = 2.27 |
 | [follow_e.py](follow_e.py) | follow-up E: D with four replicate seeds per checkpoint, the recipient-relation log and its gate |
 | [follow_f.py](follow_f.py) | follow-up F: E's family arm rerun with a trace; r on h and the help's effect on births |
+| [follow_g.py](follow_g.py) | follow-up G: E's helping arms with the cost as a birth debt, and gates A and B against E |
 | [follow_b.py](follow_b.py) | follow-up B: `HelpingDeerStagHunt`, the helping gene with family, global and neutral arms, and its gate |
 | [launchers/run_gate.sh](launchers/run_gate.sh) | the rung 0 gate and rung 1 screen over `main3_L1-6` and `main3_B1-6` |
 | [tests/](tests/) | same episodes as the parent world; family links; pedigree and r on synthetic records; the gate |

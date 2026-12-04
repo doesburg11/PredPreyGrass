@@ -884,7 +884,7 @@ birth); recipient and catcher energy before the help.
   resamples run × episode units with those edges. A decile without both
   treated and untreated events is left out of the weighted average.
 
-## Follow-up G: does helping survive a cost paid in births? (draft 2026-12-04)
+## Follow-up G: does helping survive a cost paid in births? (pre-registered 2026-12-04)
 
 Drafted 2026-12-04 after Follow-up F. F found that, within 1000 steps, a
 help cost the catcher no births and added 0.29 births to its family, so
@@ -893,7 +893,9 @@ correction under F in RESULTS.md): energy order hardly matters (the cap,
 24, is twice the birth threshold, 12); the frozen policies observe their
 own energy and may compensate; or the window was short. G removes these
 escapes by making the cost a **birth debt**, and asks whether helping
-parents and children is still favoured. Status: **draft**, not frozen.
+parents and children is still favoured. Status: **pre-registered
+2026-12-04**, frozen as drafted with the user's agreement before any code was
+written.
 
 ### The change: the cost as a birth debt
 
@@ -965,8 +967,22 @@ combinations are reported as they come.
 
 48 runs, two rounds on the workstation (about 4-6 hours with 24 workers).
 
-### Choices to confirm before freezing
+### Choices made at pre-registration (2026-12-04, the user's decision)
 
 1. The birth-debt rule above, in both helping arms.
 2. E's family, global and neutral runs reused as references.
 3. The two gates A and B, and the reading.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_g.py`: `DebtHelping` subclasses E's world. After E's act, if a
+  help happened, the c that E took from the catcher is given back (an exact
+  float round trip) and booked as debt; the recipient's gain, the draws and
+  the relation log are E's. A catcher still needs at least c energy to
+  help, as in E.
+- The debt is paid in `_reproduce`, before the parent world's birth check,
+  by every living hunter whose energy is at or above the threshold; it is
+  paid even if the population cap then blocks the birth.
+- Debt is cleared at each reset (founders are new uids, copies without
+  debt); the episode row reports debt incurred, paid, still owed by the
+  living and lost at death.
