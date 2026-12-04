@@ -1,0 +1,52 @@
+{
+  "config": {
+    "arm": "OFF",
+    "n_islands": 8,
+    "K": 13,
+    "founders": 6,
+    "episode_length": 1243,
+    "migration": 0.25,
+    "m": 0.0017,
+    "birth_prob": 0.1,
+    "maturity_age": 5,
+    "L_max": 1500,
+    "stop_age": 600,
+    "gradual_start": 300,
+    "gradual_end": 900,
+    "help_age": 600,
+    "give_prob": 0.1,
+    "benefit_duration": 50,
+    "cost": 0.002,
+    "transfer_mu": 0.001,
+    "transfer_initial": 0.05,
+    "steps": 2000000,
+    "burn_in": 1000000,
+    "n_genes": 2000,
+    "max_activation_age": 6000,
+    "max_hazard": 0.02,
+    "control_fraction": 0.1,
+    "mu": 0.0001,
+    "arch_seed": 0,
+    "seed": 101,
+    "snapshot_every": 1000,
+    "block_size": 100000,
+    "newborn_genome_window": 20000,
+    "futility_window": [
+      800000,
+      1000000
+    ],
+    "final_window": 200000
+  },
+  "extinct_at": null,
+  "relatedness": {
+    "desc_num": 0.0,
+    "desc_den": 0.0,
+    "desc_pairs": 0.0,
+    "local_num": 1008866.0885213492,
+    "local_den": 1490771.0885213495,
+    "local_pairs": 620092.0
+  },
+  "old_with_desc": 0,
+  "old_total": 0,
+  "tl_final": 0.45288338565283104
+}
