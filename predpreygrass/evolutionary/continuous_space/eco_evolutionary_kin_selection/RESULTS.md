@@ -535,3 +535,13 @@ Caveats on these numbers:
 - Family births are counted over the whole family pool, as pre-registered
   (mean pool 1.7), not just the recipient.
 - A screen on E's runs: it explains E, it does not retest it.
+
+**Correction (2026-12-04, after writing the reading above).** The reading
+says the cost is free because "the help comes just before the catcher's
+meal". That ordering hardly matters: energy adds up, and the cap that could
+absorb the cost (24) is twice the birth threshold (12), so a catcher rarely
+reaches it. What F measured stands (the help cost the catcher no births
+within 1000 steps); *why* it cost none is not established. Candidates: the
+frozen policies see their own energy and may hunt harder when it is lower;
+0.5 energy is a small delay against the 5 a birth needs; or the window is
+too short. Follow-up G tests this directly.

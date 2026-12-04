@@ -43,8 +43,8 @@ open. See
 
 **Follow-up F** (pre-registered screen on E's family runs): why helping paid.
 Not relatedness on the helping gene (0.27, like the neutral gene). In
-births, the help costs the catcher about nothing (it comes just before its
-meal) and adds 0.29 births within 1000 steps to its family, nearly all by
+births, the help costs the catcher about nothing within 1000 steps (why is
+not settled; see the correction in RESULTS.md) and adds 0.29 births within 1000 steps to its family, nearly all by
 its parent: the catcher's siblings. So Hamilton's rule holds in births
 (balance +0.12, 0.08 to 0.16), though not in energy. See
 [RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).

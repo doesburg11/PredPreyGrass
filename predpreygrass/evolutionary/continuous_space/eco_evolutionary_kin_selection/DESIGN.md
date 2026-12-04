@@ -883,3 +883,90 @@ birth); recipient and catcher energy before the help.
 - The h deciles are fixed once on all events in the window; the bootstrap
   resamples run × episode units with those edges. A decile without both
   treated and untreated events is left out of the weighted average.
+
+## Follow-up G: does helping survive a cost paid in births? (draft 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up F. F found that, within 1000 steps, a
+help cost the catcher no births and added 0.29 births to its family, so
+helping paid in births. Why the cost was free is not settled (see the
+correction under F in RESULTS.md): energy order hardly matters (the cap,
+24, is twice the birth threshold, 12); the frozen policies observe their
+own energy and may compensate; or the window was short. G removes these
+escapes by making the cost a **birth debt**, and asks whether helping
+parents and children is still favoured. Status: **draft**, not frozen.
+
+### The change: the cost as a birth debt
+
+Follow-up E's world (parent-and-child recipients at lifetime d ≤ 1,
+b = k c with k = 2.27, c = 0.5, frozen `main3_L1-6` policies, 200
+consecutive episodes, help seeds 1-4), with one change in both helping arms:
+
+- At a help, the catcher's **energy is not reduced**; instead its debt
+  grows by c. The recipient still gains k c at once.
+- Just before each birth check, a hunter with debt whose energy has reached
+  the birth threshold pays all its debt from its energy; it gives birth only
+  if its energy is still at or above the threshold (now or later). So each
+  help delays the catcher's next birth by exactly c of energy, which is the
+  same as raising its threshold by its debt.
+- Debt is personal: not inherited, and lost if the hunter dies.
+
+Because energy is not reduced at the help, the policies (which observe
+energy) cannot react to the cost, and the cap cannot absorb it.
+
+### Arms and runs
+
+| arm | new runs | reference from Follow-up E (same seeds) |
+| --- | --- | --- |
+| **family, debt** | 24 (6 checkpoints × seeds 1-4) | family (cost in energy) |
+| **global, debt** | 24 | global (cost in energy) |
+| neutral | none: the cost scheme does not touch it | E's neutral runs, reused |
+
+48 new runs. E's runs are reused as references because the code that made
+them is unchanged; the neutral arm draws and acts exactly as in E.
+
+### Readout
+
+Per run h_late; per checkpoint and arm, H = the mean over the four
+replicates (missing as in E). Also reported: debt paid per birth, the share
+of debt lost at death, births per hunter, helps per catcher event.
+
+### Gate (fixed before running)
+
+Two questions, each answered separately:
+
+- **A. Does moving the cost into births lower helping?** Yes if H family
+  (debt) < H family (E) in at least 5 of the 6 checkpoints and the mean over
+  checkpoints of H family (E) − H family (debt) is at least 0.1. No if
+  H family (debt) ≥ H family (E) in at least 3 of the 6. Otherwise
+  inconclusive.
+- **B. Is helping parents and children still favoured with a birth cost?**
+  Supported if H family (debt) > H neutral (E) in at least 5 of 6, H global
+  (debt) < H neutral (E) in at least 5 of 6, and the mean of H family (debt)
+  − H neutral (E) is at least 0.1 (E's gate, on the debt arms). Not
+  supported if H family (debt) ≤ H neutral (E) in at least 3 of 6.
+  Otherwise inconclusive.
+
+Reading, fixed now: A no and B supported means helping pays even when it
+fully costs births, so F's "free cost" was not needed. A yes and B not
+supported means the free cost was what made helping pay. Other
+combinations are reported as they come.
+
+### Limits, stated before drafting the code
+
+- **Debt removes the survival cost.** In E a help lowered energy and could
+  bring starvation nearer; with debt it cannot, and debt is lost at death.
+  The debt arms are harsher on births and softer on survival.
+- **The policies see more energy than the hunter can spend on births**
+  while it carries debt; they were trained without debt.
+- Frozen policies, idealised recognition, k = 2.27 and four replicates per
+  checkpoint, as in E.
+
+### Cost
+
+48 runs, two rounds on the workstation (about 4-6 hours with 24 workers).
+
+### Choices to confirm before freezing
+
+1. The birth-debt rule above, in both helping arms.
+2. E's family, global and neutral runs reused as references.
+3. The two gates A and B, and the reading.
