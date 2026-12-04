@@ -8,7 +8,7 @@ prey are mostly eaten and predators mostly starve, so the two species face
 different extrinsic mortality. Design, ladder and pre-registration are in
 [DESIGN.md](DESIGN.md), outcomes in [RESULTS.md](RESULTS.md).
 
-## Status (2026-12-04): steps 1 and 1b done; step 2 stopped at its theory screen
+## Status (2026-12-04): steps 1 and 1b done; step 2: force of selection measured in PPG, evolution in PPG not yet built
 
 Step 1: T2 and T4 met, T1 not met (5/10 runs), T3 not evaluable, because at
 m = 0.005 animals outlived the 0-400 activation range. Step 1b re-ran the
@@ -30,13 +30,24 @@ reproduction and free recombination (step 2b-sex) failed the same way, so the
 result does not support Muller's ratchet as a sufficient explanation. A candidate explanation,
 not tested, is drift load: each further hazard allele costs less the more
 an animal already carries, and 11-24 animals cannot hold back alleles of
-small cost. Step 2c (the PPG run) is not built. Any next step changes the
-design and needs a new decision.
+small cost. With all 8 islands fully mixed (88 predators, 192 prey;
+step 2b-pool) the toy passed its screen: early-bin frequencies were low and
+onset was earlier for prey-like than predator-like demography in 8/8 seeds.
+
+Step 2d measured Hamilton's force of selection directly from PPG
+demography, with no aging genome. The share of lifetime reproduction still
+ahead falls to half at age 85 decisions in prey and 341 in predators (to
+10% at 254 and 930). Selection against an age-specific hazard therefore
+fades earlier in prey, which under Hamilton's model supports the module's
+main hypothesis of earlier senescence in prey (T2d met; predators' values are biased low by
+the episode length, which works against the test). Step 2c, evolving aging
+in PPG itself, would need migration between islands and is not built
+without your decision.
 
 | step | what | status |
 | --- | --- | --- |
 | 1 | minimal NumPy model ([minimal_sim.py](minimal_sim.py)): mutation accumulation; uniform vs condition-dependent extrinsic mortality; density regulation via births vs deaths (Abrams 1993) | done: T2, T4 met; T1 not met; T3 not evaluable. Step 1b (range 0-1600): T1b, T2b, T3b met |
-| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed, asexual and sexual (load at 11/24 animals per island); 2c not built |
+| 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed at 11/24 animals per island (asexual, sexual), passed with 8 islands mixed; 2d: force of selection fades ~4x faster in prey (met); 2c not built |
 | 3 | antagonistic-pleiotropy allele | not built |
 | 4 | learning on (PPO) while the genome evolves | not built |
 
@@ -50,7 +61,8 @@ pool pooled across workers and saved with checkpoints.
 - [genes.py](genes.py): `AgingGenome`, the haploid aging genome (one per species).
 - [minimal_sim.py](minimal_sim.py): the step-1 model and its analysis helpers (A50, l(x), q(x)).
 - [measure_ppg.py](measure_ppg.py): step 2a, lifespans and causes of death in PPG.
-- [run_step2b.py](run_step2b.py): step 2b, the theory screen.
+- [run_step2b.py](run_step2b.py): step 2b, the theory screens (asex, sex, pool).
+- [force_of_selection.py](force_of_selection.py): step 2d, Hamilton's force of selection from PPG demography.
 - [run_step1.py](run_step1.py): the registered arms, runs, tests and plots;
   [launchers/run_step1.sh](launchers/run_step1.sh) runs everything.
 - [tests/](tests/): `pytest predpreygrass/evolutionary/continuous_space/eco_evolutionary_aging/tests`.

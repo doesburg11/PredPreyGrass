@@ -1,0 +1,6 @@
+{
+  "checkpoint": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/evolutionary/continuous_space/eco_evolutionary_continuous_traits/runs/eco_evolutionary_continuous_traits_2026-10-16_20-53-30_161103/checkpoint",
+  "episodes": 200,
+  "workers": 8,
+  "seed_base": 2000
+}

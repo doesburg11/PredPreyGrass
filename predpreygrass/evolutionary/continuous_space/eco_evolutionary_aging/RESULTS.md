@@ -252,3 +252,100 @@ plot [results/step2b_sex/step2b_screen.png](results/step2b_sex/step2b_screen.png
   population (migration between islands, bigger worlds) and fewer, larger
   hazard effects (a smaller genomic mutation rate, 0.2 per birth here). Each
   would be a new design needing your decision and a new screen.
+
+## Step 2b-pool: theory screen at pooled population size (2026-12-04)
+
+Pre-registration in [DESIGN.md](DESIGN.md) (0e2bf3f8), committed before
+the runs. As step 2b (asexual), but with K = 88 (PRED) and 192 (PREY), the
+size of all 8 islands fully mixed. Data:
+[results/step2b_pool/summary.json](results/step2b_pool/summary.json), plot
+[results/step2b_pool/step2b_screen.png](results/step2b_pool/step2b_screen.png).
+
+### Verdict: screen passed
+
+| criterion | result |
+| --- | --- |
+| (a) valid endpoint, finite A50, Spearman ρ > 0 with p < 0.01, all 16 runs | **met** 16/16 (ρ 0.14-0.23 PRED, 0.11-0.21 PREY; first-bin ratio 0.0005-0.0018 PRED, 0.001-0.042 PREY) |
+| (b) A50(PREY) < A50(PRED) in 8/8 seed pairs | **met** 8/8 |
+| (c) larger between-seed SD below half the mean difference | **met**: SD 164 (PRED) vs half-difference 367 |
+
+| arm | A50 per seed | mean age at death | senescence share of deaths |
+| --- | --- | --- | --- |
+| PRED (K 88) | 933, 779, 682, 817, 1120, 990, 616, 828 (mean 846) | 383-487 | 0.17-0.35 |
+| PREY (K 192) | 119, 105, 120, 115, 125, 93, 117, 94 (mean 111) | 69-77 | 0.24-0.32 |
+
+### What this shows
+
+- At 8× the per-island population, the toy passes the registered screen.
+  Early-bin frequencies are low and frequency rises with activation age,
+  consistent with selection against early-acting alleles, and onset is much
+  earlier for the prey-like arm than for the predator-like one, with room
+  to spare against seed-to-seed spread.
+- Senescence still causes 17-35% of deaths, more than at K = 1000 in step
+  1b, so some load appears to remain at these sizes. PRED control
+  frequencies (0.29-0.40) were below the 0.5 expected at mutation-drift
+  equilibrium.
+- This is a best case: real migration between PPG islands mixes them less
+  than full pooling, so it is an upper bound on what migration could do.
+  Step 2c with migration would need its own pre-registration (including a
+  check of how strongly islands mix) and your go.
+
+## Step 2d: Hamilton's force of selection measured in PPG (2026-12-04)
+
+Pre-registration in [DESIGN.md](DESIGN.md) (0e2bf3f8; the dataset check
+added after Codex review, 80799de2 and 31eb3b1e, before the analysis ran).
+CT-05 final checkpoint, policies and gene pool frozen, 200 episodes (seeds
+2000-2199). Data: [results/step2d/force_of_selection.json](results/step2d/force_of_selection.json),
+plot [results/step2d/step2d_force_of_selection.png](results/step2d/step2d_force_of_selection.png).
+
+### Verdict: T2d met
+
+| | predators | prey | prey − predators (95% bootstrap interval) |
+| --- | --- | --- | --- |
+| a50 (half of lifetime reproduction behind) | 341 | 85 | −256 (−268 to −243) |
+| a10 (90% behind) | 930 | 254 | −676 (−703 to −642) |
+| births observed | 7 091 | 90 927 | |
+| mean parent age at birth | 333 | 108 | |
+| youngest births (5th percentile of parent age) | 42 | 8 | |
+
+### What this shows
+
+- In PPG's measured demography, the force of selection against an
+  age-specific hazard fades about four times faster for prey than for
+  predators (a50 85 vs 341; a10 254 vs 930). Under Hamilton's model this
+  supports the module's main hypothesis, earlier senescence in prey, for
+  this checkpoint's ecology. It is a statement about the age pattern of
+  selection; no aging genome evolved here.
+- m(x) is roughly flat with age in both species (plot, middle panel). PPG
+  has no reproductive aging, so the decline of S(a) comes from survival.
+  For prey the late-age m(x) is noisy because few prey live that long.
+- The predator values are biased low: no animal is observed past the
+  episode length (1283 decisions), and the Kaplan-Meier estimate puts 13% of
+  predators still alive then (L(1283) = 0.132, force_of_selection.npz). Their later reproduction is missed, so
+  predators' true a10 is probably later than 930. This bias works against
+  the test, so the direction is, if anything, understated. With founders
+  excluded (exploratory) predators give a50 377 and a10 1052, prey 87 and
+  257.
+- R0 (Σ L·m) was 1.17 for predators and 1.05 for prey rather than 1:
+  populations grow from the founders within each episode. The registered
+  r = 0 ignores this.
+- Starvation of predators is condition-dependent (step 2a) and predation on
+  prey is not. Both causes enter S(a) through survival L(x), but S(a)
+  assumes a hazard gene that does not change an animal's risk of starving
+  or being caught. Whether condition dependence would delay predator
+  senescence further, as in step 1's T4, needs aging that lowers
+  performance.
+- The step-2d ages are roughly in line with the A50 ranges of the pooled
+  toy screen (PRED 616-1120, PREY 93-125), but these are different
+  quantities from different models, so this is not a check of either.
+
+### Where step 2 stands
+
+PPG's demography predicts that selection against an age-specific hazard
+fades earlier in prey than in predators (2d). Evolving it directly in PPG fails at the current 11 and 24 animals
+per island (2b, 2b-sex) but works in the toy when all 8 islands are fully
+mixed (2b-pool). A step 2c would therefore need migration between islands
+and ages carried across episode resets; proposed activation ranges (a
+design suggestion from 2d's a10 values, not a result) are about 0-2000
+decisions for predators and 0-500 for prey. That is a new
+pre-registration and your decision.

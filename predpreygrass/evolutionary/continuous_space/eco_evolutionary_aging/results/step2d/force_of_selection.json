@@ -1,0 +1,58 @@
+{
+  "episodes": 200,
+  "max_age_observed": 1283,
+  "species": {
+    "predator": {
+      "births": 7091,
+      "a50": 341,
+      "a10": 930,
+      "first_birth_age_p05": 42,
+      "mean_parent_age": 332.62205612748556,
+      "net_reproduction_R0": 1.1725798720534555,
+      "youngest_birth_age": 1,
+      "a10_limited_by_episode_length": false
+    },
+    "prey": {
+      "births": 90927,
+      "a50": 85,
+      "a10": 254,
+      "first_birth_age_p05": 8,
+      "mean_parent_age": 107.92247627217438,
+      "net_reproduction_R0": 1.0536685153844083,
+      "youngest_birth_age": 1,
+      "a10_limited_by_episode_length": false
+    }
+  },
+  "exploratory_without_founders": {
+    "predator": {
+      "a50": 377,
+      "a10": 1052
+    },
+    "prey": {
+      "a50": 87,
+      "a10": 257
+    }
+  },
+  "T2d": {
+    "met": true,
+    "valid_births": true,
+    "a50": {
+      "prey_minus_predator": -256,
+      "ci95": [
+        -268.0,
+        -243.0
+      ],
+      "bootstrap_missing": 0,
+      "met": true
+    },
+    "a10": {
+      "prey_minus_predator": -676,
+      "ci95": [
+        -703.025,
+        -642.0
+      ],
+      "bootstrap_missing": 0,
+      "met": true
+    }
+  }
+}
