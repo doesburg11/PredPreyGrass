@@ -649,14 +649,16 @@ the workstation like B (18 workers, about 1.5-2 hours).
   neutral runs and the result is appended to `output.txt` and
   `summary.json`. The comparison is reported, not gated.
 
-## Follow-up E: is helping parents and children more than drift? (draft 2026-12-04)
+## Follow-up E: is helping parents and children more than drift? (pre-registered 2026-12-04)
 
 Drafted 2026-12-04 after Follow-up D. D's gate said not supported (family
 above neutral in 3 of 6 checkpoints), but the misses were against neutral
 runs that drifted to 0.84-0.91, while family stayed above global in 6 of 6
 (not gated). D had one drift path per checkpoint and arm. E repeats D with
 **four replicate runs per checkpoint and arm**, so that each arm is
-compared as an average over drift paths. Status: **draft**, not frozen.
+compared as an average over drift paths. Status: **pre-registered
+2026-12-04**, frozen as drafted with the user's agreement before any code was
+written.
 
 ### The world
 
@@ -732,8 +734,26 @@ relation counting; the gate on synthetic numbers. Run on the workstation
 with 18 workers: 72 runs, about 6-8 hours, longer while the machine is
 shared.
 
-### Choices to confirm before freezing
+### Choices made at pre-registration (2026-12-04, the user's decision)
 
 1. Four replicates, help seeds 1-4 (D's seed 0 not reused).
 2. The gate above: replicate means; condition 3 is family − neutral ≥ 0.1.
 3. The relation and pool-size readout, not gated.
+
+### Implementation notes (2026-12-04, written with the code, before any run)
+
+- `follow_e.py`: `LoggingParentChildHelping` subclasses D's world. The log
+  (family pool size at each catcher event, each recipient's relation and r)
+  draws no random numbers and runs before D's act, which is otherwise D's
+  code with the same draws in the same order; seed 0 reproduces D step for
+  step in all three arms (tested). Different seeds give the same neutral
+  episodes and different h (tested).
+- Relation: through the shared ancestor that gives the smallest distance
+  (ties: the one closer to the catcher), "copy" when d = 0, "parent" when
+  that ancestor is 1 birth above the catcher and 0 above the recipient
+  (the parent or a co-copy of it), "child" the reverse; anything else is
+  "other" (only the global arm).
+- A missing H (fewer than 3 replicates with an h_late) counts as failing
+  every check that uses it: it never counts towards conditions 1 and 2 or
+  the "not supported" rule, and condition 3 needs H for all six
+  checkpoints.

@@ -109,6 +109,7 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | [follow_a.py](follow_a.py) | follow-up A: the family-label screen on rung 0's records |
 | [follow_c.py](follow_c.py) | follow-up C: the family label screen across episodes on B's neutral world |
 | [follow_d.py](follow_d.py) | follow-up D: B's helping world with parent-and-child recipients and k = 2.27 |
+| [follow_e.py](follow_e.py) | follow-up E: D with four replicate seeds per checkpoint, the recipient-relation log and its gate |
 | [follow_b.py](follow_b.py) | follow-up B: `HelpingDeerStagHunt`, the helping gene with family, global and neutral arms, and its gate |
 | [launchers/run_gate.sh](launchers/run_gate.sh) | the rung 0 gate and rung 1 screen over `main3_L1-6` and `main3_B1-6` |
 | [tests/](tests/) | same episodes as the parent world; family links; pedigree and r on synthetic records; the gate |
