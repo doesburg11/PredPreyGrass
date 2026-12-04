@@ -217,7 +217,7 @@ decision. Two arms, matched to step 2a:
 | arm | K (harmonic mean) | m (constant hazard fitted to l(x)) | activation range | bin width |
 | --- | --- | --- | --- | --- |
 | PRED | 11 | 0.0017 | 0-6000 | 150 |
-| PREY | 24 | 0.010 | 0-1500 | 37.5 |
+| PREY | 24 | 0.010 | 0-1500 | 40 |
 
 Both arms: n_genes 2000 (10% controls), max hazard 0.02, 2 000 000 steps
 (about 7 h of PPG per island at the measured ~80 decisions/s), burn-in 1 000
@@ -245,3 +245,6 @@ necessary condition for step 2c, not a prediction that PPG will show it:
 the toy has constant hazards, no energy, no population swings and no
 coupling between the species. The A50 values are the expected ranges for
 the step-2c pre-registration.
+
+Amended before any 2b run: PREY bin width 40 (was 37.5; bin widths must
+be integers in activation_bin_edges).
