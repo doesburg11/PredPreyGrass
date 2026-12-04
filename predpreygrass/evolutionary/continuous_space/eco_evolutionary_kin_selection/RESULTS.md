@@ -323,3 +323,74 @@ Limits:
 - **r is relative to the ten to twenty hunters alive**, as in A and B.
 - The r trend is not monotone (L1 and L5 recover late), so "families merge
   across episodes" describes the broad labels' level, not a steady decline.
+
+## Follow-up D (2026-12-04): helping parents and children: the gate says not supported
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up D") before any code was
+written: Follow-up B with Follow-up C's label (lifetime d ≤ 1) and k = 2.27,
+nothing else changed. Run on the user's workstation with `follow_d.py` from
+commit e2091e6 (18 runs, about 2.3 hours, sharing the machine with another
+job); outputs in [results/follow_d/](results/follow_d/). The per-run records
+stay on the workstation under `runs/follow_d/`.
+
+| checkpoint | family | global | neutral | family recipients' r | family helps per catcher event |
+| --- | --- | --- | --- | --- | --- |
+| main3_L1 | **0.778** | 0.060 | 0.605 | 0.32 | 0.57 |
+| main3_L2 | 0.887 | 0.060 | 0.907 | 0.27 | 0.75 |
+| main3_L3 | 0.511 | 0.048 | 0.909 | 0.31 | 0.55 |
+| main3_L4 | **0.548** | 0.057 | 0.207 | 0.25 | 0.61 |
+| main3_L5 | 0.805 | 0.041 | 0.844 | 0.26 | 0.64 |
+| main3_L6 | **0.844** | 0.125 | 0.085 | 0.21 | 0.65 |
+
+(h_late: the mean over episodes 151-200 of the end-of-episode mean of h;
+bold where family > neutral.) Hunters survived in 45-50 of the 50 late
+episodes in every run. The six neutral runs are identical, row for row, to
+Follow-up B's, as expected.
+
+| gate check | needed | result |
+| --- | --- | --- |
+| family > neutral | ≥ 5 of 6 | 3 of 6 |
+| global < neutral | ≥ 5 of 6 | 5 of 6 |
+| mean family − global | ≥ 0.1 | 0.66 |
+| family ≤ neutral (the "not supported" rule) | ≥ 3 of 6 | 3 of 6 |
+| verdict | | **not supported** |
+
+**The pre-registered verdict is not supported**, by the narrowest margin the
+rule allows, and it stands.
+
+Reported, not gated (these comparisons were not the pre-registered test):
+
+- **Family against global: family higher in 6 of 6**, by 0.39 to 0.83
+  (mean 0.66). With global recipients helping fell to about 0.05 in every
+  checkpoint, as in B; with parent-and-child recipients it stayed between
+  0.51 and 0.89. In B, family and global ended at the same low level.
+- **Family against its start (0.5): higher in 6 of 6**, though L3 (0.511)
+  barely.
+- **The three failures are against neutral runs that drifted high.** In L2,
+  L3 and L5 the neutral gene, under no selection, ended at 0.84 to 0.91;
+  family was at 0.51 to 0.89 there. The neutral arm is one drift path per
+  checkpoint, so "family > neutral" partly tests where drift happened to go.
+  This weakness of the gate is visible only after the fact; it is a reason
+  to design the next test differently, not to change this verdict.
+
+Hedged reading: with parent-and-child recipients, helping was clearly
+favoured over helping anyone, unlike B; but it did not beat drift in at
+least five of six checkpoints, which is what the gate asked. So helping
+relatives can be kept up here by a family label, but this test could not
+separate it from drift.
+
+Other observations:
+
+- **The recipients' r (0.21-0.32) was well below C's 0.58** for the same
+  label. C measured the mean over all d ≤ 1 hunters in the world without
+  helping; with helping on, who survives and breeds changes (family runs
+  reached fewer generations, 408-559 against 537-712 in the global arm). By
+  Hamilton's rule with this r, r b − c is negative (0.27 × 1.14 − 0.5);
+  why helping still held up is not explained by this readout.
+- Helping happened at 0.55-0.75 of catcher events in the family arm, close
+  to h.
+
+Limits: frozen policies (genetic evolution only); idealised recognition;
+the label includes co-copies (clones); one run per checkpoint with ten to
+twenty hunters, so drift is large; k = 2.27 makes helping partly a food
+source (0.63 energy per act).

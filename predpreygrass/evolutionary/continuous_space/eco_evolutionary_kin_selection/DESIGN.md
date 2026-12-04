@@ -562,6 +562,11 @@ episodes, so helping them should pay at b / c = 2.27; Follow-up B's label
 else changed**. Status: **pre-registered 2026-12-03**, frozen as drafted with
 the user's agreement before any code was written.
 
+**Result (2026-12-04): not supported** (family > neutral in 3 of 6; the
+"not supported" rule met at exactly 3). Not gated: family stayed above
+global in 6 of 6 (mean difference 0.66). See
+[RESULTS.md](RESULTS.md#follow-up-d-2026-12-04-helping-parents-and-children-the-gate-says-not-supported).
+
 ### What changes from Follow-up B
 
 | | Follow-up B | Follow-up D |

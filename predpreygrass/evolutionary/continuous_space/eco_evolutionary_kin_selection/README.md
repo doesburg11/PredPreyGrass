@@ -5,7 +5,7 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-03): ladder closed at rung 0; follow-up A passes, B not supported, C says go to D
+## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
@@ -25,6 +25,13 @@ label keeps relatives related across episodes? Parent and child (d ≤ 1):
 r 0.58 (0.55 to 0.61), so b / c ≈ 2.3 would pay; B's d ≤ 4 gives only 0.32.
 Verdict: **go to follow-up D** (B rerun with d ≤ 1, k = 2.27). See
 [RESULTS.md](RESULTS.md#follow-up-c-2026-12-03-a-parent-and-child-label-keeps-r-high-enough-go-to-follow-up-d).
+
+**Follow-up D** (pre-registered, new runs): B with parent-and-child
+recipients and k = 2.27. **Not supported** by the gate: family above neutral
+in 3 of 6 checkpoints (5 needed); the three misses are against neutral runs
+that drifted to 0.84-0.91. Not gated: helping stayed far above the global
+arm in 6 of 6 (0.51-0.89 against about 0.05). See
+[RESULTS.md](RESULTS.md#follow-up-d-2026-12-04-helping-parents-and-children-the-gate-says-not-supported).
 
 The ladder itself:
 
@@ -93,8 +100,8 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
-| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported) and C (go to D) |
-| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/`, `follow_b/` and `follow_c/` outputs |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D) and D (not supported) |
+| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_d/` outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |
