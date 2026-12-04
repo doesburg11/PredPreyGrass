@@ -358,3 +358,38 @@ the shape of m(x) (e.g. delayed first births in predators), and the
 activation range a step 2c would need. Exploratory: S(a) with founders
 excluded. One run;
 no re-run with other settings.
+
+## Step 2e: island-and-episode screen for step 2c (pre-registered 2026-12-04, before any 2e run)
+
+Why: the user chose step 2c (evolving aging in PPG). Step 2b-pool passed
+with 8 islands fully mixed, but it ignored how PPG works: each episode
+(about 1243 decisions) restarts every island from only 6 predator and 8
+prey founders drawn from the survivors. That is a repeated bottleneck. This
+screen models that structure before anything is built in PPG.
+
+Model: [island_sim.py](island_sim.py). 8 islands, each regulated via births to K animals
+(constant extrinsic hazard m, asexual, birth_prob 0.1, maturity 5, the
+step-2b genome). Every 1243 steps each island is reset to F founders drawn
+from the survivors; founders keep genome and age (the step-2c design). Each
+founder comes from the survivors of all islands pooled with probability d
+(migration), else from its own island. The reset cull is logged as cause
+"density". Newborn frequencies pool all islands.
+
+| arm | K per island (step-2a mean) | F | m | range | bins |
+| --- | --- | --- | --- | --- | --- |
+| PRED | 13 | 6 | 0.0017 | 0-6000 | 150 |
+| PREY | 34 | 8 | 0.010 | 0-1500 | 40 |
+
+K is now the mean population (13, 34), not the harmonic mean, because the
+bottleneck is modelled explicitly. μ = 1e-4, n_genes 2000, 2 000 000
+steps, burn-in 1 000 000, newborn window 200 000, seeds 0-7 paired across
+arms. Migration d ∈ {0.25, 1.0}.
+
+Pass rule, separately for each d: (a)-(c) exactly as in step 2b, with its
+clarifications (PRED vs PREY pairs at the same d and seed).
+
+Decision: step 2c uses the smallest d that passes. If neither passes, step
+2c with episode resets is not built, and step 2 stops and is reported (a
+design without resets would need the user's decision). No other d, μ or
+setting is tried. One run of these 32 runs. No interim check (about 25
+minutes).
