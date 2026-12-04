@@ -5,7 +5,7 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings)
+## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings), G survives a birth-debt cost
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
@@ -48,6 +48,13 @@ not settled; see the correction in RESULTS.md) and adds 0.29 births within 1000 
 its parent: the catcher's siblings. So Hamilton's rule holds in births
 (balance +0.12, 0.08 to 0.16), though not in energy. See
 [RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).
+
+**Follow-up G** (pre-registered, 48 runs): E's helping arms with the help
+cost booked as a birth debt. Helping did not fall (family debt ≥ E in 6 of
+6) and kin selection is still supported (family > neutral 6 of 6, global <
+neutral 6 of 6, mean +0.31). But 77% of the family debt was never paid
+(helpers mostly died first), so the cost was mostly not collected. See
+[RESULTS.md](RESULTS.md#follow-up-g-2026-12-04-helping-survives-a-cost-booked-as-a-birth-debt-but-most-of-the-debt-is-never-paid).
 
 The ladder itself:
 
@@ -116,8 +123,8 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
-| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D), D (not supported), E (supported) and F (explained by siblings) |
-| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_f/` outputs |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D), D (not supported), E (supported), F (explained by siblings) and G (survives a birth debt) |
+| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_g/` outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |

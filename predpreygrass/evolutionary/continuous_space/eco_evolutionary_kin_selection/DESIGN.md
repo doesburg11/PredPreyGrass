@@ -897,6 +897,13 @@ parents and children is still favoured. Status: **pre-registered
 2026-12-04**, frozen as drafted with the user's agreement before any code was
 written.
 
+**Result (2026-12-04):** gate A **no** (H family debt ≥ H family E in 6 of 6,
+mean E − debt −0.15); gate B **kin selection supported** (family debt >
+neutral in 6 of 6, global debt < neutral in 6 of 6, mean family − neutral
+0.31). Caveat: 77% of the family arm's debt was never paid (58% lost at
+death, 19% still owed at episode end). See
+[RESULTS.md](RESULTS.md#follow-up-g-2026-12-04-helping-survives-a-cost-booked-as-a-birth-debt-but-most-of-the-debt-is-never-paid).
+
 ### The change: the cost as a birth debt
 
 Follow-up E's world (parent-and-child recipients at lifetime d ≤ 1,

@@ -545,3 +545,63 @@ within 1000 steps); *why* it cost none is not established. Candidates: the
 frozen policies see their own energy and may hunt harder when it is lower;
 0.5 energy is a small delay against the 5 a birth needs; or the window is
 too short. Follow-up G tests this directly.
+
+## Follow-up G (2026-12-04): helping survives a cost booked as a birth debt, but most of the debt is never paid
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up G") before any code was
+written: E's family and global arms (24 runs each, `main3_L1-6` × help seeds
+1-4, 200 episodes) with the help cost booked as a birth debt instead of
+taken from energy; E's family, global and neutral runs as references. Run on
+the user's workstation with `follow_g.py` from commit 53cb723 (48 runs,
+about 5.6 hours); outputs in [results/follow_g/](results/follow_g/).
+
+| checkpoint | H family debt | H family E | H global debt | H global E | H neutral E |
+| --- | --- | --- | --- | --- | --- |
+| main3_L1 | 0.913 | 0.763 | 0.069 | 0.048 | 0.573 |
+| main3_L2 | 0.852 | 0.781 | 0.077 | 0.055 | 0.811 |
+| main3_L3 | 0.854 | 0.654 | 0.070 | 0.059 | 0.485 |
+| main3_L4 | 0.884 | 0.604 | 0.084 | 0.054 | 0.287 |
+| main3_L5 | 0.818 | 0.744 | 0.064 | 0.050 | 0.558 |
+| main3_L6 | 0.740 | 0.641 | 0.093 | 0.056 | 0.491 |
+
+| gate | criterion | result |
+| --- | --- | --- |
+| A: does a birth cost lower helping? | debt < E in ≥ 5 of 6 and mean E − debt ≥ 0.1 | **no**: debt ≥ E in 6 of 6, mean E − debt −0.146 |
+| B: still favoured with a birth cost? | family debt > neutral ≥ 5 of 6, global debt < neutral ≥ 5 of 6, mean ≥ 0.1 | **supported**: 6 of 6, 6 of 6, mean +0.309 |
+
+Debt accounting, all episodes pooled:
+
+| arm | helps per catcher event | births | debt paid per birth | debt never paid | of which lost at death | of which still owed at episode end |
+| --- | --- | --- | --- | --- | --- | --- |
+| family | 0.662 | 419,930 | 0.656 | 77.0% | 57.9% | 19.1% |
+| global | 0.105 | 84,390 | 1.202 | 41.4% | 17.6% | 23.8% |
+
+Hedged reading: by the pre-registered reading, A no and B supported means
+helping parents and children is favoured even when its cost is booked
+against births, so under this debt rule F's "free" energy cost was not
+necessary for helping to pay.
+Helping in the family arm even rose above E (in 6 of 6), which fits the
+pre-registered limit that debt is softer on survival than an energy cost
+(a help no longer brings starvation nearer).
+
+The debt accounting limits this reading. Over three quarters of the family
+arm's debt was never paid: most of it was lost when the indebted helper
+died before reaching the birth threshold, the rest was still owed when the
+episode ended. Paid debt was 0.66 energy per birth, against a birth cost of
+5. So a help did delay births for helpers that went on to breed, but most
+of the unpaid debt was carried to death by helpers that did not reach the
+threshold again. The test shows
+helping survives a cost **on future births**; it does not show it survives a
+cost that is actually collected in most cases. Whether the helpers that die
+in debt would have bred again, and so what the debt truly cost, is not
+measured here.
+
+Caveats:
+
+- **Debt removes the survival cost** (pre-registered limit), so the debt
+  arms are not simply harsher than E; the rise of H family above E is
+  probably this, not a test result.
+- **Policies are frozen** and see energy they cannot spend on births while
+  in debt; they were trained without debt.
+- Idealised parent-and-child recognition, k = 2.27, four replicates per
+  checkpoint, as in E; E's references are reused, not rerun.
