@@ -1,0 +1,106 @@
+{
+  "verdict": {
+    "a": {
+      "met": true,
+      "per_run": {
+        "PRED_s0": true,
+        "PRED_s1": true,
+        "PRED_s2": true,
+        "PRED_s3": true,
+        "PREY_s0": true,
+        "PREY_s1": true,
+        "PREY_s2": true,
+        "PREY_s3": true
+      }
+    },
+    "b": {
+      "met": true,
+      "per_seed": {
+        "0": true,
+        "1": true,
+        "2": true,
+        "3": true
+      }
+    },
+    "c": {
+      "met": true,
+      "detail": {
+        "pred_mean": 297.4940835606294,
+        "prey_mean": 125.664481537765,
+        "max_sd": 49.29221716447846,
+        "half_diff": 85.9148010114322
+      }
+    },
+    "pass": true
+  },
+  "runs": {
+    "PRED": {
+      "0": {
+        "A50": 341.7349253035139,
+        "spearman_rho": 0.30440474516957466,
+        "spearman_p": 1.0330781971759183e-39,
+        "first_bin_ratio": 0.0007538931928220211,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "1": {
+        "A50": 227.5992578298066,
+        "spearman_rho": 0.24493610298360374,
+        "spearman_p": 7.051354291604226e-26,
+        "first_bin_ratio": 0.004542473560982027,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "2": {
+        "A50": 302.65407386937073,
+        "spearman_rho": 0.2658110238663715,
+        "spearman_p": 2.4096599580526978e-30,
+        "first_bin_ratio": 0.005316965775911278,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "3": {
+        "A50": 317.9880772398265,
+        "spearman_rho": 0.32121626001853343,
+        "spearman_p": 2.8948151287867145e-44,
+        "first_bin_ratio": 0.001395018053174806,
+        "endpoint_valid": true,
+        "extinct_at": null
+      }
+    },
+    "PREY": {
+      "0": {
+        "A50": 124.4191064973138,
+        "spearman_rho": 0.15101299233050292,
+        "spearman_p": 1.3334390145856763e-10,
+        "first_bin_ratio": 0.027510017096630323,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "1": {
+        "A50": 122.78721933701229,
+        "spearman_rho": 0.1424132763012381,
+        "spearman_p": 1.4161685467415675e-09,
+        "first_bin_ratio": 0.02745152817672292,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "2": {
+        "A50": 132.82355165366178,
+        "spearman_rho": 0.12113941665074413,
+        "spearman_p": 2.718105843102516e-07,
+        "first_bin_ratio": 0.007065005832392922,
+        "endpoint_valid": true,
+        "extinct_at": null
+      },
+      "3": {
+        "A50": 122.62804866307215,
+        "spearman_rho": 0.1571950938385461,
+        "spearman_p": 2.2391405533942132e-11,
+        "first_bin_ratio": 0.008670792078855433,
+        "endpoint_valid": true,
+        "extinct_at": null
+      }
+    }
+  }
+}
