@@ -1,7 +1,7 @@
 # Draft pre-registration: step 2c, aging evolves in continuous PPG
 
 Status: DRAFT v2 for the user's review, 2026-12-04 (Codex review of v1
-applied). Nothing built or run.
+applied; approved by the user 2026-12-04).
 Built (ppg_aging.py, run_step2c.py; Codex review + re-review applied);
 smoke test done; toy gate running.
 
