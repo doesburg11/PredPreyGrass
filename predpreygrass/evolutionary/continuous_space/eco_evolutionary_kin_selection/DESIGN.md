@@ -648,3 +648,92 @@ the workstation like B (18 workers, about 1.5-2 hours).
 - With `--b-dir`, the neutral runs are compared row for row with B's
   neutral runs and the result is appended to `output.txt` and
   `summary.json`. The comparison is reported, not gated.
+
+## Follow-up E: is helping parents and children more than drift? (draft 2026-12-04)
+
+Drafted 2026-12-04 after Follow-up D. D's gate said not supported (family
+above neutral in 3 of 6 checkpoints), but the misses were against neutral
+runs that drifted to 0.84-0.91, while family stayed above global in 6 of 6
+(not gated). D had one drift path per checkpoint and arm. E repeats D with
+**four replicate runs per checkpoint and arm**, so that each arm is
+compared as an average over drift paths. Status: **draft**, not frozen.
+
+### The world
+
+Follow-up D's, unchanged: `ParentChildHelpingDeerStagHunt` (family
+recipient at lifetime d ≤ 1, k = 2.27 in both helping arms, c = 0.5), the
+frozen final `main3_L1-6` policies, 200 consecutive episodes per run with
+episode k on seed k, h started at 0.5 and inherited with N(0, 0.05)
+mutation.
+
+**Replicates differ only in the help seed** (the generator for h's
+mutations, the help draws and the recipient draws): seeds **1, 2, 3, 4**.
+Seed 0 is D's and is not reused, so E is independent of the runs already
+seen. The physics and policies use the same episode seeds as in B and D;
+in the neutral arm only h's drift path changes between replicates.
+
+Runs: 3 arms × 6 checkpoints × 4 seeds = **72**.
+
+### Readout
+
+Per run, h_late (as B and D). Per checkpoint and arm, **H** = the mean of
+the four replicates' h_late (runs whose late episodes all end without
+hunters count as missing; a checkpoint with fewer than 3 replicates left in
+an arm counts as failing the checks that use it).
+
+Also reported, not gated, to answer D's open question (recipients related
+only about 0.27, against Follow-up C's 0.58):
+
+- each help's recipient by relation: parent, child, co-copy (d = 0), and
+  the recipient r by relation;
+- the family pool size at each catch and the share of catcher events with
+  no family member alive;
+- the per-replicate h_late, generations reached, and helps per catcher
+  event.
+
+### Gate
+
+Per checkpoint, on the replicate means H:
+
+- **Kin selection supported** if all hold:
+  1. H family > H neutral in at least 5 of the 6 checkpoints;
+  2. H global < H neutral in at least 5 of the 6;
+  3. the mean over checkpoints of H family − H neutral is at least 0.1.
+- **Not supported** if H family ≤ H neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+Compared with B and D, condition 3 now measures family against neutral
+(drift), not against global, because D already showed family above global.
+
+### Expectation, stated before drafting the code
+
+From D: family h_late 0.51-0.89, global about 0.05, neutral 0.09-0.91 (one
+path each). If helping parents and children is favoured, H family should
+sit near D's family values and H neutral near the middle (about 0.5) once
+four drift paths are averaged.
+
+### Limits, stated before drafting the code
+
+- Everything in D's limits: frozen policies; idealised recognition; co-copies
+  in the family label; helping partly a food source (0.63 energy per act).
+- **Four replicates still leave drift.** A neutral replicate mean has a
+  spread of roughly 0.15 (D's neutral spread about 0.3, halved by four
+  runs); a true but small advantage could still come out inconclusive.
+- Replicates share the checkpoint and episode seeds, so they are not
+  independent ecologies, only independent paths of h.
+
+### Implementation (planned)
+
+`follow_e.py` subclasses Follow-up D's world, adds the help seed and the
+recipient-relation log, and writes `OUT/<arm>_<checkpoint>_s<seed>.json`;
+`follow_b.py` and `follow_d.py` stay untouched. Tests: seed 0 reproduces D
+exactly; different seeds change the neutral arm's h but not its episodes;
+relation counting; the gate on synthetic numbers. Run on the workstation
+with 18 workers: 72 runs, about 6-8 hours, longer while the machine is
+shared.
+
+### Choices to confirm before freezing
+
+1. Four replicates, help seeds 1-4 (D's seed 0 not reused).
+2. The gate above: replicate means; condition 3 is family − neutral ≥ 0.1.
+3. The relation and pool-size readout, not gated.
