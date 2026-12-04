@@ -52,6 +52,7 @@ d = 0.25, looks feasible. It is not built yet.
 | --- | --- | --- |
 | 1 | minimal NumPy model ([minimal_sim.py](minimal_sim.py)): mutation accumulation; uniform vs condition-dependent extrinsic mortality; density regulation via births vs deaths (Abrams 1993) | done: T2, T4 met; T1 not met; T3 not evaluable. Step 1b (range 0-1600): T1b, T2b, T3b met |
 | 2 | PPG continuous, frozen policy, persistent gene pool carrying genomes and ages across episodes, predators vs prey | 2a measured; 2b screens failed at 11/24 animals per island (asexual, sexual), passed with 8 islands mixed; 2d: force of selection fades ~4x faster in prey (met); 2e: toy with islands + resets passed at migration 0.25; 2c not built |
+| T1 | transfers and aging: imposed end of fertility, helping allele toward young kin, race from the start | not met 2026-12-04: helping allele drifted, old age disappeared as without helping; line closed (hard stop) |
 | 3 | antagonistic-pleiotropy allele | not built |
 | 4 | learning on (PPO) while the genome evolves | not built |
 

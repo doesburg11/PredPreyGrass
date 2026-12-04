@@ -386,3 +386,55 @@ fully mixed pool (2b-pool: PRED 846, PREY 111). Prey onset is close to
 2b-pool; predator onset is earlier, which may reflect the reset culls
 removing some old animals; this was not tested. The toy has no behaviour,
 energy or space, so it says that 2c is feasible, not what 2c will show.
+
+## Step T1: transfers and aging, race from the start (2026-12-04)
+
+Design: [TRANSFERS_PREREG_DRAFT.md](TRANSFERS_PREREG_DRAFT.md) (v3, race
+from the start; theory screen passed, duration 20, cost 0.001);
+[transfer_sim.py](transfer_sim.py), [run_transfers.py](run_transfers.py).
+Imposed end of fertility at 600 (gradual 300-900 in KIN_G, none in
+NO_STOP), death at 1500, sexual reproduction, one heritable helping
+locus (starts at 5%): old carriers protect a young descendant (KIN) or a
+young island member (SHUFFLED); OFF carries the locus without effect.
+8 paired seeds per arm, 2M steps.
+
+### Verdict: not met, step T1 closes (hard stop)
+
+| hypothesis | pairs won | mean difference | met |
+| --- | --- | --- | --- |
+| futility check at 1M: KIN > OFF | 6/8 | +0.16 | passed (runs continue) |
+| H1 KIN > OFF | 3/8 | -0.08 | no |
+| H2 KIN > SHUFFLED | 3/8 | -0.06 | no |
+| H5 KIN > KIN_G (not interpreted) | 5/8 | +0.15 | no |
+| H3 KIN > NO_STOP (not interpreted) | 3/8 | -0.12 | no |
+| H4 Lee (not interpreted) | 5/8 | 0.00 | no |
+
+- Final helping-allele frequencies spread widely within every arm (KIN
+  0.07-0.89, OFF 0.16-0.84, SHUFFLED 0.08-0.92), and the per-100k-step
+  series move up and down in all arms, OFF included. This pattern looks
+  like drift of a single locus in about 100 animals; selection on the
+  helping allele was not detected.
+- Old age disappeared in every arm with an end of fertility. Mean share
+  of newborns reaching 600, first 100k steps to the end: KIN 0.23 → about
+  0.001 by 900k; OFF 0.22 → about 0.001 by 900k; SHUFFLED and KIN_G the
+  same pattern. Only NO_STOP (fertility never ends) kept old animals
+  (0.35 → 0.26).
+- H4 was uninformative: post-fertility intrinsic survival of newborns
+  (ages 601-1499, late hazard loci only) was about 0 in every run of KIN
+  and OFF, so there was no room for a difference.
+- The halfway futility check passed (6/8, +0.16) and the sign then
+  reversed by 2M, which also fits drift.
+
+### What this shows
+
+In this toy, with these registered values, helping descendants after the
+end of fertility did not spread detectably, and old age did not persist
+any better than in OFF: the share of newborns reaching 600 fell sharply in
+all end-of-fertility arms, to about 0.001 by roughly 900k steps,
+consistent with the post-fertile stage becoming rare as aging evolved. The screen's positive cost-benefit ratio did not translate into a
+detectable effect; a likely reason, not tested, is that the selection on
+one locus was weak relative to drift in about 100 animals, with few
+givers for a short time. The race from the start was not won here. Open
+threads (each would be a new pre-registration, only with the user):
+islands that compete (group selection), a larger population, or
+protecting old age by hand (option 2 of the design change).

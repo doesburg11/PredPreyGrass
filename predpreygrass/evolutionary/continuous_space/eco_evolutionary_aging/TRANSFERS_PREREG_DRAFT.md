@@ -1,6 +1,6 @@
 # Draft pre-registration: transfers and aging (step T1, toy)
 
-Status: DRAFT v3 (race from the start, see Design change v3); v2 was 2026-12-04, rewritten after Codex's review of v1 (v1:
+Status: REGISTERED and RUN 2026-12-04 (verdict: not met, RESULTS.md step T1). DRAFT v3 (race from the start, see Design change v3); v2 was 2026-12-04, rewritten after Codex's review of v1 (v1:
 clonal inheritance and zero post-fertile cost made H1/H2 near-certain;
 arms differed in more than one thing). Nothing built or run. Next:
 targeted Codex re-review done (fixes applied in v2.1); then move into
