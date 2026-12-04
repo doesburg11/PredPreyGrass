@@ -188,3 +188,60 @@ No interim check: the whole run takes about an hour. Hard stop: one main run
 of these 20 runs. If U_low again has no A50, report it; there is no step 1c
 without the user. If a test fails, report
 it, check for a bug, and do not re-tune the parameters to make it pass.
+
+## Step 2a: measurement in PPG (done 2026-12-04, no test)
+
+[measure_ppg.py](measure_ppg.py), results/step2a. Without any aging gene, CT-05's final
+checkpoint, both policies and the gene pool frozen, 64 episodes (all to
+the time limit, about 1243 decisions each). The age unit is one decision.
+
+| | predators | prey |
+| --- | --- | --- |
+| deaths | starved 63%, alive at episode end 37% | caught 92%, starved 2%, alive at end 6% |
+| condition dependence | starved animals rank lowest in energy (mean rank 0.002) | caught prey rank 0.58 in energy (not weaker than average) |
+| median age at death | 257 | 55 |
+| Kaplan-Meier l(x) | l(200) 0.72, l(500) 0.44, l(750) 0.28; l(x) = 0.1 near 1260 | l(50) 0.54, l(200) 0.15, l(500) 0.007 |
+| population per island, mean / harmonic | 13.3 / 11.4 | 34.0 / 24.3 |
+| decisions at population cap | 0% | 0.3% |
+
+## Step 2b: theory screen (pre-registered 2026-12-04, before any 2b run)
+
+Question: with PPG's tiny populations and measured mortality, would a
+predator-vs-prey difference in onset (A50) be detectable in a run length
+PPG can afford? If not, step 2c (the PPG run) is not built.
+
+Model: the step-1 toy (minimal_sim.py), uniform extrinsic mortality,
+regulation via births, birth_prob 0.1, maturity age 5, one toy step = one
+decision. Two arms, matched to step 2a:
+
+| arm | K (harmonic mean) | m (constant hazard fitted to l(x)) | activation range | bin width |
+| --- | --- | --- | --- | --- |
+| PRED | 11 | 0.0017 | 0-6000 | 150 |
+| PREY | 24 | 0.010 | 0-1500 | 37.5 |
+
+Both arms: n_genes 2000 (10% controls), max hazard 0.02, 2 000 000 steps
+(about 7 h of PPG per island at the measured ~80 decisions/s), burn-in 1 000
+000, newborn window the last 200 000 steps, seeds 0-7 (8 islands, paired by
+seed). The range is about twice the age at which constant-hazard l(x)
+reaches 0.01 (2700 and 460).
+
+Pass rule, for μ = 1e-4:
+
+- (a) all 16 runs have a valid endpoint, a finite A50, and Spearman ρ > 0
+  with p < 0.01 over the hazard genes;
+- (b) A50(PREY) < A50(PRED) in 8/8 seed pairs;
+- (c) the larger of the two arms' between-seed SDs of A50 is below half the
+  difference of their means.
+
+If μ = 1e-4 fails only on (a), the screen is repeated once at μ = 1e-3
+(drift-mutation equilibrium is ~10x faster), with the same rule; that μ
+would then be used in step 2c. If that also fails, or if (b) or (c) fails
+at μ = 1e-4, step 2 stops here and is reported. No other parameter is
+varied.
+
+What a pass means: only that at these population sizes, mortality levels
+and run length, the A50 contrast survives drift in the toy. It is a
+necessary condition for step 2c, not a prediction that PPG will show it:
+the toy has constant hazards, no energy, no population swings and no
+coupling between the species. The A50 values are the expected ranges for
+the step-2c pre-registration.
