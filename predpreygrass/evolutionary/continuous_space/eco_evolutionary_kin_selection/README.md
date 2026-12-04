@@ -5,7 +5,7 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported
+## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings)
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
@@ -40,6 +40,14 @@ neutral in 6 of 6, mean family − neutral 0.16. Most help went to parents
 (83%), related only r 0.25 on the neutral gene; why helping still paid is
 open. See
 [RESULTS.md](RESULTS.md#follow-up-e-2026-12-04-helping-parents-and-children-beats-drift-kin-selection-supported).
+
+**Follow-up F** (pre-registered screen on E's family runs): why helping paid.
+Not relatedness on the helping gene (0.27, like the neutral gene). In
+births, the help costs the catcher about nothing (it comes just before its
+meal) and adds 0.29 births within 1000 steps to its family, nearly all by
+its parent: the catcher's siblings. So Hamilton's rule holds in births
+(balance +0.12, 0.08 to 0.16), though not in energy. See
+[RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).
 
 The ladder itself:
 
@@ -108,8 +116,8 @@ python -m predpreygrass.evolutionary.continuous_space.eco_evolutionary_kin_selec
 | file | what |
 | --- | --- |
 | [DESIGN.md](DESIGN.md) | the ladder, rung 0's pre-registration, the screen result |
-| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D), D (not supported) and E (supported) |
-| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_e/` outputs |
+| [RESULTS.md](RESULTS.md) | the rung 0 gate and rung 1 screen on the section 3 checkpoints (stop); follow-ups A (pass), B (not supported), C (go to D), D (not supported), E (supported) and F (explained by siblings) |
+| [results/](results/) | screen (`screen_seed0/`), gate (`rung0/`), `follow_a/` to `follow_f/` outputs |
 | [kin_tracking.py](kin_tracking.py) | `KinTrackingDeerStagHunt`: the stag hunt world plus a draw-free record of parents, genomes, positions and catch recipients |
 | [relatedness.py](relatedness.py) | pedigree distance, neutral-gene r, summaries by distance and time, the bootstrap gate |
 | [run_rung0.py](run_rung0.py) | checkpoint, screen and analyse modes |

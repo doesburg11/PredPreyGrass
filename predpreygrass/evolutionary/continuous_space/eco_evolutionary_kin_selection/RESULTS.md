@@ -476,3 +476,62 @@ Limits:
   global arm controls for this, but only at the same k.
 - This supports kin selection *in this setup*; it is the first gate in the
   continuous ladder to pass on evolution rather than on a screen.
+
+## Follow-up F (2026-12-04): helping pays in births, through siblings; not through relatedness on the helping gene
+
+Pre-registered in [DESIGN.md](DESIGN.md) ("Follow-up F") before any code was
+written: E's family arm (24 runs) rerun with a trace that draws no random
+numbers. All 24 runs reproduced E's family runs row for row, so none was
+void. Run on the user's workstation with `follow_f.py` from commit e191005
+(about 2.1 hours); outputs in [results/follow_f/](results/follow_f/). The
+per-run traces (about 45 MB) stay on the workstation under `runs/follow_f/`.
+
+Episodes 151-200, pooled: 785,547 catcher events with a family member alive
+(551,516 with a help, 234,031 where the draw against h said no). 95%
+intervals from 2000 bootstrap resamples over run × episode units.
+
+| measure | value (95% interval) |
+| --- | --- |
+| r on the helping gene h, over helps | 0.267 (0.253 to 0.282) |
+| r on the neutral gene, same helps | 0.248 (0.234 to 0.262) |
+| births by the catcher within 1000 steps, help − no help (Δ_catcher) | **+0.046** (0.006 to 0.084) |
+| births by its family pool (Δ_family) | **+0.288** (0.202 to 0.378) |
+| of which by its parent line, the catcher's siblings (Δ_siblings) | +0.274 (0.186 to 0.364) |
+| birth balance r Δ_family + Δ_catcher | **+0.118** (0.078 to 0.155) |
+| sibling balance r Δ_siblings + Δ_catcher | +0.114 (0.075 to 0.152) |
+| helps with the recipient within k c below the birth threshold | 14.5% |
+| helps whose cost left the catcher just below the threshold after its meal | 1.3% |
+
+| explanation | criterion | result |
+| --- | --- | --- |
+| (1) relatedness on h | lower bound ≥ 1 / k = 0.44 | **no** (0.253) |
+| (2)+(3) the help's effect on births | birth balance interval above 0 | **yes** |
+| (3) siblings as the main channel | r Δ_siblings > −Δ_catcher | **yes** |
+
+Hedged reading: relatives share the helping gene no more than the neutral
+gene (0.27 against 0.25), so explanation (1) is out. What makes helping pay
+is that the 0.5 energy it costs **does not cost the catcher births**: the
+help comes just before the catcher's meal, and the cost left it just short
+of the birth threshold in only 1.3% of helps. The 1.14 energy the recipient
+gains does make births: a helped hunter's family, almost all of it the
+catcher's parent, had 0.29 more births within 1000 steps, and those births
+are the catcher's siblings. In births, then, the cost is about zero and
+the benefit positive, so Hamilton's rule holds for any positive r; the
+energy accounting in E (r b − c < 0) was the wrong currency.
+
+Caveats on these numbers:
+
+- **Δ_catcher is biased upwards a little.** Catchers that drew "help" but
+  had less than c energy (3.1% of such draws) are left out of the treated
+  group, as pre-registered, but the equally poor catchers that drew "no"
+  stay in the untreated group. If those catchers had no births in the
+  window, the bias is at most about 0.02; so Δ_catcher is best read as about
+  zero, not as a gain. The birth balance stays above zero without it
+  (r × Δ_family alone is about 0.07, lower bound about 0.05).
+- **Births within 1000 steps only**, in both groups; later effects are not
+  counted.
+- **Randomisation holds given h**; comparing within h deciles removes most,
+  not all, of h's link to lineage.
+- Family births are counted over the whole family pool, as pre-registered
+  (mean pool 1.7), not just the recipient.
+- A screen on E's runs: it explains E, it does not retest it.

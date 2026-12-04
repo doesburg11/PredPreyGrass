@@ -774,6 +774,12 @@ reruns E's family arm with more logging and asks which of three candidate
 explanations accounts for the result. Status: **pre-registered 2026-12-04**,
 frozen as drafted with the user's agreement before any code was written.
 
+**Result (2026-12-04):** (1) relatedness on h does not account (r_h 0.27);
+(2)+(3) the help's effect on births does (birth balance +0.12, 0.08 to
+0.16), mainly through siblings: the help costs the catcher no births and
+adds births to its parent. See
+[RESULTS.md](RESULTS.md#follow-up-f-2026-12-04-helping-pays-in-births-through-siblings-not-through-relatedness-on-the-helping-gene).
+
 ### Candidate explanations
 
 1. **Gene-level relatedness.** The helping gene h is inherited along the

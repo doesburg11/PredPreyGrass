@@ -1,0 +1,16 @@
+runs used: 24; void (do not reproduce E): []; not compared: []
+catcher events with family (episodes 151-200): 785547 (treated 551516, untreated 234031)
+
+(1) r_h on h: 0.2673 (0.2530 to 0.2823); needed lower bound >= 0.441
+    r_neutral: 0.2479 (0.2336 to 0.2621)
+(2)+(3) births within 1000 steps, treated - untreated within h deciles:
+    D_catcher 0.0464 (0.0055 to 0.0843); D_family 0.2882 (0.2015 to 0.3780); D_siblings 0.2738 (0.1862 to 0.3639)
+    balance r_neutral * D_family + D_catcher: 0.1179 (0.0775 to 0.1553)
+    sibling balance r_neutral * D_siblings + D_catcher: 0.1143 (0.0746 to 0.1516)
+helps with the recipient near the threshold: 0.145; helps whose cost left the catcher just below it: 0.013
+
+{
+ "1_gene_level_r": false,
+ "2_3_birth_balance": true,
+ "3_siblings_main_channel": true
+}
