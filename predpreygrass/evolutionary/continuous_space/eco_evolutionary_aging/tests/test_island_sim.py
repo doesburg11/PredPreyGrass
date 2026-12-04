@@ -52,3 +52,27 @@ def test_island_replay_and_run_summary():
 def test_island_config_validation():
     with pytest.raises(ValueError):
         isim.simulate(icfg(founders=11))
+
+
+def test_founder_sources_are_exchangeable_across_islands():
+    rng = np.random.default_rng(2)
+    cfg = icfg(n_islands=8, K=13, founders=6, migration=0.25)
+    island = np.repeat(np.arange(8), 13)
+    counts = np.zeros(8)
+    for _ in range(4000):
+        kept, _ = isim._draw_founders(rng, island, cfg)
+        counts += np.bincount(island[kept], minlength=8)
+    per_reset = counts / 4000
+    assert np.ptp(per_reset) < 0.15  # ~6 each; the fixed-order bug gave a spread of 0.57
+
+
+def test_scarce_survivors_go_to_random_islands():
+    rng = np.random.default_rng(3)
+    cfg = icfg(n_islands=4, founders=4, migration=0.0)
+    island = np.array([0, 0, 0, 0])  # four survivors, all on island 0
+    dest = np.zeros(4)
+    for _ in range(2000):
+        kept, new_island = isim._draw_founders(rng, island, cfg)
+        assert len(kept) == 4
+        dest += np.bincount(new_island, minlength=4)
+    assert dest[1:].sum() > 0  # not all kept by the first island

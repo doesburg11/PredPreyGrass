@@ -393,3 +393,9 @@ Decision: step 2c uses the smallest d that passes. If neither passes, step
 design without resets would need the user's decision). No other d, μ or
 setting is tried. One run of these 32 runs. No interim check (about 25
 minutes).
+
+Amended 2026-12-04 after Codex review, before any result was seen (the
+first launch was stopped after a few minutes and its files deleted):
+founder slots are filled in a random order each reset (islands drew in a
+fixed order, giving source islands 5.7-6.3 founders instead of 6 each), and
+a reset that removes no animal is not logged as a cull step.

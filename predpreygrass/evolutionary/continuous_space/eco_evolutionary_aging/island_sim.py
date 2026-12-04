@@ -81,8 +81,12 @@ def _draw_founders(rng, island, cfg):
             i += 1
         return i
 
-    for k in range(cfg.n_islands):
-        for _ in range(cfg.founders):
+    # Founder slots are filled in a random order of (island, slot) each reset,
+    # so no island draws systematically first (exchangeable islands; under
+    # scarcity the survivors go to random slots).
+    slots = rng.permutation(np.repeat(np.arange(cfg.n_islands), cfg.founders))
+    for k in slots:
+        for _ in range(1):
             own = by_island[k]
             take_pool = rng.random() < cfg.migration
             if not take_pool:
@@ -92,7 +96,7 @@ def _draw_founders(rng, island, cfg):
             if take_pool:
                 pool_pointer = next_from(order_pool, pool_pointer)
                 if pool_pointer >= n:
-                    break  # everyone is already a founder somewhere
+                    continue  # everyone is already a founder somewhere
                 idx = order_pool[pool_pointer]
             else:
                 idx = own[pointer[k]]
@@ -138,8 +142,9 @@ def simulate(cfg):
                 gone = np.ones(len(ages), dtype=bool)
                 gone[kept] = False
                 np.add.at(deaths["density"], np.minimum(ages[gone], amax), 1)
-                regulation_log["steps_culled"] += 1
-                regulation_log["culled"] += int(gone.sum())
+                if gone.any():
+                    regulation_log["steps_culled"] += 1
+                    regulation_log["culled"] += int(gone.sum())
             genomes, ages, generation, island = genomes[kept], ages[kept], generation[kept], new_island
             resets += 1
         ages += 1
