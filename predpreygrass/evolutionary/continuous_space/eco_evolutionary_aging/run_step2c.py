@@ -100,6 +100,59 @@ def analyze_gate(out):
     print(json.dumps(res, indent=2, default=float))
 
 
+PPG_SPECIES_ARM = {"predator": "PRED", "prey": "PREY"}
+
+
+def ppg_result_for_summary(res, species):
+    """A ppg_aging result for one species in the format run_summary reads.
+    Causes map: senescent -> senescence; caught + starved -> extrinsic;
+    reset cull -> density."""
+    sp = res["species"][species]
+    d = sp["deaths"]
+    return {
+        "config": res["config"],
+        "extinct_at": None if res["invalid"] is None else 0,
+        "activation_age": res["activation_age"],
+        "hazard": res["hazard"],
+        "is_control": res["is_control"],
+        "newborn_freqs": sp["newborn_freqs"],
+        "final_freqs": sp["final_freqs"],
+        "newborn_count": np.array(sp["newborn_count"]),
+        "deaths": {"senescence": d["senescent"], "extrinsic": d["caught"] + d["starved"], "density": d["cull"]},
+        "regulation_log": np.zeros(len(ms.REGULATION_KEYS), dtype=np.int64),
+        "snap_freqs": np.zeros((0, len(res["is_control"]))),
+        "final_generation": np.zeros(0),
+    }
+
+
+def analyze_ppg(out):
+    import pickle
+
+    out = Path(out)
+    summaries = {"PRED": {}, "PREY": {}}
+    runs = {}
+    for s in SEEDS:
+        with open(out / f"ppg_aging_s{s}.pkl", "rb") as f:
+            res = pickle.load(f)
+        cfg = res["config"]
+        if cfg["seed"] != s or cfg["decisions"] != DECISIONS or cfg["migration"] != 0.25 or cfg["max_activation_age"] != 2000:
+            raise SystemExit(f"seed {s}: config differs from the registered one")
+        runs[s] = {
+            "invalid": res["invalid"],
+            "episodes": res["episodes_played"],
+            "decisions_per_island_min": min(res["decisions_per_island"]),
+            "mean_predators_last_100": float(np.mean(res["log"]["mean_predators"][-100:])),
+            "deaths": {sp: {c: int(v.sum()) for c, v in res["species"][sp]["deaths"].items()} for sp in PPG_SPECIES_ARM},
+        }
+        for sp, arm in PPG_SPECIES_ARM.items():
+            summaries[arm][s] = run_summary(ppg_result_for_summary(res, sp), BIN)
+    verdict = evaluate_2c(summaries)
+    slim = {arm: {s: {k: summaries[arm][s][k] for k in ("A50", "spearman_rho", "spearman_p", "first_bin_ratio", "endpoint_valid", "newborns_in_window", "mean_age_at_death", "extrinsic_share")} for s in SEEDS} for arm in summaries}
+    res = {"verdict": verdict, "runs": slim, "run_info": runs}
+    (out / "summary.json").write_text(json.dumps(res, indent=2, default=float) + "\n")
+    print(json.dumps(res, indent=2, default=float))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = parser.add_subparsers(dest="command", required=True)
@@ -108,13 +161,17 @@ def main():
     g.add_argument("--workers", type=int, default=8)
     a = sub.add_parser("analyze-gate")
     a.add_argument("out")
+    p = sub.add_parser("analyze-ppg")
+    p.add_argument("out")
     args = parser.parse_args()
     for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(name, "1")
     if args.command == "gate":
         run_gate(args.out, args.workers)
-    else:
+    elif args.command == "analyze-gate":
         analyze_gate(args.out)
+    else:
+        analyze_ppg(args.out)
 
 
 if __name__ == "__main__":
