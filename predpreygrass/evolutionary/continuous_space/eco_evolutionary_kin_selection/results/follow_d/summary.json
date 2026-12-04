@@ -1,0 +1,49 @@
+{
+ "h_late": {
+  "main3_L1": {
+   "family": 0.7783184349110718,
+   "global": 0.059918899853887216,
+   "neutral": 0.6053811989244542
+  },
+  "main3_L2": {
+   "family": 0.8868369785158177,
+   "global": 0.06024550944490593,
+   "neutral": 0.907312425918712
+  },
+  "main3_L3": {
+   "family": 0.5114094224275105,
+   "global": 0.04809731415612247,
+   "neutral": 0.9094670713028393
+  },
+  "main3_L4": {
+   "family": 0.5480716891908783,
+   "global": 0.056555450453726196,
+   "neutral": 0.2071189495625752
+  },
+  "main3_L5": {
+   "family": 0.8051770537123923,
+   "global": 0.04059130653228468,
+   "neutral": 0.8444040496373652
+  },
+  "main3_L6": {
+   "family": 0.8440809138819543,
+   "global": 0.12542155232849467,
+   "neutral": 0.08481190851059864
+  }
+ },
+ "gate": {
+  "family_above_neutral": 3,
+  "global_below_neutral": 5,
+  "family_not_above_neutral": 3,
+  "mean_family_minus_global": 0.663844076645034,
+  "verdict": "not supported"
+ },
+ "neutral_matches_follow_b": {
+  "neutral_main3_L1": true,
+  "neutral_main3_L2": true,
+  "neutral_main3_L3": true,
+  "neutral_main3_L4": true,
+  "neutral_main3_L5": true,
+  "neutral_main3_L6": true
+ }
+}

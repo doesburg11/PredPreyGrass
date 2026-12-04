@@ -85,6 +85,10 @@ close together.
 
 ### Rung 4: kin recognition vs green beard (planned)
 
+Moved to the grid after this ladder stopped:
+[eco_evolutionary_kin_recognition](../../discrete_space/eco_evolutionary_kin_recognition/)
+(pre-registered and run 2026-12-03: kin recognition supported).
+
 A heritable visible tag and a conditional helping gene ("help if the tag is
 like mine"). In some runs the tag is inherited apart from the helping gene,
 so non-helpers can carry it. Recognition of real kin should survive that; a
@@ -281,3 +285,366 @@ gains that would have needed r_low ≥ 0.76, near-clones, and it guarded
 against something rung 2's control already covers. It was raised to one
 (the act at most doubles a catch) before any real data. The screen's verdict
 was stop under both, because its r_low is below 0.
+
+## Follow-up A: can a family label make helping pay here? (pre-registered 2026-12-03)
+
+Drafted 2026-12-03, after the ladder closed at rung 0 and after the grid's
+rung 4 ([eco_evolutionary_kin_recognition](../../discrete_space/eco_evolutionary_kin_recognition/RESULTS.md))
+found that recognising a family label kept helping up with recipients drawn
+from the whole grid. Status: **pre-registered 2026-12-03**, agreed with the
+user before any number was computed (`follow_a.py`).
+
+**Result (2026-12-03): pass** (r_family 0.75, L arm); see RESULTS.md.
+The text below is the design as frozen before the run.
+
+### Why this is a new question, not a rescue
+
+Rung 0 and rung 1 asked whether the **nearest** hunter at a catch is related
+enough. They said no, and that stands; nothing here retunes their settings.
+This screen asks about a **different act**: the catcher helps a **family
+member anywhere** in the world (recognised by a family label, as in the grid's
+kin tag arm), not the nearest hunter. It uses the same records, so it costs no
+new simulation.
+
+### The act
+
+At each catch, the catcher gives c = 0.5 energy and a family member alive at
+that moment, chosen uniformly, gains b = k c. A **family member** is another
+hunter with pedigree distance d ≤ 4 within the episode (births through the
+most recent common ancestor: parent and child 1, siblings 2, cousins 4).
+Founders have no recorded parents in these records (their pool came from
+outside), so families are only those built by births during the episode.
+
+### Records and statistic
+
+- The rung 0 records of `main3_L1-6` (300 episodes; decides) and `main3_B1-6`
+  (300; reported alongside), as already run (`runs/rung0/` on the user's
+  workstation).
+- For each catch event: the catcher's family members in the position
+  snapshot at or just before the catch. Excess r of that catch = the mean over
+  those members of z_c z_m + 1 / (n − 1), with z the neutral gene standardised
+  over the snapshot's n hunters plus the catcher (as rung 1).
+- r_family: the mean excess over catch events that have at least one family
+  member; 95% bootstrap interval over episodes (2000 resamples, seed 0);
+  r_low its lower end.
+
+### Pass (all three, on the L arm)
+
+As rung 1, with k* = 1 / r_low and k_run = 1.25 k*:
+
+| check | condition |
+| --- | --- |
+| F0, the act happens | at least 25% of catch events have a family member alive |
+| F1, a transfer, not a food source | k_run ≤ 5 |
+| F2, the ecology is kept | (k_run − 1) c ≤ the median catcher gain over all catch events |
+
+- Rung 1's F3 (the recipient has room for the benefit) is **not** checked: the
+  records hold the energy of the nearest hunter only, not of family members
+  elsewhere. In rung 1 the cap almost never bit (headroom share 0.98-1.0).
+- With rung 0's median gain (1.13), F2 alone needs k_run ≤ 3.27, so r_low ≥
+  about 0.38. Worked out before computing.
+- **Pass:** a continuous-space family-label build (a helping gene, family
+  labels, a global-recipient control) is worth pre-registering.
+- **Stop:** the continuous world is settled for kin selection with these
+  ingredients; nothing is retuned (not d ≤ 4, not c, not the margin).
+
+### Also reported (not part of the gate)
+
+r_family by d = 1, d = 2, d ≤ 4 and any pedigree link; the share of catch
+events with a family member; the mean number of family members per catch.
+
+### Choices made at pre-registration (2026-12-03, the user's decision)
+
+1. Family = pedigree distance d ≤ 4 within the episode.
+2. The recipient is drawn uniformly from the family members (as the grid's kin
+   tag arm), not the closest one.
+
+## Follow-up B: does helping family evolve here? (pre-registered 2026-12-03)
+
+Drafted 2026-12-03 after Follow-up A passed (family members related r about
+0.75, so helping them would pay at b / c ≈ 1.75). Follow-up A showed helping
+*could* pay. This asks whether a helping gene actually *spreads* when help
+goes to family, and not when it goes to anyone. Status: **pre-registered
+2026-12-03**, agreed with the user before any code was written.
+
+**Result (2026-12-03): not supported.** Family h_late was above neutral in
+1 of 6 checkpoints; helping fell in the family arm as in the global arm. See
+[RESULTS.md](RESULTS.md#follow-up-b-2026-12-03-helping-family-does-not-evolve-here-not-supported).
+
+### The world
+
+- `KinTrackingDeerStagHunt` (rung 0) with the final `main3_L1-6` policies,
+  **frozen** (hunters and deer; no learning), as in the planned rung 2.
+- **Consecutive episodes in one environment**, as in training: each episode's
+  founders are the previous episode's survivors, so families carry over
+  between episodes (kin_tracking links a founder to the hunter it copies, with
+  0 births). 200 episodes per run, 8000 physics steps each.
+- A new heritable **helping gene h** in [0, 1]: the probability of helping at a
+  catch. It is kept **outside** the genome the policy observes (so the frozen
+  policies see exactly what they were trained on), inherited at birth with
+  N(0, 0.05) mutation, clipped, and drawn from its own random generator.
+  Founders of the first episode: h = 0.5.
+- **The act:** at each catch, each catcher, with probability h, gives c = 0.5
+  energy and the recipient gains b = k c (capped at the energy maximum), with
+  **k = 1.75** (Follow-up A's k_run for the L arm). No recipient: no help, no
+  cost.
+
+### Arms
+
+| arm | recipient | expected if kin selection works |
+| --- | --- | --- |
+| **family** | a living hunter with pedigree distance d ≤ 4 (as Follow-up A), drawn uniformly | h rises |
+| **global** | any other living hunter, drawn uniformly | h falls (same energy created, no relatedness) |
+| **neutral** | none: h is inherited and mutated but never acts | drift reference |
+
+One run per checkpoint per arm: 3 arms × 6 checkpoints = 18 runs, same
+environment seed per checkpoint across arms.
+
+### Readout (fixed before running)
+
+Per run: the population mean of h at the end of each episode; **h_late** =
+its mean over episodes 151-200. Also: helps per catch, the r of actual
+recipients (as Follow-up A), hunters alive, and episodes ending without
+hunters.
+
+### Gate
+
+Paired by checkpoint, on runs whose hunters survive to episode 200:
+
+- **Kin selection supported** if all hold:
+  1. family h_late > neutral h_late in at least 5 of the 6 checkpoints;
+  2. global h_late < neutral h_late in at least 5 of the 6;
+  3. the mean over checkpoints of family − global h_late is at least 0.1.
+- **Not supported** if family h_late ≤ neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+### Limits, stated before running
+
+- **Frozen policies** were trained without helping; hunters cannot learn to
+  seek or avoid family. This tests genetic evolution of helping only.
+- **Recognition is idealised:** family members are found anywhere.
+- **k is set from Follow-up A**, not produced by the ecology; helping creates
+  0.37 energy per act, about a third of a median catch.
+- Hunter populations are small (about ten), so drift is strong; the neutral
+  arm measures it.
+- 200 episodes may hold only a modest number of generations; the readout
+  reports generations reached.
+
+### Choices made at pre-registration (2026-12-03, the user's decision)
+
+1. k = 1.75 (Follow-up A's k_run for the L arm).
+2. 200 episodes per run.
+3. h starts at 0.5.
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_b.py`. The help is applied at the catch, before the catch's own
+  energy is added, because the parent world adds gains, costs and starvation
+  in one method; a catcher needs at least c before its meal.
+- Family is pedigree d ≤ 4 over the environment's whole lifetime (a founder's
+  link to the hunter it copies counts 0 births), so families span episodes.
+- h, help decisions and recipient draws use their own generator, so the
+  neutral arm's episodes are exactly the rung 0 world's (tested).
+- h_late averages the episode-end mean h over episodes 151-200 that end with
+  hunters alive; a run with none counts as missing, so it cannot satisfy a
+  check.
+
+## Follow-up C: which family label keeps relatives related across episodes? (pre-registered 2026-12-03)
+
+Drafted 2026-12-03 after Follow-up B was not supported. In B, the recipients
+of family help (d ≤ 4 over the environment's lifetime) were related only r
+0.18-0.38, against Follow-up A's 0.75 within single episodes; at b / c = 1.75
+helping needs r above 0.57. This is a **screen, not evolution**, like
+Follow-up A: it asks which family label, if any, keeps a recipient related
+enough across consecutive episodes for helping to pay, and so which label
+(and k) a follow-up D evolution run would use. Status: **pre-registered
+2026-12-03**, frozen as drafted with the user's agreement before any code was
+written.
+
+**Result (2026-12-03): go to follow-up D with d ≤ 1, k = 2.27.** Parent and
+child stay related r 0.58 (0.55 to 0.61) across episodes; B's label gives
+0.32. Three labels pass; d ≤ 1 needs the smallest k. See
+[RESULTS.md](RESULTS.md#follow-up-c-2026-12-03-a-parent-and-child-label-keeps-r-high-enough-go-to-follow-up-d).
+
+### The world
+
+- Follow-up B's **neutral arm**, unchanged: `HelpingDeerStagHunt` with the
+  final `main3_L1-6` policies frozen, 200 consecutive episodes, episode k
+  with seed k, the first episode's founders from the checkpoint's gene pool
+  and later ones from the previous survivors. h never acts, so the episodes
+  are the rung 0 world's (tested in B).
+- Nothing acts. At each catch, for each catcher still alive, the screen
+  records, for every candidate label, the hunters alive that the label
+  counts as family and their excess r with the catcher.
+
+### Candidate labels
+
+| label | family member: another living hunter with | note |
+| --- | --- | --- |
+| **d ≤ 1** | pedigree distance ≤ 1 over the lifetime | parent, child, and copies (founder links count 0 births) |
+| **d ≤ 2** | ≤ 2 over the lifetime | adds siblings, grandparents |
+| **d ≤ 3** | ≤ 3 over the lifetime | |
+| **d ≤ 4** | ≤ 4 over the lifetime | Follow-up B's label (reference) |
+| **episode d ≤ 4** | ≤ 4 counting birth links only, so families restart each episode | Follow-up A's label, now in B's world |
+
+### Measure (as Follow-up A and B)
+
+Per catcher event with at least one family member under a label: the mean
+over the members of z_c z_m + 1 / (n − 1), z the neutral gene standardised
+over the hunters alive (n of them, catcher included), as B logged its
+recipients' r. This is the expected r of a uniformly drawn recipient.
+
+**Window: episodes 151-200**, the window of B's readout (r fell over the
+first episodes). Units for the bootstrap: episode × checkpoint (300), 2000
+resamples, seed 0; r_low is the lower end of the 95% interval of the pooled
+r_label.
+
+### Checks per label (Follow-up A's, unchanged)
+
+- F0, the act happens: at least 25% of catcher events have a family member;
+- F1, a transfer, not a food source: k_run = 1.25 / r_low ≤ 5;
+- F2, the ecology is kept: (k_run − 1) c ≤ the median catcher gain over all
+  catch events in the window, c = 0.5.
+
+### Outcome
+
+- **Go to follow-up D** if at least one label passes all three. D uses the
+  passing label with the **smallest k_run** (ties: the broader label), with
+  k = its k_run, and is otherwise Follow-up B unchanged (arms family, global
+  with the same k, neutral; same gate). D is pre-registered separately.
+- **Stop** if no label passes: in this world no family label keeps
+  recipients related enough across episodes for helping to pay at a feasible
+  b / c.
+
+Also reported, not gated: r_label over episodes 1-10, 11-50 and 51-150 (the
+fall seen in B); the share of hunters alive in each label's family; family
+members per event; each checkpoint separately.
+
+### Limits, stated before drafting the code
+
+- **The neutral world only.** r is measured without helping; helping could
+  change who survives and so the families. D tests that.
+- **Labels are idealised:** members are found anywhere, by exact pedigree.
+- **Copies count as family.** A founder copied from a survivor is at d = 0
+  from it, so d ≤ 1 includes the survivor's copies; this is how B counted.
+- **r is relative to the hunters alive**, as in A and B; with ten to twenty
+  hunters from few families it can be high for close kin by construction.
+- The episode label (families restart at each episode) is a bookkeeping
+  label; whether a hunter could plausibly recognise it is not addressed.
+
+### Choices made at pre-registration (2026-12-03, the user's decision)
+
+1. The five labels above.
+2. Window 151-200, pooled over `main3_L1-6`.
+3. D uses the passing label with the smallest k_run.
+
+Cost: one 200-episode run per checkpoint (6 runs, about 1.5 hours on the
+workstation, like B), no new training.
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_c.py`: `ScreeningDeerStagHunt` subclasses B's world in the neutral
+  arm and measures at the same point B helped (each living catcher, at the
+  catch, before the meal), over the same hunters alive.
+- The episode label follows birth links only: a founder's link to the hunter
+  it copies ends the line, so a founder starts a new family (tested).
+- r per event uses B's formula; an event whose neutral gene has no variance
+  counts for the share (F0) but not for r.
+- The median gain (F2) is over the catch events kin_tracking records in
+  episodes 151-200, as Follow-up A over its records.
+
+## Follow-up D: does helping parents and children evolve here? (pre-registered 2026-12-03)
+
+Drafted 2026-12-03 after Follow-up C said go. C found that parent and child
+(lifetime d ≤ 1) stay related r 0.58 (0.55 to 0.61) across consecutive
+episodes, so helping them should pay at b / c = 2.27; Follow-up B's label
+(d ≤ 4) gave only 0.32. D is **Follow-up B with C's label and k, nothing
+else changed**. Status: **pre-registered 2026-12-03**, frozen as drafted with
+the user's agreement before any code was written.
+
+**Result (2026-12-04): not supported** (family > neutral in 3 of 6; the
+"not supported" rule met at exactly 3). Not gated: family stayed above
+global in 6 of 6 (mean difference 0.66). See
+[RESULTS.md](RESULTS.md#follow-up-d-2026-12-04-helping-parents-and-children-the-gate-says-not-supported).
+
+### What changes from Follow-up B
+
+| | Follow-up B | Follow-up D |
+| --- | --- | --- |
+| family recipient | living hunter at lifetime d ≤ 4 | living hunter at lifetime **d ≤ 1** (parent, child, or a co-copy at d = 0) |
+| k (b = k c) | 1.75 | **2.27** (C's k_run for d ≤ 1), in both helping arms |
+
+Everything else is B's, unchanged: the frozen final `main3_L1-6` policies;
+200 consecutive episodes per run, episode k with seed k; the helping gene h
+outside the observed genome, start 0.5, inherited with N(0, 0.05) mutation,
+its own generator (help seed 0); the act at each catch (each living catcher
+helps with probability h, gives c = 0.5 if it has it, the recipient gains
+k c capped, drawn uniformly from the arm's pool; no recipient, no cost); the
+arms **family**, **global** (any other living hunter, same k) and
+**neutral**; 3 arms × 6 checkpoints = 18 runs.
+
+The neutral arm is rerun, not reused. Its episodes and h do not depend on
+the label or k, so it should reproduce B's neutral runs exactly; the
+readout checks that.
+
+### Readout and gate (B's, unchanged)
+
+h_late = the mean over episodes 151-200 of the end-of-episode population
+mean of h (episodes ending with hunters alive). Also reported: helps per
+catcher event, the r of actual recipients, generations reached, and whether
+the neutral runs match B's.
+
+- **Kin selection supported** if all hold, paired by checkpoint:
+  1. family h_late > neutral h_late in at least 5 of the 6 checkpoints;
+  2. global h_late < neutral h_late in at least 5 of the 6;
+  3. the mean over checkpoints of family − global h_late is at least 0.1.
+- **Not supported** if family h_late ≤ neutral in at least 3 of the 6.
+- Anything else: inconclusive. Nothing is retuned afterwards.
+
+### Expectation, stated before running
+
+Per act, with C's r: the family arm's inclusive gain is about
+r b − c = 0.58 × 1.14 − 0.5 ≈ +0.16 energy; the global arm's about −0.5.
+So h should fall in the global arm, as in B, and rise in the family arm,
+but the family arm's advantage is small against the drift B's neutral arm
+showed (h_late from 0.09 to 0.91).
+
+### Limits, stated before running
+
+- **Frozen policies**, trained without helping; hunters cannot learn to seek
+  family. Genetic evolution only.
+- **Recognition is idealised:** parents and children are found anywhere.
+- **The label includes co-copies** (founders copied from the same survivor,
+  d = 0), as C measured; part of the family is clones.
+- **Weak selection against strong drift:** small populations (about ten to
+  twenty hunters), one run per checkpoint; a true effect could still come
+  out inconclusive.
+- **k is from C's screen** and creates 0.63 energy per act, about two thirds
+  of a median catch: helping is partly a food source, in both helping arms.
+- r was measured in the world without helping; helping may change who
+  survives.
+
+### Implementation (planned)
+
+`follow_d.py` subclasses Follow-up B's `HelpingDeerStagHunt`, overriding only
+the family pool (d ≤ 1, using B's `family_distance`) and k; `follow_b.py`
+stays untouched. Tests: the family pool takes d ≤ 1 only, the act uses
+k = 2.27, and the neutral arm equals B's neutral arm step for step. Run on
+the workstation like B (18 workers, about 1.5-2 hours).
+
+### Choices made at pre-registration (2026-12-03, the user's decision)
+
+1. Family label d ≤ 1 and k = 2.27 in both helping arms (C's choice rule).
+2. Everything else as B: 200 episodes, h0 = 0.5, one run per checkpoint,
+   B's gate.
+3. The neutral arm rerun (expected identical to B's).
+
+### Implementation notes (2026-12-03, written with the code, before any run)
+
+- `follow_d.py`: `ParentChildHelpingDeerStagHunt` overrides B's family pool
+  (d ≤ 1 by B's `family_distance`) and B's act with K = 2.27; the act's code
+  and order of random draws are otherwise B's. The runs use B's `report`
+  and gate unchanged.
+- With `--b-dir`, the neutral runs are compared row for row with B's
+  neutral runs and the result is appended to `output.txt` and
+  `summary.json`. The comparison is reported, not gated.

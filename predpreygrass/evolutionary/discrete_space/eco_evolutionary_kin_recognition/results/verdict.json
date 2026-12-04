@@ -1,0 +1,65 @@
+{
+ "alive_at_end": {
+  "local": 6,
+  "global": 6,
+  "kin_tag": 6,
+  "falsebeard": 6,
+  "green_beard": 4
+ },
+ "defector_share_at_end": {
+  "local": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "global": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "kin_tag": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "falsebeard": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "green_beard": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "lost": {
+  "local": true,
+  "global": false,
+  "kin_tag": true,
+  "falsebeard": false,
+  "green_beard": true
+ },
+ "won": {
+  "local": false,
+  "global": true,
+  "kin_tag": false,
+  "falsebeard": true,
+  "green_beard": false
+ },
+ "controls_behave": true,
+ "verdict": "kin recognition supported"
+}

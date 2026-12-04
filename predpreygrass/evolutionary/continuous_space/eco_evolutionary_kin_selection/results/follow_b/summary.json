@@ -1,0 +1,41 @@
+{
+ "h_late": {
+  "main3_L1": {
+   "family": 0.077270177917786,
+   "global": 0.044101697581221726,
+   "neutral": 0.6053811989244542
+  },
+  "main3_L2": {
+   "family": 0.06228965284407305,
+   "global": 0.06732768668842398,
+   "neutral": 0.907312425918712
+  },
+  "main3_L3": {
+   "family": 0.06934868265499683,
+   "global": 0.042652897964487624,
+   "neutral": 0.9094670713028393
+  },
+  "main3_L4": {
+   "family": 0.07136960434366002,
+   "global": 0.04641823379048212,
+   "neutral": 0.2071189495625752
+  },
+  "main3_L5": {
+   "family": 0.8554864400890826,
+   "global": 0.062625194185388,
+   "neutral": 0.8444040496373652
+  },
+  "main3_L6": {
+   "family": 0.058423445018590384,
+   "global": 0.07298801131271156,
+   "neutral": 0.08481190851059864
+  }
+ },
+ "gate": {
+  "family_above_neutral": 1,
+  "global_below_neutral": 6,
+  "family_not_above_neutral": 5,
+  "mean_family_minus_global": 0.14301238022424564,
+  "verdict": "not supported"
+ }
+}

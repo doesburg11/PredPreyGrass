@@ -1,0 +1,29 @@
+arm checkpoint | h_late | episodes ending with hunters (151-200) | max generation | helps per catcher event | recipient r
+family   main3_L1 | 0.778 | 50/50 | 523 | 0.573 | 0.319
+global   main3_L1 | 0.060 | 50/50 | 682 | 0.091 | 0.000
+neutral  main3_L1 | 0.605 | 50/50 | 685 | 0.000 | n/a
+family   main3_L2 | 0.887 | 50/50 | 539 | 0.747 | 0.270
+global   main3_L2 | 0.060 | 49/50 | 649 | 0.069 | 0.001
+neutral  main3_L2 | 0.907 | 49/50 | 679 | 0.000 | n/a
+family   main3_L3 | 0.511 | 49/50 | 559 | 0.547 | 0.311
+global   main3_L3 | 0.048 | 49/50 | 672 | 0.076 | 0.004
+neutral  main3_L3 | 0.909 | 46/50 | 656 | 0.000 | n/a
+family   main3_L4 | 0.548 | 49/50 | 548 | 0.611 | 0.252
+global   main3_L4 | 0.057 | 50/50 | 712 | 0.069 | -0.000
+neutral  main3_L4 | 0.207 | 50/50 | 699 | 0.000 | n/a
+family   main3_L5 | 0.805 | 50/50 | 542 | 0.635 | 0.263
+global   main3_L5 | 0.041 | 50/50 | 712 | 0.072 | 0.008
+neutral  main3_L5 | 0.844 | 50/50 | 687 | 0.000 | n/a
+family   main3_L6 | 0.844 | 49/50 | 408 | 0.648 | 0.206
+global   main3_L6 | 0.125 | 47/50 | 537 | 0.089 | 0.011
+neutral  main3_L6 | 0.085 | 45/50 | 497 | 0.000 | n/a
+
+{
+ "family_above_neutral": 3,
+ "global_below_neutral": 5,
+ "family_not_above_neutral": 3,
+ "mean_family_minus_global": 0.663844076645034,
+ "verdict": "not supported"
+}
+
+neutral runs identical to Follow-up B's: neutral_main3_L1: True, neutral_main3_L2: True, neutral_main3_L3: True, neutral_main3_L4: True, neutral_main3_L5: True, neutral_main3_L6: True
