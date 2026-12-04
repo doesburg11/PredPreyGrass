@@ -31,6 +31,6 @@ arm's per-block mean.
 
 Verdict: under unchanged OFF demography and the pilot's transfer
 benefits, selection appears weak and transient; we decline to build this
-extension (a pragmatic stop, not a demonstrated futility result). Not built. A version that might change
+extension (a pragmatic stop, not a demonstrated futility result). A version that might change
 this would also need old age to persist (larger populations, or old age
 protected by hand), which is a different question.

@@ -2,7 +2,7 @@
 
 Status: DRAFT v2 for the user's review, 2026-12-04 (Codex review of v1
 applied). Nothing built or run.
-Next: Codex review, user approval, build, smoke test (speed), then the
+Next: user approval, build, smoke test (speed) and toy gate; then the
 open values marked SMOKE are fixed before any registered run.
 
 ## Question
