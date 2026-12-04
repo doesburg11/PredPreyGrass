@@ -438,3 +438,57 @@ givers for a short time. The race from the start was not won here. Open
 threads (each would be a new pre-registration, only with the user):
 islands that compete (group selection), a larger population, or
 protecting old age by hand (option 2 of the design change).
+
+## Step 2c: aging evolves in continuous PPG (2026-12-04)
+
+Design: [STEP2C_PREREG_DRAFT.md](STEP2C_PREREG_DRAFT.md);
+[ppg_aging.py](ppg_aging.py), [run_step2c.py](run_step2c.py). CT-05
+frozen policies, traits drawn from CT-05's fixed pool, one AgingGenome
+architecture for both species (activation 0-2000), 8 islands, migration
+d = 0.25, 4 runs registered for 2M decisions per island.
+
+Toy gate (required first): passed 4/4. PRED A50 297 (228-342), PREY 126
+(123-133), max SD 49 < half-difference 86
+([results/step2c/gate/summary.json](results/step2c/gate/summary.json)).
+
+### Verdict: not met, step 2c closes (hard stop)
+
+Seeds 1-3 became invalid: predators went extinct across all islands.
+Under the registered rule any invalid run fails H2c-a, so the step is not
+met; H2c-b and H2c-c were not evaluated (no endpoint).
+Seed 0 was still running (from its run log: episode about 680, about
+730k of 2M decisions per island, about 6-8 predators per island) and was stopped by the user's
+decision once the verdict was fixed; it left no result file.
+
+| run | end | decisions per island | predators per island, first → last 20 episodes | predator deaths by aging | predator mean age at death | prey deaths by aging | prey mean age at death |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| s1 | predators extinct, episode 412 | 455k | 12.3 → 5.3 | 42% | 369 | 20% | 128 |
+| s2 | predators extinct, episode 581 | 627k | 12.4 → 4.8 | 42% | 369 | 22% | 128 |
+| s3 | predators extinct, episode 505 | 582k | 12.5 → 5.1 | 33% | 391 | 18% | 118 |
+
+Deaths summed over the whole run; shares are of all deaths including reset
+culls ([results/step2c/ppg/summary.json](results/step2c/ppg/summary.json)).
+The demographic stop (below 4 predators per island for 50 episodes) never
+triggered; the runs ended by extinction instead.
+
+### What this shows
+
+Senescent deaths became a large share of predator deaths (a third or
+more over the run) while predator numbers fell by more than half and the
+predators then died out, in all three runs that ended. One possible
+explanation is that aging load accumulated in the predator population
+faster than selection removed it, lowering predator survival in a
+population of roughly 40-100 animals in total; the runs do not measure
+this mechanism.
+The toy gate passed with the same genome but has no such feedback: its
+population sizes are held fixed, whereas in PPG lower survival shrinks the
+predator population, which may further weaken selection against aging
+loci. In the three invalid runs, prey mean age at death was lower than
+predator mean age at death; no valid endpoint exists to test the
+registered onset pattern. 
+Not run: the descriptive offspring-skew add-on (measure_skew.py, built
+2026-12-04) needs evolved predator genomes, which do not exist after
+extinction; it is parked, with Codex's review findings unfixed.
+Per the registration, steps 3-4 are not built on 2c without the user.
+Open threads (each a new pre-registration, only with the user): larger
+predator populations, or a demographic floor that keeps predators alive.

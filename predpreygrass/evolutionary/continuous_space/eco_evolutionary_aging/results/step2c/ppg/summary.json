@@ -1,0 +1,102 @@
+{
+  "verdict": {
+    "H2c_a": false,
+    "pass": false,
+    "reason": "seeds 1-3 invalid (predators extinct on all islands); seed 0 stopped at episode ~680 by user decision after verdict fixed, no result file"
+  },
+  "runs": {
+    "1": {
+      "invalid": "a species extinct on all islands at episode 412",
+      "episodes": 413,
+      "mean_decisions_per_island": 454792.75,
+      "mean_predators_first20": 12.313457607767218,
+      "mean_predators_last20": 5.312937850177017,
+      "species": {
+        "predator": {
+          "deaths": {
+            "senescent": 35906,
+            "caught": 0,
+            "starved": 41292,
+            "cull": 8783
+          },
+          "senescent_share": 0.4176038892313418,
+          "mean_age_at_death": 369.065700561752,
+          "births": 84237
+        },
+        "prey": {
+          "deaths": {
+            "senescent": 274133,
+            "caught": 933192,
+            "starved": 33672,
+            "cull": 147023
+          },
+          "senescent_share": 0.19749931557182174,
+          "mean_age_at_death": 128.48240227086066,
+          "births": 1388693
+        }
+      }
+    },
+    "2": {
+      "invalid": "a species extinct on all islands at episode 581",
+      "episodes": 582,
+      "mean_decisions_per_island": 626708.5,
+      "mean_predators_first20": 12.37823431898537,
+      "mean_predators_last20": 4.814618087409192,
+      "species": {
+        "predator": {
+          "deaths": {
+            "senescent": 49068,
+            "caught": 0,
+            "starved": 55761,
+            "cull": 11051
+          },
+          "senescent_share": 0.4234380393510528,
+          "mean_age_at_death": 369.36754401104594,
+          "births": 112262
+        },
+        "prey": {
+          "deaths": {
+            "senescent": 419352,
+            "caught": 1241986,
+            "starved": 44412,
+            "cull": 214103
+          },
+          "senescent_share": 0.21842922348742325,
+          "mean_age_at_death": 128.48767796284403,
+          "births": 1920151
+        }
+      }
+    },
+    "3": {
+      "invalid": "a species extinct on all islands at episode 505",
+      "episodes": 506,
+      "mean_decisions_per_island": 581636.875,
+      "mean_predators_first20": 12.464123345125405,
+      "mean_predators_last20": 5.126448295937085,
+      "species": {
+        "predator": {
+          "deaths": {
+            "senescent": 37384,
+            "caught": 0,
+            "starved": 59920,
+            "cull": 15530
+          },
+          "senescent_share": 0.3313185741886311,
+          "mean_age_at_death": 390.83357853129377,
+          "births": 111716
+        },
+        "prey": {
+          "deaths": {
+            "senescent": 325096,
+            "caught": 1262701,
+            "starved": 36916,
+            "cull": 150307
+          },
+          "senescent_share": 0.18315061238746605,
+          "mean_age_at_death": 118.10753287286904,
+          "births": 1775654
+        }
+      }
+    }
+  }
+}
