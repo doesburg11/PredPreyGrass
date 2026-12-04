@@ -605,3 +605,22 @@ Caveats:
   in debt; they were trained without debt.
 - Idealised parent-and-child recognition, k = 2.27, four replicates per
   checkpoint, as in E; E's references are reused, not rerun.
+
+## Closing decision (2026-12-04)
+
+**Line closed (2026-12-04, the user's decision after follow-up G).** No
+follow-up H. What is shown: a helping gene aimed at parents and children
+spreads in the ecological world against neutral and global-recipient
+controls (E: 5/6 and 6/6; G with a birth-debt cost: 6/6 and 6/6), and it
+pays through the helper's relatives, mainly its parent's births (the
+helper's siblings), so Hamilton's rule holds in births (F). The scope is
+narrow: frozen policies (only the helping gene evolves), idealised
+parent-and-child recognition, a fixed transfer with k = 2.27, four
+replicates per checkpoint, and a cost that was nearly free (E) or mostly
+never collected (G: 77% of family debt unpaid). Relatedness on the helping
+gene was only 0.27, no higher than on a neutral gene, so this is a weak,
+almost-free form of kin selection, not costly altruism. Open threads:
+whether helpers that die in debt would have bred again (the true cost of
+the debt); help to relatives other than parents and children; a cost that
+is clearly paid; recognition that evolves or is learned; policies trained
+with helping switched on.

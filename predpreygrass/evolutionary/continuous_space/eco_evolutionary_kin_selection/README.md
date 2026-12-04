@@ -5,7 +5,24 @@ mechanism per rung, each with a gate ([DESIGN.md](DESIGN.md)). It is built on
 [eco_evolutionary_deer_stag_hunt](../eco_evolutionary_deer_stag_hunt/)'s touch world,
 which it subclasses and never edits.
 
-## Status (2026-12-04): ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings), G survives a birth-debt cost
+## Status (2026-12-04): LINE CLOSED; ladder closed at rung 0; follow-ups: A pass, B not supported, C go, D not supported, E kin selection supported, F explains it (siblings), G survives a birth-debt cost
+
+**Line closed (2026-12-04, the user's decision after follow-up G).** No
+follow-up H. What is shown: a helping gene aimed at parents and children
+spreads in the ecological world against neutral and global-recipient
+controls (E: 5/6 and 6/6; G with a birth-debt cost: 6/6 and 6/6), and it
+pays through the helper's relatives, mainly its parent's births (the
+helper's siblings), so Hamilton's rule holds in births (F). The scope is
+narrow: frozen policies (only the helping gene evolves), idealised
+parent-and-child recognition, a fixed transfer with k = 2.27, four
+replicates per checkpoint, and a cost that was nearly free (E) or mostly
+never collected (G: 77% of family debt unpaid). Relatedness on the helping
+gene was only 0.27, no higher than on a neutral gene, so this is a weak,
+almost-free form of kin selection, not costly altruism. Open threads:
+whether helpers that die in debt would have bred again (the true cost of
+the debt); help to relatives other than parents and children; a cost that
+is clearly paid; recognition that evolves or is learned; policies trained
+with helping switched on.
 
 **Follow-up A** (pre-registered, same records): helping aimed at a **family
 member anywhere** rather than the nearest hunter would pay. Family members
