@@ -64,6 +64,7 @@ class TransferConfig:
     arch_seed: int = 0
     seed: int = 0
     snapshot_every: int = 1000
+    block_size: int = 100_000  # demography and screen sums kept per block of steps, from step 0
     newborn_genome_window: int = 20_000
     futility_window: tuple = (800_000, 1_000_000)
     final_window: int = 200_000
@@ -80,6 +81,8 @@ class TransferConfig:
                 raise ValueError(f"{name} must be a probability")
         if not 0.0 <= self.m / 2 + self.cost <= 1.0 or self.cost < 0:
             raise ValueError("cost must keep the hazard a probability")
+        if self.block_size < 1 or self.burn_in % self.block_size:
+            raise ValueError("burn_in must be a multiple of block_size")
         if not self.maturity_age < self.gradual_start < self.gradual_end <= self.L_max:
             raise ValueError("need maturity < gradual_start < gradual_end <= L_max")
 
@@ -135,15 +138,18 @@ def simulate(cfg):
     timer = np.zeros(N, dtype=np.int64)
 
     amax = cfg.L_max + 1
-    at_risk = np.zeros(amax + 1, dtype=np.int64)
-    deaths = np.zeros(amax + 1, dtype=np.int64)
-    culls = np.zeros(amax + 1, dtype=np.int64)
-    parentage = np.zeros(amax + 1, dtype=np.float64)  # 0.5 per birth for each parent, by parent age
+    nb = -(-cfg.steps // cfg.block_size)
+    at_risk = np.zeros((nb, amax + 1), dtype=np.int64)
+    deaths = np.zeros((nb, amax + 1), dtype=np.int64)
+    culls = np.zeros((nb, amax + 1), dtype=np.int64)
+    parentage = np.zeros((nb, amax + 1), dtype=np.float64)  # 0.5 per birth for each parent, by parent age
     transfers = {"given": 0, "attempts": 0, "no_recipient": 0}
-    rel = {"desc_num": 0.0, "desc_den": 0.0, "desc_pairs": 0, "local_num": 0.0, "local_den": 0.0, "local_pairs": 0}
-    old_with_desc, old_total = 0, 0
-    giver_age_hist = np.zeros(amax + 1, dtype=np.int64)  # old animals with an eligible descendant, by age
-    recipient_age_hist = np.zeros(amax + 1, dtype=np.float64)  # recipient chance by age: 1/len(pool) per descendant
+    REL = ("desc_num", "desc_den", "desc_pairs", "local_num", "local_den", "local_pairs")
+    rel = np.zeros((nb, len(REL)))
+    old = np.zeros((nb, 2), dtype=np.int64)  # old animals with an eligible descendant, all old animals
+    giver_age_hist = np.zeros((nb, amax + 1), dtype=np.int64)  # old animals with an eligible descendant, by age
+    recipient_age_hist = np.zeros((nb, amax + 1), dtype=np.float64)  # recipient chance by age: 1/len(pool) per descendant
+    tl_block = np.zeros((nb, 2), dtype=np.int64)  # newborn carriers, newborns
     fut_lo, fut_hi = cfg.futility_window
     final_from = cfg.steps - cfg.final_window
     tl_sums = {"futility": [0, 0], "final": [0, 0]}
@@ -153,13 +159,12 @@ def simulate(cfg):
     loci_ctrl = np.flatnonzero(genome.is_control)
 
     for t in range(cfg.steps):
-        logging = t >= cfg.burn_in
+        blk = t // cfg.block_size
         if t > 0 and t % cfg.episode_length == 0:
             kept, new_island = _draw_founders(rng, island, cfg)
-            if logging:
-                gone = np.ones(len(ages), dtype=bool)
-                gone[kept] = False
-                np.add.at(culls, np.minimum(ages[gone], amax), 1)
+            gone = np.ones(len(ages), dtype=bool)
+            gone[kept] = False
+            np.add.at(culls[blk], np.minimum(ages[gone], amax), 1)
             genomes, tl, ages, ids, anc, timer = genomes[kept], tl[kept], ages[kept], ids[kept], anc[kept], timer[kept]
             island = new_island
         ages += 1
@@ -183,13 +188,11 @@ def simulate(cfg):
                 transfers["given"] += 1
 
         # Deaths.
-        if logging:
-            np.add.at(at_risk, np.minimum(ages, amax), 1)
+        np.add.at(at_risk[blk], np.minimum(ages, amax), 1)
         hazard = np.where(timer > 0, cfg.m / 2, cfg.m) + cfg.cost * paid
         senescent = rng.random(n) >= genome.survival_prob(genomes, ages)
         dead = (ages >= cfg.L_max) | senescent | (rng.random(n) < hazard)
-        if logging:
-            np.add.at(deaths, np.minimum(ages[dead], amax), 1)
+        np.add.at(deaths[blk], np.minimum(ages[dead], amax), 1)
         keep = ~dead
         genomes, tl, ages, island, ids, anc, timer = genomes[keep], tl[keep], ages[keep], island[keep], ids[keep], anc[keep], timer[keep]
         if len(ages) == 0:
@@ -216,17 +219,16 @@ def simulate(cfg):
                 child_tl.append(tl[mo] if rng.random() < 0.5 else tl[fa])
                 child_isl.append(k)
                 child_anc.append([ids[mo], ids[fa], anc[mo, 0], anc[mo, 1], anc[fa, 0], anc[fa, 1]])
-                if logging:
-                    parentage[min(ages[mo], amax)] += 0.5
-                    parentage[min(ages[fa], amax)] += 0.5
+                parentage[blk, min(ages[mo], amax)] += 0.5
+                parentage[blk, min(ages[fa], amax)] += 0.5
             if child_g:
                 mo_idx = np.array([p[0] for p in child_g])
                 fa_idx = np.array([p[1] for p in child_g])
                 kids = genome.recombine(genomes[mo_idx], genomes[fa_idx], rng)
                 ktl = np.array(child_tl) ^ (rng.random(len(child_g)) < cfg.transfer_mu)
                 c = len(child_g)
-                if logging:
-                    at_risk[0] += c
+                at_risk[blk, 0] += c
+                tl_block[blk] += (int(ktl.sum()), c)
                 for name, (lo, hi) in (("futility", (fut_lo, fut_hi)), ("final", (final_from, cfg.steps))):
                     if lo <= t < hi:
                         tl_sums[name][0] += int(ktl.sum())
@@ -244,7 +246,7 @@ def simulate(cfg):
         timer = np.maximum(timer - 1, 0)
 
         # Snapshots for the theory screen: relatedness and descendant availability.
-        if logging and (t + 1) % cfg.snapshot_every == 0:
+        if (t + 1) % cfg.snapshot_every == 0:
             p = genomes[:, loci_ctrl].mean(axis=0)
             loci = (p > 0.05) & (p < 0.95)
             X = genomes[:, loci_ctrl[loci]].astype(float)
@@ -254,23 +256,21 @@ def simulate(cfg):
                 if loci.any() and len(members) >= 2:
                     a, b = np.triu_indices(len(members), 1)
                     num, den = _pair_sums(X[members[a]], X[members[b]], pl)
-                    rel["local_num"] += num
-                    rel["local_den"] += den
-                    rel["local_pairs"] += len(a)
+                    rel[blk, 3:] += (num, den, len(a))
                 for g in members[ages[members] >= cfg.help_age]:
                     elig = (island == k) & (ages < cfg.help_age)
                     elig[g] = False
                     d = np.flatnonzero(elig & is_descendant(anc, ids[g]))
-                    old_total += 1
+                    old[blk, 1] += 1
                     if len(d):
-                        old_with_desc += 1
-                        giver_age_hist[min(ages[g], amax)] += 1
-                        np.add.at(recipient_age_hist, ages[d], 1.0 / len(d))
+                        old[blk, 0] += 1
+                        giver_age_hist[blk, min(ages[g], amax)] += 1
+                        np.add.at(recipient_age_hist[blk], ages[d], 1.0 / len(d))
                         if loci.any():
                             num, den = _pair_sums(np.repeat(X[g][None], len(d), 0), X[d], pl)
-                            rel["desc_num"] += num
-                            rel["desc_den"] += den
-                            rel["desc_pairs"] += len(d)
+                            rel[blk, :3] += (num, den, len(d))
+
+    b0 = cfg.burn_in // cfg.block_size
 
     def freq(name):
         s, c = tl_sums[name]
@@ -283,15 +283,22 @@ def simulate(cfg):
         "tl_final": freq("final"),
         "tl_counts": {k: list(v) for k, v in tl_sums.items()},
         "transfers": transfers,
-        "relatedness": rel,
-        "old_with_desc": old_with_desc,
-        "old_total": old_total,
-        "giver_age_hist": giver_age_hist,
-        "recipient_age_hist": recipient_age_hist,
-        "at_risk": at_risk,
-        "deaths": deaths,
-        "culls": culls,
-        "parentage": parentage,
+        # Aggregates over the logged phase (blocks from burn_in on) ...
+        "relatedness": dict(zip(REL, rel[b0:].sum(axis=0).tolist())),
+        "old_with_desc": int(old[b0:, 0].sum()),
+        "old_total": int(old[b0:, 1].sum()),
+        "giver_age_hist": giver_age_hist[b0:].sum(axis=0),
+        "recipient_age_hist": recipient_age_hist[b0:].sum(axis=0),
+        "at_risk": at_risk[b0:].sum(axis=0),
+        "deaths": deaths[b0:].sum(axis=0),
+        "culls": culls[b0:].sum(axis=0),
+        "parentage": parentage[b0:].sum(axis=0),
+        # ... and per block from step 0 (the race and the early-phase screen).
+        "blocks": {
+            "relatedness": rel, "old": old, "giver_age_hist": giver_age_hist,
+            "recipient_age_hist": recipient_age_hist, "at_risk": at_risk, "deaths": deaths,
+            "culls": culls, "parentage": parentage, "tl": tl_block,
+        },
         "newborn_genomes": np.concatenate(newborn_genomes) if newborn_genomes else np.zeros((0, cfg.n_genes), dtype=bool),
         "activation_age": genome.activation_age,
         "hazard": genome.hazard,

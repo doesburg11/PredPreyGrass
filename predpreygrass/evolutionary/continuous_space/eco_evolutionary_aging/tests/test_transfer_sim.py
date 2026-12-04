@@ -9,7 +9,7 @@ from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.transfer
     simulate,
 )
 
-SMALL = dict(steps=6000, burn_in=2000, futility_window=(2000, 4000), final_window=2000, newborn_genome_window=1000, n_genes=200, snapshot_every=500)
+SMALL = dict(steps=6000, burn_in=2000, futility_window=(2000, 4000), final_window=2000, newborn_genome_window=1000, n_genes=200, snapshot_every=500, block_size=1000)
 
 
 def test_fertility_schedules():
@@ -111,3 +111,19 @@ def test_screen_stop_ratio_and_ordering():
         # STOP givers have no own births left: ratio = 1 / (c * T), independent of B.
         assert g["ratios"]["KIN"] == pytest.approx(1 / (g["cost"] * res["mean_future_transfer_opportunities"]))
         assert g["ratios"]["KIN"] > g["ratios"]["NO_STOP"] > 0
+
+
+def test_blocks_sum_to_aggregates_and_early_phase():
+    from predpreygrass.evolutionary.continuous_space.eco_evolutionary_aging.run_transfers import early_phase
+
+    cfg = TransferConfig(arm="OFF", seed=4, **SMALL)
+    r = simulate(cfg)
+    b = r["blocks"]
+    b0 = cfg.burn_in // cfg.block_size
+    assert (b["at_risk"][b0:].sum(axis=0) == r["at_risk"]).all()
+    assert b["old"][b0:, 1].sum() == r["old_total"]
+    pilot = {f"block_{k}": v for k, v in b.items()}
+    early, n, shares = early_phase(pilot, cfg)
+    assert len(shares) == len(b["at_risk"])
+    assert all(x >= 0.10 for x in shares[:n])
+    assert n == len(shares) or shares[n] < 0.10

@@ -29,6 +29,7 @@ def _pilot_one(task):
     out, seed = task
     r = simulate(TransferConfig(arm="OFF", seed=seed))
     arrays = {k: r[k] for k in ("at_risk", "deaths", "culls", "parentage", "giver_age_hist", "recipient_age_hist")}
+    arrays.update({f"block_{k}": v for k, v in r["blocks"].items()})
     np.savez_compressed(Path(out) / f"pilot_s{seed}.npz", **arrays)
     meta = {k: r[k] for k in ("config", "extinct_at", "relatedness", "old_with_desc", "old_total", "tl_final")}
     (Path(out) / f"pilot_s{seed}.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -143,17 +144,59 @@ def screen_values(pilots, cfg):
     return result
 
 
+REL_KEYS = ("desc_num", "desc_den", "desc_pairs", "local_num", "local_den", "local_pairs")
+EARLY_MIN_L = 0.10  # early phase: blocks from step 0 while at least 10% of newborns reach help_age
+
+
+def early_phase(pilot, cfg):
+    """Pilot restricted to its early phase (option 1, the race from the
+    start): the consecutive blocks from step 0 in which the life-table share
+    reaching help_age is at least EARLY_MIN_L. Returns (pilot dict in the
+    aggregate format, number of blocks used, per-block shares)."""
+    shares = []
+    for at_risk, deaths in zip(pilot["block_at_risk"], pilot["block_deaths"]):
+        # Period life-table survival through help_age; a block qualifies only
+        # with a risk set at every age 0..help_age (no implied zero mortality).
+        covered = bool((at_risk[: cfg.help_age + 1] > 0).all())
+        shares.append(float(life_table(at_risk, deaths)[cfg.help_age]) if covered else 0.0)
+    n = 0
+    while n < len(shares) and shares[n] >= EARLY_MIN_L:
+        n += 1
+    sl = slice(0, n)
+    early = {
+        "at_risk": pilot["block_at_risk"][sl].sum(axis=0),
+        "deaths": pilot["block_deaths"][sl].sum(axis=0),
+        "parentage": pilot["block_parentage"][sl].sum(axis=0),
+        "giver_age_hist": pilot["block_giver_age_hist"][sl].sum(axis=0),
+        "recipient_age_hist": pilot["block_recipient_age_hist"][sl].sum(axis=0),
+        "old_with_desc": int(pilot["block_old"][sl, 0].sum()),
+        "old_total": int(pilot["block_old"][sl, 1].sum()),
+        "relatedness": dict(zip(REL_KEYS, pilot["block_relatedness"][sl].sum(axis=0).tolist())),
+    }
+    return early, n, shares
+
+
 def screen(out):
     out = Path(out)
     pilots = []
     for s in PILOT_SEEDS:
         meta = json.loads((out / f"pilot_s{s}.json").read_text())
-        if meta["extinct_at"] is not None:
-            raise SystemExit(f"pilot seed {s} went extinct: screen not evaluable")
         arrays = dict(np.load(out / f"pilot_s{s}.npz"))
         pilots.append({**arrays, **meta})
     cfg = TransferConfig(**{k: v for k, v in pilots[0]["config"].items() if k != "futility_window"})
-    res = screen_values(pilots, cfg)
+    early, used = [], {}
+    for s, p in zip(PILOT_SEEDS, pilots):
+        e, n, shares = early_phase(p, cfg)
+        used[s] = {"blocks": n, "block_size": cfg.block_size, "share_reaching_help_age": shares}
+        used[s]["extinct_at"] = p["extinct_at"]
+        if n:
+            early.append(e)
+    if len(early) < len(PILOT_SEEDS):
+        res = {"evaluable": False, "pass": False, "reason": "a pilot seed has no early phase with old animals", "early_phase": used}
+        (out / "screen.json").write_text(json.dumps(res, indent=2) + "\n")
+        raise SystemExit(res["reason"])
+    res = screen_values(early, cfg)
+    res["early_phase"] = used
     if not res["evaluable"]:
         (out / "screen.json").write_text(json.dumps(res, indent=2) + "\n")
         raise SystemExit(f"screen not evaluable: {res['reason']}")

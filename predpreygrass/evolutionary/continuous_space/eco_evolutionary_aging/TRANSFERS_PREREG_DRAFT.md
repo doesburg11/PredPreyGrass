@@ -1,6 +1,6 @@
 # Draft pre-registration: transfers and aging (step T1, toy)
 
-Status: DRAFT v2, 2026-12-04, rewritten after Codex's review of v1 (v1:
+Status: DRAFT v3 (race from the start, see Design change v3); v2 was 2026-12-04, rewritten after Codex's review of v1 (v1:
 clonal inheritance and zero post-fertile cost made H1/H2 near-certain;
 arms differed in more than one thing). Nothing built or run. Next:
 targeted Codex re-review done (fixes applied in v2.1); then move into
@@ -66,6 +66,36 @@ ends (Lee 2003)?
 | KIN_G | GRADUAL | descendants | on |
 | NO_STOP | NONE | descendants | on |
 | OFF | STOP | none | locus carried, no effect (neutral comparison) |
+
+## Design change v3 (2026-12-04, after the first pilot, before any registered run)
+
+The first OFF pilot (seeds 100-101, fertility stop at 600) had no animal
+reach age 600 once aging had evolved (share alive: 58% at 300, 46% at
+400, 7% at 500, 0% at 600): an imposed end of fertility pulled evolved
+death forward to it (Williams 1957), so there were no old animals and
+the screen was not evaluable. The user chose option 1, the race from the
+start: all arms start without aging (all-normal genomes, as before), and
+the transfer locus and the aging genome evolve together from step 0. The
+question is whether helping can establish while old animals still exist
+and then hold back aging after fertility ends. Changes:
+
+- the theory screen uses the pilot's early phase: per seed, the
+  consecutive 100k-step blocks from step 0 in which period life-table
+  survival through age 600 is at least 0.10 and every age 0-600 has a
+  risk set; the early blocks of both pilot seeds are pooled. If either
+  seed has no early phase: STOP (not evaluable). Pilot extinction after
+  its early phase does not invalidate it (blocks after extinction are
+  empty and never qualify);
+- demography is logged per 100k-step block from step 0; per-block
+  transfer-locus frequency and share reaching 600 are reported for every
+  arm (descriptive: when, if at all, old age disappears);
+- hypotheses, windows and arms unchanged. They are sustained-endpoint
+  tests (arm differences over the last 200k steps), not tests of
+  transient establishment, which is described separately from the
+  per-block series. H4 tests whether late-acting hazard loci are held
+  back; it does not show that animals still reach post-fertile ages if
+  earlier hazards kill them (the per-block share reaching 600 shows
+  that, descriptively).
 
 ## Theory screen (hard gate, before the registered runs)
 
