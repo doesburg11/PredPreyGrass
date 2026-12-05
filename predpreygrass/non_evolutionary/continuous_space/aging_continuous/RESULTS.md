@@ -104,3 +104,69 @@ which predators survive to that age).
   time per life stage was counted per decision, not per physics step; a rounding
   error in the survival ages; an overflow for extreme mortality settings; and
   births per life counted initial animals whose earlier life was not observed.
+
+## 2. One rule at a time (plan written 2026-12-05, before the runs)
+
+**Question:** which rule produces what section 1 saw (the post-fertile eating
+less, higher coexistence)? Section 1 compared a world with all four rules and mixed
+starting ages against a world with neither.
+
+**Runs:** 100 episodes each (seeds 0-99), frozen BE-01 policies, settings from
+[config/config_env.py](config/config_env.py): `AGES` (mixed starting ages only),
+then `ONLY_MORTALITY`, `ONLY_FERTILITY`, `ONLY_SPEED` and `ONLY_SATIATION` (each
+with the mixed starting ages), next to section 1's `base` and `AGING`.
+
+**A description, with no test and no verdict.** Eating is reported per fixed age
+band (under 1,500; 1,500-3,500; 3,500-5,000; 5,000 and over), the same in every
+world.
+
+## 3. Screen: is there a surplus worth giving? (pre-registered 2026-12-05, before the runs)
+
+**Question:** before training anything, would food passed on by post-fertile
+predators raise predator births at all? A training run on giving costs hours; this
+checks first, in minutes, whether the best case shows a gain.
+
+**The rule (hard-coded, not learned):** a post-fertile predator catches even when
+satiated. From a catch it keeps what brings it up to the satiation level; the rest
+goes, at any distance, to the nearest living descendant (child, grandchild, ...)
+that is not itself post-fertile. What that one cannot hold (energy is capped at the
+maximum) goes to the next nearest, and so on; what no such descendant can hold is
+lost. This is a best case for giving: no cost of carrying, no distance limit.
+
+**Runs:** 200 episodes each (seeds 0-199), frozen BE-01 policies, all in one batch:
+
+| Arm | Settings |
+|---|---|
+| Reference | `AGING` |
+| Main | `PROVISION_DESCENDANT` |
+| Local (reported only) | `PROVISION_DESCENDANT_LOCAL`: recipients within 200 units |
+| Any (reported only) | `PROVISION_ANY`: the nearest predator that is not post-fertile, kin or not |
+
+**Tests, set before the runs** ([analysis/provisioning_screen.py](analysis/provisioning_screen.py)):
+
+- **H1, births:** predator births in the main arm, summed over the 200 episodes,
+  are at least 10% above the reference's (checked in whole births), and the 95%
+  bootstrap interval of the difference in births per episode (10,000 resamples of
+  seeds, paired by seed) lies above 0.
+- **H2, coexistence:** the main arm has at most 10 fewer coexisting episodes (of
+  200) than the reference.
+
+**Verdict:** the screen passes only if H1 and H2 both hold. If it passes, the next
+step is a training plan (age observed, a reward for descendants' births, a give
+action), to be agreed first. If it fails, this module does not train on giving, and
+the line stops here unless the world is changed. A failure would not prove that
+trained givers could not do better: it only says the best case with these policies
+shows no gain worth hours of training.
+
+**What to expect, worked out beforehand from section 1:** the post-fertile are 8.8%
+of predator time and eat 7.8 energy per 1,000 steps against 13.0 for the fertile.
+If they caught like the fertile and passed on the difference, that would be about
+4% of all the food predators eat: roughly 35 energy per episode, or at most about 7
+births (5 energy each) on top of the roughly 28 seen in section 1's aging runs, if every unit became a
+birth. Most energy is burned, not turned into births, so the real gain should be
+well below that; effects through the populations (more predators, fewer prey) are
+not in this arithmetic. H1 could go either way.
+
+**Limits known in advance:** the policies are frozen, so the old do not hunt more
+or stay near kin because of the rule; the arms share seeds but diverge after the
+first transfer; one checkpoint.

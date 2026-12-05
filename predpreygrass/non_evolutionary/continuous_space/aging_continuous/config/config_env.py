@@ -137,3 +137,23 @@ AGING = {
     "aging_prey_speed_decline_end": 1600,
     "aging_prey_speed_old_fraction": 0.7,
 }
+
+
+def _only(*words):
+    """AGING's settings whose name contains one of the words."""
+    return {key: value for key, value in AGING.items() if any(word in key for word in words)}
+
+
+# One rule at a time (RESULTS.md, section 2), each with AGING's mixed
+# initial ages, and AGES with the mixed initial ages alone.
+AGES = _only("initial_age")
+ONLY_MORTALITY = _only("initial_age", "mortality")
+ONLY_FERTILITY = _only("initial_age", "maturity", "fertility")
+ONLY_SPEED = _only("initial_age", "speed")
+ONLY_SATIATION = _only("initial_age", "satiation")
+
+# AGING plus hard-coded provisioning by post-fertile predators (RESULTS.md,
+# section 3).
+PROVISION_DESCENDANT = dict(AGING, aging_predator_provisioning="descendant")
+PROVISION_DESCENDANT_LOCAL = dict(PROVISION_DESCENDANT, aging_predator_provisioning_range=200)
+PROVISION_ANY = dict(AGING, aging_predator_provisioning="any")

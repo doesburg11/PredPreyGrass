@@ -318,3 +318,159 @@ def test_initial_ages_are_spread():
 def test_invalid_aging_settings_are_rejected(setting):
     with pytest.raises(ValueError):
         PredPreyGrassContinuous(setting)
+
+
+def provisioning_env(mode="descendant", reach=None, recipient_is_child=True):
+    """A satiated post-fertile predator touching a prey, with one other
+    predator 100 away."""
+    env = PredPreyGrassContinuous(
+        {
+            "predator_count": 2,
+            "prey_count": 2,
+            "aging_predator_fertility_end": 1000,
+            "energy_predator_satiation": 0.75,
+            "aging_predator_provisioning": mode,
+            "aging_predator_provisioning_range": reach,
+        }
+    )
+    env.reset(seed=0)
+    giver, other = env.predators
+    near, far = env.prey
+    giver.position, other.position = Vector(100.0, 100.0), Vector(200.0, 100.0)
+    near.position, far.position = Vector(110.0, 100.0), Vector(500.0, 500.0)
+    for animal in env.predators + env.prey:
+        animal.velocity = Vector(0.0, 0.0)
+    giver.age, giver.energy = 2000, 17.5
+    other.energy = 6.0
+    near.energy = 4.0  # a catch is worth 2.0: 0.5 for the giver, 1.5 to pass on
+    if recipient_is_child:
+        other.ancestors = frozenset({giver.id})
+    env.action_repeat = 1
+    return env, giver, other
+
+
+def test_provisioning_passes_the_surplus_to_a_descendant():
+    env, giver, other = provisioning_env()
+    env.step({agent: STOP for agent in env.active})
+    assert len(env.prey) == 1
+    cost = env.resting_cost["predator"]
+    assert giver.energy == pytest.approx(18.0 - cost)
+    assert other.energy == pytest.approx(7.5 - cost)
+    assert env.transfer_log == [("predator_0", "predator_1", pytest.approx(1.5), pytest.approx(1.5), 0)]
+    assert env.meal_log[0][3] == pytest.approx(0.5)  # what the giver ate itself
+    # A full provider still catches, and passes everything on.
+    env, giver, other = provisioning_env()
+    giver.energy = 20.0
+    env.step({agent: STOP for agent in env.active})
+    assert len(env.prey) == 1 and other.energy == pytest.approx(8.0 - env.resting_cost["predator"])
+    assert giver.energy == pytest.approx(20.0 - env.resting_cost["predator"])
+
+
+@pytest.mark.parametrize(
+    "mode, reach, child, receives",
+    [
+        ("descendant", None, False, False),  # not a descendant
+        ("any", None, False, True),
+        ("descendant", 50, True, False),  # out of range
+        ("descendant", 150, True, True),
+    ],
+)
+def test_provisioning_recipients(mode, reach, child, receives):
+    env, giver, other = provisioning_env(mode, reach, child)
+    env.step({agent: STOP for agent in env.active})
+    assert (other.energy > 7.0) is receives
+    assert env.transfer_log[0][1] == ("predator_1" if receives else None)
+    assert env.transfer_log[0][3] == pytest.approx(1.5 if receives else 0.0)
+
+
+def test_only_the_post_fertile_provide_and_never_to_the_post_fertile():
+    env, giver, other = provisioning_env()
+    giver.age = 500  # fertile: satiated, so it does not catch
+    giver.energy = 18.5
+    env.threshold["predator"] = 100.0
+    env.step({agent: STOP for agent in env.active})
+    assert len(env.prey) == 2 and not env.transfer_log
+    env, giver, other = provisioning_env()
+    other.age = 3000  # a post-fertile descendant gets nothing
+    env.step({agent: STOP for agent in env.active})
+    assert env.transfer_log[0][1] is None
+
+
+def test_children_know_their_ancestors():
+    env, predator = fertility_env()
+    predator.energy = 20.0
+    env.action_repeat = 1
+    env.step({agent: STOP for agent in env.active})
+    child = env.predators[1]
+    assert child.ancestors == frozenset({"predator_0"})
+    child.energy = 20.0
+    predator.energy = 5.0
+    env.step({agent: STOP for agent in env.active})
+    assert env.predators[2].ancestors == frozenset({"predator_0", child.id})
+
+
+def test_age_bands_count_physics_steps():
+    env = PredPreyGrassContinuous({"predator_count": 1, "prey_count": 1})
+    env.reset(seed=0)
+    env.predators[0].age = 497
+    env.predators[0].position, env.prey[0].position = Vector(100.0, 100.0), Vector(500.0, 500.0)
+    env.step({agent: STOP for agent in env.active})  # ages 498 to 505
+    assert env.age_exposure["predator"] == {0: 2, 1: 6}  # age 500 is in the older band
+
+
+def test_band_boundaries_belong_to_the_older_band():
+    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.measure_lifespans import band_of
+
+    assert [band_of(age) for age in (1, 1499, 1500, 3499, 3500, 4999, 5000, 9000)] == [
+        "under_1500",
+        "under_1500",
+        "1500_to_3500",
+        "1500_to_3500",
+        "3500_to_5000",
+        "3500_to_5000",
+        "5000_and_over",
+        "5000_and_over",
+    ]
+
+
+def test_what_a_full_recipient_cannot_hold_goes_to_the_next():
+    env, giver, child = provisioning_env()
+    env.predators.append(env._animal("predator", 2, Vector(400.0, 100.0)))
+    grandchild = env.predators[2]
+    grandchild.velocity = Vector(0.0, 0.0)
+    grandchild.ancestors = frozenset({giver.id, child.id})
+    env.entities.append(grandchild)
+    env.active.append(grandchild.id)
+    child.energy = 23.0  # room for 1.0 of the 1.5 offered
+    env.threshold["predator"] = 100.0
+    env.step({agent: STOP for agent in env.active})
+    cost = env.resting_cost["predator"]
+    assert child.energy == pytest.approx(24.0 - cost)
+    assert grandchild.energy == pytest.approx(5.5 - cost)
+    assert env.transfer_log == [("predator_0", "predator_1", pytest.approx(1.5), pytest.approx(1.5), 0)]
+    # With both full, what is left is lost and recorded as not received.
+    env, giver, child = provisioning_env()
+    child.energy = 23.75
+    env.threshold["predator"] = 100.0
+    env.step({agent: STOP for agent in env.active})
+    assert env.transfer_log[0][2:4] == (pytest.approx(1.5), pytest.approx(0.25))
+
+
+def test_births_gate_uses_whole_births():
+    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.provisioning_screen import births_gate
+
+    assert births_gate(600, 660) and not births_gate(600, 659)
+    assert not births_gate(0, 5)
+
+
+@pytest.mark.parametrize(
+    "setting",
+    [
+        {"aging_predator_provisioning": "descendant"},  # needs satiation
+        {"aging_predator_provisioning": "kin", "energy_predator_satiation": 0.75},
+        {"aging_predator_provisioning": "any", "energy_predator_satiation": 0.75, "aging_predator_provisioning_range": 0},
+    ],
+)
+def test_invalid_provisioning_settings_are_rejected(setting):
+    with pytest.raises(ValueError):
+        PredPreyGrassContinuous(setting)

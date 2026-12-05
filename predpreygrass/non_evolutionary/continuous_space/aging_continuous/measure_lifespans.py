@@ -25,6 +25,16 @@ HERE = Path(__file__).resolve().parent
 BASE_RUNS = HERE.parent / "base_environment_continuous" / "runs"
 BE01 = BASE_RUNS / "base_environment_continuous_2026-10-13_11-25-07_420466" / "checkpoint"
 QUANTILES = (10, 25, 50, 75, 90)
+# Predator age bands, the same whatever the settings: AGING's life stages.
+BANDS = (("under_1500", 0, 1500), ("1500_to_3500", 1500, 3500), ("3500_to_5000", 3500, 5000), ("5000_and_over", 5000, None))
+
+
+def band_of(age):
+    """The band of a recorded age: an age on a boundary belongs to the
+    older band, as in the environment's rules."""
+    for name, low, high in BANDS:
+        if high is None or age < high:
+            return name
 
 def play(job):
     """One episode; returns its records."""
@@ -32,7 +42,12 @@ def play(job):
     import torch
 
     from predpreygrass.non_evolutionary.continuous_space.aging_continuous.checkpoints import checkpoint_env_config, load_modules
-    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.environment import SPECIES, STAGES, PredPreyGrassContinuous
+    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.environment import (
+        AGE_BAND,
+        SPECIES,
+        STAGES,
+        PredPreyGrassContinuous,
+    )
     from predpreygrass.non_evolutionary.continuous_space.aging_continuous.eval import select_actions
 
     torch.set_num_threads(1)
@@ -57,8 +72,24 @@ def play(job):
     for _, _, stage, gained, _ in env.meal_log:
         stage_energy[stage] += gained
         stage_meals[stage] += 1
+    band_steps = dict.fromkeys((name for name, _, _ in BANDS), 0)
+    for index, steps in env.age_exposure["predator"].items():
+        band_steps[band_of(index * AGE_BAND)] += steps
+    band_energy = dict.fromkeys(band_steps, 0.0)
+    for _, age, _, gained, _ in env.meal_log:
+        band_energy[band_of(age)] += gained
+    births = {species: sum(1 for b in env.birth_log if b[1] == species) for species in SPECIES}
     return {
         "seed": seed,
+        "band_steps": band_steps,
+        "band_energy": band_energy,
+        "births_count": births,
+        "catches": sum(1 for d in env.death_log if d[3] == "caught"),
+        "energy_eaten": sum(m[3] for m in env.meal_log),
+        "transfers": len(env.transfer_log),
+        "transfers_without_recipient": sum(1 for t in env.transfer_log if t[1] is None),
+        "energy_offered": sum(t[2] for t in env.transfer_log),
+        "energy_received": sum(t[3] for t in env.transfer_log),
         "physics_steps": env.time_step,
         "decisions": decisions,
         "outcome": "coexist" if env.predators and env.prey else ("prey_extinct" if env.predators else "predators_extinct"),
@@ -194,10 +225,40 @@ def main():
             for s in STAGES
         },
     }
+    band_steps = {name: sum(e["band_steps"][name] for e in episodes) for name, _, _ in BANDS}
+    band_energy = {name: sum(e["band_energy"][name] for e in episodes) for name, _, _ in BANDS}
+    summary["predator_age_bands"] = {
+        name: {
+            "share_of_predator_time": band_steps[name] / sum(band_steps.values()),
+            "share_of_energy_eaten": band_energy[name] / sum(band_energy.values()) if sum(band_energy.values()) else None,
+            "energy_eaten_per_1000_steps": 1000 * band_energy[name] / band_steps[name] if band_steps[name] else None,
+        }
+        for name, _, _ in BANDS
+    }
+    # One row per episode, for comparisons between settings.
+    summary["per_episode"] = [
+        {
+            "seed": e["seed"],
+            "outcome": e["outcome"],
+            "physics_steps": e["physics_steps"],
+            "predator_steps": e["population_steps"]["predator"],
+            "prey_steps": e["population_steps"]["prey"],
+            "predator_births": e["births_count"]["predator"],
+            "prey_births": e["births_count"]["prey"],
+            "catches": e["catches"],
+            "energy_eaten": e["energy_eaten"],
+            "transfers": e["transfers"],
+            "transfers_without_recipient": e["transfers_without_recipient"],
+            "energy_offered": e["energy_offered"],
+            "energy_received": e["energy_received"],
+            "post_fertile_steps": e["stage_steps"]["post_fertile"],
+        }
+        for e in episodes
+    ]
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=2) + "\n")
-    print(json.dumps(summary, indent=2))
+    print(json.dumps({key: value for key, value in summary.items() if key != "per_episode"}, indent=2))
 
 
 if __name__ == "__main__":
