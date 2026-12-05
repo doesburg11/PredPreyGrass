@@ -246,3 +246,114 @@ did not test it.
 - The speed and satiation settings are choices (README.md). With a milder slowing,
   or a lower satiation level, the old might have more to give; neither was run.
 - 200 episodes per arm; differences in births below about 1% cannot be told from 0.
+
+## 4. Rung 1: dependent children and a surplus (pre-registered 2026-12-05)
+
+**Why:** the screen in section 3 found nothing to give. This rung changes the world
+so that giving could matter, without any giving yet: predators' children depend on
+their parent for years, and a catch can yield more. It is the first rung of a
+ladder agreed with the user; rung 2 (stored food and a learned choice to give) is
+built only if this one is met.
+
+**Question:** is there a setting in which (a) both species still last, (b) children
+die of shortage often but not always, (c) extra food to a parent turns into more
+children raised, and (d) predators without children have food to spare?
+
+**The rules** (SPEC.md, section 11; predators only, prey do not age here):
+
+- A predator's newborn is not an agent. It stays with its parent, as part of it,
+  for 1,500 physics steps (15 years) and then becomes an agent of that age beside
+  its parent, with the usual initial energy (paid by the parent at the birth).
+- Each child costs its parent a fixed amount of energy per physics step. So a
+  parent with children reaches the birth threshold later: a breeding pause that
+  shortens when the parent is better fed.
+- At least 300 physics steps (3 years) between a parent's births, and at most 3
+  children at once.
+- While the parent's energy is below 3.0 its youngest child goes unfed (no cost);
+  a child dies after 100 unfed steps in all. Children die with their parent.
+- Founders are adults (ages 1,500 to 4,000). The predator aging rules of `AGING`
+  are on (deaths of old age, fertile window, slowing, satiation at 75%).
+- The reward is unchanged (at the birth); no policy is trained in this rung.
+
+Settings: `DEPENDENTS` and `DEPENDENTS_GRID` in
+[config/config_env.py](config/config_env.py). Frozen BE-01 policies throughout.
+
+**Step 1, pilot (50 episodes per cell, seeds 1000-1049):** six cells, the share of a
+caught prey's energy the predator gains (0.75 or 1.0; the base world has 0.5) by
+the cost per child per step (0.0025, 0.005 or 0.01; a predator at full speed burns
+0.019). A cell passes if
+
+- both species last in at least 38 of the 50 episodes,
+- at least 250 children have a known fate, and
+- of those, 20% to 80% died (unfed, or with their parent).
+
+Children count if born before physics step 6,500, so that each could have reached
+independence within the episode; "known fate" leaves out the few still dependent
+when an episode ends early. Among passing cells the one whose share of children
+that died is nearest to 40% (about what is reported for foragers: Gurven & Kaplan
+2007) goes on; on a tie the first in the grid's order.
+
+**Kill rule:** if no cell passes, the rung is not met and nothing further is run.
+The grid is not widened, and floor, hunger limit, spacing and duration are not
+tuned, without the user.
+
+**Step 2, confirm (200 episodes per arm, seeds 0-199), with the chosen cell:**
+
+| Arm | Settings |
+|---|---|
+| Main | `DEPENDENTS_MAIN`: the chosen cell |
+| Subsidy | `DEPENDENTS_SUBSIDY`: the same, and a parent with at least one child receives one child's cost in energy per step, from nowhere |
+
+**Tests, set before any registered run**
+([analysis/dependency_screen.py](analysis/dependency_screen.py)):
+
+- **H1, viable:** both species last in at least 150 of the 200 main episodes.
+- **H2, shortage:** of the main arm's children with a known fate (born before step
+  6,500), 20% to 80% died.
+- **H3, food becomes children:** children reaching independence, summed over the
+  200 episodes, are at least 10% more in the subsidy arm than in the main arm
+  (checked in whole children), and the 95% bootstrap interval of the difference per
+  episode (10,000 resamples of seeds, paired by seed) lies above 0.
+- **H4, food to spare:** mature predators without children are satiated in at
+  least 10% of their physics steps in the main arm. Satiated here: energy at or
+  above the satiation level at the end of the step's energy update (after catches,
+  the predator's own costs and feeding children, before births), as recorded in
+  `carry_exposure`. A predator that was barred from catching at the start of a step
+  and dipped just below the level by its end counts as not satiated.
+
+**Verdict:** the rung is met only if H1 to H4 all hold. The bars (three quarters,
+20-80%, 10%, 10%) are choices made here, not derived.
+
+**Reported, not tested:** the split of child deaths into unfed and orphaned; time
+satiated by life stage, with and without children; mean populations (agents only:
+children still with a parent are not counted); and, for
+setting the giving range of rung 2, how far a parent with children is from its own
+parent, from the nearest mature relative without children, and from the nearest
+mature predator without children (sampled every 100 physics steps).
+
+**What to expect, worked out beforehand:** with `AGING`, fertile predators eat
+about 13 energy per 1,000 steps at a catch share of 0.5 (section 1), which roughly
+covers their own costs plus births. A child costs its parent 5 at birth plus
+1,500 times the cost per step: 8.75, 12.5 or 20 energy by cell. At a catch share of
+0.5 a parent's margin would not raise one child in a fertile life of 3,500 steps,
+so that share is not in the grid. At 1.0 the same catches would yield about 26 per
+1,000 steps, a margin for roughly 2 to 5 children per fertile life before effects
+through the populations (more predators, fewer prey per predator), which this
+arithmetic leaves out.
+
+**Seen before registering (disclosed):** to test the code, 12 episodes each of two
+cells of a first-draft grid were played on seeds 5000-5011, which are not used
+again: catch share 0.5 with cost 0.005 (both species lasted in 2 of 12; 77% of
+children died) and catch share 1.0 with cost 0.01 (6 of 12; 74% died; mature
+predators without children satiated 8% of the time). After seeing these the grid
+was changed: catch share 0.5 dropped, cost 0.0025 added. The bars were not
+changed. On this evidence H1 is the test most likely to fail.
+
+**Limits known in advance:** frozen policies trained in a world without children or
+aging, so parents do not hunt harder or more carefully because they have children;
+one checkpoint; the subsidy is free energy, so H3 shows what extra food could do,
+not that anyone has it to give (H4 looks at that, by a proxy: time satiated); the
+predators' survival curves of section 1 do not apply here, since children that die
+never become agents.
+
+Everything above in this section was committed before the registered runs.

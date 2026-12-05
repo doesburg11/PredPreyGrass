@@ -157,3 +157,25 @@ ONLY_SATIATION = _only("initial_age", "satiation")
 PROVISION_DESCENDANT = dict(AGING, aging_predator_provisioning="descendant")
 PROVISION_DESCENDANT_LOCAL = dict(PROVISION_DESCENDANT, aging_predator_provisioning_range=200)
 PROVISION_ANY = dict(AGING, aging_predator_provisioning="any")
+
+# Dependent children (RESULTS.md, section 4): predators only, so no prey
+# aging. A child stays with its parent for 15 years; the parent has at most
+# 3 at once, at least 3 years apart. Below 3 energy the parent's youngest
+# goes unfed and dies after a year unfed in all. Founders are adults.
+# The pilot grid varies what a catch yields and what a child costs.
+DEPENDENTS = dict(
+    _only("predator"),
+    aging_predator_initial_age_min=1500,
+    dependency_duration=1500,
+    dependency_floor=3.0,
+    dependency_hunger_limit=100,
+    dependency_max=3,
+    dependency_spacing=300,
+)
+DEPENDENTS_GRID = {
+    f"e{round(100 * efficiency)}_c{round(10000 * cost)}": dict(
+        DEPENDENTS, energy_catch_efficiency_predator=efficiency, dependency_cost=cost
+    )
+    for efficiency in (0.75, 1.0)
+    for cost in (0.0025, 0.005, 0.01)
+}

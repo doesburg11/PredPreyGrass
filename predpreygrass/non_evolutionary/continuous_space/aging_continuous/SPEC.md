@@ -348,3 +348,26 @@ All off by default. Ages count physics steps; every animal has an `age`,
   `aging_predator_provisioning_range` if set, and for `"descendant"` with
   the giver among its ancestors. Every animal carries the IDs of its
   ancestors born in the episode.
+
+### Dependent children (predators only)
+
+Off unless `dependency_duration` is set.
+
+- At a birth the child is not placed in the arena: it is added to its parent's
+  `dependents` (oldest first). The parent pays the initial energy and is rewarded
+  as usual. Children with their parents count towards `reproduction_max_predators`
+  and the ID pool.
+- A parent has at most `dependency_max` children at once and at least
+  `dependency_spacing` physics steps between births.
+- In the energy step, after the parent's own costs and before starvation: a parent
+  with children first receives `dependency_subsidy` (screening only), then pays
+  `dependency_cost` per fed child. While its energy is below `dependency_floor`
+  the youngest child is not fed and its unfed count rises by one; at
+  `dependency_hunger_limit` it dies. The count is never reset.
+- Children age with their parent and die with it.
+- After aging, a child of age `dependency_duration` becomes an agent beside its
+  parent (as a newborn would), with that age, the initial energy and its
+  ancestors.
+- Records: `dependent_log`, `carry_exposure`, `kin_log`, `subsidy_paid`
+  (environment.py).
+

@@ -26,6 +26,7 @@ BASE_RUNS = HERE.parent / "base_environment_continuous" / "runs"
 BE01 = BASE_RUNS / "base_environment_continuous_2026-10-13_11-25-07_420466" / "checkpoint"
 QUANTILES = (10, 25, 50, 75, 90)
 # Predator age bands, the same whatever the settings: AGING's life stages.
+FATES = ("independent", "hungry", "orphaned", "unresolved")
 BANDS = (("under_1500", 0, 1500), ("1500_to_3500", 1500, 3500), ("3500_to_5000", 3500, 5000), ("5000_and_over", 5000, None))
 
 
@@ -35,6 +36,17 @@ def band_of(age):
     for name, low, high in BANDS:
         if high is None or age < high:
             return name
+
+def fates_by_group(fates, cohort_end):
+    """Counts of children's fates from (physics step of birth, fate): of
+    all, and of the cohort born before cohort_end."""
+    children = {"cohort": dict.fromkeys(FATES, 0), "all": dict.fromkeys(FATES, 0)}
+    for born_at, fate in fates:
+        children["all"][fate] += 1
+        if born_at < cohort_end:
+            children["cohort"][fate] += 1
+    return children
+
 
 def play(job):
     """One episode; returns its records."""
@@ -79,6 +91,13 @@ def play(job):
     for _, age, _, gained, _ in env.meal_log:
         band_energy[band_of(age)] += gained
     births = {species: sum(1 for b in env.birth_log if b[1] == species) for species in SPECIES}
+    # Dependent children: the fate of those born early enough to reach
+    # independence within the episode (the cohort), and of all.
+    duration = env.dependency["duration"]
+    cohort_end = env.max_time_steps - duration if duration else 0
+    fates = [(born_at, fate) for _, born_at, _, fate, _ in env.dependent_log]
+    fates += [(child[2], "unresolved") for p in env.predators for child in p.dependents]
+    children = fates_by_group(fates, cohort_end)
     return {
         "seed": seed,
         "band_steps": band_steps,
@@ -101,7 +120,48 @@ def play(job):
         "stage_steps": dict(env.exposure["predator"]),
         "stage_energy": stage_energy,
         "stage_meals": stage_meals,
+        "children": children,
+        "carry_exposure": env.carry_exposure,
+        "kin_log": env.kin_log,
+        "subsidy_paid": env.subsidy_paid,
     }
+
+
+def dependents_summary(episodes):
+    """Children's fates, how often mature predators are satiated with and
+    without children, and how far parents are from kin."""
+    out = {}
+    for group in ("cohort", "all"):
+        totals = {fate: sum(e["children"][group][fate] for e in episodes) for fate in FATES}
+        resolved = totals["independent"] + totals["hungry"] + totals["orphaned"]
+        out[f"children_{group}"] = totals | {
+            "resolved": resolved,
+            "died_share_of_resolved": (totals["hungry"] + totals["orphaned"]) / resolved if resolved else None,
+        }
+    carry = {}
+    for e in episodes:
+        for key, (steps, satiated) in e["carry_exposure"].items():
+            for name in (key, "all|" + key.split("|")[1]):
+                record = carry.setdefault(name, [0, 0])
+                record[0] += steps
+                record[1] += satiated
+    out["mature_predator_steps"] = {
+        key: {"steps": steps, "satiated_share": satiated / steps if steps else None}
+        for key, (steps, satiated) in sorted(carry.items())
+    }
+    samples = [record for e in episodes for record in e["kin_log"]]
+    out["parent_samples"] = len(samples)
+    for index, name in ((2, "own_parent"), (3, "mature_relative_without_children"), (4, "mature_predator_without_children")):
+        distances = [record[index] for record in samples if record[index] is not None]
+        out[f"distance_to_{name}"] = {
+            "share_of_samples_with_one_alive": len(distances) / len(samples) if samples else None,
+            "quantiles": quantiles(distances),
+            "share_of_samples_within": {
+                str(reach): sum(d <= reach for d in distances) / len(samples) if samples else None for reach in (50, 100, 200)
+            },
+        }
+    out["subsidy_paid_per_episode"] = sum(e["subsidy_paid"] for e in episodes) / len(episodes)
+    return out
 
 
 def quantiles(values):
@@ -190,9 +250,13 @@ def main():
     parser.add_argument("--episodes", type=int, default=100)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--workers", type=int, default=12)
+    parser.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="one more setting (JSON value)")
     parser.add_argument("--out", required=True)
     args = parser.parse_args()
     overrides = {} if args.settings == "base" else dict(getattr(config_env, args.settings))
+    for item in args.set:
+        key, value = item.split("=", 1)
+        overrides[key] = json.loads(value)
     jobs = [(args.checkpoint, overrides, args.seed + i) for i in range(args.episodes)]
     with ProcessPoolExecutor(args.workers) as pool:
         episodes = list(pool.map(play, jobs))
@@ -235,6 +299,7 @@ def main():
         }
         for name, _, _ in BANDS
     }
+    summary["dependents"] = dependents_summary(episodes)
     # One row per episode, for comparisons between settings.
     summary["per_episode"] = [
         {
@@ -252,6 +317,11 @@ def main():
             "energy_offered": e["energy_offered"],
             "energy_received": e["energy_received"],
             "post_fertile_steps": e["stage_steps"]["post_fertile"],
+            "children": e["children"],
+            # [physics steps, of which satiated]
+            "mature_without_children": [
+                sum(v[i] for k, v in e["carry_exposure"].items() if k.endswith("|without")) for i in (0, 1)
+            ],
         }
         for e in episodes
     ]
