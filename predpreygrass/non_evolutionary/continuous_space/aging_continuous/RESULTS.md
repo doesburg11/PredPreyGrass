@@ -974,3 +974,65 @@ per arm) and the iteration-1,040 checkpoints (40 episodes per arm) were replayed
 on seeds from 5000. Only ages, causes of death, children's fates, populations and
 coexistence were read from them; kin distance and gifts were not. Nothing in the
 runs or the tests was changed.
+
+## 10. Surplus screen: is there enough to give if the old stay good hunters? (pre-registered 2026-12-06)
+
+**Why:** in sections 5 to 9 the old offered 28 to 46 energy per episode, about 3%
+of what predators eat (about 1,260 per episode in section 7's reference), and
+delivering all of it to kin at any distance raised children coming of age by 6 to
+12%. In `AGING` the old lose top speed from 40 (to 60% at 70); human foragers
+stay productive into their sixties. Before any further training, this screen
+asks whether a best-case giving rule yields a clear gain when the old keep their
+speed. It runs while pair 1 of section 9 trains; it uses no file those runs use
+and does not touch section 9's tests.
+
+**Worlds** (speed settings passed with `--set` on top of the named settings):
+
+- **vigor (tested):** `FAMILIES`, but predator top speed falls from 60 (step
+  6,000) to 60% at 70 (step 7,000), in place of from 40.
+- **no decline (reported, a ceiling):** `FAMILIES`, predator top speed never falls.
+
+In each world two arms: the reference (`FAMILIES`, no giving) and giving to kin
+(`FAMILIES_GIVE`: the post-fertile keep energy 12 and pass the rest of each catch
+to their nearest living grown descendants at any distance, as in sections 7 and
+8). A giving arm is compared only with the reference of its own world.
+
+**Runs:** 200 episodes per arm, seeds 6000-6199 (not used before in this module),
+frozen BE-01 policies, one batch of four arms.
+
+**Tests, set before the runs** ([analysis/surplus_screen.py](analysis/surplus_screen.py)),
+on the vigor world only:
+
+- **H0:** both species last in at least 150 of the 200 reference episodes.
+- **H1:** children reaching independence in the giving arm, summed over the 200
+  episodes, are at least 20% more than in the reference (in whole children; not
+  met if the reference raised none), and the 95% bootstrap interval of the
+  difference per episode (10,000 resamples of seeds, paired by seed) lies above 0.
+- **H2:** at most 20 fewer coexisting episodes (of 200) than in the reference.
+
+**Verdict:** passed only if all three hold. If passed, a training plan (the old
+keep their speed to 60, reward at the end of infancy) is written for the user to
+approve; nothing is trained before that. If not passed, no further training on
+giving by the old is planned in this world, and the line goes back to the user.
+**Hard stop** either way: no second speed setting, bar or seed set is tried to
+change the verdict.
+
+**Reported, not tested:** the no-decline world's same three numbers; energy
+offered, received and eaten per episode; the share of predator time that is
+post-fertile.
+
+**What to expect:** more likely not passed. In sections 7 and 8 about 35 energy
+received per episode went with 1 to 2 more children per episode; 20% of about 19
+is about 4 children, so the old would have to deliver roughly 70 to 130 energy,
+two to four times what they offered there. Keeping speed may also make the old
+compete for the same prey as their kin, which would lower the reference less than
+it raises gifts, or the reverse.
+
+**Limits known in advance:** the policies were trained without aging, dependents
+or giving, so they do not hunt for others; the rule is hard-coded and nothing is
+learned; one checkpoint; a pass here is a ceiling for what a learned rule could
+reach in this world, not evidence that it would be learned. The bar of 20% and
+the age of 60 are choices. The frozen-policy world differs from the trained world
+of section 9 (kin sense, other rewards).
+
+Everything above in this section was written before the runs.
