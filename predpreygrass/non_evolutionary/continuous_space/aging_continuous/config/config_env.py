@@ -1,0 +1,139 @@
+"""Environment settings. Edit this dictionary before running train.py.
+
+The values are those of the milestone world (runs AW-17 to AW-22 in
+add_walls); environment.DEFAULT_CONFIG holds the same defaults. See SPEC.md
+for what each setting does.
+"""
+
+config_env = {
+    "width": 800,
+    "height": 800,
+    # Physics steps per episode (it lasts at most max_time_steps + 2).
+    "max_time_steps": 8000,
+    # Each decision is applied for 8 physics steps, so one decision equals
+    # one PredPreyGrass grid step: ~1000 decisions per episode. A physics
+    # step with a birth ends its decision early.
+    "action_repeat": 8,
+    # Initial populations (PredPreyGrass base_environment_discrete: 6 and 8).
+    "predator_count": 6,
+    "prey_count": 8,
+    # Movement, in arena units per physics step. Prey are a little faster.
+    "predator_mass": 10,
+    "prey_mass": 3,
+    "predator_radius": 16,  # A catch: centres closer than the sum of radii.
+    "prey_radius": 16,
+    "predator_max_velocity": 5,  # Top speed.
+    "prey_max_velocity": 6.0,
+    "predator_max_acceleration": 0.6,  # Speed gained per step.
+    "prey_max_acceleration": 1,
+    "predator_max_steer_force": 0.6,  # How sharply it can turn.
+    "prey_max_steer_force": 0.6,
+    # View cones (radius in arena units, angle in degrees).
+    "predator_view_distance": 200,
+    "prey_view_distance": 267,
+    "predator_fov": 150,
+    "prey_fov": 240,
+    # Observation slots for the nearest predators and prey in view.
+    "predator_observe_count": 1,
+    "prey_observe_count": 3,
+    # Grass: 100 patches in 20 clusters of 5 that move as prey graze them
+    # (seed dispersal) and collapse when grazed bare (overgrazing).
+    "grass_count": 100,
+    "grass_consume_radius": 12.0,
+    "grass_respawn_delay": 400,  # Physics steps until an eaten patch regrows.
+    "grass_clustered": True,
+    "grass_cluster_count": 20,
+    "grass_cluster_spread": 24.0,
+    "grass_random_respawn": False,
+    "grass_dispersal": True,
+    "grass_dispersal_distance": 24.0,
+    "grass_overgrazing": True,
+    "grass_overgrazing_threshold": 0.0,
+    "grass_overgrazing_delay": 400,
+    # Energy, in PredPreyGrass base_environment_discrete units per physics step (its
+    # per-step rates divided by 8). 75% of the cost at full speed comes from
+    # movement, linear in speed (Taylor, Heglund & Maloiy 1982).
+    "energy_predator_initial": 5.0,
+    "energy_prey_initial": 3.0,
+    "energy_predator_max": 24.0,
+    "energy_prey_max": 16.0,
+    "energy_predator_resting_metabolic_cost": 0.25 * 0.15 / 8,
+    "energy_prey_resting_metabolic_cost": 0.25 * 0.05 / 8,
+    "energy_predator_speed_cost": 0.75 * 0.15 / 8 / 5,
+    "energy_prey_speed_cost": 0.75 * 0.05 / 8 / 5,
+    "energy_grass_gain": 2.0,
+    # Share of a caught prey's energy the catching predator gains.
+    "energy_catch_efficiency_predator": 0.5,
+    # Reproduction: at the threshold an animal has one offspring with the
+    # initial energy, paid by the parent, and is rewarded (the only reward).
+    "reproduction_predator_threshold": 12.0,
+    "reproduction_prey_threshold": 8.0,
+    "reproduction_predator_reward": 10.0,
+    "reproduction_prey_reward": 10.0,
+    "reproduction_max_predators": 50,
+    "reproduction_max_prey": 100,
+    # Agent IDs per species, never reused within an episode.
+    "reproduction_predator_pool": 2000,
+    "reproduction_prey_pool": 2000,
+    # Aging: off here (environment.DEFAULT_CONFIG lists every aging_*
+    # setting); AGING below turns it on.
+    # Fixes of Aquarium's quirks (SPEC.md, section 9). All False reproduces
+    # add_walls exactly; environment.FIXES turns them all on.
+    "fix_simultaneous_movement": False,  # Everyone moves on the same positions.
+    "fix_caught_prey_does_not_move": False,  # A caught prey is removed first.
+    "fix_keep_heading_when_stopped": False,  # The view cone stays put.
+    "fix_wrap_borders": False,  # Crossing an edge keeps the overshoot.
+    "fix_same_collisions_for_both": False,  # Prey bumps add to acceleration too.
+    "fix_all_contacts": False,  # A bump pushes away from every animal touched.
+    "fix_episode_length": False,  # Exactly max_time_steps physics steps.
+    "fix_no_spare_spawn_draw": False,  # No unused random draw per initial prey.
+}
+
+# Aging settings, scaled to lifespans measured with the trained base policies
+# and no aging (analysis/results/lifespans_base.json): predators live a
+# median of about 2,100 physics steps and 10% reach 7,200; prey live a median
+# of about 150 and 10% reach 720. Ages are in physics steps.
+#
+# Predators stand for humans, with 100 physics steps as one year: maturity at
+# 15, fertility falling from 35 to none at 50, most deaths of old age around
+# 72 with the death rate doubling every 8 years (Gurven & Kaplan 2007), top
+# speed falling from 40 to 60% at 70. Prey age like most mammals: fertility
+# and survival fade together, with hardly any life after the last birth.
+# Use as config_env.update(AGING) or as env_overrides.
+_PREDATOR_DOUBLING = 800.0
+_PREDATOR_MODAL_AGE_AT_DEATH = 7200.0
+_PREY_DOUBLING = 200.0
+_PREY_MODAL_AGE_AT_DEATH = 1600.0
+
+
+def gompertz_base(doubling, modal_age):
+    """The death chance per physics step at age 0 for which deaths of old
+    age alone are most frequent at modal_age."""
+    import math
+
+    rate = math.log(2) / doubling
+    return rate * math.exp(-rate * modal_age)
+
+
+AGING = {
+    "aging_predator_initial_age_max": 4000,
+    "aging_predator_mortality_base": gompertz_base(_PREDATOR_DOUBLING, _PREDATOR_MODAL_AGE_AT_DEATH),
+    "aging_predator_mortality_doubling": _PREDATOR_DOUBLING,
+    "aging_predator_maturity_age": 1500,
+    "aging_predator_fertility_decline_start": 3500,
+    "aging_predator_fertility_end": 5000,
+    "aging_predator_fertility_retry_delay": 80,
+    "aging_predator_speed_decline_start": 4000,
+    "aging_predator_speed_decline_end": 7000,
+    "aging_predator_speed_old_fraction": 0.6,
+    "energy_predator_satiation": 0.75,
+    "aging_prey_initial_age_max": 300,
+    "aging_prey_mortality_base": gompertz_base(_PREY_DOUBLING, _PREY_MODAL_AGE_AT_DEATH),
+    "aging_prey_mortality_doubling": _PREY_DOUBLING,
+    "aging_prey_fertility_decline_start": 1000,
+    "aging_prey_fertility_end": 2000,
+    "aging_prey_fertility_retry_delay": 80,
+    "aging_prey_speed_decline_start": 800,
+    "aging_prey_speed_decline_end": 1600,
+    "aging_prey_speed_old_fraction": 0.7,
+}

@@ -1,0 +1,206 @@
+{
+  "settings": "AGING",
+  "overrides": {
+    "aging_predator_initial_age_max": 4000,
+    "aging_predator_mortality_base": 1.692253858788929e-06,
+    "aging_predator_mortality_doubling": 800.0,
+    "aging_predator_maturity_age": 1500,
+    "aging_predator_fertility_decline_start": 3500,
+    "aging_predator_fertility_end": 5000,
+    "aging_predator_fertility_retry_delay": 80,
+    "aging_predator_speed_decline_start": 4000,
+    "aging_predator_speed_decline_end": 7000,
+    "aging_predator_speed_old_fraction": 0.6,
+    "energy_predator_satiation": 0.75,
+    "aging_prey_initial_age_max": 300,
+    "aging_prey_mortality_base": 1.3538030870311436e-05,
+    "aging_prey_mortality_doubling": 200.0,
+    "aging_prey_fertility_decline_start": 1000,
+    "aging_prey_fertility_end": 2000,
+    "aging_prey_fertility_retry_delay": 80,
+    "aging_prey_speed_decline_start": 800,
+    "aging_prey_speed_decline_end": 1600,
+    "aging_prey_speed_old_fraction": 0.7
+  },
+  "checkpoint": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/base_environment_continuous/runs/base_environment_continuous_2026-10-13_11-25-07_420466/checkpoint",
+  "episodes": 100,
+  "first_seed": 0,
+  "outcomes": {
+    "coexist": 93,
+    "prey_extinct": 6,
+    "predators_extinct": 1
+  },
+  "mean_physics_steps": 7756.16,
+  "predator": {
+    "mean_population": 10.067706184503672,
+    "deaths": 2243,
+    "alive_at_end": 1119,
+    "death_causes": {
+      "caught": {
+        "share": 0.0,
+        "age": null
+      },
+      "starved": {
+        "share": 0.8368256798930005,
+        "age": {
+          "q10": 556.6,
+          "q25": 771.0,
+          "q50": 1658.0,
+          "q75": 3491.0,
+          "q90": 5015.400000000002,
+          "mean": 2308.423548215237,
+          "n": 1877
+        }
+      },
+      "died_of_age": {
+        "share": 0.16317432010699956,
+        "age": {
+          "q10": 3501.0,
+          "q25": 4553.25,
+          "q50": 5850.5,
+          "q75": 6798.75,
+          "q90": 7489.5,
+          "mean": 5570.920765027322,
+          "n": 366
+        }
+      }
+    },
+    "age_at_death": {
+      "q10": 577.0,
+      "q25": 878.5,
+      "q50": 2318.0,
+      "q75": 4441.5,
+      "q90": 6154.4,
+      "mean": 2840.7793134195276,
+      "n": 2243
+    },
+    "survival": {
+      "survival_75pct_age": 964.0,
+      "survival_50pct_age": 2784.0,
+      "survival_25pct_age": 4965.0,
+      "survival_10pct_age": 6705.0
+    },
+    "parent_age_at_birth": {
+      "q10": 1500.0,
+      "q25": 1579.25,
+      "q50": 2240.0,
+      "q75": 3173.75,
+      "q90": 3922.9,
+      "mean": 2478.176683562636,
+      "n": 2762
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "q90": 2.0,
+      "mean": 0.6016949152542372,
+      "n": 1652
+    },
+    "childless_share_of_the_dead": 0.7342615012106537
+  },
+  "prey": {
+    "mean_population": 18.685777498143413,
+    "deaths": 44072,
+    "alive_at_end": 1414,
+    "death_causes": {
+      "caught": {
+        "share": 0.9171355962969686,
+        "age": {
+          "q10": 7.0,
+          "q25": 39.0,
+          "q50": 159.0,
+          "q75": 409.0,
+          "q90": 718.0999999999985,
+          "mean": 275.0387926768926,
+          "n": 40420
+        }
+      },
+      "starved": {
+        "share": 0.03873207478671265,
+        "age": {
+          "q10": 468.0,
+          "q25": 480.0,
+          "q50": 498.0,
+          "q75": 795.5,
+          "q90": 855.4000000000001,
+          "mean": 613.6994727592268,
+          "n": 1707
+        }
+      },
+      "died_of_age": {
+        "share": 0.04413232891631875,
+        "age": {
+          "q10": 309.4,
+          "q25": 683.0,
+          "q50": 1095.0,
+          "q75": 1414.0,
+          "q90": 1659.6000000000001,
+          "mean": 1039.6683804627248,
+          "n": 1945
+        }
+      }
+    },
+    "age_at_death": {
+      "q10": 8.0,
+      "q25": 46.0,
+      "q50": 190.0,
+      "q75": 477.0,
+      "q90": 843.0,
+      "mean": 321.9007079324741,
+      "n": 44072
+    },
+    "survival": {
+      "survival_75pct_age": 47.0,
+      "survival_50pct_age": 194.0,
+      "survival_25pct_age": 481.0,
+      "survival_10pct_age": 852.0
+    },
+    "parent_age_at_birth": {
+      "q10": 61.0,
+      "q25": 121.0,
+      "q50": 314.0,
+      "q75": 519.0,
+      "q90": 817.0,
+      "mean": 370.44342747169134,
+      "n": 44686
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "q90": 3.0,
+      "mean": 0.9404274985557481,
+      "n": 43275
+    },
+    "childless_share_of_the_dead": 0.6225072212593876
+  },
+  "predator_stages": {
+    "immature": {
+      "share_of_predator_time": 0.4250920194645083,
+      "share_of_energy_eaten": 0.42470094723679436,
+      "energy_eaten_per_1000_steps": 12.061695268298877,
+      "catches_per_1000_steps": 5.183459083781582
+    },
+    "fertile": {
+      "share_of_predator_time": 0.33397936704746545,
+      "share_of_energy_eaten": 0.35955781149998095,
+      "energy_eaten_per_1000_steps": 12.997420366717598,
+      "catches_per_1000_steps": 5.579891531080517
+    },
+    "declining": {
+      "share_of_predator_time": 0.1528113479958313,
+      "share_of_energy_eaten": 0.15845246068382496,
+      "energy_eaten_per_1000_steps": 12.518475835637156,
+      "catches_per_1000_steps": 5.354266568559586
+    },
+    "post_fertile": {
+      "share_of_predator_time": 0.08811726549219497,
+      "share_of_energy_eaten": 0.0572887805793998,
+      "energy_eaten_per_1000_steps": 7.8490417827241945,
+      "catches_per_1000_steps": 3.303399754969996
+    }
+  }
+}

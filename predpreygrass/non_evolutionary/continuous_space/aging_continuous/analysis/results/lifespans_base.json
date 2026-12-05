@@ -1,0 +1,168 @@
+{
+  "settings": "base",
+  "overrides": {},
+  "checkpoint": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/base_environment_continuous/runs/base_environment_continuous_2026-10-13_11-25-07_420466/checkpoint",
+  "episodes": 100,
+  "first_seed": 0,
+  "outcomes": {
+    "coexist": 73,
+    "prey_extinct": 27
+  },
+  "mean_physics_steps": 6920.47,
+  "predator": {
+    "mean_population": 11.329357688133898,
+    "deaths": 2460,
+    "alive_at_end": 1272,
+    "death_causes": {
+      "caught": {
+        "share": 0.0,
+        "age": null
+      },
+      "starved": {
+        "share": 1.0,
+        "age": {
+          "q10": 539.9,
+          "q25": 717.0,
+          "q50": 1339.5,
+          "q75": 2744.25,
+          "q90": 4252.0,
+          "mean": 1927.7943089430894,
+          "n": 2460
+        }
+      },
+      "died_of_age": {
+        "share": 0.0,
+        "age": null
+      }
+    },
+    "age_at_death": {
+      "q10": 539.9,
+      "q25": 717.0,
+      "q50": 1339.5,
+      "q75": 2744.25,
+      "q90": 4252.0,
+      "mean": 1927.7943089430894,
+      "n": 2460
+    },
+    "survival": {
+      "survival_75pct_age": 914.0,
+      "survival_50pct_age": 2130.0,
+      "survival_25pct_age": 4271.0,
+      "survival_10pct_age": 7231.0
+    },
+    "parent_age_at_birth": {
+      "q10": 480.20000000000005,
+      "q25": 884.75,
+      "q50": 1547.0,
+      "q75": 2792.0,
+      "q90": 4480.0,
+      "mean": 2038.3272669220944,
+      "n": 3132
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "q90": 2.0,
+      "mean": 0.6536585365853659,
+      "n": 2460
+    },
+    "childless_share_of_the_dead": 0.6898373983739837
+  },
+  "prey": {
+    "mean_population": 15.866124699623002,
+    "deaths": 39225,
+    "alive_at_end": 871,
+    "death_causes": {
+      "caught": {
+        "share": 0.9735372848948375,
+        "age": {
+          "q10": 6.0,
+          "q25": 34.0,
+          "q50": 140.0,
+          "q75": 376.0,
+          "q90": 677.0,
+          "mean": 264.8722601932595,
+          "n": 38187
+        }
+      },
+      "starved": {
+        "share": 0.026462715105162522,
+        "age": {
+          "q10": 467.0,
+          "q25": 481.25,
+          "q50": 499.0,
+          "q75": 802.0,
+          "q90": 967.7000000000013,
+          "mean": 643.7495183044316,
+          "n": 1038
+        }
+      },
+      "died_of_age": {
+        "share": 0.0,
+        "age": null
+      }
+    },
+    "age_at_death": {
+      "q10": 6.0,
+      "q25": 36.0,
+      "q50": 147.0,
+      "q75": 405.0,
+      "q90": 699.0,
+      "mean": 274.8983811344806,
+      "n": 39225
+    },
+    "survival": {
+      "survival_75pct_age": 38.0,
+      "survival_50pct_age": 153.0,
+      "survival_25pct_age": 418.0,
+      "survival_10pct_age": 724.0
+    },
+    "parent_age_at_birth": {
+      "q10": 51.0,
+      "q25": 98.0,
+      "q50": 261.0,
+      "q75": 500.0,
+      "q90": 856.0,
+      "mean": 366.5934700732899,
+      "n": 39296
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "q90": 3.0,
+      "mean": 0.9810834926704908,
+      "n": 39225
+    },
+    "childless_share_of_the_dead": 0.6280943275971956
+  },
+  "predator_stages": {
+    "immature": {
+      "share_of_predator_time": 0.0,
+      "share_of_energy_eaten": 0.0,
+      "energy_eaten_per_1000_steps": null,
+      "catches_per_1000_steps": null
+    },
+    "fertile": {
+      "share_of_predator_time": 1.0,
+      "share_of_energy_eaten": 1.0,
+      "energy_eaten_per_1000_steps": 11.289983195326327,
+      "catches_per_1000_steps": 4.870512501326455
+    },
+    "declining": {
+      "share_of_predator_time": 0.0,
+      "share_of_energy_eaten": 0.0,
+      "energy_eaten_per_1000_steps": null,
+      "catches_per_1000_steps": null
+    },
+    "post_fertile": {
+      "share_of_predator_time": 0.0,
+      "share_of_energy_eaten": 0.0,
+      "energy_eaten_per_1000_steps": null,
+      "catches_per_1000_steps": null
+    }
+  }
+}
