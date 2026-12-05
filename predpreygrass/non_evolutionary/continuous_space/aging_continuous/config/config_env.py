@@ -179,3 +179,9 @@ DEPENDENTS_GRID = {
     for efficiency in (0.75, 1.0)
     for cost in (0.0025, 0.005, 0.01)
 }
+
+# The cell the pilot chose (analysis/results/dependency_pilot.json), and the
+# confirm run's subsidy arm: a parent with children receives one child's cost
+# per physics step.
+DEPENDENTS_MAIN = DEPENDENTS_GRID["e75_c50"]
+DEPENDENTS_SUBSIDY = dict(DEPENDENTS_MAIN, dependency_subsidy=DEPENDENTS_MAIN["dependency_cost"])

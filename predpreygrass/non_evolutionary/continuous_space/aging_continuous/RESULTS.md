@@ -357,3 +357,94 @@ predators' survival curves of section 1 do not apply here, since children that d
 never become agents.
 
 Everything above in this section was committed before the registered runs.
+
+### 4.1 Pilot (run 2026-12-05): one cell passes
+
+50 episodes per cell, seeds 1000-1049
+([analysis/results/dependency_pilot.json](analysis/results/dependency_pilot.json)).
+
+| Catch share | Cost per child per step | Both species last (of 50) | Children with a known fate | Died | Passes |
+|---:|---:|---:|---:|---:|---|
+| 0.75 | 0.0025 | 30 | 2,241 | 42% | no |
+| 0.75 | 0.005 | 45 | 1,922 | 57% | **yes** |
+| 0.75 | 0.01 | 4 | 621 | 90% | no |
+| 1.0 | 0.0025 | 3 | 1,664 | 32% | no |
+| 1.0 | 0.005 | 22 | 2,815 | 49% | no |
+| 1.0 | 0.01 | 19 | 1,374 | 78% | no |
+
+Five cells fail on coexistence (one of them also on the share that died). The
+confirm run uses catch share 0.75 with cost 0.005 (`DEPENDENTS_MAIN`).
+
+### 4.2 Confirm run: rung not met (H4 fails; H1 to H3 hold)
+
+200 episodes per arm, seeds 0-199
+([analysis/results/dependency_screen.json](analysis/results/dependency_screen.json)).
+
+| | Main | Subsidy |
+|---|---:|---:|
+| Both species last (of 200) | 167 | 114 |
+| Predators extinct / prey extinct | 30 / 3 | 1 / 85 |
+| Predator births per episode | 42.6 | 55.1 |
+| Children reaching independence per episode | 15.3 | 26.0 |
+| Children with a known fate that died | 55% | 41% |
+| of which unfed / with their parent | 43% / 12% | 34% / 7% |
+| Mature predators without children: time satiated | 3.6% | 2.3% |
+| Mean predators / prey (agents) | 6.4 / 38.6 | 9.7 / 25.5 |
+
+- **H1, viable: met** (167 of 200; bar 150).
+- **H2, shortage: met** (55% of 6,865 children died; bar 20-80%).
+- **H3, food becomes children: met** (under these frozen policies, with a
+  free-energy subsidy). 5,190 children reached independence in the
+  subsidy arm against 3,064 in the main arm (+69%; bar +10%); the interval of the
+  difference per episode is +9.3 to +12.0.
+- **H4, food to spare: not met.** Mature predators without children were satiated
+  in 3.6% of their steps (bar 10%).
+- **Verdict: rung 1 is not met.** As registered, nothing further is run and rung 2
+  is not built without the user.
+
+**Time satiated, by life stage (main arm):**
+
+| Life stage | With children | Without children |
+|---|---:|---:|
+| Fertile | 2.9% | 0.0% |
+| Declining | 3.7% | 1.2% |
+| Post-fertile | 7.8% | 11.7% |
+
+**A weakness of H4, seen only after the run:** a fertile predator without children
+gives birth at an energy of 12, well below the satiation level of 18, so it can
+hardly ever be counted as satiated (0.0% here). That group is 54% of the steps H4
+looks at. So the measure is partly blind to spare food by construction. This
+does not change the verdict; it limits what the failure says, and the question of
+spare food is still open. The post-fertile without
+children, who cannot turn food into births, were satiated 11.7% of the time.
+
+**Other things the runs show (not tested):**
+
+- **The old still catch less.** Post-fertile predators ate 12.9 energy per 1,000
+  steps against 23.5 for the fertile (the speed rule; section 2.1).
+- **The subsidy arm had more prey extinctions.** Prey went extinct in 85 of 200
+  episodes (3 in the main arm), with more predators and fewer prey on average.
+  This is not an estimate of what learned giving would do.
+- **Kin are seldom near.** A parent with children had a living parent of its own
+  in 37% of the samples, at a median distance of 320 (a predator sees 200). Share
+  of all samples with one within reach:
+
+  | Within | Own parent | A mature relative without children | Any mature predator without children |
+  |---:|---:|---:|---:|
+  | 50 | 0.4% | 2.3% | 4.2% |
+  | 100 | 1.6% | 6.8% | 13.9% |
+  | 200 | 6.8% | 20.6% | 43.7% |
+
+  With these policies, which have no reason to stay near kin, a giving range of
+  100 or less would leave an own parent in reach under 2% of the time.
+
+### 4.3 Limits
+
+- Frozen policies from one checkpoint, trained without children or aging.
+- One pilot cell passed, and it was chosen on 50 episodes; the confirm run used
+  other seeds.
+- Floor (3.0), hunger limit (100), spacing (300), the cap (3) and the duration
+  (1,500) were set once and not varied.
+- The subsidy is free energy, and its arm differs from the main arm in its
+  populations too (more predators, fewer prey); H3 mixes those effects and does
+  not show that givers could supply the energy.

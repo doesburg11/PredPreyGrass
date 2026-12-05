@@ -6,6 +6,15 @@ post-fertile predators failed ([RESULTS.md](RESULTS.md), section 3): it found al
 no surplus to pass on under the frozen policies, so, as registered, there is no
 training on giving in this world.**
 
+**Rung 1 of a new ladder (2026-12-05, [RESULTS.md](RESULTS.md), section 4):
+predators' children now can depend on their parent for 15 years, at a cost per
+step, and a catch can yield more. With frozen policies both species lasted to the
+end in 167 of 200 episodes, 55% of the children with a known fate died, and an arm
+with free extra energy for parents had 69% more children reach independence; but
+the registered check for food to spare failed (3.6%
+against a bar of 10%), so the rung is not met. That check turned out to be a poor
+measure. Nothing further is built without a new decision.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:

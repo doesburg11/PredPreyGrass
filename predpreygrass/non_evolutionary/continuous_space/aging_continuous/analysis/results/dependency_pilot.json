@@ -1,0 +1,127 @@
+{
+  "cells": {
+    "e75_c25": {
+      "episodes": 50,
+      "coexist": 30,
+      "cohort": {
+        "independent": 1296,
+        "hungry": 769,
+        "orphaned": 176
+      },
+      "cohort_resolved": 2241,
+      "cohort_died": 945,
+      "cohort_died_share": 0.42168674698795183,
+      "independent_all": 1297,
+      "births": 2819,
+      "mature_without_children_steps": 1568485,
+      "mature_without_children_satiated": 29150,
+      "mature_without_children_satiated_share": 0.018584812733306342,
+      "mean_predators": 9.394482323018707,
+      "mean_prey": 25.873494961115718
+    },
+    "e75_c50": {
+      "episodes": 50,
+      "coexist": 45,
+      "cohort": {
+        "independent": 825,
+        "hungry": 866,
+        "orphaned": 231
+      },
+      "cohort_resolved": 1922,
+      "cohort_died": 1097,
+      "cohort_died_share": 0.5707596253902185,
+      "independent_all": 825,
+      "births": 2382,
+      "mature_without_children_steps": 1186261,
+      "mature_without_children_satiated": 38663,
+      "mature_without_children_satiated_share": 0.03259232158858801,
+      "mean_predators": 6.70081354637469,
+      "mean_prey": 36.32757272900885
+    },
+    "e75_c100": {
+      "episodes": 50,
+      "coexist": 4,
+      "cohort": {
+        "independent": 65,
+        "hungry": 420,
+        "orphaned": 136
+      },
+      "cohort_resolved": 621,
+      "cohort_died": 556,
+      "cohort_died_share": 0.895330112721417,
+      "independent_all": 65,
+      "births": 629,
+      "mature_without_children_steps": 446399,
+      "mature_without_children_satiated": 16204,
+      "mature_without_children_satiated_share": 0.036299364469902486,
+      "mean_predators": 3.3444510825899756,
+      "mean_prey": 52.921208874971676
+    },
+    "e100_c25": {
+      "episodes": 50,
+      "coexist": 3,
+      "cohort": {
+        "independent": 1134,
+        "hungry": 377,
+        "orphaned": 153
+      },
+      "cohort_resolved": 1664,
+      "cohort_died": 530,
+      "cohort_died_share": 0.31850961538461536,
+      "independent_all": 1134,
+      "births": 2566,
+      "mature_without_children_steps": 784773,
+      "mature_without_children_satiated": 24821,
+      "mature_without_children_satiated_share": 0.03162825428499706,
+      "mean_predators": 10.226629013798815,
+      "mean_prey": 27.26728573688275
+    },
+    "e100_c50": {
+      "episodes": 50,
+      "coexist": 22,
+      "cohort": {
+        "independent": 1427,
+        "hungry": 1043,
+        "orphaned": 345
+      },
+      "cohort_resolved": 2815,
+      "cohort_died": 1388,
+      "cohort_died_share": 0.4930728241563055,
+      "independent_all": 1427,
+      "births": 3584,
+      "mature_without_children_steps": 1259762,
+      "mature_without_children_satiated": 58818,
+      "mature_without_children_satiated_share": 0.04668977156002483,
+      "mean_predators": 9.935315081411085,
+      "mean_prey": 25.393666529909925
+    },
+    "e100_c100": {
+      "episodes": 50,
+      "coexist": 19,
+      "cohort": {
+        "independent": 299,
+        "hungry": 614,
+        "orphaned": 461
+      },
+      "cohort_resolved": 1374,
+      "cohort_died": 1075,
+      "cohort_died_share": 0.7823871906841339,
+      "independent_all": 299,
+      "births": 1488,
+      "mature_without_children_steps": 476223,
+      "mature_without_children_satiated": 41082,
+      "mature_without_children_satiated_share": 0.08626630801116283,
+      "mean_predators": 4.174418053382639,
+      "mean_prey": 49.34381751562807
+    }
+  },
+  "passes": {
+    "e75_c25": false,
+    "e75_c50": true,
+    "e75_c100": false,
+    "e100_c25": false,
+    "e100_c50": false,
+    "e100_c100": false
+  },
+  "chosen": "e75_c50"
+}
