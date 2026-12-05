@@ -31,8 +31,12 @@ range of 100 units almost none.**
 families instead of 6 unrelated adults, the screen passed: under the fixed giving
 rule 11.5% more children reached independence (bar 10%; interval above 0), the
 first pass in this module. Fostering stayed below the bar (+6.7%), and within 100
-units neither rule showed a gain. Nothing has been learned or trained yet; the
-next step is a training plan, to be agreed.**
+units neither rule showed a gain.**
+
+**Replication (2026-12-05, section 8): on 200 new seeds the giving rule gave 5.6%
+more children (interval includes 0), so section 7's pass is not replicated. Both
+sets together: +8.5%, below the 10% bar. As registered, no training plan; the
+line stops until a new decision. Nothing was learned or trained in this module.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed

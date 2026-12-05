@@ -826,3 +826,32 @@ would clear the 10% bar only about half the time, so a failure of H1 here would
 not mean the effect is absent, only that it is not reliably above 10%.
 
 Everything above in this section was committed before the runs.
+
+### 8.1 Result: not replicated (H1 not met)
+
+200 episodes per arm, seeds 2000-2199 (commit babbb260 holds the registration;
+[analysis/results/families_replication.json](analysis/results/families_replication.json)).
+
+| | Reference | Giving to kin |
+|---|---:|---:|
+| Children reaching independence per episode | 18.9 | 19.9 |
+| Difference from the reference | | +5.6% |
+| 95% interval of the difference per episode | | -0.09 to +2.18 |
+| Both species last (of 200) | 181 | 186 |
+| Energy received per episode | | 33.4 |
+| Gifts with no recipient | | 23% |
+
+- **H0: met** (181 of 200).
+- **H1: not met.** 3,983 against 3,772 children reached independence (+5.6%;
+  4,150 were needed), and the interval includes 0.
+- **H2: met** (186 against 181).
+- **Verdict: not replicated.** As registered, section 7's pass stands as not
+  replicated, no training plan is written, and the line stops until the user
+  decides.
+
+**Both sets of seeds together (a description, not a registered test):** 8,147
+against 7,507 children over 400 episodes per arm, +8.5%. The amount of energy that
+arrived was similar in both sets (35.9 and 33.4 per episode). The pooled estimate
+is positive but below 10%; as a description it does not establish a true gain.
+Section 7's 11.5% may have been inflated by sampling variation. With frozen
+policies and one checkpoint, that is as far as the runs go.
