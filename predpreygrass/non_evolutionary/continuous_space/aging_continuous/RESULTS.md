@@ -1036,3 +1036,43 @@ the age of 60 are choices. The frozen-policy world differs from the trained worl
 of section 9 (kin sense, other rewards).
 
 Everything above in this section was written before the runs.
+
+### 10.1 Result: screen not passed (H1 not met: +16.3%, bar 20%)
+
+200 episodes per arm, seeds 6000-6199, run 2026-12-06 (commit 4b976516 holds the
+registration; [analysis/results/surplus_screen.json](analysis/results/surplus_screen.json)).
+
+| | Vigor: reference | Vigor: giving | No decline: reference | No decline: giving |
+|---|---:|---:|---:|---:|
+| Children reaching independence per episode | 18.7 | 21.8 | 18.2 | 21.5 |
+| Difference from its reference | | +16.3% | | +18.4% |
+| 95% interval of the difference per episode | | +2.01 to +4.08 | | +2.33 to +4.34 |
+| Both species last (of 200) | 187 | 186 | 190 | 182 |
+| Energy offered per episode | | 96.6 | | 128.6 |
+| Energy received per episode | | 76.8 | | 106.6 |
+| Energy eaten per episode | 1,313 | 1,324 | 1,320 | 1,306 |
+| Gifts with no recipient | | 19% | | 16% |
+
+- **H0: met** (187 of 200).
+- **H1: not met.** 4,359 against 3,749 children reached independence (+16.3%;
+  4,499 were needed). The interval lies above 0.
+- **H2: met** (186 against 187).
+- **Verdict: not passed.** As registered: no further training on giving by the
+  old is planned in this world, the line goes back to the user, and no other
+  speed setting, bar or seed set is tried.
+
+**Reading (description, not tested beyond H1):**
+
+- When the old keep full top speed until step 6,000 (age 60) they offer about twice as much as in
+  sections 7 and 8 (97 against 44 to 46 energy per episode), about 6% of predator
+  intake arrives, and the gain in children is larger than there (+16.3% against
+  +5.6% and +11.5%). The interval is clearly above 0, so in this sample a gain is
+  present; it is below the registered bar.
+- The ceiling world, where speed never falls, gives +18.4% with 107 energy
+  received: also below 20% in this reported, untested comparison.
+- The comparison across sections is between different seed sets and worlds and
+  is not a test of the speed setting.
+
+**Limits:** as registered in advance (frozen policies trained without aging,
+hard-coded rule, one checkpoint, bar and age are choices). That a learned rule within 100 units
+would deliver less than this any-distance rule is an expectation, not a result.

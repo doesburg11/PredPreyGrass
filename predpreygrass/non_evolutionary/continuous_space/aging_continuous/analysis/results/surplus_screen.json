@@ -1,0 +1,142 @@
+{
+  "vigor": {
+    "reference": {
+      "episodes": 200,
+      "coexist": 187,
+      "cohort": {
+        "independent": 3747,
+        "hungry": 3548,
+        "orphaned": 1009
+      },
+      "cohort_resolved": 8304,
+      "cohort_died": 4557,
+      "cohort_died_share": 0.548771676300578,
+      "independent_all": 3749,
+      "births": 10326,
+      "mature_without_children_steps": 5955345,
+      "mature_without_children_satiated": 406426,
+      "mature_without_children_satiated_share": 0.06824558442877784,
+      "mean_predators": 7.7947031082255505,
+      "mean_prey": 29.254903251367516,
+      "energy_eaten_per_episode": 1313.0525649788726
+    },
+    "give": {
+      "episodes": 200,
+      "coexist": 186,
+      "cohort": {
+        "independent": 4359,
+        "hungry": 4005,
+        "orphaned": 1109
+      },
+      "cohort_resolved": 9473,
+      "cohort_died": 5114,
+      "cohort_died_share": 0.5398501002850206,
+      "independent_all": 4359,
+      "births": 11614,
+      "mature_without_children_steps": 6764218,
+      "mature_without_children_satiated": 17514,
+      "mature_without_children_satiated_share": 0.002589212825488475,
+      "mean_predators": 8.826289035525205,
+      "mean_prey": 24.137541880866518,
+      "transfers_per_episode": 42.375,
+      "energy_offered_per_episode": 96.58140929809977,
+      "energy_received_per_episode": 76.80711791404136,
+      "received_share_of_intake": 0.054845084547451,
+      "share_of_transfers_without_recipient": 0.18678466076696165,
+      "post_fertile_share_of_predator_time": 0.2054047812211609,
+      "fostered_per_episode": {
+        "short": 0.0,
+        "orphan": 0.0
+      },
+      "energy_eaten_per_episode": 1323.6304700267556,
+      "children": {
+        "reference_per_episode": 18.745,
+        "give_per_episode": 21.795,
+        "relative_gain": 0.16271005601493727,
+        "at_least_20pct_up": false,
+        "difference_ci95": [
+          2.0050000000000026,
+          4.079999999999998
+        ],
+        "met": false
+      }
+    },
+    "verdict": {
+      "H0_reference_viable": true,
+      "H1_children": false,
+      "H2_coexistence": true,
+      "passed": false
+    }
+  },
+  "no_decline": {
+    "reference": {
+      "episodes": 200,
+      "coexist": 190,
+      "cohort": {
+        "independent": 3636,
+        "hungry": 3386,
+        "orphaned": 1061
+      },
+      "cohort_resolved": 8083,
+      "cohort_died": 4447,
+      "cohort_died_share": 0.5501670171965855,
+      "independent_all": 3637,
+      "births": 10018,
+      "mature_without_children_steps": 5939838,
+      "mature_without_children_satiated": 594635,
+      "mature_without_children_satiated_share": 0.10010963261961016,
+      "mean_predators": 7.587027001008904,
+      "mean_prey": 29.665533417651453,
+      "energy_eaten_per_episode": 1319.8580700286527
+    },
+    "give": {
+      "episodes": 200,
+      "coexist": 182,
+      "cohort": {
+        "independent": 4305,
+        "hungry": 3933,
+        "orphaned": 1131
+      },
+      "cohort_resolved": 9369,
+      "cohort_died": 5064,
+      "cohort_died_share": 0.5405059237912264,
+      "independent_all": 4305,
+      "births": 11633,
+      "mature_without_children_steps": 6620133,
+      "mature_without_children_satiated": 16787,
+      "mature_without_children_satiated_share": 0.002535749659410166,
+      "mean_predators": 8.757884127727618,
+      "mean_prey": 23.085649217450293,
+      "transfers_per_episode": 56.295,
+      "energy_offered_per_episode": 128.6374659608686,
+      "energy_received_per_episode": 106.61646070158969,
+      "received_share_of_intake": 0.07549668460470148,
+      "share_of_transfers_without_recipient": 0.15809574562572165,
+      "post_fertile_share_of_predator_time": 0.20695189438044828,
+      "fostered_per_episode": {
+        "short": 0.0,
+        "orphan": 0.0
+      },
+      "energy_eaten_per_episode": 1305.5841049236492,
+      "children": {
+        "reference_per_episode": 18.185,
+        "give_per_episode": 21.525,
+        "relative_gain": 0.1836678581248281,
+        "at_least_20pct_up": false,
+        "difference_ci95": [
+          2.3299999999999983,
+          4.34
+        ],
+        "met": false
+      }
+    },
+    "verdict": {
+      "H0_reference_viable": true,
+      "H1_children": false,
+      "H2_coexistence": true,
+      "passed": false
+    }
+  },
+  "tested": "vigor",
+  "screen_passed": false
+}
