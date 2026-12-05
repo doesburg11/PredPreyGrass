@@ -214,3 +214,9 @@ FAMILIES_GIVE_LOCAL = dict(FAMILIES_GIVE, aging_predator_provisioning_range=100)
 FAMILIES_FOSTER_LOCAL = dict(FAMILIES_FOSTER, dependency_fostering_range=100)
 FAMILIES_GIVE_ANY = dict(FAMILIES_GIVE, aging_predator_provisioning="any")
 FAMILIES_FOSTER_ANY = dict(FAMILIES, dependency_fostering="any")
+
+# The training run (RESULTS.md, section 9): the family world, giving only
+# within 100 units, predators sense their kin, and a child's coming of age
+# is rewarded. The control is the same, but what is given is lost.
+TRAIN_KIN = dict(FAMILIES_GIVE_LOCAL, predator_kin_sense=True, reproduction_predator_independence_reward=10.0)
+TRAIN_KIN_CONTROL = dict(TRAIN_KIN, aging_predator_provisioning_void=True)

@@ -125,6 +125,13 @@ def play(job):
         "kin_log": env.kin_log,
         "subsidy_paid": env.subsidy_paid,
         "fostered": {reason: sum(1 for f in env.foster_log if f[3] == reason) for reason in ("short", "orphan")},
+        # Samples of post-fertile predators: all, with a kin target alive,
+        # with it within 100 units.
+        "elders": [
+            len(env.elder_log),
+            sum(1 for record in env.elder_log if record[2] is not None),
+            sum(1 for record in env.elder_log if record[2] is not None and record[2] <= 100),
+        ],
     }
 
 
@@ -320,6 +327,7 @@ def main():
             "post_fertile_steps": e["stage_steps"]["post_fertile"],
             "children": e["children"],
             "fostered": e["fostered"],
+            "elders": e["elders"],
             # [physics steps, of which satiated]
             "mature_without_children": [
                 sum(v[i] for k, v in e["carry_exposure"].items() if k.endswith("|without")) for i in (0, 1)

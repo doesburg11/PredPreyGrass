@@ -30,6 +30,7 @@ SPEEDS = (1.0, 0.5, 0.0)  # full, half, stopped
 SELF_SIZE = 4  # own vx, vy (/ top speed), sin and cos of own heading
 SLOT_SIZE = 6  # seen flag, dx, dy, distance (/ view distance), vx, vy
 GRASS_SIZE = 4  # seen flag, dx, dy, distance (/ view distance)
+KIN_SIZE = 5  # fertility, has a kin target, its dx, dy (/ half the arena), distance (/ half its diagonal)
 # Below this speed an animal counts as stopped (fix_keep_heading_when_stopped).
 STOPPED_SPEED = 1e-6
 
@@ -142,6 +143,20 @@ DEFAULT_CONFIG = {
     # The energy a provider keeps for itself from a catch (None: up to the
     # satiation level).
     "aging_predator_provisioning_keep": None,
+    # A control: what a provider passes on is lost instead of received.
+    "aging_predator_provisioning_void": False,
+    # Kin sense: KIN_SIZE more inputs at the end of every observation (zeros
+    # for prey): the predator's fertility (1 fertile, 0 post-fertile or
+    # immature, in between while declining), whether it has a kin target
+    # alive, and the target's dx, dy and distance, at any distance. The
+    # target of a post-fertile predator is its nearest living descendant
+    # that is an agent and not post-fertile; of any other predator, its
+    # nearest living post-fertile ancestor.
+    "predator_kin_sense": False,
+    # A reward when a child that was dependent comes of age: this much to
+    # its parent and half of it to its grandparent, if alive (needs
+    # dependency_duration). The reward at birth is unchanged.
+    "reproduction_predator_independence_reward": 0.0,
     # Dependent children (predators only; None: off, a newborn is an agent
     # at once). A predator's child stays with its parent, as part of the
     # parent, for dependency_duration physics steps and then becomes an
@@ -354,6 +369,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.provisioning = c["aging_predator_provisioning"]
         self.provisioning_range = c["aging_predator_provisioning_range"]
         self.provisioning_keep = c["aging_predator_provisioning_keep"]
+        self.provisioning_void = c["aging_predator_provisioning_void"]
+        self.kin_sense = c["predator_kin_sense"]
+        self.independence_reward = c["reproduction_predator_independence_reward"]
         self.dependency = {key: c[f"dependency_{key}"] for key in DEPENDENCY_KEYS}
         self.families = c["founders_predator_families"]
         self.family_children = c["founders_predator_family_children"]
@@ -366,6 +384,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self._validate()
 
         self.obs_size = SELF_SIZE + SLOT_SIZE * (self.observe_count["predator"] + self.observe_count["prey"]) + GRASS_SIZE + 1
+        if self.kin_sense:
+            self.obs_size += KIN_SIZE
         obs_space = Box(-1.0, 1.0, shape=(self.obs_size,), dtype=np.float32)
         action_space = Discrete(DIRECTIONS * len(SPEEDS))
         self.possible_agents = [f"{species}_{i}" for species in SPECIES for i in range(self.pool[species])]
@@ -417,6 +437,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         # (physics step of the child's birth, from, to, "short" or "orphan",
         # physics step)
         self.foster_log = []
+        # Every KIN_SAMPLE physics steps, per post-fertile predator: (physics
+        # step, id, distance to its kin target or None).
+        self.elder_log = []
 
     def _validate(self):
         c = self.config
@@ -524,6 +547,15 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             d["cost"] or d["floor"] or d["subsidy"] or d["spacing"] or d["max"] is not None or d["fostering"] is not None
         ):
             raise ValueError("the dependency_* settings need dependency_duration")
+        for key in ("aging_predator_provisioning_void", "predator_kin_sense"):
+            if not isinstance(c[key], bool):
+                raise ValueError(f"{key} must be True or False")
+        if self.provisioning_void and self.provisioning is None:
+            raise ValueError("aging_predator_provisioning_void needs aging_predator_provisioning")
+        if not plain(self.independence_reward, 0):
+            raise ValueError("reproduction_predator_independence_reward must be finite and nonnegative")
+        if self.independence_reward and not self.dependent:
+            raise ValueError("reproduction_predator_independence_reward needs dependency_duration")
         for key in ("founders_predator_families", "founders_predator_family_children"):
             if not plain(c[key], 0, integer=True):
                 raise ValueError(f"{key} must be a nonnegative integer")
@@ -591,7 +623,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.aging_rng = random.Random(None if seed is None else seed + 2)
         self.death_log, self.birth_log, self.meal_log, self.transfer_log = [], [], [], []
         self.dependent_log, self.kin_log, self.carry_exposure, self.subsidy_paid = [], [], {}, 0.0
-        self.foster_log = []
+        self.foster_log, self.elder_log = [], []
         self.exposure = {species: dict.fromkeys(STAGES, 0) for species in SPECIES}
         self.age_exposure = {species: {} for species in SPECIES}
         self.grass.reset(seed)
@@ -739,7 +771,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         born = []
         if self.active:
             if self.dependent:
-                born = self._independence()
+                born = self._independence(rewards)
                 self._record_kin()
             born += self._reproduce(rewards, terminateds, truncateds, infos)
         for child, parent in born:
@@ -955,6 +987,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         for _, other in eligible:
             if left <= 0:
                 break
+            if self.provisioning_void:
+                break  # the control: nobody receives
             before = other.energy
             self._gain(other, left)
             left -= other.energy - before
@@ -1036,9 +1070,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.foster_log.append((child[2], parent.id, best[1].id, reason, self.time_step - 1))
         return True
 
-    def _independence(self):
+    def _independence(self, rewards):
         """Children that reach dependency_duration become agents beside
-        their parent, with the initial energy (paid at their birth).
+        their parent, with the initial energy (paid at their birth); their
+        parent and grandparent are rewarded (independence_reward).
         Returns [(child, parent)]."""
         born = []
         active = set(self.active)
@@ -1056,6 +1091,13 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 self._set_speed(child)
                 born.append((child.id, parent.id))
                 self.dependent_log.append((parent.id, born_at, self.time_step - 1, "independent", child.id))
+                if self.independence_reward:
+                    # IDs rise with time of birth: the latest two ancestors
+                    # are the parent and the grandparent.
+                    line = sorted(child.ancestors, key=_number, reverse=True)[:2]
+                    for generation, ancestor in enumerate(line):
+                        if ancestor in active:
+                            rewards[ancestor] = rewards.get(ancestor, 0.0) + self.independence_reward / 2**generation
         return born
 
     def _place_child(self, parent):
@@ -1087,6 +1129,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             distances = [self.torus.distance(parent.position, o.position) for o in others if o is not parent]
             return min(distances) if distances else None
 
+        for elder in self.predators:
+            if self._stage(elder) == "post_fertile":
+                target = self._kin_target(elder)
+                distance = None if target is None else self.torus.distance(elder.position, target.position)
+                self.elder_log.append((self.time_step, elder.id, distance))
         for parent in self.predators:
             if not parent.dependents:
                 continue
@@ -1096,6 +1143,24 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             family = parent.ancestors | {parent.id}
             kin = [o for o in free if (o.ancestors | {o.id}) & family]
             self.kin_log.append((self.time_step, parent.id, nearest(parent, own), nearest(parent, kin), nearest(parent, free)))
+
+    def _kin_target(self, predator):
+        """The predator's kin target (see predator_kin_sense), or None."""
+        old = self._stage(predator) == "post_fertile"
+        best = None
+        for other in self.predators:
+            if other is predator or not other.alive:
+                continue
+            other_old = self._stage(other) == "post_fertile"
+            if old:
+                if other_old or predator.id not in other.ancestors:
+                    continue
+            elif not other_old or other.id not in predator.ancestors:
+                continue
+            distance = self.torus.distance(predator.position, other.position)
+            if best is None or distance < best[0]:
+                best = (distance, other)
+        return None if best is None else best[1]
 
     def _set_speed(self, animal):
         """Top speed at the animal's age."""
@@ -1259,7 +1324,22 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         obs = np.clip(obs, -1.0, 1.0)
         grass = self.grass.observation(animal, animal.view_distance, animal.fov)
         energy = np.float32(np.clip(animal.energy / self.max_energy[animal.species], 0.0, 1.0))
-        return np.append(np.concatenate((obs, grass)), energy)
+        obs = np.append(np.concatenate((obs, grass)), energy)
+        if self.kin_sense:
+            kin = [0.0] * KIN_SIZE
+            if animal.species == "predator":
+                kin[0] = self._fertility(animal)
+                target = self._kin_target(animal)
+                if target is not None:
+                    dx, dy = self.torus.offset(animal.position, target.position)
+                    kin[1:] = [
+                        1.0,
+                        dx / (self.width / 2),
+                        dy / (self.height / 2),
+                        math.hypot(dx, dy) / (math.hypot(self.width, self.height) / 2),
+                    ]
+            obs = np.append(obs, np.clip(np.asarray(kin, dtype=np.float32), -1.0, 1.0)).astype(np.float32)
+        return obs
 
 
 def _number(agent_id):

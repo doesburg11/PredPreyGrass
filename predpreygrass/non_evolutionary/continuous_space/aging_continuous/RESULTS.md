@@ -855,3 +855,91 @@ arrived was similar in both sets (35.9 and 33.4 per episode). The pooled estimat
 is positive but below 10%; as a description it does not establish a true gain.
 Section 7's 11.5% may have been inflated by sampling variation. With frozen
 policies and one checkpoint, that is as far as the runs go.
+
+## 9. Training: do the old learn to stay near kin? (pre-registered 2026-12-05)
+
+**Why:** the user chose to train although section 8 did not replicate section 7:
+a fixed giving rule gave about 6 to 11% more children at any distance, and nothing
+within 100 units, where relatives do not stay together under frozen policies. This
+is the first training in this module. It asks one thing: when giving works only at
+close range, do predators learn to stay near kin?
+
+**The world (`TRAIN_KIN`):** the family world of section 7 with giving within 100
+units (`FAMILIES_GIVE_LOCAL`: a post-fertile predator always hunts, keeps energy
+up to 12, and the rest of a catch goes to its nearest grown descendant that is not
+post-fertile and within 100 units; what that one cannot hold goes to the next
+nearest within 100 units, and what none can hold, or finds nobody, is lost), plus:
+
+- **Kin sense:** five more inputs for predators (zeros for prey): own fertility,
+  whether a kin target is alive, and its direction and distance, at any distance.
+  The target of a post-fertile predator is its nearest living grown descendant
+  that is not post-fertile; of any other predator, its nearest living post-fertile
+  ancestor.
+- **Reward:** as before 10 at a birth, and now also 10 to the parent and 5 to the
+  grandparent, if alive, when a child comes of age. Giving is not rewarded itself.
+- Giving is automatic; no give action. Both species are trained from scratch with
+  the module's PPO settings (config/config_ppo.py), 3,000 iterations, 14
+  simulation workers per run, one policy per species. The check script refuses
+  runs with other PPO settings.
+
+**A change from the plan agreed with the user:** the plan said the reward would
+move from births to children coming of age. The reward at birth is kept and the
+reward at coming of age is added, because a reward that arrives only 1,500 physics
+steps (188 decisions) after a birth would be discounted to about 15% and might
+leave predators unable to learn to hunt at all, which would say nothing about kin.
+
+**Control (`TRAIN_KIN_CONTROL`):** the same in everything, but what a provider
+passes on is lost instead of received. Givers lose the same food, see the same
+inputs and get the same rewards; only the arrival of the gift differs.
+
+**Runs:** in pairs of one treatment and one control run, side by side. Pair 1
+first; pair 2 only if pair 1 meets both end tests. Launcher:
+[train_kin.py](train_kin.py).
+
+**Measures** (checkpoints played by measure_lifespans.py with the run's own
+settings; [analysis/kin_training_check.py](analysis/kin_training_check.py)):
+
+- **Near kin:** of the samples (every 100 physics steps) of post-fertile predators
+  that have a kin target alive, the share with it within 100 units.
+- **Food arrives:** energy received per episode in the treatment run.
+
+**Halfway check (pair 1, checkpoint of iteration 1,500, 100 episodes, seeds
+3000-3099):** the pair is stopped, and nothing further is run, if both hold: under
+8 energy per episode is received in the treatment run, and its near-kin share is
+not above the control's (or cannot be measured).
+
+**End tests per pair (final checkpoints, 200 episodes, seeds 4000-4199):**
+
+- **T1, nearer to kin:** the treatment's near-kin share is above the control's,
+  with the 95% bootstrap interval of the difference (10,000 resamples of episodes
+  within each arm) above 0. Not met if either run has fewer than 200 samples with
+  a kin target alive; a resample that leaves a run without such samples counts as
+  the worst case (a difference of -1).
+- **T2, food arrives:** at least 15 energy per episode is received in the
+  treatment run. (Frozen policies: 5.3 at this range, about 34 without a range.)
+
+**Verdict:** met only if both pairs meet T1 and T2. If pair 1 fails either, pair 2
+is not run and the result is not met. **Hard stop** either way: no retuning of
+range, rewards, inputs or training length without the user.
+
+**Reported, not tested:** children coming of age, coexistence and populations per
+run. With one run per arm in a pair these cannot be tested.
+
+**What to expect:** more likely not met. The reward for staying near kin comes
+through children coming of age hundreds of decisions later, and the gain from
+giving in sections 7 and 8 was small even without a range. The control's near-kin
+share can also rise by itself: kin sense plus shared hunting grounds may keep
+relatives together whether or not gifts arrive, in which case T1 fails although
+predators are near kin.
+
+**Limits known in advance:** one run per arm in a pair, and training randomness is
+not seeded, so a pair's difference can come from the two runs having learned
+different ways to hunt; that is why two pairs are required. Trained policies may
+make the world non-viable (predators or prey dying out early); few samples then.
+The halfway thresholds (8), the end threshold (15) and the range (100) are
+choices.
+
+**Seen before registering (disclosed):** a trial of 2 iterations of the control
+arm, to test the code path (training, saving, replaying a checkpoint).
+
+Everything above in this section was committed before the runs were started.
