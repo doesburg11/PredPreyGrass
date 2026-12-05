@@ -1,0 +1,34 @@
+{
+  "stage": "halfway",
+  "treatment": {
+    "episodes": 100,
+    "coexist": 99,
+    "energy_received_per_episode": 4.070554980387123,
+    "energy_offered_per_episode": 35.864435022225265,
+    "near_share": 0.15208455666470932,
+    "elder_samples_with_kin": 10218,
+    "elder_samples": 11885,
+    "children_independent_per_episode": 24.34,
+    "predator_births_per_episode": 66.43,
+    "mean_predators": 8.755681191810064,
+    "mean_prey": 29.164311091289925
+  },
+  "control": {
+    "episodes": 100,
+    "coexist": 96,
+    "energy_received_per_episode": 0.0,
+    "energy_offered_per_episode": 27.941995271150045,
+    "near_share": 0.13553939145579347,
+    "elder_samples_with_kin": 9761,
+    "elder_samples": 11296,
+    "children_independent_per_episode": 24.63,
+    "predator_births_per_episode": 67.38,
+    "mean_predators": 8.946871911820601,
+    "mean_prey": 26.69478018497403
+  },
+  "verdict": {
+    "too_little_food_arrives": true,
+    "not_nearer_to_kin": false,
+    "kill": false
+  }
+}

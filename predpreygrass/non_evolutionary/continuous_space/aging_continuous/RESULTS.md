@@ -943,3 +943,34 @@ choices.
 arm, to test the code path (training, saving, replaying a checkpoint).
 
 Everything above in this section was committed before the runs were started.
+
+### 9.1 Halfway check of pair 1 (2026-12-05, 23:52): runs continue
+
+Iteration 1,500 of each run, 100 episodes per arm, seeds 3000 to 3099
+(`analysis/results/kin_training_halfway_pair1.json`).
+
+| | Treatment (gift arrives) | Control (gift lost) |
+|---|---:|---:|
+| Energy received per episode | 4.1 | 0 |
+| Energy offered per episode | 35.9 | 27.9 |
+| Share of samples with the old within 100 units of kin | 15.2% | 13.6% |
+| Samples of the old with living kin | 10,218 | 9,761 |
+| Children coming of age per episode | 24.3 | 24.6 |
+| Predator births per episode | 66.4 | 67.4 |
+| Episodes with both species at the end | 99 | 96 |
+
+**Kill rule:** not triggered. Too little food arrives (4.1, below 8), but the
+treatment's near-kin share is above the control's as a point estimate, and the
+rule needs both. The runs continue to 3,000 iterations.
+
+This is an interim reading, not a test. The halfway rule compares point estimates
+only; the 1.7-point difference in near-kin share has no interval here and comes
+from one run per arm. About 11% of the offered energy arrives. Received energy
+would have to rise from 4.1 to 15 for T2 to be met at the end.
+
+**Looks outside the registration (disclosed):** during training, on the user's
+questions about ages and coexistence, the iteration-500 checkpoints (20 episodes
+per arm) and the iteration-1,040 checkpoints (40 episodes per arm) were replayed
+on seeds from 5000. Only ages, causes of death, children's fates, populations and
+coexistence were read from them; kin distance and gifts were not. Nothing in the
+runs or the tests was changed.
