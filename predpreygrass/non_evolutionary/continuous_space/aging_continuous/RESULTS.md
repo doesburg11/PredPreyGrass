@@ -683,3 +683,63 @@ populations, and none of this identifies a cause.
 - Episodes start with 6 unrelated adults and last 8,000 steps, a child is grown
   after 1,500: grandparents with living grandchildren are scarce by construction.
 - The replays that shaped the rule used seeds 0-59 of the test's own seeds.
+
+## 7. Founding families: the two kin rules again (pre-registered 2026-12-05)
+
+**Why:** sections 5 and 6 fit a shortage of kin better than a shortage of food:
+episodes started with 6 unrelated adults. The user chose to start episodes with
+families and to run the two existing kin rules again in that world. No new rule.
+
+**The world (`FAMILIES`):** `DEPENDENTS_MAIN`, but the founders are 3 families:
+one post-fertile parent (age 5,000 to 6,000) and 2 grown children of it (age 1,500
+to 3,000) that start beside it. That is 9 predators, 6 of them able to breed, as
+the 6 founders before. No founder has dependent children at the start. Prey and
+grass start as before.
+
+**Runs:** 200 episodes each (seeds 0-199), frozen BE-01 policies, one batch:
+
+| Arm | Settings | Rule |
+|---|---|---|
+| Reference | `FAMILIES` | none |
+| Tested: giving | `FAMILIES_GIVE` | section 5's rule (keeps 12, to grown descendants, any distance) |
+| Tested: fostering | `FAMILIES_FOSTER` | section 6's rule (to a post-fertile ancestor, any distance) |
+| Reported | `FAMILIES_GIVE_LOCAL`, `FAMILIES_FOSTER_LOCAL` | the same within 100 units |
+| Reported | `FAMILIES_GIVE_ANY`, `FAMILIES_FOSTER_ANY` | the same without the kin restriction |
+
+**Tests, set before the runs** ([analysis/families_screen.py](analysis/families_screen.py)):
+
+- **H0, the world is viable:** both species last in at least 150 of the 200
+  reference episodes.
+- **H1, children (per tested arm):** children reaching independence, summed over
+  the 200 episodes, are at least 10% more than in the reference (in whole
+  children), and the 97.5% bootstrap interval of the difference per episode (10,000
+  resamples of seeds, paired by seed) lies above 0. The interval is 97.5% instead
+  of 95% because two arms are tested. If the reference raised no children at all,
+  H1 is not met.
+- **H2, coexistence (per tested arm):** at most 20 fewer coexisting episodes (of
+  200) than the reference.
+
+**Verdict:** the screen passes if H0 holds and at least one tested arm meets both
+H1 and H2. Two tested arms make passing somewhat easier than in sections 5 and 6;
+the wider interval offsets that only for the interval part of H1, not for the 10%
+bar. The reported arms cannot rescue anything. If it passes, the next step is a
+plan, to be agreed, for a training run in which staying near kin and helping have
+to be learned, with its own halfway check. **Hard stop:** if it fails, the line of
+help from the old to kin stops in this module; founder ages, family sizes and
+episode length are not tuned.
+
+**What to expect, worked out beforehand:** the founding grandparents are 50 to 60
+and most die around 72, so they are there for roughly the first 1,500 to 2,500 of
+8,000 steps; after that the world is as before, except that every later predator
+belongs to one of three lineages. The kin arms gave +6.1% and +6.9% before, the
+arms without the kin restriction +20.5% and +37.6%; with families the kin arms
+should land somewhere in between. Whether that reaches 10% cannot be worked out
+from the earlier runs. The 3 extra founders also hunt, so the reference itself
+may be less viable than before (H0).
+
+**Limits known in advance:** frozen policies, so families drift apart after the
+start; one checkpoint; founder ages and family size are choices, not varied; the
+world differs from rung 1's in the number of founders too, so its numbers are not
+comparable with sections 4 to 6, only within this section.
+
+Everything above in this section was committed before the runs.

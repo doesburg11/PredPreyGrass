@@ -321,6 +321,27 @@ def test_who_can_foster(mode, reach, change, carer):
     assert bool(parent.dependents) is (carer is None)
 
 
+def test_founding_families():
+    config = {"predator_count": 6, "founders_predator_families": 2, "founders_predator_family_children": 2}
+    env = PredPreyGrassContinuous(config)
+    env.reset(seed=4)
+    plain = PredPreyGrassContinuous({"predator_count": 6})
+    plain.reset(seed=4)
+    for start in (0, 3):
+        parent, children = env.predators[start], env.predators[start + 1 : start + 3]
+        assert 5000 <= parent.age <= 6000 and not parent.ancestors
+        # The parent stands where it would have stood; its children beside it.
+        assert (parent.position.x, parent.position.y) == (plain.predators[start].position.x, plain.predators[start].position.y)
+        for child in children:
+            assert 1500 <= child.age <= 3000 and child.ancestors == {parent.id}
+            assert env.torus.distance(child.position, parent.position) == pytest.approx(2 * parent.radius)
+    # Prey and grass start as without families.
+    assert [(a.position.x, a.position.y) for a in env.prey] == [(a.position.x, a.position.y) for a in plain.prey]
+    again = PredPreyGrassContinuous(config)
+    again.reset(seed=4)
+    assert [a.age for a in again.predators] == [a.age for a in env.predators]
+
+
 def test_founders_can_start_as_adults():
     env = PredPreyGrassContinuous({"aging_predator_initial_age_max": 400, "aging_predator_initial_age_min": 300})
     env.reset(seed=1)
@@ -338,6 +359,8 @@ def test_founders_can_start_as_adults():
         {"dependency_duration": 10, "dependency_spacing": -1},
         {"aging_predator_initial_age_min": 5},  # above the maximum (0)
         {"dependency_fostering": "ancestor"},  # needs a duration
+        {"founders_predator_families": 4},  # 12 founders needed, 6 given
+        {"founders_predator_families": 2, "founders_predator_parent_age": [6000, 5000]},
         {"dependency_duration": 10, "dependency_fostering": "kin"},
         {"dependency_duration": 10, "dependency_fostering_range": 100},  # needs fostering
     ],

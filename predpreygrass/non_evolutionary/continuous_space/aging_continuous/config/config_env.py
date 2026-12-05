@@ -201,3 +201,16 @@ FOSTER = dict(DEPENDENTS_MAIN, dependency_fostering="ancestor")
 FOSTER_LOCAL = dict(FOSTER, dependency_fostering_range=100)
 FOSTER_ANY = dict(DEPENDENTS_MAIN, dependency_fostering="any")
 FOSTER_GIVE = dict(FOSTER, aging_predator_provisioning="descendant", aging_predator_provisioning_keep=12.0)
+
+# The founding-families screen (RESULTS.md, section 7): the DEPENDENTS_MAIN
+# world, but the founders are 3 families of a post-fertile parent (50 to 60
+# years) with 2 grown children (15 to 30) beside it: 9 predators, 6 of them
+# able to breed, as the 6 founders before.
+FAMILIES = dict(DEPENDENTS_MAIN, predator_count=9, founders_predator_families=3, founders_predator_family_children=2)
+_GIVE = {"aging_predator_provisioning": "descendant", "aging_predator_provisioning_keep": 12.0}
+FAMILIES_GIVE = dict(FAMILIES, **_GIVE)
+FAMILIES_FOSTER = dict(FAMILIES, dependency_fostering="ancestor")
+FAMILIES_GIVE_LOCAL = dict(FAMILIES_GIVE, aging_predator_provisioning_range=100)
+FAMILIES_FOSTER_LOCAL = dict(FAMILIES_FOSTER, dependency_fostering_range=100)
+FAMILIES_GIVE_ANY = dict(FAMILIES_GIVE, aging_predator_provisioning="any")
+FAMILIES_FOSTER_ANY = dict(FAMILIES, dependency_fostering="any")

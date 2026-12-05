@@ -169,6 +169,17 @@ DEFAULT_CONFIG = {
     # the child from then on.
     "dependency_fostering": None,
     "dependency_fostering_range": None,
+    # Founding families (predators only; 0: off, founders are unrelated).
+    # The founders are founders_predator_families families of one parent
+    # and founders_predator_family_children grown children of it, so
+    # predator_count must equal families * (1 + children). The children
+    # start beside their parent (the grandparent of the children they will
+    # have). Ages are drawn uniformly from the two
+    # [youngest, oldest] ranges, in physics steps.
+    "founders_predator_families": 0,
+    "founders_predator_family_children": 2,
+    "founders_predator_parent_age": [5000, 6000],
+    "founders_predator_child_age": [1500, 3000],
     # Fixes of Aquarium's quirks (SPEC.md, section 9). All off reproduces
     # add_walls exactly.
     "fix_simultaneous_movement": False,
@@ -344,6 +355,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.provisioning_range = c["aging_predator_provisioning_range"]
         self.provisioning_keep = c["aging_predator_provisioning_keep"]
         self.dependency = {key: c[f"dependency_{key}"] for key in DEPENDENCY_KEYS}
+        self.families = c["founders_predator_families"]
+        self.family_children = c["founders_predator_family_children"]
+        self.family_ages = (c["founders_predator_parent_age"], c["founders_predator_child_age"])
         self.dependent = self.dependency["duration"] is not None
         for key in FIXES:
             if not isinstance(c[key], bool):
@@ -510,6 +524,20 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             d["cost"] or d["floor"] or d["subsidy"] or d["spacing"] or d["max"] is not None or d["fostering"] is not None
         ):
             raise ValueError("the dependency_* settings need dependency_duration")
+        for key in ("founders_predator_families", "founders_predator_family_children"):
+            if not plain(c[key], 0, integer=True):
+                raise ValueError(f"{key} must be a nonnegative integer")
+        for key in ("founders_predator_parent_age", "founders_predator_child_age"):
+            ages = c[key]
+            if not (
+                isinstance(ages, (list, tuple))
+                and len(ages) == 2
+                and all(plain(age, 0, integer=True) for age in ages)
+                and ages[0] <= ages[1]
+            ):
+                raise ValueError(f"{key} must be [youngest, oldest] in whole physics steps")
+        if self.families and self.count["predator"] != self.families * (1 + self.family_children):
+            raise ValueError("predator_count must equal founders_predator_families * (1 + founders_predator_family_children)")
         for species in SPECIES:
             self._validate_aging(species)
 
@@ -579,7 +607,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             position = Vector(spawn.randint(0, self.width), spawn.randint(0, self.height))
             self.predators.append(self._animal("predator", i, position))
         self.entities = self.prey + self.predators
-        for animal in self.predators + self.prey:
+        if self.families:
+            self._found_families()
+        for animal in ([] if self.families else self.predators) + self.prey:
             oldest = self.aging[animal.species]["initial_age_max"]
             if oldest:
                 animal.age = self.aging_rng.randint(self.aging[animal.species]["initial_age_min"], oldest)
@@ -591,6 +621,25 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.agents = list(self.active)
         obs = self._observations()
         return obs, {agent: {} for agent in self.active}
+
+    def _found_families(self):
+        """The founding predators as families: per family the first is the
+        parent, the others its children, beside it (as newborns are), with
+        ages from the aging stream."""
+        size = 1 + self.family_children
+        for index, animal in enumerate(self.predators):
+            parent = self.predators[index - index % size]
+            youngest, oldest = self.family_ages[0 if animal is parent else 1]
+            animal.age = self.aging_rng.randint(youngest, oldest)
+            if animal is not parent:
+                animal.ancestors = frozenset({parent.id})
+                angle = self.aging_rng.uniform(0, 2 * math.pi)
+                distance = 2 * parent.radius
+                animal.position = Vector(
+                    (parent.position.x + distance * math.cos(angle)) % self.width,
+                    (parent.position.y + distance * math.sin(angle)) % self.height,
+                )
+            self._set_speed(animal)
 
     def _animal(self, species, number, position):
         # Initial velocity as in Aquarium: predators (0, -1), prey (-1, 0).

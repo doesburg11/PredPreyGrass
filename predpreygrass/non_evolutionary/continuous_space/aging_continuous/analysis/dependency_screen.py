@@ -94,21 +94,22 @@ def choose(cells):
     )
 
 
-def more_children(main, subsidy, rng):
+def more_children(main, subsidy, rng, level=95.0):
     """H3: children reaching independence, subsidy arm against main arm,
-    paired by seed."""
+    paired by seed. level: of the bootstrap interval, in percent."""
     a = np.array([row["children"]["all"]["independent"] for row in main], dtype=float)
     b = np.array([row["children"]["all"]["independent"] for row in subsidy], dtype=float)
     draws = rng.integers(len(a), size=(RESAMPLES, len(a)))
     differences = b[draws].mean(axis=1) - a[draws].mean(axis=1)
-    low, high = np.percentile(differences, [2.5, 97.5])
+    low, high = np.percentile(differences, [(100 - level) / 2, 100 - (100 - level) / 2])
     gate = a.sum() > 0 and 10 * int(b.sum()) >= 11 * int(a.sum())
     return {
         "main_per_episode": float(a.mean()),
         "subsidy_per_episode": float(b.mean()),
         "relative_gain": float(b.sum() / a.sum() - 1) if a.sum() else None,
         "at_least_10pct_up": bool(gate),
-        "difference_ci95": [float(low), float(high)],
+        "difference_ci95": [float(low), float(high)],  # at interval_level, 95% unless stated
+        "interval_level": level,
         "met": bool(gate and low > 0),
     }
 
