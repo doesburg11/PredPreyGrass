@@ -160,6 +160,15 @@ DEFAULT_CONFIG = {
     "dependency_max": None,
     "dependency_spacing": 0,
     "dependency_subsidy": 0.0,
+    # Fostering (a hard-coded rule, for screening; None: off): a child that
+    # would go unfed, or whose parent dies, moves to the nearest living
+    # post-fertile "ancestor" of that parent (the child's grandparent,
+    # great-grandparent, ...) or "any" post-fertile predator, if one has
+    # room (dependency_max) and energy of at least dependency_floor, within
+    # dependency_fostering_range (None: any distance). The carer pays for
+    # the child from then on.
+    "dependency_fostering": None,
+    "dependency_fostering_range": None,
     # Fixes of Aquarium's quirks (SPEC.md, section 9). All off reproduces
     # add_walls exactly.
     "fix_simultaneous_movement": False,
@@ -180,7 +189,7 @@ AGE_BAND = 500  # physics steps per band in the age_exposure record
 
 KIN_SAMPLE = 100  # physics steps between records in kin_log
 
-DEPENDENCY_KEYS = ("duration", "cost", "floor", "hunger_limit", "max", "spacing", "subsidy")
+DEPENDENCY_KEYS = ("duration", "cost", "floor", "hunger_limit", "max", "spacing", "subsidy", "fostering", "fostering_range")
 
 AGING_KEYS = (
     "initial_age_max",
@@ -242,7 +251,9 @@ class Animal:
         self.age = 0  # physics steps since birth
         self.retry_at = 0  # earliest physics step of the next birth attempt
         self.ancestors = frozenset()  # IDs of parent, grandparent, ...
-        self.dependents = []  # [age, unfed steps, physics step of birth] per child, oldest first
+        # Per child, oldest first: [age, unfed steps, physics step of birth,
+        # its ancestors if it was fostered (None: those of its carrier)].
+        self.dependents = []
         self.last_birth = None  # physics step of its latest birth
         self.id = agent_id
         self.species = species
@@ -389,6 +400,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         # the other's ancestor, or they share an ancestor.
         self.kin_log = []
         self.subsidy_paid = 0.0
+        # (physics step of the child's birth, from, to, "short" or "orphan",
+        # physics step)
+        self.foster_log = []
 
     def _validate(self):
         c = self.config
@@ -486,7 +500,15 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("dependency_spacing must be a nonnegative integer")
         if d["max"] is not None and not plain(d["max"], 1, integer=True):
             raise ValueError("dependency_max must be None or a positive integer")
-        if not self.dependent and (d["cost"] or d["floor"] or d["subsidy"] or d["spacing"] or d["max"] is not None):
+        if d["fostering"] not in (None, "ancestor", "any"):
+            raise ValueError('dependency_fostering must be None, "ancestor" or "any"')
+        if d["fostering_range"] is not None and (not plain(d["fostering_range"], 0) or d["fostering_range"] == 0):
+            raise ValueError("dependency_fostering_range must be None or positive")
+        if d["fostering_range"] is not None and d["fostering"] is None:
+            raise ValueError("dependency_fostering_range needs dependency_fostering")
+        if not self.dependent and (
+            d["cost"] or d["floor"] or d["subsidy"] or d["spacing"] or d["max"] is not None or d["fostering"] is not None
+        ):
             raise ValueError("the dependency_* settings need dependency_duration")
         for species in SPECIES:
             self._validate_aging(species)
@@ -541,6 +563,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.aging_rng = random.Random(None if seed is None else seed + 2)
         self.death_log, self.birth_log, self.meal_log, self.transfer_log = [], [], [], []
         self.dependent_log, self.kin_log, self.carry_exposure, self.subsidy_paid = [], [], {}, 0.0
+        self.foster_log = []
         self.exposure = {species: dict.fromkeys(STAGES, 0) for species in SPECIES}
         self.age_exposure = {species: {} for species in SPECIES}
         self.grass.reset(seed)
@@ -837,7 +860,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         gone. cause: "starved" or "died_of_age" (also the info key).
         age_offset: 1 when this step is not yet counted in the ages."""
         for animal in dead:
-            animal.alive = False
+            animal.alive = False  # all first: the dead foster nobody
+        for animal in dead:
             (self.predators if animal.species == "predator" else self.prey).remove(animal)
             self.entities.remove(animal)
             if animal.id in self.active:
@@ -847,8 +871,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             infos.setdefault(animal.id, {})[cause] = True
             # time_step was already advanced in this physics step.
             self.death_log.append((animal.id, animal.species, animal.age + age_offset, cause, self.time_step - 1))
-            for _, _, born_at in animal.dependents:
-                self.dependent_log.append((animal.id, born_at, self.time_step - 1, "orphaned", None))
+            for child in animal.dependents:
+                if not self._foster(animal, child, "orphan", age_offset):
+                    self.dependent_log.append((animal.id, child[2], self.time_step - 1, "orphaned", None))
             animal.dependents = []
         if dead and (not self.prey or not self.predators):
             for agent in self.active:
@@ -892,6 +917,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         the floor its youngest child goes unfed, and dies once it has gone
         unfed for hunger_limit physics steps in all."""
         d = self.dependency
+        # Children fostered in this step join their carer after everyone
+        # has paid: no carer pays for a child in the step it arrives,
+        # whatever the order of the predators.
+        arrivals = []
         for parent in self.predators:
             if not parent.dependents:
                 continue
@@ -903,11 +932,60 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             if parent.energy < d["floor"]:
                 fed -= 1
                 youngest = parent.dependents[-1]
-                youngest[1] += 1
-                if youngest[1] >= d["hunger_limit"]:
+                if self._foster(parent, youngest, "short", 1, arrivals):
                     parent.dependents.pop()
-                    self.dependent_log.append((parent.id, youngest[2], self.time_step - 1, "hungry", None))
+                else:
+                    youngest[1] += 1
+                    if youngest[1] >= d["hunger_limit"]:
+                        parent.dependents.pop()
+                        self.dependent_log.append((parent.id, youngest[2], self.time_step - 1, "hungry", None))
             parent.energy -= fed * d["cost"]
+        for carer, child in arrivals:
+            self._join(carer, child)
+
+    def _join(self, carer, child):
+        """Add a fostered child: oldest first, after those of its age."""
+        place = sum(1 for other in carer.dependents if other[0] >= child[0])
+        carer.dependents.insert(place, child)
+
+    def _foster(self, parent, child, reason, age_offset, arrivals=None):
+        """Move the child from parent to the nearest eligible carer (see
+        dependency_fostering); False if there is none. The child keeps its
+        age, unfed steps and own ancestors. With arrivals (a list), the
+        child is added to it instead of to the carer, and those already in
+        it count towards a carer's room."""
+        d = self.dependency
+        if d["fostering"] is None:
+            return False
+        ancestors = child[3] if child[3] is not None else parent.ancestors | {parent.id}
+        best = None
+        for other in self.predators:
+            if (
+                other is parent
+                or not other.alive
+                or self._stage(other, age_offset) != "post_fertile"
+                or other.energy < d["floor"]
+                or (
+                    d["max"] is not None
+                    and len(other.dependents) + sum(1 for carer, _ in arrivals or () if carer is other) >= d["max"]
+                )
+                or (d["fostering"] == "ancestor" and other.id not in ancestors)
+            ):
+                continue
+            distance = self.torus.distance(parent.position, other.position)
+            if d["fostering_range"] is not None and distance > d["fostering_range"]:
+                continue
+            if best is None or distance < best[0]:
+                best = (distance, other)
+        if best is None:
+            return False
+        child[3] = ancestors
+        if arrivals is None:
+            self._join(best[1], child)
+        else:
+            arrivals.append((best[1], child))
+        self.foster_log.append((child[2], parent.id, best[1].id, reason, self.time_step - 1))
+        return True
 
     def _independence(self):
         """Children that reach dependency_duration become agents beside
@@ -918,9 +996,13 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         for parent in list(self.predators):
             if parent.id not in active:
                 continue
-            while parent.dependents and parent.dependents[0][0] >= self.dependency["duration"]:
-                age, _, born_at = parent.dependents.pop(0)
+            duration = self.dependency["duration"]
+            ready = [c for c in parent.dependents if c[0] >= duration]
+            parent.dependents = [c for c in parent.dependents if c[0] < duration]
+            for age, _, born_at, ancestors in ready:
                 child = self._place_child(parent)
+                if ancestors is not None:
+                    child.ancestors = ancestors
                 child.age = age
                 self._set_speed(child)
                 born.append((child.id, parent.id))
@@ -1068,7 +1150,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 parent.retry_at = self.time_step + self.aging[species]["fertility_retry_delay"]
                 continue
             if carries:
-                parent.dependents.append([0, 0, self.time_step - 1])
+                parent.dependents.append([0, 0, self.time_step - 1, None])
                 waiting += 1
             else:
                 born.append((self._place_child(parent).id, parent.id))

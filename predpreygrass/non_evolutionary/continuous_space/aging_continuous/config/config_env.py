@@ -193,3 +193,11 @@ GIVE = dict(DEPENDENTS_MAIN, aging_predator_provisioning="descendant", aging_pre
 GIVE_KEEP_SATIATION = dict(DEPENDENTS_MAIN, aging_predator_provisioning="descendant")
 GIVE_LOCAL = dict(GIVE, aging_predator_provisioning_range=100)
 GIVE_ANY = dict(GIVE, aging_predator_provisioning="any")
+
+# The fostering screen (RESULTS.md, section 6): in the DEPENDENTS_MAIN world
+# a child that would go unfed, or whose parent dies, moves to a post-fertile
+# grandparent (or older ancestor) with room and energy.
+FOSTER = dict(DEPENDENTS_MAIN, dependency_fostering="ancestor")
+FOSTER_LOCAL = dict(FOSTER, dependency_fostering_range=100)
+FOSTER_ANY = dict(DEPENDENTS_MAIN, dependency_fostering="any")
+FOSTER_GIVE = dict(FOSTER, aging_predator_provisioning="descendant", aging_predator_provisioning_keep=12.0)

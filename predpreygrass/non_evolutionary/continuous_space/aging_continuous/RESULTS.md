@@ -561,3 +561,74 @@ reference replayed rung 1's main arm exactly.
   8,000 steps that starts with 6 unrelated adults, a child is grown after 1,500
   steps, so few old predators have grown descendants for long.
 - The keep level (12) and the bars are choices.
+
+## 6. Fostering by grandparents: a best-case screen (pre-registered 2026-12-05)
+
+**Why:** the user chose to let the old feed dependent grandchildren directly. In
+this model a dependent child is part of its parent, so food for a grandchild can
+only reach it through its parent (section 5's rule already did that) or by the
+grandparent taking the child over. A replay of 60 episodes of section 5's main arm
+(seeds 0-59, description only) showed why that screen fell short: in 93% of the
+gifts that found no recipient, the giver had never had a grown descendant. A
+replay of 60 reference episodes showed that at 24% of child deaths (304 of 1,241)
+a living post-fertile ancestor of the child with room and energy existed. So the
+rule screened here is taking over, not passing food.
+
+**The rule (hard-coded, not learned), in the `DEPENDENTS_MAIN` world:** when a
+parent is short (energy below 3.0) and its youngest child would go unfed, or when
+a parent dies, the child moves to the nearest living post-fertile ancestor of the
+child (grandparent, great-grandparent, ...) that has fewer than 3 children with it
+and energy of at least 3.0, at any distance. From then on that carer pays the
+child's cost, and the child comes of age beside it. If there is no such ancestor
+the child goes unfed or dies as before. One child per parent per step moves for
+shortage. The child keeps its age and the unfed steps it already has. Details
+that fix the order of things: a carer does not pay for a child in the step it
+arrives; moves for shortage come before that step's deaths, so a dying parent's
+youngest may take a carer's last place before its older siblings are orphaned;
+orphans are placed oldest first; a child's own parent counts among its ancestors,
+so a fostered child can later return to its parent once that parent is
+post-fertile. The runs report moves, and a child can move more than once. No choice
+and no distance limit: an optimistic version of this one rule, not a strict upper
+bound on what learned behaviour could do.
+
+**Runs:** 200 episodes each (seeds 0-199), frozen BE-01 policies, one batch:
+
+| Arm | Settings |
+|---|---|
+| Reference | `DEPENDENTS_MAIN` (played again in this batch) |
+| Main | `FOSTER` |
+| Local (reported only) | `FOSTER_LOCAL`: carers within 100 units of the parent |
+| Any (reported only) | `FOSTER_ANY`: the nearest post-fertile predator, kin or not |
+| With giving (reported only) | `FOSTER_GIVE`: `FOSTER` plus section 5's rule |
+
+**Tests, set before the runs**
+([analysis/fostering_screen.py](analysis/fostering_screen.py)), the same as in
+section 5:
+
+- **H1, children:** children reaching independence in the main arm, summed over
+  the 200 episodes, are at least 10% more than in the reference (in whole
+  children), and the 95% bootstrap interval of the difference per episode (10,000
+  resamples of seeds, paired by seed) lies above 0.
+- **H2, coexistence:** the main arm has at most 20 fewer coexisting episodes (of
+  200) than the reference.
+
+**Verdict:** the screen passes only if both hold; the reported arms cannot rescue
+a failed main arm. If it passes, the next step is a plan, to be agreed, for what
+is learned (taking a child in or not, and staying near kin), with its own halfway
+check. **Hard stop:** if it fails, no further rule for help from the old is
+screened in this world; the remaining choices (families at the start of an
+episode, sharing with non-kin) are changes of world for the user to decide.
+
+**What to expect, worked out beforehand:** about 5 children per episode are at
+stake (304 per 60 episodes), against 1.5 more needed; so roughly a third of the
+children taken over must reach independence. The post-fertile eat about 12.9
+energy per 1,000 steps and a slowed predator burns about 10 to 12, while one child
+costs 5 per 1,000 steps: a carer can hardly afford one child for long, and not
+three. H1 could go either way.
+
+**Limits known in advance:** frozen policies; one checkpoint; the replays that
+shaped this rule used seeds 0-59, which are also among the test's seeds (the
+bars were set before, in section 5, and the replays did not include this rule);
+the bars are choices.
+
+Everything above in this section was committed before the runs.

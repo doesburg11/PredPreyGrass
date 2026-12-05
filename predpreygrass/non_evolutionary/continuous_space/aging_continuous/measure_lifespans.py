@@ -124,6 +124,7 @@ def play(job):
         "carry_exposure": env.carry_exposure,
         "kin_log": env.kin_log,
         "subsidy_paid": env.subsidy_paid,
+        "fostered": {reason: sum(1 for f in env.foster_log if f[3] == reason) for reason in ("short", "orphan")},
     }
 
 
@@ -318,6 +319,7 @@ def main():
             "energy_received": e["energy_received"],
             "post_fertile_steps": e["stage_steps"]["post_fertile"],
             "children": e["children"],
+            "fostered": e["fostered"],
             # [physics steps, of which satiated]
             "mature_without_children": [
                 sum(v[i] for k, v in e["carry_exposure"].items() if k.endswith("|without")) for i in (0, 1)

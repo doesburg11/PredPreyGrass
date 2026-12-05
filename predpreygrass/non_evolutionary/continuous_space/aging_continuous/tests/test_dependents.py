@@ -52,7 +52,7 @@ def test_a_birth_adds_a_child_to_its_parent_not_an_agent():
 
 def test_each_child_costs_its_parent_energy():
     env, parent = world(cost=0.1)
-    parent.dependents = [[0, 0, 0], [0, 0, 0]]
+    parent.dependents = [[0, 0, 0, None], [0, 0, 0, None]]
     parent.energy = 8.0
     stop(env)
     assert parent.energy == pytest.approx(8.0 - env.resting_cost["predator"] - 0.2)
@@ -61,7 +61,7 @@ def test_each_child_costs_its_parent_energy():
 
 def test_below_the_floor_the_youngest_goes_unfed_and_dies_at_the_limit():
     env, parent = world(cost=0.1, floor=4.0, hunger_limit=3)
-    parent.dependents = [[10, 0, 0], [5, 0, 7]]
+    parent.dependents = [[10, 0, 0, None], [5, 0, 7, None]]
     parent.energy = 3.0
     stop(env)
     rest = env.resting_cost["predator"]
@@ -77,7 +77,7 @@ def test_below_the_floor_the_youngest_goes_unfed_and_dies_at_the_limit():
 
 def test_hunger_adds_up_over_separate_spells():
     env, parent = world(cost=0.1, floor=4.0, hunger_limit=2)
-    parent.dependents = [[0, 0, 0]]
+    parent.dependents = [[0, 0, 0, None]]
     parent.energy = 3.0
     stop(env)
     parent.energy = 9.0
@@ -90,7 +90,7 @@ def test_hunger_adds_up_over_separate_spells():
 
 def test_a_child_becomes_an_agent_at_the_end_of_its_dependency():
     env, parent = world()
-    parent.dependents = [[48, 0, 3]]
+    parent.dependents = [[48, 0, 3, None]]
     obs, _, terms, _, infos = stop(env)
     assert len(env.predators) == 1 and parent.dependents[0][0] == 49
     obs, _, terms, _, infos = stop(env)
@@ -105,7 +105,7 @@ def test_a_child_becomes_an_agent_at_the_end_of_its_dependency():
 
 def test_children_die_with_their_parent():
     env, parent = world(predators=2, hunger_limit=5)
-    parent.dependents = [[0, 0, 0], [0, 0, 4]]
+    parent.dependents = [[0, 0, 0, None], [0, 0, 4, None]]
     parent.energy = 0.001
     stop(env)
     assert parent not in env.predators
@@ -140,7 +140,7 @@ def test_children_count_towards_the_population_limit():
 def test_the_subsidy_goes_only_to_parents_with_children():
     env, parent = world(predators=2, subsidy=0.5)
     other = env.predators[1]
-    parent.dependents = [[0, 0, 0]]
+    parent.dependents = [[0, 0, 0, None]]
     parent.energy = other.energy = 6.0
     stop(env)
     rest = env.resting_cost["predator"]
@@ -154,7 +154,7 @@ def test_time_with_and_without_children_and_satiated_is_counted():
     env.reset(seed=0)
     env.action_repeat = 1
     first, second = env.predators
-    first.dependents = [[0, 0, 0]]
+    first.dependents = [[0, 0, 0, None]]
     first.energy, second.energy = 6.0, 20.0
     stop(env)
     assert env.carry_exposure["fertile|with"] == [1, 0]
@@ -165,12 +165,12 @@ def test_kin_distances_are_recorded():
     env, parent = world(predators=3)
     mother, stranger = env.predators[1], env.predators[2]
     parent.ancestors = frozenset({mother.id})
-    parent.dependents = [[0, 0, 0]]
+    parent.dependents = [[0, 0, 0, None]]
     env.time_step = 99
     stop(env)
     assert env.kin_log == [(100, parent.id, pytest.approx(100.0), pytest.approx(100.0), pytest.approx(100.0))]
     env.kin_log.clear()
-    mother.dependents = [[0, 0, 0]]  # no longer free, still its parent
+    mother.dependents = [[0, 0, 0, None]]  # no longer free, still its parent
     env.time_step = 199
     stop(env)
     by_id = {record[1]: record for record in env.kin_log}
@@ -211,6 +211,116 @@ def test_invalid_keep_levels_are_rejected(setting):
         PredPreyGrassContinuous(setting)
 
 
+def foster_world(mode="ancestor", reach=None, **extra):
+    config = {
+        "predator_count": 3,
+        "prey_count": 1,
+        "dependency_duration": 50,
+        "dependency_cost": 0.1,
+        "dependency_floor": 4.0,
+        "dependency_hunger_limit": 3,
+        "dependency_max": 2,
+        "dependency_fostering": mode,
+        "dependency_fostering_range": reach,
+        "aging_predator_maturity_age": 10,
+        "aging_predator_fertility_end": 1000,
+    }
+    config.update(extra)
+    env = PredPreyGrassContinuous(config)
+    env.reset(seed=0)
+    env.action_repeat = 1
+    parent, granny, stranger = env.predators
+    parent.position, granny.position, stranger.position = Vector(100.0, 100.0), Vector(300.0, 100.0), Vector(150.0, 100.0)
+    env.prey[0].position = Vector(600.0, 600.0)
+    for animal in env.predators:
+        animal.velocity = Vector(0.0, 0.0)
+        animal.energy = 8.0
+    parent.age, granny.age, stranger.age = 100, 2000, 2000
+    parent.ancestors = frozenset({granny.id})
+    return env, parent, granny, stranger
+
+
+def test_a_child_that_would_go_unfed_moves_to_its_grandparent():
+    env, parent, granny, stranger = foster_world()
+    parent.dependents = [[20, 0, 0, None], [5, 0, 7, None]]
+    granny.dependents = [[30, 0, 1, None], [2, 0, 9, None]][:1]
+    parent.energy = 3.0
+    stop(env)
+    rest = env.resting_cost["predator"]
+    assert [c[2] for c in parent.dependents] == [0] and parent.energy == pytest.approx(3.0 - rest - 0.1)
+    # In age order with the carer's own; never to the nearer stranger.
+    assert [c[2] for c in granny.dependents] == [1, 7] and not stranger.dependents
+    assert granny.dependents[1][1] == 0 and granny.dependents[1][3] == {granny.id, parent.id}
+    assert env.foster_log == [(7, parent.id, granny.id, "short", 0)] and env.dependent_log == []
+    # The carer is full now (2): the next one goes unfed.
+    stop(env)
+    assert parent.dependents[0][1] == 1
+
+
+def test_a_carer_does_not_pay_in_the_step_a_child_arrives_whatever_the_order():
+    energies = []
+    for reverse in (False, True):
+        env, parent, granny, _ = foster_world()
+        if reverse:
+            env.predators.reverse()
+        parent.dependents = [[5, 0, 7, None]]
+        parent.energy = 3.0
+        stop(env)
+        assert [c[2] for c in granny.dependents] == [7]
+        energies.append(granny.energy)
+    assert energies[0] == energies[1] == pytest.approx(8.0 - env.resting_cost["predator"])
+
+
+def test_two_children_arriving_in_one_step_respect_the_carers_room():
+    env, parent, granny, stranger = foster_world(dependency_max=1)
+    stranger.ancestors = frozenset({granny.id})
+    stranger.age = 100
+    parent.dependents = [[5, 0, 7, None]]
+    stranger.dependents = [[6, 0, 8, None]]
+    parent.energy = stranger.energy = 3.0
+    stop(env)
+    assert len(granny.dependents) == 1 and len(parent.dependents) + len(stranger.dependents) == 1
+
+
+def test_orphans_move_to_the_grandparent_and_keep_their_ancestors():
+    env, parent, granny, _ = foster_world()
+    parent.dependents = [[49, 0, 0, None], [5, 0, 7, None], [1, 0, 9, None]]
+    parent.energy = 0.001
+    stop(env)
+    assert parent not in env.predators
+    # The dying parent was short: its youngest left first; then, at its
+    # death, the oldest. The carer is full (2), so the middle one is orphaned.
+    assert [(f[0], f[3]) for f in env.foster_log] == [(9, "short"), (0, "orphan")]
+    assert [(d[1], d[3]) for d in env.dependent_log if d[3] != "independent"] == [(7, "orphaned")]
+    # The oldest has come of age with its carer: an agent with its own ancestors.
+    child = env.predators[-1]
+    assert child.age == 50 and child.ancestors == {granny.id, parent.id}
+    assert (granny.id, 0, 0, "independent", child.id) in env.dependent_log
+
+
+@pytest.mark.parametrize(
+    "mode, reach, change, carer",
+    [
+        ("ancestor", 150, {}, None),  # the grandparent is 200 away
+        ("ancestor", 250, {}, "granny"),
+        ("any", None, {}, "stranger"),  # the nearest post-fertile predator
+        ("ancestor", None, {"energy": 3.5}, None),  # the carer is short itself
+        ("ancestor", None, {"age": 500}, None),  # still fertile
+    ],
+)
+def test_who_can_foster(mode, reach, change, carer):
+    env, parent, granny, stranger = foster_world(mode, reach)
+    for key, value in change.items():
+        setattr(granny, key, value)
+    parent.dependents = [[5, 0, 7, None]]
+    parent.energy = 3.0
+    stop(env)
+    carers = {"granny": granny, "stranger": stranger}
+    for name, animal in carers.items():
+        assert bool(animal.dependents) is (name == carer)
+    assert bool(parent.dependents) is (carer is None)
+
+
 def test_founders_can_start_as_adults():
     env = PredPreyGrassContinuous({"aging_predator_initial_age_max": 400, "aging_predator_initial_age_min": 300})
     env.reset(seed=1)
@@ -227,6 +337,9 @@ def test_founders_can_start_as_adults():
         {"dependency_duration": 10, "dependency_max": 0},
         {"dependency_duration": 10, "dependency_spacing": -1},
         {"aging_predator_initial_age_min": 5},  # above the maximum (0)
+        {"dependency_fostering": "ancestor"},  # needs a duration
+        {"dependency_duration": 10, "dependency_fostering": "kin"},
+        {"dependency_duration": 10, "dependency_fostering_range": 100},  # needs fostering
     ],
 )
 def test_invalid_dependency_settings_are_rejected(setting):

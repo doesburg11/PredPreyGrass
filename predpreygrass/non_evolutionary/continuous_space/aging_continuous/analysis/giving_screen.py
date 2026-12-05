@@ -36,24 +36,28 @@ def transfers(rows):
             else None
         ),
         "post_fertile_share_of_predator_time": sum(r["post_fertile_steps"] for r in rows) / sum(r["predator_steps"] for r in rows),
+        "fostered_per_episode": {
+            reason: sum(row.get("fostered", {}).get(reason, 0) for row in rows) / len(rows) for reason in ("short", "orphan")
+        },
     }
 
 
-def main():
+def main(reference=REFERENCE, arms=ARMS, out="giving_screen"):
+    """The first of arms is the tested one; the others are reported."""
     from predpreygrass.non_evolutionary.continuous_space.aging_continuous.config import config_env
 
-    reference = load(REFERENCE[0], REFERENCE[1], getattr(config_env, REFERENCE[1]), CONFIRM_SEEDS)
+    reference = load(reference[0], reference[1], getattr(config_env, reference[1]), CONFIRM_SEEDS)
     report = {"reference": counts(reference)}
-    for name, settings in ARMS:
+    for name, settings in arms:
         rows = load(name, settings, getattr(config_env, settings), CONFIRM_SEEDS)
         # A fresh generator per arm: the same resamples whatever the order.
         children = more_children(reference, rows, np.random.default_rng(0))
         report[name] = counts(rows) | transfers(rows) | {"children": children}
-    main_arm = report[ARMS[0][0]]
+    main_arm = report[arms[0][0]]
     h1 = main_arm["children"]["met"]
     h2 = report["reference"]["coexist"] - main_arm["coexist"] <= MAX_COEXISTENCE_LOSS
     report["verdict"] = {"H1_children": bool(h1), "H2_coexistence": bool(h2), "screen_passed": bool(h1 and h2)}
-    (RESULTS / "giving_screen.json").write_text(json.dumps(report, indent=2) + "\n")
+    (RESULTS / f"{out}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
 
 
