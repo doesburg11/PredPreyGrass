@@ -794,3 +794,35 @@ Intervals are 97.5%.
 - Founder ages and family size were set once. The world is not comparable with
   sections 4 to 6 in absolute numbers.
 - This is help from post-fertile predators to descendants under imposed rules. It is not evidence of kin selection: nothing evolved or was learned.
+
+## 8. Replication of the giving result on new seeds (pre-registered 2026-12-05)
+
+**Why:** section 7's pass was narrow (11.5% against a bar of 10%) and came from
+one set of seeds with two tested arms. Before any training plan, the giving arm
+is run once more on seeds that no run in this module has used.
+
+**Runs:** 200 episodes each, seeds 2000-2199, frozen BE-01 policies, one batch:
+the reference `FAMILIES` and the giving arm `FAMILIES_GIVE`, unchanged.
+
+**Tests, set before the runs**
+([analysis/families_replication.py](analysis/families_replication.py)), those of
+section 7 for the one arm, with a 95% interval since one arm is tested:
+
+- **H0:** both species last in at least 150 of the 200 reference episodes.
+- **H1:** children reaching independence in the giving arm, summed over the 200
+  episodes, are at least 10% more than in the reference (in whole children; not
+  met if the reference raised none), and the 95% bootstrap interval of the
+  difference per episode (10,000 resamples of seeds, paired by seed) lies above 0.
+- **H2:** at most 20 fewer coexisting episodes (of 200) than in the reference.
+
+**Verdict:** replicated only if all three hold. If so, a training plan is written
+for the user to approve. If not, section 7's pass stands as not replicated, no
+training plan is written, and the line stops until the user decides. No third set
+of seeds is run to settle a split result.
+
+**What to expect:** section 7's interval was +1.00 to +3.30 children per episode
+around a gain of 2.1; the bar needs about 1.9. A true gain near the estimate
+would clear the 10% bar only about half the time, so a failure of H1 here would
+not mean the effect is absent, only that it is not reliably above 10%.
+
+Everything above in this section was committed before the runs.
