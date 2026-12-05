@@ -340,3 +340,11 @@ All off by default. Ages count physics steps; every animal has an `age`,
   `meal_log` and `exposure` (physics steps lived per species and life
   stage). A recorded age counts the physics steps the animal took part in,
   the step of the event included.
+- **Provisioning** (`aging_predator_provisioning`, needs satiation). A
+  post-fertile predator is exempt from the satiation check. Of a catch it
+  keeps what lifts it to the satiation level; the rest goes to the eligible
+  living predators, nearest first (ties in list order), each up to its
+  maximum energy; what is left is lost. Eligible: not post-fertile, within
+  `aging_predator_provisioning_range` if set, and for `"descendant"` with
+  the giver among its ancestors. Every animal carries the IDs of its
+  ancestors born in the episode.

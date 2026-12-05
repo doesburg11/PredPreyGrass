@@ -1,7 +1,10 @@
 # Aging in the continuous Predator-Prey-Grass environment
 
 **Status: built 2026-12-04; measured with frozen base policies only. No policy has
-been trained in the aging world yet.**
+been trained in the aging world. A screen on 2026-12-05 for food passed on by
+post-fertile predators failed ([RESULTS.md](RESULTS.md), section 3): it found almost
+no surplus to pass on under the frozen policies, so, as registered, there is no
+training on giving in this world.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
@@ -44,6 +47,14 @@ Two things follow from the base rules and are worth knowing:
   by the species' top speed, not the animal's own, so an old animal looks slow to
   others. Birth is still the only reward, so a post-fertile animal earns nothing more.
 
+## Provisioning (for screening only)
+
+`aging_predator_provisioning` adds a hard-coded rule, not a learned one: a
+post-fertile predator catches even when satiated and passes what it cannot use to
+its nearest descendants (`"descendant"`) or to any predator that is not post-fertile
+(`"any"`), optionally within `aging_predator_provisioning_range`. It needs
+satiation. Every animal knows its ancestors for this.
+
 ## The `AGING` settings
 
 Scaled to lifespans measured with the trained base policies and no aging
@@ -78,6 +89,7 @@ The speed and satiation numbers are choices, not measurements.
 | [environment.py](environment.py) | The environment; the aging rules are `_age`, `_fertility`, `_set_speed`, `_die` and the satiation check in `_contacts` |
 | [config/config_env.py](config/config_env.py) | Base settings and `AGING` |
 | [measure_lifespans.py](measure_lifespans.py) | Life tables from frozen policies: deaths by age and cause, births by age, eating per life stage |
+| [analysis/provisioning_screen.py](analysis/provisioning_screen.py) | The verdict of the provisioning screen (RESULTS.md, section 3) |
 | [tests/test_aging.py](tests/test_aging.py) | Tests of the aging rules |
 | [tests/test_regression.py](tests/test_regression.py) | With aging off: bit-for-bit the base environment |
 | train.py, eval.py, render.py, tournament.py, checkpoints.py | Copied from the base module; they use this module's environment |

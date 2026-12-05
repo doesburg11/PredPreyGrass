@@ -1,0 +1,73 @@
+{
+  "screen_provision_descendant": {
+    "episodes": 200,
+    "reference_births_per_episode": 28.115,
+    "births_per_episode": 28.21,
+    "difference": 0.09500000000000242,
+    "relative_gain": 0.003378979192601994,
+    "births_at_least_10pct_up": false,
+    "difference_ci95": [
+      -0.18999999999999773,
+      0.3999999999999987
+    ],
+    "reference_coexist": 182,
+    "coexist": 184,
+    "energy_received_share_of_intake": 0.00037784772901677615,
+    "energy_received_per_episode": 0.3590581694970271,
+    "share_of_offered_energy_received": 0.4871480279734235,
+    "transfers_per_episode": 0.64,
+    "share_of_transfers_without_recipient": 0.5078125,
+    "mean_predators": 10.12525652697198,
+    "reference_mean_predators": 10.120212212897455,
+    "post_fertile_share_of_predator_time": 0.0848110226955891
+  },
+  "screen_provision_descendant_local": {
+    "episodes": 200,
+    "reference_births_per_episode": 28.115,
+    "births_per_episode": 28.045,
+    "difference": -0.06999999999999673,
+    "relative_gain": -0.0024897741419169783,
+    "births_at_least_10pct_up": false,
+    "difference_ci95": [
+      -0.4450000000000003,
+      0.28999999999999915
+    ],
+    "reference_coexist": 182,
+    "coexist": 181,
+    "energy_received_share_of_intake": 0.0002252504686619279,
+    "energy_received_per_episode": 0.2126996898319332,
+    "share_of_offered_energy_received": 0.29667372606620146,
+    "transfers_per_episode": 0.65,
+    "share_of_transfers_without_recipient": 0.7230769230769231,
+    "mean_predators": 10.127418468072044,
+    "reference_mean_predators": 10.120212212897455,
+    "post_fertile_share_of_predator_time": 0.08481430660819442
+  },
+  "screen_provision_any": {
+    "episodes": 200,
+    "reference_births_per_episode": 28.115,
+    "births_per_episode": 28.255,
+    "difference": 0.14000000000000057,
+    "relative_gain": 0.004979548283834179,
+    "births_at_least_10pct_up": false,
+    "difference_ci95": [
+      -0.17999999999999972,
+      0.4799999999999969
+    ],
+    "reference_coexist": 182,
+    "coexist": 185,
+    "energy_received_share_of_intake": 0.0008980398762224736,
+    "energy_received_per_episode": 0.8523230945900282,
+    "share_of_offered_energy_received": 1.0,
+    "transfers_per_episode": 0.73,
+    "share_of_transfers_without_recipient": 0.0,
+    "mean_predators": 10.11876903442875,
+    "reference_mean_predators": 10.120212212897455,
+    "post_fertile_share_of_predator_time": 0.08472814301318639
+  },
+  "verdict": {
+    "H1_births": false,
+    "H2_coexistence": true,
+    "screen_passed": false
+  }
+}

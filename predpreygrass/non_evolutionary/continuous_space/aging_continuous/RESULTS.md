@@ -105,7 +105,7 @@ which predators survive to that age).
   error in the survival ages; an overflow for extreme mortality settings; and
   births per life counted initial animals whose earlier life was not observed.
 
-## 2. One rule at a time (plan written 2026-12-05, before the runs)
+## 2. One rule at a time (2026-12-05)
 
 **Question:** which rule produces what section 1 saw (the post-fertile eating
 less, higher coexistence)? Section 1 compared a world with all four rules and mixed
@@ -120,7 +120,36 @@ with the mixed starting ages), next to section 1's `base` and `AGING`.
 band (under 1,500; 1,500-3,500; 3,500-5,000; 5,000 and over), the same in every
 world.
 
-## 3. Screen: is there a surplus worth giving? (pre-registered 2026-12-05, before the runs)
+The plan above was written before the runs.
+
+### 2.1 Result
+
+| World | Both species last (of 100) | Predators alive | Prey alive | Predator births per episode | Predator deaths of old age | Energy eaten per 1,000 steps, age 5,000 and over | Same, ages 1,500-3,500 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `base` | 73 | 11.3 | 15.9 | 31.3 | - | 11.4 | 11.1 |
+| `AGES` | 73 | 11.3 | 15.9 | 31.3 | - | 11.5 | 11.8 |
+| `ONLY_MORTALITY` | 81 | 10.7 | 16.4 | 31.4 | 13% | 11.7 | 12.2 |
+| `ONLY_FERTILITY` | 79 | 10.3 | 17.7 | 23.1 | - | 12.8 | 12.6 |
+| `ONLY_SPEED` | 81 | 11.6 | 15.8 | 32.8 | - | 6.8 | 12.2 |
+| `ONLY_SATIATION` | 73 | 11.3 | 15.9 | 31.3 | - | 11.5 | 11.8 |
+| `AGING` (all four) | 93 | 10.1 | 18.7 | 27.6 | 16% | 7.8 | 13.0 |
+
+- **Lower eating by the old goes with the speed rule.** Only the two worlds with
+  the speed rule show the drop at age 5,000 and over (6.8 and 7.8, against 11.4 to
+  12.8 elsewhere). In the fertility-only world the post-fertile eat as much as
+  anyone.
+- **Satiation alone does nothing.** `ONLY_SATIATION` replays `AGES` episode for
+  episode (identical outcomes, populations and births): with everyone fertile, no
+  predator ever reached 75% of its maximum energy while touching a prey. `AGES` in
+  turn has the same episodes as `base`, as it must: age without rules changes
+  nothing (only the age bookkeeping differs).
+- **The fertility-only world had fewer predator births** (23.1 against 31.3 per
+  episode) and more prey alive.
+- **Coexistence:** each single rule gives 79 to 81 of 100, against 73 without rules
+  and 93 with all four. No test was set for this comparison, and these runs do not
+  show which combination of rules carries the difference.
+
+## 3. Screen: is there a surplus worth giving? (pre-registered and run 2026-12-05)
 
 **Question:** before training anything, would food passed on by post-fertile
 predators raise predator births at all? A training run on giving costs hours; this
@@ -170,3 +199,50 @@ not in this arithmetic. H1 could go either way.
 **Limits known in advance:** the policies are frozen, so the old do not hunt more
 or stay near kin because of the rule; the arms share seeds but diverge after the
 first transfer; one checkpoint.
+
+Everything above in this section was committed before the runs (commit 1942c7b3).
+
+### 3.1 Result: screen failed (H1 not met)
+
+| | Reference `AGING` | Main: to descendants | Local: within 200 | Any predator |
+|---|---:|---:|---:|---:|
+| Predator births per episode | 28.12 | 28.21 | 28.05 | 28.26 |
+| Difference from the reference | | +0.10 (+0.3%) | -0.07 (-0.2%) | +0.14 (+0.5%) |
+| 95% interval of the difference | | -0.19 to +0.40 | -0.45 to +0.29 | -0.18 to +0.48 |
+| Both species last (of 200) | 182 | 184 | 181 | 185 |
+| Transfers per episode | | 0.64 | 0.65 | 0.73 |
+| Energy received per episode | | 0.36 | 0.21 | 0.85 |
+| Received, as share of all food predators took in | | 0.04% | 0.02% | 0.09% |
+| Transfers with no recipient | | 51% | 72% | 0% |
+
+- **H1, births: not met.** Births in the main arm were 0.3% above the reference,
+  against the required 10%, and the interval of the difference includes 0.
+- **H2, coexistence: met** (184 against 182 of 200).
+- **Verdict: the screen fails.** As registered, this module does not train on
+  giving in this world.
+
+**Why:** with these frozen policies, very little energy was there to give. A
+post-fertile predator caught more than
+it could use less than once per episode (0.64 times; in 58 of the 200 episodes at
+all), and 0.36 energy per episode reached a descendant: about a hundredth of the 35
+worked out beforehand. That
+estimate assumed the old could catch like the fertile; with the speed rule they
+cannot, and they eat less than the fertile do (section 2.1). Even when any predator
+could receive, and nothing offered was lost, 0.85 energy per episode changed hands.
+
+**What this suggests, beyond the test:** in the base world all predator deaths are
+starvation (section 1.1): predators of every age live close to the edge, with
+little food beyond what they burn. Human foragers are different on exactly this
+point: adults produce well above what they eat, and that surplus is what flows to
+kin (Kaplan et al. 2000). A world in which the old can help would first need
+predators that can produce a surplus at all. This is an interpretation; the screen
+did not test it.
+
+### 3.2 Limits
+
+- Frozen policies from one checkpoint (BE-01), trained without aging. Policies
+  trained with the rule might hunt differently when old; the screen does not rule
+  that out.
+- The speed and satiation settings are choices (README.md). With a milder slowing,
+  or a lower satiation level, the old might have more to give; neither was run.
+- 200 episodes per arm; differences in births below about 1% cannot be told from 0.
