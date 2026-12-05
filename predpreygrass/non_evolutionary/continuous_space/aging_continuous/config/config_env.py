@@ -185,3 +185,11 @@ DEPENDENTS_GRID = {
 # per physics step.
 DEPENDENTS_MAIN = DEPENDENTS_GRID["e75_c50"]
 DEPENDENTS_SUBSIDY = dict(DEPENDENTS_MAIN, dependency_subsidy=DEPENDENTS_MAIN["dependency_cost"])
+
+# Rung 2's best-case screen (RESULTS.md, section 5): in the DEPENDENTS_MAIN
+# world a post-fertile predator always hunts, keeps energy up to the birth
+# threshold (12) and passes the rest of a catch to its nearest descendants.
+GIVE = dict(DEPENDENTS_MAIN, aging_predator_provisioning="descendant", aging_predator_provisioning_keep=12.0)
+GIVE_KEEP_SATIATION = dict(DEPENDENTS_MAIN, aging_predator_provisioning="descendant")
+GIVE_LOCAL = dict(GIVE, aging_predator_provisioning_range=100)
+GIVE_ANY = dict(GIVE, aging_predator_provisioning="any")

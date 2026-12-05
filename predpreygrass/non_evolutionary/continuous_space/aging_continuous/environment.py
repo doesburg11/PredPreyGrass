@@ -139,6 +139,9 @@ DEFAULT_CONFIG = {
     # post-fertile, within provisioning_range (None: any distance). None: off.
     "aging_predator_provisioning": None,
     "aging_predator_provisioning_range": None,
+    # The energy a provider keeps for itself from a catch (None: up to the
+    # satiation level).
+    "aging_predator_provisioning_keep": None,
     # Dependent children (predators only; None: off, a newborn is an agent
     # at once). A predator's child stays with its parent, as part of the
     # parent, for dependency_duration physics steps and then becomes an
@@ -328,6 +331,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.satiation = None if satiation is None else satiation * self.max_energy["predator"]
         self.provisioning = c["aging_predator_provisioning"]
         self.provisioning_range = c["aging_predator_provisioning_range"]
+        self.provisioning_keep = c["aging_predator_provisioning_keep"]
         self.dependency = {key: c[f"dependency_{key}"] for key in DEPENDENCY_KEYS}
         self.dependent = self.dependency["duration"] is not None
         for key in FIXES:
@@ -457,6 +461,14 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             isinstance(reach, bool) or not isinstance(reach, (int, float)) or not (math.isfinite(reach) and reach > 0)
         ):
             raise ValueError("aging_predator_provisioning_range must be None or positive")
+        keep = self.provisioning_keep
+        if keep is not None and (
+            isinstance(keep, bool)
+            or not isinstance(keep, (int, float))
+            or not 0 < keep <= self.max_energy["predator"]
+            or self.provisioning is None
+        ):
+            raise ValueError("aging_predator_provisioning_keep must be None or in (0, energy_predator_max], with provisioning on")
         d = self.dependency
 
         def plain(value, lowest, integer=False):
@@ -794,7 +806,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 before = predator.energy
                 gain = self.catch_efficiency * prey_energy
                 if self._provider(predator):
-                    own = min(gain, max(0.0, self.satiation - predator.energy))
+                    keep = self.satiation if self.provisioning_keep is None else self.provisioning_keep
+                    own = min(gain, max(0.0, keep - predator.energy))
                     self._gain(predator, own)
                     if gain > own:
                         self._provide(predator, gain - own)

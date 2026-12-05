@@ -178,6 +178,39 @@ def test_kin_distances_are_recorded():
     assert by_id[mother.id][2:] == (None, None, pytest.approx(100.0))
 
 
+def test_a_provider_keeps_only_up_to_the_keep_level():
+    config = {
+        "predator_count": 2,
+        "prey_count": 1,
+        "aging_predator_maturity_age": 10,
+        "aging_predator_fertility_end": 100,
+        "energy_predator_satiation": 0.75,
+        "aging_predator_provisioning": "descendant",
+        "aging_predator_provisioning_keep": 12.0,
+    }
+    env = PredPreyGrassContinuous(config)
+    env.reset(seed=0)
+    env.action_repeat = 1
+    giver, child = env.predators
+    prey = env.prey[0]
+    giver.position, prey.position, child.position = Vector(100.0, 100.0), Vector(110.0, 100.0), Vector(500.0, 500.0)
+    for animal in env.predators + env.prey:
+        animal.velocity = Vector(0.0, 0.0)
+    giver.age, giver.energy = 2000, 11.0
+    child.ancestors, child.energy = frozenset({giver.id}), 6.0
+    prey.energy = 8.0  # a catch is worth 4.0: 1.0 to keep, 3.0 to pass on
+    stop(env)
+    rest = env.resting_cost["predator"]
+    assert giver.energy == pytest.approx(12.0 - rest) and child.energy == pytest.approx(9.0 - rest)
+    assert env.transfer_log == [(giver.id, child.id, pytest.approx(3.0), pytest.approx(3.0), 0)]
+
+
+@pytest.mark.parametrize("setting", [{"aging_predator_provisioning_keep": 12.0}, {"aging_predator_provisioning": "any", "energy_predator_satiation": 0.75, "aging_predator_provisioning_keep": 30.0}])
+def test_invalid_keep_levels_are_rejected(setting):
+    with pytest.raises(ValueError):
+        PredPreyGrassContinuous(setting)
+
+
 def test_founders_can_start_as_adults():
     env = PredPreyGrassContinuous({"aging_predator_initial_age_max": 400, "aging_predator_initial_age_min": 300})
     env.reset(seed=1)

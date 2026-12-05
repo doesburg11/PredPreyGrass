@@ -448,3 +448,67 @@ children, who cannot turn food into births, were satiated 11.7% of the time.
 - The subsidy is free energy, and its arm differs from the main arm in its
   populations too (more predators, fewer prey); H3 mixes those effects and does
   not show that givers could supply the energy.
+
+## 5. Rung 2, first step: a best-case screen for giving (pre-registered 2026-12-05)
+
+**Why:** the user decided to go on to rung 2 (stored food and a learned choice to
+give) although rung 1's H4 failed, since H4 turned out to be a poor measure
+(section 4.2). Before building storage, a give action and a training run, this
+screen asks whether giving could matter at all in the rung 1 world, with a
+hard-coded rule that is kinder to giving than rung 2 can be.
+
+**The rule (hard-coded, not learned), in the `DEPENDENTS_MAIN` world:** a
+post-fertile predator always hunts. From a catch it keeps what brings it up to an
+energy of 12 (the birth threshold: what a fertile predator holds before it spends
+on a child); the rest goes at once, at any distance, to its nearest living
+descendant that is an agent (a grown child, grandchild, ...) and not itself
+post-fertile; a recipient's own children gain through its energy. Children still
+with a parent are not fed directly. What that one cannot hold goes to the next
+nearest; what no descendant can hold is lost. No carrying, no spoiling, no
+distance limit: an optimistic version of this one rule. It is not a strict upper
+bound on learned giving, which could time gifts and pick recipients better, or
+keep in store what is lost here.
+
+**Runs:** 200 episodes each (seeds 0-199), frozen BE-01 policies, one batch:
+
+| Arm | Settings |
+|---|---|
+| Reference | `DEPENDENTS_MAIN` (played again in this batch) |
+| Main | `GIVE` |
+| Keeps more (reported only) | `GIVE_KEEP_SATIATION`: keeps up to the satiation level (18) |
+| Local (reported only) | `GIVE_LOCAL`: recipients within 100 units |
+| Any (reported only) | `GIVE_ANY`: the nearest predator that is not post-fertile, kin or not |
+
+**Tests, set before the runs** ([analysis/giving_screen.py](analysis/giving_screen.py)):
+
+- **H1, children:** children reaching independence in the main arm, summed over
+  the 200 episodes, are at least 10% more than in the reference (checked in whole
+  children), and the 95% bootstrap interval of the difference per episode (10,000
+  resamples of seeds, paired by seed) lies above 0.
+- **H2, coexistence:** the main arm has at most 20 fewer coexisting episodes (of
+  200) than the reference.
+
+**Verdict:** the screen passes only if H1 and H2 both hold. If it passes, rung 2 is
+built (storage, a give action, age and kin in the observation, the reward at a
+child's independence) and its training run gets its own plan with a halfway check.
+If it fails, there is no training on giving in this world, and the line stops
+until the user decides on a change of world. A failure would not prove that
+learned giving cannot work here; it says an optimistic fixed rule shows no gain
+worth hours of training. The reported arms cannot rescue a
+failed main arm.
+
+**What to expect, worked out beforehand from section 4.2:** the post-fertile are
+18% of predator time and eat 12.9 energy per 1,000 steps: roughly 110 energy per
+episode, of which their own living costs take most (a slowed predator burns about
+10 to 12 per 1,000 steps). That leaves in the order of 10 to 25 energy per episode
+to pass on. In rung 1, 177 energy per episode of subsidy went with 10.6 more
+children per episode, about 17 energy per extra child. So the gain to expect is
+about 0.5 to 1.5 children per episode (a rough conversion, not a causal rate),
+against the 1.5 needed (10% of 15.3). H1 is
+more likely to fail than to pass; the run takes minutes, so it is run anyway.
+
+**Limits known in advance:** frozen policies, so the old do not hunt more or stay
+near kin because of the rule; only the post-fertile give; one checkpoint; the bars
+(10%, 20 episodes) and the keep level of 12 are choices.
+
+Everything above in this section was committed before the runs.
