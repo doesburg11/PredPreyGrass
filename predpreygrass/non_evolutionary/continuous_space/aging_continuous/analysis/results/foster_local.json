@@ -1,0 +1,7928 @@
+{
+  "settings": "FOSTER_LOCAL",
+  "overrides": {
+    "aging_predator_initial_age_max": 4000,
+    "aging_predator_mortality_base": 1.692253858788929e-06,
+    "aging_predator_mortality_doubling": 800.0,
+    "aging_predator_maturity_age": 1500,
+    "aging_predator_fertility_decline_start": 3500,
+    "aging_predator_fertility_end": 5000,
+    "aging_predator_fertility_retry_delay": 80,
+    "aging_predator_speed_decline_start": 4000,
+    "aging_predator_speed_decline_end": 7000,
+    "aging_predator_speed_old_fraction": 0.6,
+    "energy_predator_satiation": 0.75,
+    "aging_predator_initial_age_min": 1500,
+    "dependency_duration": 1500,
+    "dependency_floor": 3.0,
+    "dependency_hunger_limit": 100,
+    "dependency_max": 3,
+    "dependency_spacing": 300,
+    "energy_catch_efficiency_predator": 0.75,
+    "dependency_cost": 0.005,
+    "dependency_fostering": "ancestor",
+    "dependency_fostering_range": 100
+  },
+  "checkpoint": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/base_environment_continuous/runs/base_environment_continuous_2026-10-13_11-25-07_420466/checkpoint",
+  "episodes": 200,
+  "first_seed": 0,
+  "outcomes": {
+    "coexist": 166,
+    "predators_extinct": 29,
+    "prey_extinct": 5
+  },
+  "mean_physics_steps": 7497.315,
+  "predator": {
+    "mean_population": 6.410135495173939,
+    "deaths": 2872,
+    "alive_at_end": 1459,
+    "death_causes": {
+      "caught": {
+        "share": 0.0,
+        "age": null
+      },
+      "starved": {
+        "share": 0.6803621169916435,
+        "age": {
+          "q10": 2048.6,
+          "q25": 2682.0,
+          "q50": 3445.0,
+          "q75": 4494.75,
+          "q90": 5374.5,
+          "mean": 3646.507164790174,
+          "n": 1954
+        }
+      },
+      "died_of_age": {
+        "share": 0.31963788300835655,
+        "age": {
+          "q10": 3618.1,
+          "q25": 4897.5,
+          "q50": 6239.5,
+          "q75": 7138.25,
+          "q90": 7859.900000000001,
+          "mean": 5966.752723311547,
+          "n": 918
+        }
+      }
+    },
+    "age_at_death": {
+      "q10": 2165.4,
+      "q25": 2971.25,
+      "q50": 4106.5,
+      "q75": 5657.5,
+      "q90": 7026.300000000001,
+      "mean": 4388.145543175488,
+      "n": 2872
+    },
+    "survival": {
+      "survival_75pct_age": 2995.0,
+      "survival_50pct_age": 4238.0,
+      "survival_25pct_age": 5943.0,
+      "survival_10pct_age": 7180.0
+    },
+    "parent_age_at_birth": {
+      "q10": 1815.1,
+      "q25": 2147.0,
+      "q50": 2717.5,
+      "q75": 3523.0,
+      "q90": 4124.900000000001,
+      "mean": 2862.353252125948,
+      "n": 8702
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 2.0,
+      "q75": 3.0,
+      "q90": 5.0,
+      "mean": 2.15839808726838,
+      "n": 1673
+    },
+    "childless_share_of_the_dead": 0.2594142259414226
+  },
+  "prey": {
+    "mean_population": 38.31936966767436,
+    "deaths": 78764,
+    "alive_at_end": 7063,
+    "death_causes": {
+      "caught": {
+        "share": 0.7892311208166167,
+        "age": {
+          "q10": 10.0,
+          "q25": 65.0,
+          "q50": 290.0,
+          "q75": 697.0,
+          "q90": 1383.0,
+          "mean": 528.6880298569889,
+          "n": 62163
+        }
+      },
+      "starved": {
+        "share": 0.21076887918338327,
+        "age": {
+          "q10": 485.0,
+          "q25": 503.0,
+          "q50": 793.0,
+          "q75": 1207.0,
+          "q90": 2170.0,
+          "mean": 1051.1097524245527,
+          "n": 16601
+        }
+      },
+      "died_of_age": {
+        "share": 0.0,
+        "age": null
+      }
+    },
+    "age_at_death": {
+      "q10": 15.0,
+      "q25": 106.0,
+      "q50": 461.0,
+      "q75": 838.0,
+      "q90": 1564.0,
+      "mean": 638.7982707836068,
+      "n": 78764
+    },
+    "survival": {
+      "survival_75pct_age": 126.0,
+      "survival_50pct_age": 485.0,
+      "survival_25pct_age": 924.0,
+      "survival_10pct_age": 1858.0
+    },
+    "parent_age_at_birth": {
+      "q10": 68.0,
+      "q25": 203.0,
+      "q50": 505.0,
+      "q75": 1027.0,
+      "q90": 1840.0,
+      "mean": 791.0224868510097,
+      "n": 84227
+    },
+    "births_per_life_of_the_dead": {
+      "q10": 0.0,
+      "q25": 0.0,
+      "q50": 0.0,
+      "q75": 1.0,
+      "q90": 3.0,
+      "mean": 0.9599055406023056,
+      "n": 78764
+    },
+    "childless_share_of_the_dead": 0.6499415976842212
+  },
+  "predator_stages": {
+    "immature": {
+      "share_of_predator_time": 0.0,
+      "share_of_energy_eaten": 0.0,
+      "energy_eaten_per_1000_steps": null,
+      "catches_per_1000_steps": null
+    },
+    "fertile": {
+      "share_of_predator_time": 0.5558527724524154,
+      "share_of_energy_eaten": 0.6116704172199774,
+      "energy_eaten_per_1000_steps": 23.589752961997036,
+      "catches_per_1000_steps": 7.113974070155973
+    },
+    "declining": {
+      "share_of_predator_time": 0.2677255499798632,
+      "share_of_energy_eaten": 0.2830944589123419,
+      "energy_eaten_per_1000_steps": 22.667688800430444,
+      "catches_per_1000_steps": 6.860802840228592
+    },
+    "post_fertile": {
+      "share_of_predator_time": 0.17642167756772145,
+      "share_of_energy_eaten": 0.10523512386768076,
+      "energy_eaten_per_1000_steps": 12.787170659608426,
+      "catches_per_1000_steps": 3.8331732246363353
+    }
+  },
+  "predator_age_bands": {
+    "under_1500": {
+      "share_of_predator_time": 0.0,
+      "share_of_energy_eaten": 0.0,
+      "energy_eaten_per_1000_steps": null
+    },
+    "1500_to_3500": {
+      "share_of_predator_time": 0.5556310649005942,
+      "share_of_energy_eaten": 0.6113571751105673,
+      "energy_eaten_per_1000_steps": 23.5870803778716
+    },
+    "3500_to_5000": {
+      "share_of_predator_time": 0.26794725753168436,
+      "share_of_energy_eaten": 0.283407701021752,
+      "energy_eaten_per_1000_steps": 22.673993770173745
+    },
+    "5000_and_over": {
+      "share_of_predator_time": 0.17642167756772145,
+      "share_of_energy_eaten": 0.10523512386768075,
+      "energy_eaten_per_1000_steps": 12.787170659608426
+    }
+  },
+  "dependents": {
+    "children_cohort": {
+      "independent": 3130,
+      "hungry": 2940,
+      "orphaned": 860,
+      "unresolved": 26,
+      "resolved": 6930,
+      "died_share_of_resolved": 0.5483405483405484
+    },
+    "children_all": {
+      "independent": 3131,
+      "hungry": 3334,
+      "orphaned": 932,
+      "unresolved": 1305,
+      "resolved": 7397,
+      "died_share_of_resolved": 0.5767202920102744
+    },
+    "mature_predator_steps": {
+      "all|with": {
+        "steps": 5265828,
+        "satiated_share": 0.03585665919965483
+      },
+      "all|without": {
+        "steps": 4345933,
+        "satiated_share": 0.03454885291604818
+      },
+      "declining|with": {
+        "steps": 1824214,
+        "satiated_share": 0.037176011147814894
+      },
+      "declining|without": {
+        "steps": 749100,
+        "satiated_share": 0.012424242424242424
+      },
+      "fertile|with": {
+        "steps": 2962924,
+        "satiated_share": 0.029240372010891944
+      },
+      "fertile|without": {
+        "steps": 2379800,
+        "satiated_share": 1.2606101353054878e-06
+      },
+      "post_fertile|with": {
+        "steps": 478690,
+        "satiated_share": 0.07178131985209635
+      },
+      "post_fertile|without": {
+        "steps": 1217033,
+        "satiated_share": 0.11572159505946018
+      }
+    },
+    "parent_samples": 52977,
+    "distance_to_own_parent": {
+      "share_of_samples_with_one_alive": 0.358381939332163,
+      "quantiles": {
+        "q10": 153.3425943767864,
+        "q25": 231.19044993603296,
+        "q50": 320.7755233386345,
+        "q75": 390.76463014801635,
+        "q90": 445.7820175107496,
+        "mean": 309.0111287735175,
+        "n": 18986
+      },
+      "share_of_samples_within": {
+        "50": 0.0038696037903241027,
+        "100": 0.015497291277346774,
+        "200": 0.06449968854408517
+      }
+    },
+    "distance_to_mature_relative_without_children": {
+      "share_of_samples_with_one_alive": 0.5699832002567152,
+      "quantiles": {
+        "q10": 89.58781210790846,
+        "q25": 162.12227033815037,
+        "q50": 249.59083514038375,
+        "q75": 339.0423365809498,
+        "q90": 401.81431858557846,
+        "mean": 250.31628743718764,
+        "n": 30196
+      },
+      "share_of_samples_within": {
+        "50": 0.021745285690016422,
+        "100": 0.06697245974668252,
+        "200": 0.20235196405987504
+      }
+    },
+    "distance_to_mature_predator_without_children": {
+      "share_of_samples_with_one_alive": 0.9280631217320724,
+      "quantiles": {
+        "q10": 78.4521288586956,
+        "q25": 137.4246319124478,
+        "q50": 209.50016735518528,
+        "q75": 288.3616569562873,
+        "q90": 360.9233221194174,
+        "mean": 216.3380512381991,
+        "n": 49166
+      },
+      "share_of_samples_within": {
+        "50": 0.041433074730543445,
+        "100": 0.13741812484663155,
+        "200": 0.43190441134832097
+      }
+    },
+    "subsidy_paid_per_episode": 0.0
+  },
+  "per_episode": [
+    {
+      "seed": 0,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 70567,
+      "prey_steps": 202519,
+      "predator_births": 55,
+      "prey_births": 482,
+      "catches": 436,
+      "energy_eaten": 1443.6901910135402,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13921,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 22,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 23,
+          "orphaned": 2,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        33838,
+        395
+      ]
+    },
+    {
+      "seed": 1,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 30113,
+      "prey_steps": 405062,
+      "predator_births": 32,
+      "prey_births": 433,
+      "catches": 234,
+      "energy_eaten": 739.8591237180312,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6661,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 10,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 10,
+          "orphaned": 9,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11115,
+        653
+      ]
+    },
+    {
+      "seed": 2,
+      "outcome": "predators_extinct",
+      "physics_steps": 5241,
+      "predator_steps": 21783,
+      "prey_steps": 274497,
+      "predator_births": 14,
+      "prey_births": 293,
+      "catches": 131,
+      "energy_eaten": 405.38126885426124,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7622,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 11,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 11,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13718,
+        1238
+      ]
+    },
+    {
+      "seed": 3,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 58423,
+      "prey_steps": 261183,
+      "predator_births": 58,
+      "prey_births": 468,
+      "catches": 389,
+      "energy_eaten": 1300.448672648664,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8479,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 14,
+          "orphaned": 10,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 19,
+          "orphaned": 10,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26505,
+        717
+      ]
+    },
+    {
+      "seed": 4,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 38419,
+      "prey_steps": 392335,
+      "predator_births": 29,
+      "prey_births": 450,
+      "catches": 256,
+      "energy_eaten": 767.3019636243793,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8012,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 18,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 19,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19468,
+        723
+      ]
+    },
+    {
+      "seed": 5,
+      "outcome": "prey_extinct",
+      "physics_steps": 6905,
+      "predator_steps": 60907,
+      "prey_steps": 179354,
+      "predator_births": 50,
+      "prey_births": 385,
+      "catches": 363,
+      "energy_eaten": 1231.8324323036195,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12887,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 15,
+          "orphaned": 2,
+          "unresolved": 7
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 15,
+          "orphaned": 2,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        30393,
+        1240
+      ]
+    },
+    {
+      "seed": 6,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 64200,
+      "prey_steps": 231170,
+      "predator_births": 59,
+      "prey_births": 475,
+      "catches": 420,
+      "energy_eaten": 1412.5202956679693,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12574,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 19,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 22,
+          "orphaned": 8,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27341,
+        512
+      ]
+    },
+    {
+      "seed": 7,
+      "outcome": "predators_extinct",
+      "physics_steps": 6292,
+      "predator_steps": 23852,
+      "prey_steps": 333823,
+      "predator_births": 21,
+      "prey_births": 365,
+      "catches": 169,
+      "energy_eaten": 494.589316150318,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4395,
+      "children": {
+        "cohort": {
+          "independent": 6,
+          "hungry": 12,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 6,
+          "hungry": 12,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10637,
+        926
+      ]
+    },
+    {
+      "seed": 8,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 47025,
+      "prey_steps": 349527,
+      "predator_births": 40,
+      "prey_births": 463,
+      "catches": 347,
+      "energy_eaten": 1058.9861521705798,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8165,
+      "children": {
+        "cohort": {
+          "independent": 16,
+          "hungry": 13,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 16,
+          "hungry": 13,
+          "orphaned": 2,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21483,
+        740
+      ]
+    },
+    {
+      "seed": 9,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 32205,
+      "prey_steps": 420496,
+      "predator_births": 24,
+      "prey_births": 409,
+      "catches": 193,
+      "energy_eaten": 648.9778756383214,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9805,
+      "children": {
+        "cohort": {
+          "independent": 9,
+          "hungry": 10,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 9,
+          "hungry": 10,
+          "orphaned": 4,
+          "unresolved": 1
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16212,
+        1046
+      ]
+    },
+    {
+      "seed": 10,
+      "outcome": "predators_extinct",
+      "physics_steps": 4870,
+      "predator_steps": 17861,
+      "prey_steps": 261678,
+      "predator_births": 13,
+      "prey_births": 262,
+      "catches": 102,
+      "energy_eaten": 326.08348089112644,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6627,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11127,
+        587
+      ]
+    },
+    {
+      "seed": 11,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 33667,
+      "prey_steps": 401442,
+      "predator_births": 36,
+      "prey_births": 436,
+      "catches": 234,
+      "energy_eaten": 750.9397845946254,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7792,
+      "children": {
+        "cohort": {
+          "independent": 9,
+          "hungry": 18,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 9,
+          "hungry": 19,
+          "orphaned": 5,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        12976,
+        0
+      ]
+    },
+    {
+      "seed": 12,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 57841,
+      "prey_steps": 271188,
+      "predator_births": 53,
+      "prey_births": 467,
+      "catches": 394,
+      "energy_eaten": 1290.970695517346,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14810,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 16,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 17,
+          "orphaned": 5,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26818,
+        3060
+      ]
+    },
+    {
+      "seed": 13,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 62009,
+      "prey_steps": 227511,
+      "predator_births": 64,
+      "prey_births": 477,
+      "catches": 424,
+      "energy_eaten": 1404.8695104938283,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9087,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 23,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 23,
+          "orphaned": 10,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        25915,
+        262
+      ]
+    },
+    {
+      "seed": 14,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 64489,
+      "prey_steps": 234444,
+      "predator_births": 61,
+      "prey_births": 480,
+      "catches": 423,
+      "energy_eaten": 1418.6835670284368,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9524,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 18,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 23,
+          "orphaned": 6,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26231,
+        601
+      ]
+    },
+    {
+      "seed": 15,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 60761,
+      "prey_steps": 236512,
+      "predator_births": 58,
+      "prey_births": 478,
+      "catches": 422,
+      "energy_eaten": 1377.056914379549,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9693,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 19,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 22,
+          "orphaned": 8,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26093,
+        969
+      ]
+    },
+    {
+      "seed": 16,
+      "outcome": "predators_extinct",
+      "physics_steps": 4264,
+      "predator_steps": 16907,
+      "prey_steps": 194718,
+      "predator_births": 21,
+      "prey_births": 259,
+      "catches": 124,
+      "energy_eaten": 403.7373423482727,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 2424,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 12,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 12,
+          "orphaned": 6,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        5582,
+        0
+      ]
+    },
+    {
+      "seed": 17,
+      "outcome": "predators_extinct",
+      "physics_steps": 2931,
+      "predator_steps": 12843,
+      "prey_steps": 132437,
+      "predator_births": 11,
+      "prey_births": 177,
+      "catches": 69,
+      "energy_eaten": 247.3259971765748,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 2559,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        7275,
+        389
+      ]
+    },
+    {
+      "seed": 18,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67216,
+      "prey_steps": 216918,
+      "predator_births": 61,
+      "prey_births": 488,
+      "catches": 439,
+      "energy_eaten": 1463.7920052754673,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13834,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 21,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 23,
+          "orphaned": 1,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27693,
+        1635
+      ]
+    },
+    {
+      "seed": 19,
+      "outcome": "predators_extinct",
+      "physics_steps": 6229,
+      "predator_steps": 19640,
+      "prey_steps": 345767,
+      "predator_births": 17,
+      "prey_births": 324,
+      "catches": 120,
+      "energy_eaten": 374.92453801591097,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6106,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 10,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 10,
+          "orphaned": 4,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10559,
+        0
+      ]
+    },
+    {
+      "seed": 20,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 72472,
+      "prey_steps": 171410,
+      "predator_births": 64,
+      "prey_births": 469,
+      "catches": 429,
+      "energy_eaten": 1504.5640027846707,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 15273,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 24,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 26,
+          "orphaned": 4,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        35501,
+        886
+      ]
+    },
+    {
+      "seed": 21,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 63908,
+      "prey_steps": 250712,
+      "predator_births": 57,
+      "prey_births": 469,
+      "catches": 404,
+      "energy_eaten": 1362.143772125854,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11821,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 19,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 21,
+          "orphaned": 5,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        28842,
+        1
+      ]
+    },
+    {
+      "seed": 22,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 53014,
+      "prey_steps": 305221,
+      "predator_births": 46,
+      "prey_births": 454,
+      "catches": 370,
+      "energy_eaten": 1175.4252818836942,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11415,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 9,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 11,
+          "orphaned": 6,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24915,
+        1156
+      ]
+    },
+    {
+      "seed": 23,
+      "outcome": "predators_extinct",
+      "physics_steps": 1853,
+      "predator_steps": 6203,
+      "prey_steps": 80405,
+      "predator_births": 8,
+      "prey_births": 120,
+      "catches": 38,
+      "energy_eaten": 123.86284665515463,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 0,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 5,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 5,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        2602,
+        0
+      ]
+    },
+    {
+      "seed": 24,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 76654,
+      "prey_steps": 194873,
+      "predator_births": 57,
+      "prey_births": 467,
+      "catches": 437,
+      "energy_eaten": 1494.7799454149504,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 19373,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 22,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 24,
+          "orphaned": 1,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        38910,
+        1277
+      ]
+    },
+    {
+      "seed": 25,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 48241,
+      "prey_steps": 298069,
+      "predator_births": 50,
+      "prey_births": 456,
+      "catches": 371,
+      "energy_eaten": 1200.4264601784696,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3766,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 9,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 9,
+          "orphaned": 13,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        18999,
+        309
+      ]
+    },
+    {
+      "seed": 26,
+      "outcome": "predators_extinct",
+      "physics_steps": 6909,
+      "predator_steps": 26381,
+      "prey_steps": 377416,
+      "predator_births": 18,
+      "prey_births": 363,
+      "catches": 152,
+      "energy_eaten": 479.35846098665104,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7868,
+      "children": {
+        "cohort": {
+          "independent": 4,
+          "hungry": 12,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 4,
+          "hungry": 12,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        14254,
+        1286
+      ]
+    },
+    {
+      "seed": 27,
+      "outcome": "predators_extinct",
+      "physics_steps": 5398,
+      "predator_steps": 19231,
+      "prey_steps": 287448,
+      "predator_births": 15,
+      "prey_births": 292,
+      "catches": 122,
+      "energy_eaten": 390.6238043203819,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5480,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10757,
+        384
+      ]
+    },
+    {
+      "seed": 28,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43293,
+      "prey_steps": 365769,
+      "predator_births": 40,
+      "prey_births": 456,
+      "catches": 301,
+      "energy_eaten": 964.1894553771176,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6994,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 15,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 17,
+          "orphaned": 2,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17674,
+        385
+      ]
+    },
+    {
+      "seed": 29,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 65027,
+      "prey_steps": 213306,
+      "predator_births": 64,
+      "prey_births": 473,
+      "catches": 426,
+      "energy_eaten": 1443.5072511032408,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10883,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 25,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 26,
+          "orphaned": 8,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        28176,
+        412
+      ]
+    },
+    {
+      "seed": 30,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 74013,
+      "prey_steps": 180704,
+      "predator_births": 62,
+      "prey_births": 500,
+      "catches": 453,
+      "energy_eaten": 1494.0844737391517,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9886,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 15,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 18,
+          "orphaned": 11,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        36590,
+        1216
+      ]
+    },
+    {
+      "seed": 31,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 51688,
+      "prey_steps": 295703,
+      "predator_births": 48,
+      "prey_births": 463,
+      "catches": 370,
+      "energy_eaten": 1202.4137232804544,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11463,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 8,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 10,
+          "orphaned": 10,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24295,
+        1328
+      ]
+    },
+    {
+      "seed": 32,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 54404,
+      "prey_steps": 287042,
+      "predator_births": 50,
+      "prey_births": 451,
+      "catches": 375,
+      "energy_eaten": 1251.7811867293956,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6789,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 10,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 15,
+          "orphaned": 6,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23290,
+        1383
+      ]
+    },
+    {
+      "seed": 33,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 44721,
+      "prey_steps": 352524,
+      "predator_births": 41,
+      "prey_births": 445,
+      "catches": 320,
+      "energy_eaten": 1029.8665803178278,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8351,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 14,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 14,
+          "orphaned": 2,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21781,
+        1479
+      ]
+    },
+    {
+      "seed": 34,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 56639,
+      "prey_steps": 272880,
+      "predator_births": 50,
+      "prey_births": 469,
+      "catches": 369,
+      "energy_eaten": 1165.2909405696255,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8428,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 19,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 21,
+          "orphaned": 6,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23523,
+        365
+      ]
+    },
+    {
+      "seed": 35,
+      "outcome": "predators_extinct",
+      "physics_steps": 4667,
+      "predator_steps": 15969,
+      "prey_steps": 248228,
+      "predator_births": 12,
+      "prey_births": 259,
+      "catches": 94,
+      "energy_eaten": 320.3665809461678,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4668,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 8,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 8,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        9799,
+        1335
+      ]
+    },
+    {
+      "seed": 36,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 75576,
+      "prey_steps": 182609,
+      "predator_births": 49,
+      "prey_births": 477,
+      "catches": 432,
+      "energy_eaten": 1440.3701041255122,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 19280,
+      "children": {
+        "cohort": {
+          "independent": 18,
+          "hungry": 21,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 18,
+          "hungry": 22,
+          "orphaned": 2,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        42434,
+        1644
+      ]
+    },
+    {
+      "seed": 37,
+      "outcome": "predators_extinct",
+      "physics_steps": 1848,
+      "predator_steps": 7365,
+      "prey_steps": 69746,
+      "predator_births": 9,
+      "prey_births": 124,
+      "catches": 55,
+      "energy_eaten": 174.09780515194882,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 0,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 4,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 4,
+          "orphaned": 5,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        2969,
+        0
+      ]
+    },
+    {
+      "seed": 38,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 39703,
+      "prey_steps": 375216,
+      "predator_births": 34,
+      "prey_births": 426,
+      "catches": 274,
+      "energy_eaten": 886.2994977626122,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8408,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 9,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 11,
+          "orphaned": 3,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15710,
+        1095
+      ]
+    },
+    {
+      "seed": 39,
+      "outcome": "predators_extinct",
+      "physics_steps": 4024,
+      "predator_steps": 15469,
+      "prey_steps": 210844,
+      "predator_births": 9,
+      "prey_births": 217,
+      "catches": 85,
+      "energy_eaten": 276.98328090682594,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5069,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 7,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 7,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11091,
+        650
+      ]
+    },
+    {
+      "seed": 40,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 51940,
+      "prey_steps": 301741,
+      "predator_births": 47,
+      "prey_births": 434,
+      "catches": 344,
+      "energy_eaten": 1169.9253214775713,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6911,
+      "children": {
+        "cohort": {
+          "independent": 18,
+          "hungry": 14,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 18,
+          "hungry": 15,
+          "orphaned": 4,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24741,
+        537
+      ]
+    },
+    {
+      "seed": 41,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 27559,
+      "prey_steps": 450029,
+      "predator_births": 26,
+      "prey_births": 407,
+      "catches": 183,
+      "energy_eaten": 590.4078160103704,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4468,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 10,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 11,
+          "orphaned": 3,
+          "unresolved": 4
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13886,
+        450
+      ]
+    },
+    {
+      "seed": 42,
+      "outcome": "predators_extinct",
+      "physics_steps": 6233,
+      "predator_steps": 18801,
+      "prey_steps": 359262,
+      "predator_births": 9,
+      "prey_births": 310,
+      "catches": 102,
+      "energy_eaten": 353.11420260366754,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7089,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 6,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 6,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13286,
+        877
+      ]
+    },
+    {
+      "seed": 43,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 50038,
+      "prey_steps": 293981,
+      "predator_births": 59,
+      "prey_births": 443,
+      "catches": 359,
+      "energy_eaten": 1210.700602056663,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4631,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 21,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 21,
+          "orphaned": 6,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        18859,
+        450
+      ]
+    },
+    {
+      "seed": 44,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 40085,
+      "prey_steps": 343698,
+      "predator_births": 43,
+      "prey_births": 447,
+      "catches": 314,
+      "energy_eaten": 992.7628284568661,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4952,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 11,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 12,
+          "orphaned": 11,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13252,
+        427
+      ]
+    },
+    {
+      "seed": 45,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 59989,
+      "prey_steps": 240683,
+      "predator_births": 56,
+      "prey_births": 459,
+      "catches": 398,
+      "energy_eaten": 1353.0353339019912,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9583,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 17,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 19,
+          "orphaned": 7,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26679,
+        1334
+      ]
+    },
+    {
+      "seed": 46,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71607,
+      "prey_steps": 200185,
+      "predator_births": 60,
+      "prey_births": 473,
+      "catches": 425,
+      "energy_eaten": 1431.7439730615226,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14430,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 19,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 20,
+          "orphaned": 7,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        35620,
+        1100
+      ]
+    },
+    {
+      "seed": 47,
+      "outcome": "prey_extinct",
+      "physics_steps": 5383,
+      "predator_steps": 47516,
+      "prey_steps": 134477,
+      "predator_births": 41,
+      "prey_births": 305,
+      "catches": 298,
+      "energy_eaten": 981.2472212685065,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9532,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 15,
+          "orphaned": 3,
+          "unresolved": 8
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 15,
+          "orphaned": 3,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23265,
+        1066
+      ]
+    },
+    {
+      "seed": 48,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 51706,
+      "prey_steps": 298472,
+      "predator_births": 52,
+      "prey_births": 476,
+      "catches": 355,
+      "energy_eaten": 1180.8574045021603,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9368,
+      "children": {
+        "cohort": {
+          "independent": 17,
+          "hungry": 17,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 17,
+          "hungry": 18,
+          "orphaned": 11,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20686,
+        271
+      ]
+    },
+    {
+      "seed": 49,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 16130,
+      "prey_steps": 516268,
+      "predator_births": 13,
+      "prey_births": 419,
+      "catches": 98,
+      "energy_eaten": 314.5528549958958,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3237,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8547,
+        437
+      ]
+    },
+    {
+      "seed": 50,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 62048,
+      "prey_steps": 250137,
+      "predator_births": 61,
+      "prey_births": 470,
+      "catches": 423,
+      "energy_eaten": 1378.366899206824,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9806,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 15,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 17,
+          "orphaned": 6,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23348,
+        0
+      ]
+    },
+    {
+      "seed": 51,
+      "outcome": "predators_extinct",
+      "physics_steps": 4274,
+      "predator_steps": 16919,
+      "prey_steps": 206360,
+      "predator_births": 14,
+      "prey_births": 235,
+      "catches": 107,
+      "energy_eaten": 357.5400563366968,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5718,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 10,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 10,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8210,
+        1144
+      ]
+    },
+    {
+      "seed": 52,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 46345,
+      "prey_steps": 334322,
+      "predator_births": 45,
+      "prey_births": 437,
+      "catches": 328,
+      "energy_eaten": 1068.2275194165725,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3714,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 9,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 12,
+          "orphaned": 4,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19784,
+        319
+      ]
+    },
+    {
+      "seed": 53,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 82473,
+      "prey_steps": 162459,
+      "predator_births": 63,
+      "prey_births": 462,
+      "catches": 435,
+      "energy_eaten": 1495.2705969653443,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14681,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 23,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 25,
+          "orphaned": 1,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        40516,
+        0
+      ]
+    },
+    {
+      "seed": 54,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 19545,
+      "prey_steps": 486016,
+      "predator_births": 18,
+      "prey_births": 388,
+      "catches": 110,
+      "energy_eaten": 396.37362477272006,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 2563,
+      "children": {
+        "cohort": {
+          "independent": 5,
+          "hungry": 8,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 5,
+          "hungry": 9,
+          "orphaned": 3,
+          "unresolved": 1
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10398,
+        69
+      ]
+    },
+    {
+      "seed": 55,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67475,
+      "prey_steps": 223037,
+      "predator_births": 58,
+      "prey_births": 494,
+      "catches": 433,
+      "energy_eaten": 1452.1285968310412,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14632,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 25,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 29,
+          "orphaned": 0,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        30388,
+        1350
+      ]
+    },
+    {
+      "seed": 56,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 56256,
+      "prey_steps": 280788,
+      "predator_births": 56,
+      "prey_births": 463,
+      "catches": 396,
+      "energy_eaten": 1284.4587604500537,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8311,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 14,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 21,
+          "orphaned": 7,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23018,
+        252
+      ]
+    },
+    {
+      "seed": 57,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 57058,
+      "prey_steps": 266943,
+      "predator_births": 53,
+      "prey_births": 469,
+      "catches": 394,
+      "energy_eaten": 1264.4703627189363,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8421,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 21,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 22,
+          "orphaned": 2,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        25248,
+        183
+      ]
+    },
+    {
+      "seed": 58,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 61217,
+      "prey_steps": 226614,
+      "predator_births": 60,
+      "prey_births": 452,
+      "catches": 400,
+      "energy_eaten": 1388.9746827579838,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8880,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 11,
+          "orphaned": 14,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 14,
+          "orphaned": 15,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23289,
+        663
+      ]
+    },
+    {
+      "seed": 59,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 60482,
+      "prey_steps": 248841,
+      "predator_births": 53,
+      "prey_births": 485,
+      "catches": 403,
+      "energy_eaten": 1319.2540257358776,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 17839,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 15,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 15,
+          "orphaned": 9,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29572,
+        1365
+      ]
+    },
+    {
+      "seed": 60,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 35749,
+      "prey_steps": 402465,
+      "predator_births": 35,
+      "prey_births": 418,
+      "catches": 255,
+      "energy_eaten": 804.6621121026392,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8270,
+      "children": {
+        "cohort": {
+          "independent": 12,
+          "hungry": 9,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 12,
+          "hungry": 12,
+          "orphaned": 6,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15023,
+        1749
+      ]
+    },
+    {
+      "seed": 61,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 39841,
+      "prey_steps": 367852,
+      "predator_births": 37,
+      "prey_births": 423,
+      "catches": 285,
+      "energy_eaten": 916.8804440118238,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4861,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 12,
+          "orphaned": 5,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16052,
+        1357
+      ]
+    },
+    {
+      "seed": 62,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43791,
+      "prey_steps": 360040,
+      "predator_births": 36,
+      "prey_births": 454,
+      "catches": 299,
+      "energy_eaten": 943.6416298316977,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12019,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 13,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 15,
+          "orphaned": 5,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20244,
+        268
+      ]
+    },
+    {
+      "seed": 63,
+      "outcome": "predators_extinct",
+      "physics_steps": 6630,
+      "predator_steps": 18659,
+      "prey_steps": 410225,
+      "predator_births": 10,
+      "prey_births": 336,
+      "catches": 98,
+      "energy_eaten": 292.5963421553206,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5578,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 9,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 9,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        12253,
+        723
+      ]
+    },
+    {
+      "seed": 64,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 72071,
+      "prey_steps": 187635,
+      "predator_births": 66,
+      "prey_births": 450,
+      "catches": 412,
+      "energy_eaten": 1425.5250608792371,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11788,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 23,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 26,
+          "orphaned": 7,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        36779,
+        428
+      ]
+    },
+    {
+      "seed": 65,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 38814,
+      "prey_steps": 373429,
+      "predator_births": 40,
+      "prey_births": 442,
+      "catches": 288,
+      "energy_eaten": 909.1482741711244,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6765,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 14,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 16,
+          "orphaned": 8,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15393,
+        0
+      ]
+    },
+    {
+      "seed": 66,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 39958,
+      "prey_steps": 383038,
+      "predator_births": 28,
+      "prey_births": 443,
+      "catches": 271,
+      "energy_eaten": 848.3802935246287,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12198,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 10,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 12,
+          "orphaned": 5,
+          "unresolved": 1
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        22573,
+        2231
+      ]
+    },
+    {
+      "seed": 67,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 68743,
+      "prey_steps": 226375,
+      "predator_births": 61,
+      "prey_births": 473,
+      "catches": 421,
+      "energy_eaten": 1441.6824821245975,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14371,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 17,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 18,
+          "orphaned": 6,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        32829,
+        1186
+      ]
+    },
+    {
+      "seed": 68,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 74593,
+      "prey_steps": 192657,
+      "predator_births": 57,
+      "prey_births": 479,
+      "catches": 430,
+      "energy_eaten": 1440.2049414584394,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12073,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 21,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        36914,
+        1875
+      ]
+    },
+    {
+      "seed": 69,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 68940,
+      "prey_steps": 197773,
+      "predator_births": 57,
+      "prey_births": 473,
+      "catches": 417,
+      "energy_eaten": 1418.8144965364272,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13911,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        30468,
+        1331
+      ]
+    },
+    {
+      "seed": 70,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 35981,
+      "prey_steps": 377858,
+      "predator_births": 48,
+      "prey_births": 435,
+      "catches": 282,
+      "energy_eaten": 907.3621249157059,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4761,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 16,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 18,
+          "orphaned": 7,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13153,
+        0
+      ]
+    },
+    {
+      "seed": 71,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 65358,
+      "prey_steps": 234722,
+      "predator_births": 58,
+      "prey_births": 453,
+      "catches": 397,
+      "energy_eaten": 1348.175668396532,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10056,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 14,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 17,
+          "orphaned": 6,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        30468,
+        190
+      ]
+    },
+    {
+      "seed": 72,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 59991,
+      "prey_steps": 267269,
+      "predator_births": 52,
+      "prey_births": 461,
+      "catches": 394,
+      "energy_eaten": 1282.030439648842,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7501,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 15,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 20,
+          "orphaned": 7,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27798,
+        1400
+      ]
+    },
+    {
+      "seed": 73,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 44260,
+      "prey_steps": 341589,
+      "predator_births": 43,
+      "prey_births": 442,
+      "catches": 313,
+      "energy_eaten": 1007.2691185367574,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10937,
+      "children": {
+        "cohort": {
+          "independent": 12,
+          "hungry": 13,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 12,
+          "hungry": 16,
+          "orphaned": 6,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20079,
+        2068
+      ]
+    },
+    {
+      "seed": 74,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 24972,
+      "prey_steps": 456872,
+      "predator_births": 27,
+      "prey_births": 389,
+      "catches": 168,
+      "energy_eaten": 541.0583037656987,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 608,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 10,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 11,
+          "orphaned": 3,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8499,
+        0
+      ]
+    },
+    {
+      "seed": 75,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 63821,
+      "prey_steps": 232188,
+      "predator_births": 57,
+      "prey_births": 467,
+      "catches": 406,
+      "energy_eaten": 1385.8928268208724,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13234,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 20,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 23,
+          "orphaned": 5,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        28300,
+        938
+      ]
+    },
+    {
+      "seed": 76,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 48994,
+      "prey_steps": 316922,
+      "predator_births": 49,
+      "prey_births": 457,
+      "catches": 357,
+      "energy_eaten": 1147.2054499981512,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10274,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 15,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 15,
+          "orphaned": 11,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20956,
+        245
+      ]
+    },
+    {
+      "seed": 77,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 23901,
+      "prey_steps": 451204,
+      "predator_births": 25,
+      "prey_births": 406,
+      "catches": 189,
+      "energy_eaten": 586.5286335029998,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1936,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 5,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 6,
+          "orphaned": 9,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10332,
+        75
+      ]
+    },
+    {
+      "seed": 78,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 66576,
+      "prey_steps": 237177,
+      "predator_births": 60,
+      "prey_births": 467,
+      "catches": 396,
+      "energy_eaten": 1345.7907410366001,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10021,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 20,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 28,
+          "orphaned": 0,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        30654,
+        944
+      ]
+    },
+    {
+      "seed": 79,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 27251,
+      "prey_steps": 470934,
+      "predator_births": 14,
+      "prey_births": 408,
+      "catches": 158,
+      "energy_eaten": 473.74681002341754,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11569,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 8,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 9,
+          "orphaned": 2,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19276,
+        703
+      ]
+    },
+    {
+      "seed": 80,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 34328,
+      "prey_steps": 424829,
+      "predator_births": 25,
+      "prey_births": 434,
+      "catches": 241,
+      "energy_eaten": 726.1906225083868,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6837,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 3,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 3,
+          "orphaned": 3,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17007,
+        684
+      ]
+    },
+    {
+      "seed": 81,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 81388,
+      "prey_steps": 163483,
+      "predator_births": 67,
+      "prey_births": 486,
+      "catches": 462,
+      "energy_eaten": 1592.4895184893921,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11240,
+      "children": {
+        "cohort": {
+          "independent": 28,
+          "hungry": 22,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 28,
+          "hungry": 24,
+          "orphaned": 5,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        37774,
+        77
+      ]
+    },
+    {
+      "seed": 82,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 45671,
+      "prey_steps": 341112,
+      "predator_births": 47,
+      "prey_births": 414,
+      "catches": 306,
+      "energy_eaten": 1018.6919328000993,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7442,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 9,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 13,
+          "orphaned": 3,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17905,
+        597
+      ]
+    },
+    {
+      "seed": 83,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 53139,
+      "prey_steps": 303824,
+      "predator_births": 49,
+      "prey_births": 462,
+      "catches": 388,
+      "energy_eaten": 1249.6456576095345,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10204,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 15,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 16,
+          "orphaned": 1,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21678,
+        1285
+      ]
+    },
+    {
+      "seed": 84,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 60464,
+      "prey_steps": 243097,
+      "predator_births": 66,
+      "prey_births": 464,
+      "catches": 402,
+      "energy_eaten": 1344.3095945959562,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6482,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 25,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 29,
+          "orphaned": 4,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21747,
+        184
+      ]
+    },
+    {
+      "seed": 85,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 64347,
+      "prey_steps": 203981,
+      "predator_births": 68,
+      "prey_births": 466,
+      "catches": 424,
+      "energy_eaten": 1468.9678176484363,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6986,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 19,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 24,
+          "orphaned": 13,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23619,
+        0
+      ]
+    },
+    {
+      "seed": 86,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 68428,
+      "prey_steps": 222447,
+      "predator_births": 56,
+      "prey_births": 488,
+      "catches": 431,
+      "energy_eaten": 1441.5684079179002,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 15539,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 18,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 22,
+          "orphaned": 4,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31879,
+        2462
+      ]
+    },
+    {
+      "seed": 87,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67474,
+      "prey_steps": 223669,
+      "predator_births": 58,
+      "prey_births": 469,
+      "catches": 412,
+      "energy_eaten": 1370.8480257686979,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9318,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 19,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 23,
+          "orphaned": 8,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31475,
+        364
+      ]
+    },
+    {
+      "seed": 88,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 32984,
+      "prey_steps": 420120,
+      "predator_births": 32,
+      "prey_births": 417,
+      "catches": 230,
+      "energy_eaten": 724.3659413723699,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5664,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 14,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 15,
+          "orphaned": 0,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        12552,
+        37
+      ]
+    },
+    {
+      "seed": 89,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71195,
+      "prey_steps": 185835,
+      "predator_births": 68,
+      "prey_births": 479,
+      "catches": 443,
+      "energy_eaten": 1517.2660645861797,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 12501,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 25,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 28,
+          "orphaned": 8,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29921,
+        0
+      ]
+    },
+    {
+      "seed": 90,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 33108,
+      "prey_steps": 411720,
+      "predator_births": 28,
+      "prey_births": 420,
+      "catches": 209,
+      "energy_eaten": 717.5398934068533,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9023,
+      "children": {
+        "cohort": {
+          "independent": 6,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 6,
+          "hungry": 11,
+          "orphaned": 6,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15711,
+        618
+      ]
+    },
+    {
+      "seed": 91,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43575,
+      "prey_steps": 361876,
+      "predator_births": 36,
+      "prey_births": 454,
+      "catches": 315,
+      "energy_eaten": 959.5367242355031,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9028,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 8,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 10,
+          "orphaned": 3,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23230,
+        648
+      ]
+    },
+    {
+      "seed": 92,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 52962,
+      "prey_steps": 291057,
+      "predator_births": 54,
+      "prey_births": 464,
+      "catches": 376,
+      "energy_eaten": 1210.1058171970094,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9530,
+      "children": {
+        "cohort": {
+          "independent": 16,
+          "hungry": 12,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 16,
+          "hungry": 15,
+          "orphaned": 12,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        22305,
+        1895
+      ]
+    },
+    {
+      "seed": 93,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 46735,
+      "prey_steps": 341478,
+      "predator_births": 35,
+      "prey_births": 455,
+      "catches": 317,
+      "energy_eaten": 1003.3726078903641,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11931,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 6,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 7,
+          "orphaned": 4,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23440,
+        1098
+      ]
+    },
+    {
+      "seed": 94,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 51616,
+      "prey_steps": 316584,
+      "predator_births": 44,
+      "prey_births": 456,
+      "catches": 348,
+      "energy_eaten": 1124.5660381457471,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10547,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 12,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 19,
+          "orphaned": 0,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24182,
+        2160
+      ]
+    },
+    {
+      "seed": 95,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 61928,
+      "prey_steps": 231606,
+      "predator_births": 64,
+      "prey_births": 456,
+      "catches": 402,
+      "energy_eaten": 1375.235323657975,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10752,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 23,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 25,
+          "orphaned": 8,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24926,
+        527
+      ]
+    },
+    {
+      "seed": 96,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 30919,
+      "prey_steps": 435722,
+      "predator_births": 29,
+      "prey_births": 415,
+      "catches": 208,
+      "energy_eaten": 677.2302810571514,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5279,
+      "children": {
+        "cohort": {
+          "independent": 12,
+          "hungry": 10,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 12,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16191,
+        318
+      ]
+    },
+    {
+      "seed": 97,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 79670,
+      "prey_steps": 166867,
+      "predator_births": 53,
+      "prey_births": 474,
+      "catches": 433,
+      "energy_eaten": 1443.7032373033103,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 19427,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 17,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 21,
+          "orphaned": 1,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        41309,
+        1397
+      ]
+    },
+    {
+      "seed": 98,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67513,
+      "prey_steps": 201052,
+      "predator_births": 72,
+      "prey_births": 476,
+      "catches": 454,
+      "energy_eaten": 1544.705318455923,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10425,
+      "children": {
+        "cohort": {
+          "independent": 27,
+          "hungry": 17,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 27,
+          "hungry": 23,
+          "orphaned": 9,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 5,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23842,
+        516
+      ]
+    },
+    {
+      "seed": 99,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 25946,
+      "prey_steps": 463100,
+      "predator_births": 14,
+      "prey_births": 398,
+      "catches": 161,
+      "energy_eaten": 502.9742279570395,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8620,
+      "children": {
+        "cohort": {
+          "independent": 5,
+          "hungry": 5,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 5,
+          "hungry": 6,
+          "orphaned": 2,
+          "unresolved": 1
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13633,
+        1350
+      ]
+    },
+    {
+      "seed": 100,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 36487,
+      "prey_steps": 401109,
+      "predator_births": 26,
+      "prey_births": 419,
+      "catches": 232,
+      "energy_eaten": 749.5405310692851,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9616,
+      "children": {
+        "cohort": {
+          "independent": 9,
+          "hungry": 12,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 9,
+          "hungry": 12,
+          "orphaned": 3,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        18808,
+        2008
+      ]
+    },
+    {
+      "seed": 101,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 75747,
+      "prey_steps": 204316,
+      "predator_births": 51,
+      "prey_births": 472,
+      "catches": 430,
+      "energy_eaten": 1393.8461871409027,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 17212,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 14,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 20,
+          "orphaned": 1,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        41269,
+        1004
+      ]
+    },
+    {
+      "seed": 102,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 36100,
+      "prey_steps": 396252,
+      "predator_births": 35,
+      "prey_births": 437,
+      "catches": 250,
+      "energy_eaten": 804.8553851811879,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6310,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 16,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 17,
+          "orphaned": 1,
+          "unresolved": 4
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16790,
+        1768
+      ]
+    },
+    {
+      "seed": 103,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 37104,
+      "prey_steps": 383773,
+      "predator_births": 36,
+      "prey_births": 438,
+      "catches": 272,
+      "energy_eaten": 853.0684640550758,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5601,
+      "children": {
+        "cohort": {
+          "independent": 12,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 12,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17054,
+        632
+      ]
+    },
+    {
+      "seed": 104,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 56631,
+      "prey_steps": 267444,
+      "predator_births": 59,
+      "prey_births": 463,
+      "catches": 380,
+      "energy_eaten": 1249.5534863169464,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7413,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 15,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 21,
+          "orphaned": 10,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 5,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20811,
+        55
+      ]
+    },
+    {
+      "seed": 105,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 33938,
+      "prey_steps": 394807,
+      "predator_births": 28,
+      "prey_births": 441,
+      "catches": 239,
+      "energy_eaten": 749.1435431202125,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9848,
+      "children": {
+        "cohort": {
+          "independent": 7,
+          "hungry": 12,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 7,
+          "hungry": 13,
+          "orphaned": 8,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16846,
+        1036
+      ]
+    },
+    {
+      "seed": 106,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 58970,
+      "prey_steps": 267859,
+      "predator_births": 58,
+      "prey_births": 454,
+      "catches": 384,
+      "energy_eaten": 1307.441000920569,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7195,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 15,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 20,
+          "orphaned": 5,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24118,
+        178
+      ]
+    },
+    {
+      "seed": 107,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 79083,
+      "prey_steps": 149323,
+      "predator_births": 67,
+      "prey_births": 471,
+      "catches": 453,
+      "energy_eaten": 1609.4191508375363,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13913,
+      "children": {
+        "cohort": {
+          "independent": 27,
+          "hungry": 23,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 27,
+          "hungry": 26,
+          "orphaned": 3,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        34131,
+        991
+      ]
+    },
+    {
+      "seed": 108,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 61245,
+      "prey_steps": 244893,
+      "predator_births": 61,
+      "prey_births": 457,
+      "catches": 404,
+      "energy_eaten": 1357.314241992524,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8483,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 21,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 25,
+          "orphaned": 6,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24009,
+        334
+      ]
+    },
+    {
+      "seed": 109,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 69517,
+      "prey_steps": 213107,
+      "predator_births": 58,
+      "prey_births": 483,
+      "catches": 419,
+      "energy_eaten": 1411.874486613359,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13969,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 16,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 19,
+          "orphaned": 5,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 5,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        33103,
+        2496
+      ]
+    },
+    {
+      "seed": 110,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67770,
+      "prey_steps": 211470,
+      "predator_births": 59,
+      "prey_births": 475,
+      "catches": 429,
+      "energy_eaten": 1462.378572849907,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13904,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 15,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 21,
+          "orphaned": 4,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31231,
+        928
+      ]
+    },
+    {
+      "seed": 111,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 62562,
+      "prey_steps": 267976,
+      "predator_births": 48,
+      "prey_births": 418,
+      "catches": 360,
+      "energy_eaten": 1224.5908282649218,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9188,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 13,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 18,
+          "orphaned": 5,
+          "unresolved": 4
+        }
+      },
+      "fostered": {
+        "short": 5,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        33381,
+        448
+      ]
+    },
+    {
+      "seed": 112,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 53474,
+      "prey_steps": 270593,
+      "predator_births": 59,
+      "prey_births": 463,
+      "catches": 383,
+      "energy_eaten": 1302.709389839967,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9083,
+      "children": {
+        "cohort": {
+          "independent": 16,
+          "hungry": 20,
+          "orphaned": 10,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 16,
+          "hungry": 22,
+          "orphaned": 10,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19624,
+        1218
+      ]
+    },
+    {
+      "seed": 113,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 38073,
+      "prey_steps": 358087,
+      "predator_births": 43,
+      "prey_births": 451,
+      "catches": 291,
+      "energy_eaten": 954.765702098198,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3868,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 15,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 17,
+          "orphaned": 7,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13066,
+        257
+      ]
+    },
+    {
+      "seed": 114,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 65905,
+      "prey_steps": 252029,
+      "predator_births": 54,
+      "prey_births": 471,
+      "catches": 413,
+      "energy_eaten": 1335.8002777330814,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11655,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 12,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 15,
+          "orphaned": 6,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        28793,
+        629
+      ]
+    },
+    {
+      "seed": 115,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 67708,
+      "prey_steps": 207879,
+      "predator_births": 65,
+      "prey_births": 457,
+      "catches": 410,
+      "energy_eaten": 1410.3512503261609,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9088,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 29,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 31,
+          "orphaned": 3,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27765,
+        1049
+      ]
+    },
+    {
+      "seed": 116,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 62049,
+      "prey_steps": 239501,
+      "predator_births": 62,
+      "prey_births": 478,
+      "catches": 428,
+      "energy_eaten": 1400.2991120506204,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9974,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 15,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 18,
+          "orphaned": 6,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24173,
+        251
+      ]
+    },
+    {
+      "seed": 117,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71716,
+      "prey_steps": 193288,
+      "predator_births": 67,
+      "prey_births": 478,
+      "catches": 442,
+      "energy_eaten": 1499.0086705060792,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10240,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 26,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 28,
+          "orphaned": 5,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31247,
+        667
+      ]
+    },
+    {
+      "seed": 118,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 47803,
+      "prey_steps": 317526,
+      "predator_births": 48,
+      "prey_births": 447,
+      "catches": 360,
+      "energy_eaten": 1138.0453535771799,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8277,
+      "children": {
+        "cohort": {
+          "independent": 17,
+          "hungry": 16,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 17,
+          "hungry": 17,
+          "orphaned": 2,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20708,
+        845
+      ]
+    },
+    {
+      "seed": 119,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 66888,
+      "prey_steps": 234268,
+      "predator_births": 55,
+      "prey_births": 454,
+      "catches": 399,
+      "energy_eaten": 1353.0930639375163,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14874,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 15,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 16,
+          "orphaned": 5,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        32726,
+        1203
+      ]
+    },
+    {
+      "seed": 120,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 39665,
+      "prey_steps": 365279,
+      "predator_births": 41,
+      "prey_births": 421,
+      "catches": 271,
+      "energy_eaten": 890.8657696429073,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7779,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 16,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 18,
+          "orphaned": 5,
+          "unresolved": 4
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15951,
+        498
+      ]
+    },
+    {
+      "seed": 121,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 66083,
+      "prey_steps": 234909,
+      "predator_births": 61,
+      "prey_births": 461,
+      "catches": 406,
+      "energy_eaten": 1360.0492245093128,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5334,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 22,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 28,
+          "orphaned": 3,
+          "unresolved": 4
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27781,
+        308
+      ]
+    },
+    {
+      "seed": 122,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 26600,
+      "prey_steps": 433674,
+      "predator_births": 33,
+      "prey_births": 400,
+      "catches": 189,
+      "energy_eaten": 634.0948862399305,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1591,
+      "children": {
+        "cohort": {
+          "independent": 11,
+          "hungry": 11,
+          "orphaned": 8,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 11,
+          "hungry": 12,
+          "orphaned": 8,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8536,
+        0
+      ]
+    },
+    {
+      "seed": 123,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71046,
+      "prey_steps": 206439,
+      "predator_births": 56,
+      "prey_births": 453,
+      "catches": 404,
+      "energy_eaten": 1392.2319603945937,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13513,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 19,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        35848,
+        1305
+      ]
+    },
+    {
+      "seed": 124,
+      "outcome": "predators_extinct",
+      "physics_steps": 5994,
+      "predator_steps": 20756,
+      "prey_steps": 342346,
+      "predator_births": 8,
+      "prey_births": 312,
+      "catches": 110,
+      "energy_eaten": 362.23534115011984,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8753,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 6,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 6,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        14158,
+        646
+      ]
+    },
+    {
+      "seed": 125,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 30882,
+      "prey_steps": 441092,
+      "predator_births": 21,
+      "prey_births": 418,
+      "catches": 187,
+      "energy_eaten": 594.4913335723174,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7733,
+      "children": {
+        "cohort": {
+          "independent": 7,
+          "hungry": 10,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 7,
+          "hungry": 11,
+          "orphaned": 1,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15703,
+        323
+      ]
+    },
+    {
+      "seed": 126,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 38420,
+      "prey_steps": 374055,
+      "predator_births": 36,
+      "prey_births": 433,
+      "catches": 272,
+      "energy_eaten": 872.4268015352856,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8039,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 11,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 17,
+          "orphaned": 7,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16066,
+        864
+      ]
+    },
+    {
+      "seed": 127,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 61881,
+      "prey_steps": 233102,
+      "predator_births": 56,
+      "prey_births": 466,
+      "catches": 406,
+      "energy_eaten": 1369.9249114031072,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7620,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 22,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 24,
+          "orphaned": 5,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26857,
+        570
+      ]
+    },
+    {
+      "seed": 128,
+      "outcome": "predators_extinct",
+      "physics_steps": 2634,
+      "predator_steps": 8841,
+      "prey_steps": 138544,
+      "predator_births": 6,
+      "prey_births": 149,
+      "catches": 44,
+      "energy_eaten": 141.23184418614272,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1490,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 3,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 3,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        5186,
+        116
+      ]
+    },
+    {
+      "seed": 129,
+      "outcome": "predators_extinct",
+      "physics_steps": 3597,
+      "predator_steps": 14598,
+      "prey_steps": 175226,
+      "predator_births": 13,
+      "prey_births": 187,
+      "catches": 82,
+      "energy_eaten": 286.26711653594566,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3006,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 8,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 8,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        6932,
+        193
+      ]
+    },
+    {
+      "seed": 130,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 59000,
+      "prey_steps": 264111,
+      "predator_births": 59,
+      "prey_births": 447,
+      "catches": 390,
+      "energy_eaten": 1307.7359750961793,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7822,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 20,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 21,
+          "orphaned": 3,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        25271,
+        656
+      ]
+    },
+    {
+      "seed": 131,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 29931,
+      "prey_steps": 448668,
+      "predator_births": 19,
+      "prey_births": 406,
+      "catches": 182,
+      "energy_eaten": 570.8879906373069,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9449,
+      "children": {
+        "cohort": {
+          "independent": 5,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 5,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17172,
+        515
+      ]
+    },
+    {
+      "seed": 132,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 14953,
+      "prey_steps": 527453,
+      "predator_births": 9,
+      "prey_births": 400,
+      "catches": 73,
+      "energy_eaten": 234.8140212348234,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 2280,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8732,
+        449
+      ]
+    },
+    {
+      "seed": 133,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 17237,
+      "prey_steps": 496879,
+      "predator_births": 15,
+      "prey_births": 395,
+      "catches": 109,
+      "energy_eaten": 363.0709097629279,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3542,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 7,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 7,
+          "orphaned": 6,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8216,
+        908
+      ]
+    },
+    {
+      "seed": 134,
+      "outcome": "predators_extinct",
+      "physics_steps": 5338,
+      "predator_steps": 22739,
+      "prey_steps": 257995,
+      "predator_births": 19,
+      "prey_births": 287,
+      "catches": 146,
+      "energy_eaten": 468.27230797699116,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4870,
+      "children": {
+        "cohort": {
+          "independent": 6,
+          "hungry": 12,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 6,
+          "hungry": 12,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        10904,
+        481
+      ]
+    },
+    {
+      "seed": 135,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 73717,
+      "prey_steps": 194891,
+      "predator_births": 61,
+      "prey_births": 458,
+      "catches": 415,
+      "energy_eaten": 1416.7458436921108,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11078,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 23,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 27,
+          "orphaned": 6,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        37696,
+        778
+      ]
+    },
+    {
+      "seed": 136,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43983,
+      "prey_steps": 348056,
+      "predator_births": 44,
+      "prey_births": 424,
+      "catches": 306,
+      "energy_eaten": 1054.5729783998331,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5347,
+      "children": {
+        "cohort": {
+          "independent": 17,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 17,
+          "hungry": 12,
+          "orphaned": 4,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19548,
+        276
+      ]
+    },
+    {
+      "seed": 137,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 54425,
+      "prey_steps": 300481,
+      "predator_births": 47,
+      "prey_births": 455,
+      "catches": 369,
+      "energy_eaten": 1188.7655668695488,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13162,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 9,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 10,
+          "orphaned": 3,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        28384,
+        1512
+      ]
+    },
+    {
+      "seed": 138,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 78272,
+      "prey_steps": 177681,
+      "predator_births": 61,
+      "prey_births": 469,
+      "catches": 430,
+      "energy_eaten": 1507.3456820193132,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 15091,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 22,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 26,
+          "orphaned": 4,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        37532,
+        1694
+      ]
+    },
+    {
+      "seed": 139,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 36630,
+      "prey_steps": 391704,
+      "predator_births": 32,
+      "prey_births": 432,
+      "catches": 252,
+      "energy_eaten": 802.2654359849803,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8213,
+      "children": {
+        "cohort": {
+          "independent": 11,
+          "hungry": 12,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 11,
+          "hungry": 13,
+          "orphaned": 3,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16995,
+        521
+      ]
+    },
+    {
+      "seed": 140,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 28722,
+      "prey_steps": 432337,
+      "predator_births": 21,
+      "prey_births": 423,
+      "catches": 186,
+      "energy_eaten": 600.8009153519606,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8094,
+      "children": {
+        "cohort": {
+          "independent": 5,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 5,
+          "hungry": 11,
+          "orphaned": 5,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        12600,
+        254
+      ]
+    },
+    {
+      "seed": 141,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 34230,
+      "prey_steps": 400432,
+      "predator_births": 29,
+      "prey_births": 420,
+      "catches": 231,
+      "energy_eaten": 729.7941438924162,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6162,
+      "children": {
+        "cohort": {
+          "independent": 10,
+          "hungry": 9,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 10,
+          "hungry": 10,
+          "orphaned": 7,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15826,
+        588
+      ]
+    },
+    {
+      "seed": 142,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 59620,
+      "prey_steps": 249189,
+      "predator_births": 61,
+      "prey_births": 465,
+      "catches": 401,
+      "energy_eaten": 1329.588648241062,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7996,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 22,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 22,
+          "orphaned": 5,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26669,
+        1354
+      ]
+    },
+    {
+      "seed": 143,
+      "outcome": "prey_extinct",
+      "physics_steps": 6373,
+      "predator_steps": 53643,
+      "prey_steps": 169125,
+      "predator_births": 45,
+      "prey_births": 335,
+      "catches": 312,
+      "energy_eaten": 1071.9871956450097,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3664,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 19,
+          "orphaned": 2,
+          "unresolved": 3
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 19,
+          "orphaned": 2,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23576,
+        300
+      ]
+    },
+    {
+      "seed": 144,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 59730,
+      "prey_steps": 259384,
+      "predator_births": 63,
+      "prey_births": 455,
+      "catches": 404,
+      "energy_eaten": 1325.5034315001328,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6963,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 19,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 25,
+          "orphaned": 6,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24531,
+        250
+      ]
+    },
+    {
+      "seed": 145,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 60211,
+      "prey_steps": 241480,
+      "predator_births": 59,
+      "prey_births": 467,
+      "catches": 411,
+      "energy_eaten": 1390.8133076871873,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8978,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 21,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 26,
+          "orphaned": 5,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        22030,
+        663
+      ]
+    },
+    {
+      "seed": 146,
+      "outcome": "prey_extinct",
+      "physics_steps": 7307,
+      "predator_steps": 57069,
+      "prey_steps": 223576,
+      "predator_births": 54,
+      "prey_births": 425,
+      "catches": 382,
+      "energy_eaten": 1243.9618534666213,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8416,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 13,
+          "orphaned": 7,
+          "unresolved": 2
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 14,
+          "orphaned": 7,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        25867,
+        500
+      ]
+    },
+    {
+      "seed": 147,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 40493,
+      "prey_steps": 369499,
+      "predator_births": 39,
+      "prey_births": 413,
+      "catches": 279,
+      "energy_eaten": 948.5012803575006,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3811,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 12,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 12,
+          "orphaned": 4,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17359,
+        0
+      ]
+    },
+    {
+      "seed": 148,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 49782,
+      "prey_steps": 312174,
+      "predator_births": 50,
+      "prey_births": 452,
+      "catches": 334,
+      "energy_eaten": 1102.0896332183925,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11434,
+      "children": {
+        "cohort": {
+          "independent": 16,
+          "hungry": 15,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 16,
+          "hungry": 17,
+          "orphaned": 10,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        23655,
+        1328
+      ]
+    },
+    {
+      "seed": 149,
+      "outcome": "predators_extinct",
+      "physics_steps": 3528,
+      "predator_steps": 9904,
+      "prey_steps": 198805,
+      "predator_births": 8,
+      "prey_births": 172,
+      "catches": 51,
+      "energy_eaten": 169.56532714179866,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1675,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 7,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        5506,
+        458
+      ]
+    },
+    {
+      "seed": 150,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 54968,
+      "prey_steps": 264844,
+      "predator_births": 63,
+      "prey_births": 449,
+      "catches": 387,
+      "energy_eaten": 1303.5982736774824,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4776,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 14,
+          "orphaned": 11,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 19,
+          "orphaned": 11,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20840,
+        510
+      ]
+    },
+    {
+      "seed": 151,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 12896,
+      "prey_steps": 529493,
+      "predator_births": 9,
+      "prey_births": 376,
+      "catches": 66,
+      "energy_eaten": 233.07707765664262,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1345,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 5,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 5,
+          "orphaned": 0,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        7288,
+        302
+      ]
+    },
+    {
+      "seed": 152,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 21848,
+      "prey_steps": 473306,
+      "predator_births": 28,
+      "prey_births": 375,
+      "catches": 164,
+      "energy_eaten": 541.2976819183307,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 2000,
+      "children": {
+        "cohort": {
+          "independent": 9,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 9,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        8545,
+        0
+      ]
+    },
+    {
+      "seed": 153,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 70370,
+      "prey_steps": 203080,
+      "predator_births": 58,
+      "prey_births": 481,
+      "catches": 426,
+      "energy_eaten": 1435.108207616408,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10695,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 20,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 23,
+          "orphaned": 7,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31895,
+        1269
+      ]
+    },
+    {
+      "seed": 154,
+      "outcome": "predators_extinct",
+      "physics_steps": 4759,
+      "predator_steps": 14101,
+      "prey_steps": 275598,
+      "predator_births": 8,
+      "prey_births": 249,
+      "catches": 65,
+      "energy_eaten": 235.72577392381308,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4806,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 5,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 5,
+          "orphaned": 3,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11058,
+        914
+      ]
+    },
+    {
+      "seed": 155,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 55268,
+      "prey_steps": 273438,
+      "predator_births": 57,
+      "prey_births": 470,
+      "catches": 397,
+      "energy_eaten": 1309.8866541402572,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7137,
+      "children": {
+        "cohort": {
+          "independent": 20,
+          "hungry": 17,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 20,
+          "hungry": 19,
+          "orphaned": 3,
+          "unresolved": 15
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20889,
+        684
+      ]
+    },
+    {
+      "seed": 156,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 53665,
+      "prey_steps": 277669,
+      "predator_births": 56,
+      "prey_births": 450,
+      "catches": 376,
+      "energy_eaten": 1276.9115257428841,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5930,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 16,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 18,
+          "orphaned": 5,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20942,
+        162
+      ]
+    },
+    {
+      "seed": 157,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 66685,
+      "prey_steps": 193931,
+      "predator_births": 73,
+      "prey_births": 472,
+      "catches": 434,
+      "energy_eaten": 1492.9811313837681,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8912,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 26,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 26,
+          "orphaned": 7,
+          "unresolved": 14
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27616,
+        638
+      ]
+    },
+    {
+      "seed": 158,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 36382,
+      "prey_steps": 381608,
+      "predator_births": 41,
+      "prey_births": 425,
+      "catches": 265,
+      "energy_eaten": 888.6125555573207,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5893,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 9,
+          "orphaned": 7,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 9,
+          "orphaned": 7,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        14186,
+        951
+      ]
+    },
+    {
+      "seed": 159,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 60341,
+      "prey_steps": 253495,
+      "predator_births": 59,
+      "prey_births": 452,
+      "catches": 384,
+      "energy_eaten": 1339.697400180444,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6332,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 17,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 21,
+          "orphaned": 6,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        24237,
+        1
+      ]
+    },
+    {
+      "seed": 160,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43179,
+      "prey_steps": 352183,
+      "predator_births": 40,
+      "prey_births": 439,
+      "catches": 320,
+      "energy_eaten": 1014.0263139961269,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5383,
+      "children": {
+        "cohort": {
+          "independent": 14,
+          "hungry": 13,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 14,
+          "hungry": 13,
+          "orphaned": 4,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17216,
+        613
+      ]
+    },
+    {
+      "seed": 161,
+      "outcome": "predators_extinct",
+      "physics_steps": 5970,
+      "predator_steps": 17197,
+      "prey_steps": 362391,
+      "predator_births": 11,
+      "prey_births": 309,
+      "catches": 91,
+      "energy_eaten": 277.7283426166075,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4728,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 8,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 8,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        9541,
+        0
+      ]
+    },
+    {
+      "seed": 162,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 43922,
+      "prey_steps": 339925,
+      "predator_births": 47,
+      "prey_births": 453,
+      "catches": 324,
+      "energy_eaten": 1061.1699307273964,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8078,
+      "children": {
+        "cohort": {
+          "independent": 15,
+          "hungry": 16,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 15,
+          "hungry": 16,
+          "orphaned": 3,
+          "unresolved": 13
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16625,
+        996
+      ]
+    },
+    {
+      "seed": 163,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 37082,
+      "prey_steps": 405827,
+      "predator_births": 28,
+      "prey_births": 425,
+      "catches": 245,
+      "energy_eaten": 739.682656247823,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8533,
+      "children": {
+        "cohort": {
+          "independent": 9,
+          "hungry": 13,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 9,
+          "hungry": 14,
+          "orphaned": 2,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17272,
+        518
+      ]
+    },
+    {
+      "seed": 164,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 52710,
+      "prey_steps": 299304,
+      "predator_births": 49,
+      "prey_births": 462,
+      "catches": 373,
+      "energy_eaten": 1184.010564528395,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7993,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 13,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 14,
+          "orphaned": 5,
+          "unresolved": 11
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        22773,
+        140
+      ]
+    },
+    {
+      "seed": 165,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71965,
+      "prey_steps": 174491,
+      "predator_births": 73,
+      "prey_births": 491,
+      "catches": 472,
+      "energy_eaten": 1583.8984097968919,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7036,
+      "children": {
+        "cohort": {
+          "independent": 27,
+          "hungry": 31,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 27,
+          "hungry": 33,
+          "orphaned": 7,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 6,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29266,
+        36
+      ]
+    },
+    {
+      "seed": 166,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 72848,
+      "prey_steps": 169493,
+      "predator_births": 73,
+      "prey_births": 463,
+      "catches": 436,
+      "energy_eaten": 1552.668405640744,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 9261,
+      "children": {
+        "cohort": {
+          "independent": 29,
+          "hungry": 21,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 29,
+          "hungry": 25,
+          "orphaned": 11,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        26092,
+        546
+      ]
+    },
+    {
+      "seed": 167,
+      "outcome": "predators_extinct",
+      "physics_steps": 3868,
+      "predator_steps": 16536,
+      "prey_steps": 195637,
+      "predator_births": 10,
+      "prey_births": 219,
+      "catches": 87,
+      "energy_eaten": 278.0090843968179,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 5409,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 9,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 9,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        9729,
+        338
+      ]
+    },
+    {
+      "seed": 168,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 27896,
+      "prey_steps": 435192,
+      "predator_births": 28,
+      "prey_births": 403,
+      "catches": 195,
+      "energy_eaten": 623.4323018794418,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4043,
+      "children": {
+        "cohort": {
+          "independent": 6,
+          "hungry": 15,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 6,
+          "hungry": 15,
+          "orphaned": 2,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        13243,
+        57
+      ]
+    },
+    {
+      "seed": 169,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 71234,
+      "prey_steps": 210997,
+      "predator_births": 55,
+      "prey_births": 471,
+      "catches": 432,
+      "energy_eaten": 1437.544187978753,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 22389,
+      "children": {
+        "cohort": {
+          "independent": 18,
+          "hungry": 21,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 18,
+          "hungry": 25,
+          "orphaned": 2,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 6,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        37594,
+        1387
+      ]
+    },
+    {
+      "seed": 170,
+      "outcome": "prey_extinct",
+      "physics_steps": 6870,
+      "predator_steps": 62024,
+      "prey_steps": 181862,
+      "predator_births": 53,
+      "prey_births": 388,
+      "catches": 359,
+      "energy_eaten": 1212.8806961233338,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7765,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 20,
+          "orphaned": 3,
+          "unresolved": 6
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 20,
+          "orphaned": 3,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29828,
+        1369
+      ]
+    },
+    {
+      "seed": 171,
+      "outcome": "predators_extinct",
+      "physics_steps": 6618,
+      "predator_steps": 21584,
+      "prey_steps": 376427,
+      "predator_births": 14,
+      "prey_births": 352,
+      "catches": 132,
+      "energy_eaten": 410.1211384261582,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7752,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        12296,
+        1368
+      ]
+    },
+    {
+      "seed": 172,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 77837,
+      "prey_steps": 154754,
+      "predator_births": 65,
+      "prey_births": 480,
+      "catches": 454,
+      "energy_eaten": 1571.0547704601674,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 14049,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 24,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 27,
+          "orphaned": 3,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        37180,
+        3098
+      ]
+    },
+    {
+      "seed": 173,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 68223,
+      "prey_steps": 198723,
+      "predator_births": 60,
+      "prey_births": 481,
+      "catches": 432,
+      "energy_eaten": 1464.504036463924,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11832,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 19,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 21,
+          "orphaned": 6,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31204,
+        1518
+      ]
+    },
+    {
+      "seed": 174,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 76160,
+      "prey_steps": 160612,
+      "predator_births": 62,
+      "prey_births": 471,
+      "catches": 430,
+      "energy_eaten": 1484.1543620132775,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8721,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 28,
+          "orphaned": 2,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 32,
+          "orphaned": 4,
+          "unresolved": 3
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        35137,
+        0
+      ]
+    },
+    {
+      "seed": 175,
+      "outcome": "predators_extinct",
+      "physics_steps": 3592,
+      "predator_steps": 11840,
+      "prey_steps": 191223,
+      "predator_births": 9,
+      "prey_births": 187,
+      "catches": 63,
+      "energy_eaten": 207.20283303252023,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 1630,
+      "children": {
+        "cohort": {
+          "independent": 2,
+          "hungry": 6,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 2,
+          "hungry": 6,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        6481,
+        200
+      ]
+    },
+    {
+      "seed": 176,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 66450,
+      "prey_steps": 233767,
+      "predator_births": 57,
+      "prey_births": 452,
+      "catches": 395,
+      "energy_eaten": 1361.6345524635708,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10645,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 18,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 22,
+          "orphaned": 4,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        31812,
+        730
+      ]
+    },
+    {
+      "seed": 177,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 53796,
+      "prey_steps": 286947,
+      "predator_births": 58,
+      "prey_births": 489,
+      "catches": 414,
+      "energy_eaten": 1300.6435458488982,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 3631,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 26,
+          "orphaned": 5,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        20486,
+        726
+      ]
+    },
+    {
+      "seed": 178,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 69796,
+      "prey_steps": 186697,
+      "predator_births": 66,
+      "prey_births": 482,
+      "catches": 429,
+      "energy_eaten": 1483.2639006646104,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13569,
+      "children": {
+        "cohort": {
+          "independent": 21,
+          "hungry": 25,
+          "orphaned": 10,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 21,
+          "hungry": 25,
+          "orphaned": 10,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29511,
+        593
+      ]
+    },
+    {
+      "seed": 179,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 62391,
+      "prey_steps": 246759,
+      "predator_births": 52,
+      "prey_births": 451,
+      "catches": 398,
+      "energy_eaten": 1302.207293023564,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10581,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 11,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 17,
+          "orphaned": 7,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        32419,
+        1160
+      ]
+    },
+    {
+      "seed": 180,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 50471,
+      "prey_steps": 335339,
+      "predator_births": 45,
+      "prey_births": 427,
+      "catches": 326,
+      "energy_eaten": 1041.997336452794,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6856,
+      "children": {
+        "cohort": {
+          "independent": 19,
+          "hungry": 11,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 19,
+          "hungry": 16,
+          "orphaned": 0,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21348,
+        0
+      ]
+    },
+    {
+      "seed": 181,
+      "outcome": "predators_extinct",
+      "physics_steps": 5785,
+      "predator_steps": 10798,
+      "prey_steps": 360613,
+      "predator_births": 10,
+      "prey_births": 298,
+      "catches": 63,
+      "energy_eaten": 206.4113866970318,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 95,
+      "children": {
+        "cohort": {
+          "independent": 1,
+          "hungry": 5,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 1,
+          "hungry": 5,
+          "orphaned": 4,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        5491,
+        0
+      ]
+    },
+    {
+      "seed": 182,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 65190,
+      "prey_steps": 219017,
+      "predator_births": 67,
+      "prey_births": 466,
+      "catches": 420,
+      "energy_eaten": 1430.1831251883468,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10046,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 21,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 27,
+          "orphaned": 9,
+          "unresolved": 7
+        }
+      },
+      "fostered": {
+        "short": 5,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27883,
+        715
+      ]
+    },
+    {
+      "seed": 183,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 78722,
+      "prey_steps": 170100,
+      "predator_births": 62,
+      "prey_births": 489,
+      "catches": 453,
+      "energy_eaten": 1539.8234622565446,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 16263,
+      "children": {
+        "cohort": {
+          "independent": 28,
+          "hungry": 19,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 28,
+          "hungry": 24,
+          "orphaned": 4,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 3,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        40071,
+        716
+      ]
+    },
+    {
+      "seed": 184,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 51565,
+      "prey_steps": 305813,
+      "predator_births": 52,
+      "prey_births": 454,
+      "catches": 372,
+      "energy_eaten": 1197.282314201884,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6717,
+      "children": {
+        "cohort": {
+          "independent": 25,
+          "hungry": 8,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 25,
+          "hungry": 11,
+          "orphaned": 4,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        21689,
+        1224
+      ]
+    },
+    {
+      "seed": 185,
+      "outcome": "predators_extinct",
+      "physics_steps": 3634,
+      "predator_steps": 13150,
+      "prey_steps": 185671,
+      "predator_births": 13,
+      "prey_births": 194,
+      "catches": 84,
+      "energy_eaten": 262.7254186142061,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 868,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 9,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 9,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        5699,
+        58
+      ]
+    },
+    {
+      "seed": 186,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 70148,
+      "prey_steps": 184393,
+      "predator_births": 66,
+      "prey_births": 484,
+      "catches": 456,
+      "energy_eaten": 1557.9396269190802,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8672,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 18,
+          "orphaned": 10,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 21,
+          "orphaned": 11,
+          "unresolved": 8
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27679,
+        901
+      ]
+    },
+    {
+      "seed": 187,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 29580,
+      "prey_steps": 426298,
+      "predator_births": 26,
+      "prey_births": 408,
+      "catches": 209,
+      "energy_eaten": 649.553568834463,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7148,
+      "children": {
+        "cohort": {
+          "independent": 8,
+          "hungry": 9,
+          "orphaned": 4,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 8,
+          "hungry": 9,
+          "orphaned": 4,
+          "unresolved": 5
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        15466,
+        1827
+      ]
+    },
+    {
+      "seed": 188,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 72821,
+      "prey_steps": 190381,
+      "predator_births": 74,
+      "prey_births": 502,
+      "catches": 472,
+      "energy_eaten": 1570.807288171519,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10115,
+      "children": {
+        "cohort": {
+          "independent": 26,
+          "hungry": 29,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 26,
+          "hungry": 32,
+          "orphaned": 6,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29371,
+        359
+      ]
+    },
+    {
+      "seed": 189,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 37314,
+      "prey_steps": 381780,
+      "predator_births": 40,
+      "prey_births": 434,
+      "catches": 275,
+      "energy_eaten": 877.1535683318839,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 7071,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 9,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 11,
+          "orphaned": 6,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        16894,
+        335
+      ]
+    },
+    {
+      "seed": 190,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 63696,
+      "prey_steps": 222734,
+      "predator_births": 65,
+      "prey_births": 494,
+      "catches": 450,
+      "energy_eaten": 1442.3581751824245,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 6154,
+      "children": {
+        "cohort": {
+          "independent": 28,
+          "hungry": 17,
+          "orphaned": 6,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 28,
+          "hungry": 19,
+          "orphaned": 6,
+          "unresolved": 12
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        25432,
+        400
+      ]
+    },
+    {
+      "seed": 191,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 64272,
+      "prey_steps": 245375,
+      "predator_births": 52,
+      "prey_births": 450,
+      "catches": 380,
+      "energy_eaten": 1310.980836362974,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11801,
+      "children": {
+        "cohort": {
+          "independent": 23,
+          "hungry": 16,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 23,
+          "hungry": 23,
+          "orphaned": 0,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 4,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29845,
+        1111
+      ]
+    },
+    {
+      "seed": 192,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 70213,
+      "prey_steps": 190655,
+      "predator_births": 63,
+      "prey_births": 468,
+      "catches": 420,
+      "energy_eaten": 1472.7984930958028,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 13278,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 23,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 30,
+          "orphaned": 3,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        32624,
+        1038
+      ]
+    },
+    {
+      "seed": 193,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 69200,
+      "prey_steps": 177821,
+      "predator_births": 69,
+      "prey_births": 486,
+      "catches": 453,
+      "energy_eaten": 1537.9118084586714,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 10635,
+      "children": {
+        "cohort": {
+          "independent": 24,
+          "hungry": 20,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 24,
+          "hungry": 25,
+          "orphaned": 10,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 1,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        29408,
+        1693
+      ]
+    },
+    {
+      "seed": 194,
+      "outcome": "predators_extinct",
+      "physics_steps": 5573,
+      "predator_steps": 12240,
+      "prey_steps": 350216,
+      "predator_births": 8,
+      "prey_births": 274,
+      "catches": 57,
+      "energy_eaten": 190.37950509785392,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4348,
+      "children": {
+        "cohort": {
+          "independent": 0,
+          "hungry": 8,
+          "orphaned": 0,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 0,
+          "hungry": 8,
+          "orphaned": 0,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        7400,
+        670
+      ]
+    },
+    {
+      "seed": 195,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 22084,
+      "prey_steps": 484309,
+      "predator_births": 16,
+      "prey_births": 381,
+      "catches": 133,
+      "energy_eaten": 400.6568815396934,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4927,
+      "children": {
+        "cohort": {
+          "independent": 3,
+          "hungry": 10,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 3,
+          "hungry": 10,
+          "orphaned": 1,
+          "unresolved": 2
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11348,
+        263
+      ]
+    },
+    {
+      "seed": 196,
+      "outcome": "predators_extinct",
+      "physics_steps": 5740,
+      "predator_steps": 21726,
+      "prey_steps": 296377,
+      "predator_births": 18,
+      "prey_births": 306,
+      "catches": 145,
+      "energy_eaten": 465.12352519039405,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4769,
+      "children": {
+        "cohort": {
+          "independent": 4,
+          "hungry": 13,
+          "orphaned": 1,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 4,
+          "hungry": 13,
+          "orphaned": 1,
+          "unresolved": 0
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        11283,
+        868
+      ]
+    },
+    {
+      "seed": 197,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 40410,
+      "prey_steps": 367365,
+      "predator_births": 39,
+      "prey_births": 440,
+      "catches": 300,
+      "energy_eaten": 980.1985471070931,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 8277,
+      "children": {
+        "cohort": {
+          "independent": 13,
+          "hungry": 14,
+          "orphaned": 3,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 13,
+          "hungry": 17,
+          "orphaned": 3,
+          "unresolved": 6
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        19458,
+        474
+      ]
+    },
+    {
+      "seed": 198,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 65576,
+      "prey_steps": 219933,
+      "predator_births": 66,
+      "prey_births": 460,
+      "catches": 417,
+      "energy_eaten": 1462.380382770507,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 11273,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 21,
+          "orphaned": 9,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 25,
+          "orphaned": 9,
+          "unresolved": 10
+        }
+      },
+      "fostered": {
+        "short": 0,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        27891,
+        1603
+      ]
+    },
+    {
+      "seed": 199,
+      "outcome": "coexist",
+      "physics_steps": 8002,
+      "predator_steps": 48016,
+      "prey_steps": 311826,
+      "predator_births": 52,
+      "prey_births": 446,
+      "catches": 352,
+      "energy_eaten": 1140.9919285270212,
+      "transfers": 0,
+      "transfers_without_recipient": 0,
+      "energy_offered": 0,
+      "energy_received": 0,
+      "post_fertile_steps": 4476,
+      "children": {
+        "cohort": {
+          "independent": 22,
+          "hungry": 10,
+          "orphaned": 5,
+          "unresolved": 0
+        },
+        "all": {
+          "independent": 22,
+          "hungry": 15,
+          "orphaned": 6,
+          "unresolved": 9
+        }
+      },
+      "fostered": {
+        "short": 2,
+        "orphan": 0
+      },
+      "mature_without_children": [
+        17660,
+        257
+      ]
+    }
+  ]
+}

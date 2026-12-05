@@ -632,3 +632,54 @@ bars were set before, in section 5, and the replays did not include this rule);
 the bars are choices.
 
 Everything above in this section was committed before the runs.
+
+### 6.1 Result: screen failed (H1 not met); hard stop
+
+200 episodes per arm, seeds 0-199 (commit 712e1814 holds the registration;
+[analysis/results/fostering_screen.json](analysis/results/fostering_screen.json)).
+The reference replayed rung 1's main arm exactly.
+
+| | Reference | Main: grandparents | Within 100 | Any post-fertile predator | With giving |
+|---|---:|---:|---:|---:|---:|
+| Children reaching independence per episode | 15.3 | 16.4 | 15.7 | 21.1 | 16.4 |
+| Difference from the reference | | +6.9% | +2.2% | +37.6% | +6.9% |
+| 95% interval of the difference per episode | | +0.40 to +1.68 | +0.04 to +0.64 | +4.61 to +6.88 | 0.00 to +2.11 |
+| Both species last (of 200) | 167 | 172 | 166 | 175 | 179 |
+| Moves per episode, for shortage / at a parent's death | | 5.9 / 0.2 | 0.9 / 0.0 | 21.2 / 1.6 | 5.6 / 0.2 |
+| Mean predators / prey (agents) | 6.4 / 38.6 | 6.6 / 37.6 | 6.4 / 38.3 | 7.5 / 33.0 | 6.5 / 37.5 |
+
+- **H1, children: not met.** The main arm had 6.9% more children reach
+  independence than the reference. The interval of the difference lies above 0,
+  but the gain is below the required 10% (3,274 against 3,064 children; 3,371 were
+  needed).
+- **H2, coexistence: met** (172 against 167 of 200).
+- **Verdict: the screen fails.** As registered, this is a hard stop: no further
+  rule for help from the old is screened in this world without the user.
+
+**What the arms show (reported, not tested):**
+
+- **Grandparents took in about 6 children per episode**, nearly all because the
+  parent was short, and about 1 more child per episode came of age.
+- **With any post-fertile predator as carer, kin or not, about 23 children per
+  episode moved** and 37.6% more children reached independence than in the
+  reference, with an interval above 0. As in
+  section 5, the arm without the kin restriction shows the larger difference. It
+  is a reported arm with one frozen checkpoint and cannot change the verdict.
+- **Within 100 units little happened** (0.9 moves per episode).
+- **Adding section 5's giving rule to fostering added nothing visible** (+6.9%
+  with it, +6.9% without).
+
+**Across sections 5 and 6:** against their same-batch references the kin-directed
+arms were +6.1% and +6.9%, the arms without the kin restriction +20.5% and +37.6%,
+and the arms with a range of 100 units -3.9% and +2.2%. In these frozen-policy
+runs, with episodes that start from 6 unrelated adults, the pattern fits limited
+access to kin better than a lack of food. The arms also differ in their
+populations, and none of this identifies a cause.
+
+### 6.2 Limits
+
+- Frozen policies from one checkpoint; nobody stays near kin because of the rule.
+- One fixed rule; a failure does not show that learned behaviour cannot do better.
+- Episodes start with 6 unrelated adults and last 8,000 steps, a child is grown
+  after 1,500: grandparents with living grandchildren are scarce by construction.
+- The replays that shaped the rule used seeds 0-59 of the test's own seeds.

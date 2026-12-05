@@ -21,6 +21,13 @@ more children reached independence; bar 10%). About 39 energy per episode was
 offered, but 39% of it found no living grown descendant. As registered, no
 training on giving in this world until a new decision.**
 
+**Fostering screen (2026-12-05, section 6): grandparents taking in hungry or
+orphaned grandchildren, as a fixed rule, also failed the bar (6.9% more children
+reached independence; bar 10%). In both screens the arm without the kin
+restriction showed a much larger difference (+20.5%, +37.6%), and the arm with a
+range of 100 units almost none. Hard stop: nothing further without a new
+decision.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:
