@@ -25,8 +25,14 @@ training on giving in this world until a new decision.**
 orphaned grandchildren, as a fixed rule, also failed the bar (6.9% more children
 reached independence; bar 10%). In both screens the arm without the kin
 restriction showed a much larger difference (+20.5%, +37.6%), and the arm with a
-range of 100 units almost none. Hard stop: nothing further without a new
-decision.**
+range of 100 units almost none.**
+
+**Founding families (2026-12-05, section 7): with episodes that start from 3
+families instead of 6 unrelated adults, the screen passed: under the fixed giving
+rule 11.5% more children reached independence (bar 10%; interval above 0), the
+first pass in this module. Fostering stayed below the bar (+6.7%), and within 100
+units neither rule showed a gain. Nothing has been learned or trained yet; the
+next step is a training plan, to be agreed.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed

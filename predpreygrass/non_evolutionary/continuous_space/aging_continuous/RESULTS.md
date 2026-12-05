@@ -743,3 +743,54 @@ world differs from rung 1's in the number of founders too, so its numbers are no
 comparable with sections 4 to 6, only within this section.
 
 Everything above in this section was committed before the runs.
+
+### 7.1 Result: screen passed (the giving arm met H1 and H2)
+
+200 episodes per arm, seeds 0-199 (commit 3d1310ff holds the registration;
+[analysis/results/families_screen.json](analysis/results/families_screen.json)).
+Intervals are 97.5%.
+
+| | Reference | Tested: giving | Tested: fostering | Giving within 100 | Fostering within 100 | Giving to any | Fostering by any |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Children reaching independence per episode | 18.7 | 20.8 | 19.9 | 18.8 | 18.8 | 20.9 | 23.4 |
+| Difference from the reference | | +11.5% | +6.7% | +0.5% | +0.6% | +11.8% | +25.2% |
+| Interval of the difference per episode | | +1.00 to +3.30 | +0.04 to +2.44 | -1.12 to +1.34 | -0.37 to +0.58 | +1.02 to +3.39 | +3.38 to +6.04 |
+| Both species last (of 200) | 186 | 184 | 185 | 187 | 180 | 189 | 182 |
+| Energy received per episode | | 35.9 | | 5.3 | | 46.3 | |
+| Gifts with no recipient | | 20% | | 89% | | 0.3% | |
+| Children taken in per episode | | | 10.7 | | 1.3 | | 28.1 |
+| Mean predators / prey (agents) | 7.7 / 31.6 | 8.3 / 28.1 | 8.1 / 29.6 | 7.7 / 30.9 | 7.7 / 31.5 | 8.5 / 27.2 | 8.7 / 27.2 |
+
+- **H0, the world is viable: met** (186 of 200; bar 150).
+- **Giving to kin: H1 met** (4,164 against 3,735 children reached independence,
+  +11.5%; 4,109 were needed; interval above 0) **and H2 met** (184 against 186).
+- **Fostering by kin: H1 not met** (+6.7%; interval above 0 but below the 10%
+  bar); H2 met (185 against 186).
+- **Verdict: the screen passes**, through the giving arm. It is the first of the
+  four screens in this module to pass.
+
+**What the arms show (reported, not tested):**
+
+- **With families, gifts found a recipient far more often:** 20% had none, against
+  39% with unrelated founders (section 5.1), and 35.9 energy per episode arrived
+  against 23.1. The two worlds differ in the number of founders too, so this is
+  not a clean comparison.
+- **Giving to kin and giving to anyone showed similar changes** here (+11.5% and
+  +11.8%). For fostering the arm without the kin restriction showed a larger
+  change (+25.2% against +6.7%).
+- **Within 100 units both rules did next to nothing** (+0.5%, +0.6%; 89% of gifts
+  found no recipient), although families start side by side. With these frozen
+  policies, relatives do not stay together.
+
+### 7.2 Limits
+
+- The pass is modest: 11.5% against a bar of 10%, with two tested arms. One
+  checkpoint, frozen policies, 200 episodes; not replicated on other seeds.
+- The rule is hard-coded and works at any distance. Nothing here shows that
+  giving, or staying near kin, would be learned; in the 100-unit arms no
+  gain was seen.
+- The giving arm has more predators and fewer prey than the reference (8.3 / 28.1
+  against 7.7 / 31.6); the difference in children includes those effects.
+- Founder ages and family size were set once. The world is not comparable with
+  sections 4 to 6 in absolute numbers.
+- This is help from post-fertile predators to descendants under imposed rules. It is not evidence of kin selection: nothing evolved or was learned.
