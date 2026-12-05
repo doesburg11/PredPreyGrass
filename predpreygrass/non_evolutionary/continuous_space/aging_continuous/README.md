@@ -13,7 +13,13 @@ end in 167 of 200 episodes, 55% of the children with a known fate died, and an a
 with free extra energy for parents had 69% more children reach independence; but
 the registered check for food to spare failed (3.6%
 against a bar of 10%), so the rung is not met. That check turned out to be a poor
-measure. Nothing further is built without a new decision.**
+measure.**
+
+**Rung 2, first step (2026-12-05, section 5): a best-case screen for giving by
+post-fertile predators to their grown descendants failed its registered bar (6.1%
+more children reached independence; bar 10%). About 39 energy per episode was
+offered, but 39% of it found no living grown descendant. As registered, no
+training on giving in this world until a new decision.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed

@@ -512,3 +512,52 @@ near kin because of the rule; only the post-fertile give; one checkpoint; the ba
 (10%, 20 episodes) and the keep level of 12 are choices.
 
 Everything above in this section was committed before the runs.
+
+### 5.1 Result: screen failed (H1 not met)
+
+200 episodes per arm, seeds 0-199 (commit 923c30ad holds the registration;
+[analysis/results/giving_screen.json](analysis/results/giving_screen.json)). The
+reference replayed rung 1's main arm exactly.
+
+| | Reference | Main: keeps 12 | Keeps 18 | Within 100 | To any predator |
+|---|---:|---:|---:|---:|---:|
+| Children reaching independence per episode | 15.3 | 16.3 | 15.9 | 14.7 | 18.5 |
+| Difference from the reference | | +6.1% | +4.1% | -3.9% | +20.5% |
+| 95% interval of the difference per episode | | -0.09 to +1.96 | -0.07 to +1.33 | -1.58 to +0.34 | +2.13 to +4.11 |
+| Both species last (of 200) | 167 | 178 | 172 | 168 | 175 |
+| Energy offered per episode | | 38.9 | 17.3 | 39.3 | 41.0 |
+| Energy received per episode | | 23.1 | 10.1 | 3.2 | 40.4 |
+| Transfers with no recipient | | 39% | 40% | 92% | 1% |
+
+- **H1, children: not met.** The main arm had 6.1% more children reach
+  independence than the reference, against the required 10%, and the interval of the difference includes
+  0.
+- **H2, coexistence: met** (178 against 167 of 200).
+- **Verdict: the screen fails.** As registered, there is no training on giving in
+  this world, and the line stops until the user decides.
+
+**What the arms show (reported, not tested):**
+
+- **There was something to give this time.** The post-fertile offered about 39
+  energy per episode, more than the 10 to 25 worked out beforehand, and 23 reached
+  a descendant, within that range. In section 3 it was 0.36.
+- **Often no descendant was there to receive it.** In 39% of the main arm's
+  transfers the giver had no living grown descendant that was not itself
+  post-fertile, and that energy was lost.
+- **Within 100 units almost nothing arrived** (3.2 energy per episode; 92% of
+  transfers found no recipient), in line with the distances of section 4.2.
+- **Given to any predator, kin or not, nearly all of it arrived** (40.4 of 41.0
+  energy per episode), and 18.5 against 15.3 children per episode reached
+  independence (20.5% more, interval above 0). This is a description of one
+  reported arm with one frozen checkpoint; it cannot change the verdict, and it
+  is not kin-directed giving.
+
+### 5.2 Limits
+
+- Frozen policies from one checkpoint; the old neither hunt more nor stay near kin
+  because of the rule.
+- One fixed rule. A failure does not show that learned giving cannot work here.
+- Only the post-fertile give, and only to grown descendants. In an episode of
+  8,000 steps that starts with 6 unrelated adults, a child is grown after 1,500
+  steps, so few old predators have grown descendants for long.
+- The keep level (12) and the bars are choices.
