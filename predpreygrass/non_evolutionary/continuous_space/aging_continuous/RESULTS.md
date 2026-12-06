@@ -1173,3 +1173,32 @@ viable, and with about 8 predators one sex can die out by chance.
 children or giving; a pass is a ceiling, not evidence that fathers would learn to
 give or to return to the mother; males that never give stop eating when satiated;
 the handicap values, the keep level 12 and the bar of 20% are choices.
+
+**Amendments after the build, before any run (2026-12-06).** The design above is
+unchanged; these are the details it left open, as built
+([environment.py](environment.py), [analysis/fathers_screen.py](analysis/fathers_screen.py),
+[tests/test_sexes.py](tests/test_sexes.py)):
+
+- Founders are female and male in turn; a child's sex is drawn at conception from
+  its own random stream.
+- A "fertile male" is a living male that is mature and not post-fertile (the same
+  age window as for females, the declining years included). His energy plays no
+  part, and he pays nothing at a conception.
+- The handicap applies from the first move after a conception until the first
+  move after the last child has left (come of age, died or been fostered), to
+  whoever carries a child, and multiplies the decline of speed with age.
+- A giving male catches prey even when satiated, as the old did in sections 5 to
+  10: in the father arms while he has a living dependent child, in the any-male
+  arm while any other predator carries a child. What the mother cannot hold (the
+  energy cap) is lost; in the range arm, all of it when she is beyond 100 units.
+  A dead father's children receive nothing.
+- Descent lines (ancestors) stay maternal; nothing in this screen uses them.
+- The no-handicap world has its own reference, so the batch is six arms. The arms
+  are made with `--settings SEXES` plus `--set` per key.
+- The viability bars use the rule of section 4 (at least three quarters of the
+  episodes): 38 of 50 in the pilot, 150 of 200 in H0. H1 and H2 use section 10's
+  code unchanged.
+- Seen before the runs (disclosed): two episodes of the tested arm at handicap
+  0.7 on seeds 9000 and 9001, to test the command path; both coexisted.
+
+Everything above in this section was committed before the pilot and the runs.

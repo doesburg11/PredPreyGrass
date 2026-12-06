@@ -184,6 +184,28 @@ DEFAULT_CONFIG = {
     # the child from then on.
     "dependency_fostering": None,
     "dependency_fostering_range": None,
+    # Two sexes (predators only; needs dependency_duration). Founders are
+    # female and male in turn; a child's sex is a fair draw at conception.
+    # Only females bear: a female conceives as before, if a living male that
+    # is mature and not post-fertile exists; the nearest one, at any
+    # distance, is the father.
+    "predator_sexes": False,
+    # A predator with at least one dependent child has its top speed
+    # multiplied by this (1.0: no handicap; needs dependency_duration).
+    "dependency_carry_speed": 1.0,
+    # Provisioning by males (a hard-coded rule, for screening; needs
+    # predator_sexes and satiation; None: off). "father": a male with a
+    # living dependent child catches even when satiated; what a catch would
+    # lift him above the keep level goes to the predator carrying his
+    # youngest dependent child, if within the range (None: any distance);
+    # what she cannot hold, or all of it when she is out of range, is lost.
+    # "any_male": every male, while any other predator carries a child,
+    # does the same for the nearest predator carrying a child.
+    "predator_father_provisioning": None,
+    "predator_father_provisioning_range": None,
+    # The energy such a male keeps for himself from a catch (None: up to
+    # the satiation level).
+    "predator_father_provisioning_keep": None,
     # Founding families (predators only; 0: off, founders are unrelated).
     # The founders are founders_predator_families families of one parent
     # and founders_predator_family_children grown children of it, so
@@ -271,6 +293,7 @@ class Animal:
         "ancestors",
         "dependents",
         "last_birth",
+        "sex",
     )
 
     def __init__(self, agent_id, species, position, velocity, energy, settings):
@@ -278,8 +301,10 @@ class Animal:
         self.retry_at = 0  # earliest physics step of the next birth attempt
         self.ancestors = frozenset()  # IDs of parent, grandparent, ...
         # Per child, oldest first: [age, unfed steps, physics step of birth,
-        # its ancestors if it was fostered (None: those of its carrier)].
+        # its ancestors if it was fostered (None: those of its carrier)],
+        # and with predator_sexes also [..., its father's id, its sex].
         self.dependents = []
+        self.sex = None  # "female" or "male" with predator_sexes
         self.last_birth = None  # physics step of its latest birth
         self.id = agent_id
         self.species = species
@@ -377,6 +402,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.family_children = c["founders_predator_family_children"]
         self.family_ages = (c["founders_predator_parent_age"], c["founders_predator_child_age"])
         self.dependent = self.dependency["duration"] is not None
+        self.sexes = c["predator_sexes"]
+        self.carry_speed = c["dependency_carry_speed"]
+        self.father_provisioning = c["predator_father_provisioning"]
+        self.father_range = c["predator_father_provisioning_range"]
+        self.father_keep = c["predator_father_provisioning_keep"]
         for key in FIXES:
             if not isinstance(c[key], bool):
                 raise ValueError(f"{key} must be True or False")
@@ -404,6 +434,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.time_step = 0
         self.birth_rng = random.Random()
         self.aging_rng = random.Random()
+        self.sex_rng = random.Random()
         self.next_id = {}
         self.births = {}
         # This episode's records, for analysis (not part of the dynamics).
@@ -556,6 +587,31 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("reproduction_predator_independence_reward must be finite and nonnegative")
         if self.independence_reward and not self.dependent:
             raise ValueError("reproduction_predator_independence_reward needs dependency_duration")
+        if not isinstance(self.sexes, bool):
+            raise ValueError("predator_sexes must be True or False")
+        if self.sexes and not self.dependent:
+            raise ValueError("predator_sexes needs dependency_duration")
+        if not plain(self.carry_speed, 0) or not 0 < self.carry_speed <= 1:
+            raise ValueError("dependency_carry_speed must be in (0, 1]")
+        if self.carry_speed != 1 and not self.dependent:
+            raise ValueError("dependency_carry_speed needs dependency_duration")
+        if self.father_provisioning not in (None, "father", "any_male"):
+            raise ValueError('predator_father_provisioning must be None, "father" or "any_male"')
+        if self.father_provisioning is not None and not (self.sexes and satiation is not None):
+            raise ValueError("predator_father_provisioning needs predator_sexes and energy_predator_satiation")
+        if self.father_range is not None and (
+            not plain(self.father_range, 0) or self.father_range == 0 or self.father_provisioning is None
+        ):
+            raise ValueError("predator_father_provisioning_range must be None or positive, with predator_father_provisioning on")
+        if self.father_keep is not None and (
+            not plain(self.father_keep, 0)
+            or not 0 < self.father_keep <= self.max_energy["predator"]
+            or self.father_provisioning is None
+        ):
+            raise ValueError(
+                "predator_father_provisioning_keep must be None or in (0, energy_predator_max], "
+                "with predator_father_provisioning on"
+            )
         for key in ("founders_predator_families", "founders_predator_family_children"):
             if not plain(c[key], 0, integer=True):
                 raise ValueError(f"{key} must be a nonnegative integer")
@@ -621,6 +677,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.birth_rng = random.Random(None if seed is None else seed + 1)
         # Its own stream, so the other three are those of the base environment.
         self.aging_rng = random.Random(None if seed is None else seed + 2)
+        # Its own stream too: the sexes of children.
+        self.sex_rng = random.Random(None if seed is None else seed + 3)
         self.death_log, self.birth_log, self.meal_log, self.transfer_log = [], [], [], []
         self.dependent_log, self.kin_log, self.carry_exposure, self.subsidy_paid = [], [], {}, 0.0
         self.foster_log, self.elder_log = [], []
@@ -639,6 +697,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             position = Vector(spawn.randint(0, self.width), spawn.randint(0, self.height))
             self.predators.append(self._animal("predator", i, position))
         self.entities = self.prey + self.predators
+        if self.sexes:
+            for index, animal in enumerate(self.predators):
+                animal.sex = "male" if index % 2 else "female"
         if self.families:
             self._found_families()
         for animal in ([] if self.families else self.predators) + self.prey:
@@ -774,6 +835,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 born = self._independence(rewards)
                 self._record_kin()
             born += self._reproduce(rewards, terminateds, truncateds, infos)
+        if self.carry_speed != 1.0:
+            # Children came or went in this step (births, coming of age,
+            # deaths, fostering): the next move uses the new top speed.
+            for predator in self.predators:
+                self._set_speed(predator)
         for child, parent in born:
             rewards[child] = 0.0
             terminateds[child] = False
@@ -909,12 +975,15 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             if predator.alive:
                 before = predator.energy
                 gain = self.catch_efficiency * prey_energy
-                if self._provider(predator):
-                    keep = self.satiation if self.provisioning_keep is None else self.provisioning_keep
+                kind = self._provider(predator)
+                if kind:
+                    keep = self.provisioning_keep if kind == "elder" else self.father_keep
+                    if keep is None:
+                        keep = self.satiation
                     own = min(gain, max(0.0, keep - predator.energy))
                     self._gain(predator, own)
                     if gain > own:
-                        self._provide(predator, gain - own)
+                        (self._provide if kind == "elder" else self._father_provide)(predator, gain - own)
                 else:
                     self._gain(predator, gain)
                 self.meal_log.append(
@@ -964,9 +1033,59 @@ class PredPreyGrassContinuous(MultiAgentEnv):
     # --- Aging -----------------------------------------------------------
 
     def _provider(self, predator):
-        """Whether the predator provisions others: the rule is on and it is
-        post-fertile (in the physics step now being played)."""
-        return self.provisioning is not None and self._stage(predator, 1) == "post_fertile"
+        """How the predator provisions others, or None: "elder" when that
+        rule is on and it is post-fertile (in the physics step now being
+        played), "father" when the males' rule is on and applies to it."""
+        if self.provisioning is not None and self._stage(predator, 1) == "post_fertile":
+            return "elder"
+        if self.father_provisioning is not None and predator.sex == "male":
+            if self.father_provisioning == "father":
+                if self._youngest_child_carrier(predator) is not None:
+                    return "father"
+            elif any(other.dependents for other in self.predators if other is not predator and other.alive):
+                return "father"
+        return None
+
+    def _youngest_child_carrier(self, father):
+        """The living predator that carries the father's youngest dependent
+        child (the latest born of equals), or None."""
+        best = None
+        for carrier in self.predators:
+            if not carrier.alive:
+                continue
+            for child in carrier.dependents:
+                if len(child) > 4 and child[4] == father.id:
+                    key = (child[0], -child[2])
+                    if best is None or key < best[0]:
+                        best = (key, carrier)
+        return None if best is None else best[1]
+
+    def _father_provide(self, giver, amount):
+        """Pass energy to one predator that carries a child (see
+        predator_father_provisioning). What it cannot hold is lost; all is
+        lost when there is none within the range."""
+        if self.father_provisioning == "father":
+            recipient = self._youngest_child_carrier(giver)
+            if recipient is not None and self.father_range is not None:
+                if self.torus.distance(giver.position, recipient.position) > self.father_range:
+                    recipient = None
+        else:
+            recipient = None
+            nearest = None
+            for other in self.predators:
+                if other is giver or not other.alive or not other.dependents:
+                    continue
+                distance = self.torus.distance(giver.position, other.position)
+                if self.father_range is not None and distance > self.father_range:
+                    continue
+                if nearest is None or distance < nearest:
+                    nearest, recipient = distance, other
+        received = 0.0
+        if recipient is not None:
+            before = recipient.energy
+            self._gain(recipient, amount)
+            received = recipient.energy - before
+        self.transfer_log.append((giver.id, None if recipient is None else recipient.id, amount, received, self.time_step - 1))
 
     def _provide(self, giver, amount):
         """Pass energy to the eligible living predators, nearest first:
@@ -1083,10 +1202,13 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             duration = self.dependency["duration"]
             ready = [c for c in parent.dependents if c[0] >= duration]
             parent.dependents = [c for c in parent.dependents if c[0] < duration]
-            for age, _, born_at, ancestors in ready:
+            for record in ready:
+                age, born_at, ancestors = record[0], record[2], record[3]
                 child = self._place_child(parent)
                 if ancestors is not None:
                     child.ancestors = ancestors
+                if self.sexes:
+                    child.sex = record[5]
                 child.age = age
                 self._set_speed(child)
                 born.append((child.id, parent.id))
@@ -1166,10 +1288,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         """Top speed at the animal's age."""
         a = self.aging[animal.species]
         start, end = a["speed_decline_start"], a["speed_decline_end"]
-        if start is None:
+        if start is None and self.carry_speed == 1.0:
             return
-        progress = min(1.0, max(0.0, (animal.age - start) / (end - start)))
-        animal.max_speed = self.top_speed[animal.species] * (1.0 - progress * (1.0 - a["speed_old_fraction"]))
+        progress = 0.0 if start is None else min(1.0, max(0.0, (animal.age - start) / (end - start)))
+        carry = self.carry_speed if animal.dependents else 1.0
+        animal.max_speed = self.top_speed[animal.species] * (1.0 - progress * (1.0 - a["speed_old_fraction"])) * carry
 
     def _fertility(self, animal, age_offset=0):
         """The chance that a birth attempt succeeds at the animal's age."""
@@ -1233,6 +1356,18 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                     died.append(animal)
         self._die(died, "died_of_age", terminateds, truncateds, infos)
 
+    def _father(self, mother):
+        """The nearest living male that is mature and not post-fertile
+        (the first in list order of equals), or None."""
+        best = None
+        for other in self.predators:
+            if other.sex != "male" or not other.alive or self._fertility(other) <= 0.0:
+                continue
+            distance = self.torus.distance(mother.position, other.position)
+            if best is None or distance < best[0]:
+                best = (distance, other)
+        return None if best is None else best[1]
+
     def _reproduce(self, rewards, terminateds, truncateds, infos):
         """Births at the energy threshold (SPEC.md, section 6). Returns
         [(child, parent)]."""
@@ -1260,11 +1395,21 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             fertility = self._fertility(parent)
             if fertility <= 0.0 or parent.retry_at > self.time_step:
                 continue
+            father = None
+            if carries and self.sexes:
+                if parent.sex != "female":
+                    continue
+                father = self._father(parent)
+                if father is None:
+                    continue
             if fertility < 1.0 and self.aging_rng.random() >= fertility:
                 parent.retry_at = self.time_step + self.aging[species]["fertility_retry_delay"]
                 continue
             if carries:
-                parent.dependents.append([0, 0, self.time_step - 1, None])
+                child = [0, 0, self.time_step - 1, None]
+                if self.sexes:
+                    child += [father.id, "female" if self.sex_rng.random() < 0.5 else "male"]
+                parent.dependents.append(child)
                 waiting += 1
             else:
                 born.append((self._place_child(parent).id, parent.id))

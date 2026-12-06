@@ -215,6 +215,12 @@ FAMILIES_FOSTER_LOCAL = dict(FAMILIES_FOSTER, dependency_fostering_range=100)
 FAMILIES_GIVE_ANY = dict(FAMILIES_GIVE, aging_predator_provisioning="any")
 FAMILIES_FOSTER_ANY = dict(FAMILIES, dependency_fostering="any")
 
+# The fathers screen (RESULTS.md, section 11): the dependent-children world
+# with two sexes and 8 founders (4 females, 4 males). The handicap of a
+# carrying mother and the giving rule are added per arm
+# (analysis/fathers_screen.py).
+SEXES = dict(DEPENDENTS_MAIN, predator_count=8, predator_sexes=True)
+
 # The training run (RESULTS.md, section 9): the family world, giving only
 # within 100 units, predators sense their kin, and a child's coming of age
 # is rewarded. The control is the same, but what is given is lost.
