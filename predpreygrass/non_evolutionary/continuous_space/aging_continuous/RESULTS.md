@@ -1350,3 +1350,54 @@ when satiated (section 11's amendments), so a pass is about hunting more and
 passing it on together, not about the transfer alone; the policies were trained
 without sexes, aging, children, handicap or giving; the handicap 0.85, the keep
 level 12 and the bars are choices; one batch, no replication.
+
+### 12.1 Result (2026-12-06): met (D0, D1 and D2 hold)
+
+200 episodes per arm, seeds 8000-8199, registration and code in commit 62c5afe1
+([analysis/results/fathers_direct.json](analysis/results/fathers_direct.json)).
+
+| | Reference | Father gives (tested) | Any male gives | Father gives, within 100 |
+|---|---:|---:|---:|---:|
+| Both species last (of 200; 150 needed) | 112 | 185 | 178 | 104 |
+| Predators die out | 88 | 11 | 7 | 96 |
+| Prey die out | 0 | 4 | 15 | 0 |
+| Children reaching independence per episode | 3.7 | 15.0 | 18.7 | 3.2 |
+| Share of children that died (cohort) | 65% | 34% | 31% | 67% |
+| Mean predators alive | 5.1 | 8.2 | 9.3 | 4.9 |
+| Mean prey alive | 49.4 | 32.5 | 26.9 | 48.2 |
+| Energy offered per episode | 0 | 223 | 314 | 87 |
+| Energy received per episode | 0 | 200 | 276 | 5 |
+
+- **D0: holds.** The reference is not viable (112 of 200).
+- **D1: holds.** With the father rule both species last in 185 of 200 episodes.
+- **D2: holds.** The share of lasting episodes is 36.5 points higher (95%
+  interval +29.0 to +44.5 points, paired by seed).
+- **Verdict: met.** Under the frozen policies, the slowed-mother world did not
+  meet the viability bar without giving and met it with the fixed father rule.
+
+**Reading (description, not tested):**
+
+- Children reaching independence are about four times the reference (15.0
+  against 3.7 per episode), and the share of children that die falls from 65% to
+  34%.
+- The reported comparison shows no additional benefit of paternity: when every
+  male gives to the nearest carrying mother the numbers are similar or higher (178 episodes, 18.7
+  children), with more episodes in which the prey die out (15 against 4). The
+  screen therefore does not show a benefit of giving to one's own children over
+  giving to any child.
+- Distance appears to matter greatly in this comparison: with the same rule
+  limited to 100 units, 5 of 87 energy offered arrives (94% of gifts had no
+  recipient) and the arm looks like the reference (104 episodes, 3.2 children).
+  This suggests that under these policies fathers are rarely within 100 units
+  of the mothers of their children.
+
+**Limits:** a fixed rule with unlimited range, so a ceiling and not evidence
+that fathers would learn to give or to return; a giving male also hunts when
+satiated, so the tested arm combines more hunting with the transfer and does not
+separate them; one
+batch, no replication; the handicap 0.85, keep level 12 and the bars are
+choices; the policies were trained without sexes, aging, children, handicap or
+giving.
+
+**Next, as registered:** a training plan is written for the user to approve.
+Nothing is trained and no further arm is run before that.
