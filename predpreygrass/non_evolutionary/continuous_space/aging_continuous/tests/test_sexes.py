@@ -297,8 +297,88 @@ def test_direct_verdict_needs_a_failing_reference_and_a_viable_giving_arm():
     # Only the reported arms doing well does not meet the test.
     only_reported = {n: rows(18 if n in ("any_male", "father_local") else 8) for n in fathers_screen.ARMS}
     assert not fathers_screen.direct_report(only_reported)["met"]
+    # Section 13 names its own tested arm.
+    home = {n: rows(18 if n == "home" else 8) for n in fathers_screen.HOME_ARMS}
+    assert fathers_screen.direct_report(home, "home")["met"] and fathers_screen.direct_report(home, "home")["tested"] == "home"
+    assert not fathers_screen.direct_report(home, "father")["met"]
     # Paired by seed: the same counts in other episodes give a wider interval.
     reference = rows(10)
     nested, crossed = rows(14), rows(14)[::-1]
     width = lambda give: (lambda ci: ci[1] - ci[0])(fathers_screen.lasting(reference, give, np.random.default_rng(0))["difference_ci95"])
     assert width(crossed) > width(nested)
+
+
+def _carry_world(**extra):
+    env = world(
+        predator_father_provisioning="father", predator_father_provisioning_keep=12.0,
+        predator_father_provisioning_range=100, predator_father_provisioning_carry=True, prey_count=2, dependency_duration=2000, **extra,
+    )
+    env.prey[1].position = Vector(700.0, 400.0)  # out of reach: the episode goes on after a catch
+    f0, m1, f2, m3 = env.predators
+    f0.dependents.append([0, 0, 0, None, m1.id, "female"])
+    f0.position, m1.position = Vector(100.0, 100.0), Vector(500.0, 100.0)
+    f2.position, m3.position = Vector(100.0, 700.0), Vector(500.0, 700.0)
+    return env, f0, m1
+
+
+def test_carry_needs_the_father_rule_and_a_range():
+    for extra in ({"predator_father_provisioning": "any_male", "predator_father_provisioning_range": 100},
+                  {"predator_father_provisioning": "father"}):
+        with pytest.raises(ValueError):
+            world(predator_father_provisioning_carry=True, **extra)
+
+
+def test_a_father_carries_his_surplus_home_and_hands_it_over_within_the_range():
+    env, mother, father = _carry_world()
+    father.energy = 11.0
+    env.prey[0].position = Vector(500.0, 100.0)
+    env.prey[0].energy = 8.0
+    stop(env)
+    gain = env.catch_efficiency * 8.0
+    assert father.load == pytest.approx(gain - 1.0) and not env.transfer_log
+    before = mother.energy
+    start = env.torus.distance(father.position, mother.position)
+    stop(env, 5)  # his action is "stop", but he heads for her
+    assert env.torus.distance(father.position, mother.position) < start - 5 and father.load > 0
+    for _ in range(400):
+        if not father.load:
+            break
+        stop(env)
+    (giver, recipient, offered, received, _), = env.transfer_log
+    assert (giver, recipient) == (father.id, mother.id) and offered == pytest.approx(gain - 1.0)
+    assert env.torus.distance(father.position, mother.position) <= 100 + 2 * father.max_speed
+    assert received > 0 and mother.energy > before - 1.0
+
+
+def test_a_load_is_lost_when_the_child_is_gone_and_capped_at_the_energy_maximum():
+    env, mother, father = _carry_world()
+    father.load = 100.0
+    father.energy = 11.0
+    env.prey[0].position = Vector(500.0, 100.0)
+    env.prey[0].energy = 8.0
+    stop(env)
+    assert father.load == env.max_energy["predator"]
+    mother.dependents.clear()
+    stop(env)
+    (giver, recipient, offered, received, _), = env.transfer_log
+    assert recipient is None and received == 0 and father.load == 0
+
+
+def test_without_carry_nothing_is_loaded():
+    env = world(predator_father_provisioning="father", predator_father_provisioning_keep=12.0)
+    assert all(p.load == 0 for p in env.predators) and not env.father_carry
+
+
+def test_a_full_mother_takes_only_what_she_can_hold_and_more_catches_add_to_the_load():
+    env, mother, father = _carry_world()
+    father.position = Vector(150.0, 100.0)  # within the range
+    father.load = 5.0
+    mother.energy = env.max_energy["predator"] - 2.0
+    stop(env)
+    (_, recipient, offered, received, _), = env.transfer_log
+    assert recipient == mother.id and offered == 5.0 and received == pytest.approx(2.0) and father.load == 0
+    # Out of range again, loaded, and a prey in his way: the load grows.
+    father.position, father.load, father.energy = Vector(500.0, 100.0), 3.0, 12.0
+    env.prey[0].position, env.prey[0].energy = Vector(500.0, 100.0), 4.0
+    stop(env)
+    assert father.load == pytest.approx(3.0 + env.catch_efficiency * 4.0) and len(env.transfer_log) == 1

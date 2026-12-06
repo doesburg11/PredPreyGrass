@@ -206,6 +206,14 @@ DEFAULT_CONFIG = {
     # The energy such a male keeps for himself from a catch (None: up to
     # the satiation level).
     "predator_father_provisioning_keep": None,
+    # Bringing it home (needs the "father" rule and a range): the surplus
+    # is not passed at the catch but carried (at most energy_predator_max;
+    # more is lost). While he carries, his action is overridden: he heads
+    # for the carrier of his youngest dependent child at top speed, still
+    # catching what he touches, and hands over all of it once within the
+    # range. What she cannot hold is lost; so is the load when no such
+    # carrier lives any more.
+    "predator_father_provisioning_carry": False,
     # Founding families (predators only; 0: off, founders are unrelated).
     # The founders are founders_predator_families families of one parent
     # and founders_predator_family_children grown children of it, so
@@ -294,6 +302,7 @@ class Animal:
         "dependents",
         "last_birth",
         "sex",
+        "load",
     )
 
     def __init__(self, agent_id, species, position, velocity, energy, settings):
@@ -305,6 +314,7 @@ class Animal:
         # and with predator_sexes also [..., its father's id, its sex].
         self.dependents = []
         self.sex = None  # "female" or "male" with predator_sexes
+        self.load = 0.0  # food a father carries home (predator_father_provisioning_carry)
         self.last_birth = None  # physics step of its latest birth
         self.id = agent_id
         self.species = species
@@ -407,6 +417,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.father_provisioning = c["predator_father_provisioning"]
         self.father_range = c["predator_father_provisioning_range"]
         self.father_keep = c["predator_father_provisioning_keep"]
+        self.father_carry = c["predator_father_provisioning_carry"]
         for key in FIXES:
             if not isinstance(c[key], bool):
                 raise ValueError(f"{key} must be True or False")
@@ -603,6 +614,12 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             not plain(self.father_range, 0) or self.father_range == 0 or self.father_provisioning is None
         ):
             raise ValueError("predator_father_provisioning_range must be None or positive, with predator_father_provisioning on")
+        if not isinstance(self.father_carry, bool):
+            raise ValueError("predator_father_provisioning_carry must be a boolean")
+        if self.father_carry and (self.father_provisioning != "father" or self.father_range is None):
+            raise ValueError(
+                'predator_father_provisioning_carry needs predator_father_provisioning "father" and a range'
+            )
         if self.father_keep is not None and (
             not plain(self.father_keep, 0)
             or not 0 < self.father_keep <= self.max_energy["predator"]
@@ -939,6 +956,13 @@ class PredPreyGrassContinuous(MultiAgentEnv):
     def _move(self, animal, action, catcher, aways, catches):
         """One animal's update (SPEC.md, 3.2 and 3.3), given its contacts."""
         desired = self._desired_velocity(action, animal)
+        if animal.load > 0:
+            home = self._youngest_child_carrier(animal)
+            if home is not None:
+                # A father with a load heads for the mother, whatever his action.
+                desired = Vector(*self.torus.offset(animal.position, home.position))
+                desired.normalize()
+                desired.mult(animal.max_speed)
         if catcher is not None:
             animal.alive = False
             catches.append((catcher, animal.energy))
@@ -982,7 +1006,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                         keep = self.satiation
                     own = min(gain, max(0.0, keep - predator.energy))
                     self._gain(predator, own)
-                    if gain > own:
+                    if gain > own and kind == "father" and self.father_carry:
+                        predator.load = min(self.max_energy["predator"], predator.load + gain - own)
+                    elif gain > own:
                         (self._provide if kind == "elder" else self._father_provide)(predator, gain - own)
                 else:
                     self._gain(predator, gain)
@@ -993,6 +1019,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             count = eaten.get(prey.id, 0)
             if count:
                 self._gain(prey, count * self.grass_gain)
+        if self.father_carry:
+            self._deliver()
         living = self.predators + self.prey
         for animal in living:
             animal.energy = animal.energy - (
@@ -1086,6 +1114,26 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             self._gain(recipient, amount)
             received = recipient.energy - before
         self.transfer_log.append((giver.id, None if recipient is None else recipient.id, amount, received, self.time_step - 1))
+
+    def _deliver(self):
+        """Fathers with a load hand it over once within the range of the
+        carrier of their youngest dependent child; without such a carrier
+        the load is lost (logged as a transfer without recipient)."""
+        for father in self.predators:
+            if father.load <= 0 or not father.alive:
+                continue
+            recipient = self._youngest_child_carrier(father)
+            if recipient is not None and self.torus.distance(father.position, recipient.position) > self.father_range:
+                continue  # still on his way
+            received = 0.0
+            if recipient is not None:
+                before = recipient.energy
+                self._gain(recipient, father.load)
+                received = recipient.energy - before
+            self.transfer_log.append(
+                (father.id, None if recipient is None else recipient.id, father.load, received, self.time_step - 1)
+            )
+            father.load = 0.0
 
     def _provide(self, giver, amount):
         """Pass energy to the eligible living predators, nearest first:

@@ -1401,3 +1401,73 @@ giving.
 
 **Next, as registered:** a training plan is written for the user to approve.
 Nothing is trained and no further arm is run before that.
+
+## 13. Bringing it home: does the father rule still work when he must walk to her? (pre-registered 2026-12-06)
+
+**Why:** in section 12 the father rule made the slowed-mother world viable only
+with giving at any distance; limited to 100 units almost nothing arrived. Before
+any training, this screen asks whether a father who carries his surplus to the
+mother, paying for the walk in time and energy, can do the same. If so, what
+training would have to produce is concrete: return to her. Chosen by the user
+after 12.1. No training.
+
+**World:** as in section 12 (`SEXES`, carrying mothers at 85% speed, frozen
+BE-01 policies).
+
+**The tested rule (new code, off by default):** a male with a living dependent
+child takes from a catch only what lifts his own energy to 12; the rest becomes a
+load he carries (at most
+24, the energy maximum; more is lost). While he has a load his own action is
+overridden: he heads for the carrier of his youngest dependent child at top
+speed, still catching the prey he touches. Once within 100 units he hands over
+the whole load; what she cannot hold is lost. If no such carrier lives any more,
+the load is lost. A load costs him nothing beyond the movement itself and does
+not feed him.
+
+**Arms** (200 episodes each, seeds 10000-10199, never used before; one batch):
+
+| Arm | Rule | Role |
+|---|---|---|
+| reference | no giving | baseline |
+| brings it home | the rule above | tested |
+| father gives, within 100 | section 12's rule with the range, no carrying | reported (lower comparison) |
+| father gives, any distance | section 12's tested rule | reported (ceiling) |
+
+**Tests, set before the runs** (those of section 12, with the brings-it-home arm
+as the tested one; same code):
+
+- **D0 (premise):** the reference is not viable (fewer than 150 of 200).
+- **D1:** the brings-it-home arm is viable (at least 150 of 200).
+- **D2:** the 95% bootstrap interval of the difference in the share of lasting
+  episodes, brings-it-home minus reference (10,000 resamples of seeds, paired by
+  seed; percentile method, random seed 0), lies above 0.
+
+**Verdict:** met only if all three hold; if D0 fails the verdict is "not met"
+and the numbers are a description. Children reaching independence, energy
+offered and received, and the two reported arms are described, not tested.
+
+**After the verdict, hard stop either way.** If met: the training plan (males
+sense the mother of their youngest child, giving only within 100 units, reward
+to both parents at the end of infancy, against a control in which the gift is
+lost) is written for the user to approve; nothing is trained before that. If not
+met: provisioning by fathers stops at section 12's ceiling and goes back to the
+user. No other range, load limit, keep level, handicap or seed set is tried to
+change the verdict.
+
+**What to expect:** more likely met than not. The arena is 800 by 800 and wraps,
+so she is at most about 570 units away and he is faster than a carrying mother;
+against it, a walking father does not hunt by his policy, and the load limit
+caps what one trip brings.
+
+**Limits known in advance:** the father finds the mother wherever she is,
+without having to sense or remember her, and the walk is a hard-coded override,
+so a pass is again a ceiling and not evidence that fathers would learn to
+return; a giving male hunts when satiated, so the arm combines more hunting with
+the transfer; the range 100, the load limit and the bars are choices; one batch.
+
+**Details as built (Codex review, before any run):** he turns towards her from
+the move after the catch; delivery is checked every physics step after the
+moves and before the costs of that step, so a father can hand over and die in
+the same step; his heading uses her position at the moment he moves, which with
+simultaneous movement can be her position after her own move in that step (a
+difference of one move, left as it is).

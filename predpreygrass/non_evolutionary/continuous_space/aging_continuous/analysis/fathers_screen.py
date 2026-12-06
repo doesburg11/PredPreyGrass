@@ -102,10 +102,11 @@ def lasting(reference, give, rng):
     return {"reference": int(a.sum()), "give": int(b.sum()), "difference_ci95": [float(low), float(high)]}
 
 
-def direct_report(rows):
-    """Section 12's verdict from the per-episode rows of the four arms."""
+def direct_report(rows, tested=TESTED):
+    """The verdict of section 12 (and 13, with its own arms and tested arm)
+    from the per-episode rows of the arms."""
     report = {"handicap": DIRECT_HANDICAP}
-    for name in ARMS:
+    for name in rows:
         if name != "reference":
             report[name] = pair_report(rows["reference"], rows[name], np.random.default_rng(0))
             del report[name]["verdict"]  # section 11's tests are not section 12's
@@ -114,13 +115,13 @@ def direct_report(rows):
             report[name]["give"]["outcomes"] = outcomes(rows[name])
             report[name]["lasting"] = lasting(rows["reference"], rows[name], np.random.default_rng(0))
     report["reference_outcomes"] = outcomes(rows["reference"])
-    tested = report[TESTED]
+    name, tested = tested, report[tested]
     report["verdict"] = {
         "D0_reference_not_viable": not viable(tested["reference"]),
         "D1_giving_viable": bool(viable(tested["give"])),
         "D2_more_lasting_episodes": bool(tested["lasting"]["difference_ci95"][0] > 0),
     }
-    report["tested"] = TESTED
+    report["tested"] = name
     report["met"] = all(report["verdict"].values())
     return report
 
@@ -133,5 +134,24 @@ def direct():
     print(json.dumps(report, indent=2))
 
 
+# Section 13: the father carries his surplus to the mother and gives within
+# 100 units. The other arms are section 12's, run again in the same batch.
+HOME_SEEDS = list(range(10000, 10200))
+HOME_ARMS = {
+    "reference": {},
+    "home": dict(_RULE, predator_father_provisioning_range=100, predator_father_provisioning_carry=True),  # tested
+    "father_local": ARMS["father_local"],
+    "father": ARMS["father"],
+}
+
+
+def home():
+    extra = {"dependency_carry_speed": DIRECT_HANDICAP}
+    rows = {name: _rows(f"home_{name}", dict(arm, **extra), HOME_SEEDS) for name, arm in HOME_ARMS.items()}
+    report = direct_report(rows, "home")
+    (RESULTS / "fathers_home.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
-    {"pilot": pilot, "main": main, "direct": direct}[sys.argv[1]]()
+    {"pilot": pilot, "main": main, "direct": direct, "home": home}[sys.argv[1]]()
