@@ -975,6 +975,38 @@ on seeds from 5000. Only ages, causes of death, children's fates, populations an
 coexistence were read from them; kin distance and gifts were not. Nothing in the
 runs or the tests was changed.
 
+### 9.2 End tests of pair 1 (2026-12-06): not met (T2 fails); pair 2 not run
+
+Final checkpoints (3,000 iterations), 200 episodes per arm, seeds 4000 to 4199
+(`analysis/results/kin_training_final_pair1.json`).
+
+| | Treatment (gift arrives) | Control (gift lost) |
+|---|---:|---:|
+| Share of samples with the old within 100 units of kin | 15.3% | 13.9% |
+| Samples of the old with living kin | 20,425 | 19,528 |
+| Energy received per episode | 4.4 | 0 |
+| Energy offered per episode | 32.1 | 32.1 |
+| Children coming of age per episode | 24.3 | 23.5 |
+| Predator births per episode | 65.4 | 63.9 |
+| Episodes with both species at the end (of 200) | 194 | 196 |
+
+- **T1: met.** The near-kin share is 1.3 points higher in the treatment (95%
+  interval +0.4 to +2.2 points; more than 200 samples per arm).
+- **T2: not met.** 4.4 energy per episode is received; 15 was needed.
+- **Pair 1: not met. Verdict of section 9: not met.** As registered, pair 2 is
+  not run, and nothing is retuned without the user.
+
+**Reading (description):**
+
+- The summaries at iteration 1,500 and 3,000 are similar: received energy 4.1
+  and 4.4, near-kin share 15.2% and 15.3% (different seeds at the two stages).
+- About 14% of the energy the old offer arrives; the rest is not received.
+- T1's difference is small and comes from one run per arm. Training randomness
+  was not seeded, so it can come from the two runs having learned different ways
+  to hunt and is not evidence that the old learned to seek their kin; pair 2,
+  which would have addressed this, is not run.
+- Children coming of age and births are not tested and differ little.
+
 ## 10. Surplus screen: is there enough to give if the old stay good hunters? (pre-registered 2026-12-06)
 
 **Why:** in sections 5 to 9 the old offered 28 to 46 energy per episode, about 3%

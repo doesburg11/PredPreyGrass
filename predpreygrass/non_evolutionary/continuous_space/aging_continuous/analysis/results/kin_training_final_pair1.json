@@ -1,0 +1,47 @@
+{
+  "stage": "final",
+  "treatment": {
+    "episodes": 200,
+    "coexist": 194,
+    "energy_received_per_episode": 4.38239581677773,
+    "energy_offered_per_episode": 32.06168577045793,
+    "near_share": 0.1525091799265606,
+    "elder_samples_with_kin": 20425,
+    "elder_samples": 24260,
+    "children_independent_per_episode": 24.33,
+    "predator_births_per_episode": 65.4,
+    "mean_predators": 9.044458594121105,
+    "mean_prey": 28.216476734739437
+  },
+  "control": {
+    "episodes": 200,
+    "coexist": 196,
+    "energy_received_per_episode": 0.0,
+    "energy_offered_per_episode": 32.06624581952465,
+    "near_share": 0.13918476034412125,
+    "elder_samples_with_kin": 19528,
+    "elder_samples": 23865,
+    "children_independent_per_episode": 23.465,
+    "predator_births_per_episode": 63.895,
+    "mean_predators": 8.699336409319784,
+    "mean_prey": 30.43443431448724
+  },
+  "near_difference": {
+    "difference": 0.01332441958243935,
+    "ci95": [
+      0.004234622015240821,
+      0.02242660657535132
+    ],
+    "samples_with_kin": [
+      20425,
+      19528
+    ],
+    "undefined_resamples": 0,
+    "above_zero": true
+  },
+  "verdict": {
+    "T1_nearer_to_kin": true,
+    "T2_food_arrives": false,
+    "pair_met": false
+  }
+}
