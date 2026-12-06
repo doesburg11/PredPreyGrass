@@ -109,6 +109,8 @@ def play(job):
         "transfers_without_recipient": sum(1 for t in env.transfer_log if t[1] is None),
         "energy_offered": sum(t[2] for t in env.transfer_log),
         "energy_received": sum(t[3] for t in env.transfer_log),
+        # Offered to a recipient (received, or lost in a void control).
+        "energy_handed_over": sum(t[2] for t in env.transfer_log if t[1] is not None),
         "physics_steps": env.time_step,
         "decisions": decisions,
         "outcome": "coexist" if env.predators and env.prey else ("prey_extinct" if env.predators else "predators_extinct"),
@@ -324,6 +326,7 @@ def main():
             "transfers_without_recipient": e["transfers_without_recipient"],
             "energy_offered": e["energy_offered"],
             "energy_received": e["energy_received"],
+            "energy_handed_over": e["energy_handed_over"],
             "post_fertile_steps": e["stage_steps"]["post_fertile"],
             "children": e["children"],
             "fostered": e["fostered"],

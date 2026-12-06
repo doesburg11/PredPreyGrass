@@ -13,7 +13,13 @@ import sys
 from predpreygrass.non_evolutionary.continuous_space.aging_continuous import train
 from predpreygrass.non_evolutionary.continuous_space.aging_continuous.config import config_env
 
-ARMS = {"treatment": config_env.TRAIN_KIN, "control": config_env.TRAIN_KIN_CONTROL}
+ARMS = {
+    "treatment": config_env.TRAIN_KIN,
+    "control": config_env.TRAIN_KIN_CONTROL,
+    # The fathers training (RESULTS.md, section 14), same PPO settings.
+    "fathers_treatment": config_env.TRAIN_FATHERS,
+    "fathers_control": config_env.TRAIN_FATHERS_CONTROL,
+}
 
 if __name__ == "__main__":
     arm = sys.argv[1]

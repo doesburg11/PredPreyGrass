@@ -30,6 +30,7 @@ SPEEDS = (1.0, 0.5, 0.0)  # full, half, stopped
 SELF_SIZE = 4  # own vx, vy (/ top speed), sin and cos of own heading
 SLOT_SIZE = 6  # seen flag, dx, dy, distance (/ view distance), vx, vy
 GRASS_SIZE = 4  # seen flag, dx, dy, distance (/ view distance)
+MATE_SIZE = 6  # is male, load (/ energy maximum), has a mate target, its dx, dy, distance (scaled as for kin)
 KIN_SIZE = 5  # fertility, has a kin target, its dx, dy (/ half the arena), distance (/ half its diagonal)
 # Below this speed an animal counts as stopped (fix_keep_heading_when_stopped).
 STOPPED_SPEED = 1e-6
@@ -214,6 +215,23 @@ DEFAULT_CONFIG = {
     # range. What she cannot hold is lost; so is the load when no such
     # carrier lives any more.
     "predator_father_provisioning_carry": False,
+    # False: a carrying father moves by his own action (no override); the
+    # hand-over within the range stays automatic. For training.
+    "predator_father_provisioning_steer": True,
+    # A control: what a male hands over or passes on is lost instead of
+    # received.
+    "predator_father_provisioning_void": False,
+    # Mate sense (needs predator_sexes): MATE_SIZE more inputs at the end
+    # of every observation (zeros for prey): whether the predator is male,
+    # its load, whether it has a mate target alive, and the target's dx, dy
+    # and distance, at any distance. The target of a male is the carrier of
+    # his youngest dependent child; of a predator with dependent children,
+    # the father of the youngest of them.
+    "predator_mate_sense": False,
+    # The father of a child gets the mother's rewards too: the birth reward
+    # at its conception and reproduction_predator_independence_reward when
+    # it comes of age (needs predator_sexes).
+    "reproduction_predator_father_reward": False,
     # Founding families (predators only; 0: off, founders are unrelated).
     # The founders are founders_predator_families families of one parent
     # and founders_predator_family_children grown children of it, so
@@ -418,6 +436,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.father_range = c["predator_father_provisioning_range"]
         self.father_keep = c["predator_father_provisioning_keep"]
         self.father_carry = c["predator_father_provisioning_carry"]
+        self.father_steer = c["predator_father_provisioning_steer"]
+        self.father_void = c["predator_father_provisioning_void"]
+        self.mate_sense = c["predator_mate_sense"]
+        self.father_reward = c["reproduction_predator_father_reward"]
         for key in FIXES:
             if not isinstance(c[key], bool):
                 raise ValueError(f"{key} must be True or False")
@@ -427,6 +449,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.obs_size = SELF_SIZE + SLOT_SIZE * (self.observe_count["predator"] + self.observe_count["prey"]) + GRASS_SIZE + 1
         if self.kin_sense:
             self.obs_size += KIN_SIZE
+        if self.mate_sense:
+            self.obs_size += MATE_SIZE
         obs_space = Box(-1.0, 1.0, shape=(self.obs_size,), dtype=np.float32)
         action_space = Discrete(DIRECTIONS * len(SPEEDS))
         self.possible_agents = [f"{species}_{i}" for species in SPECIES for i in range(self.pool[species])]
@@ -616,6 +640,18 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("predator_father_provisioning_range must be None or positive, with predator_father_provisioning on")
         if not isinstance(self.father_carry, bool):
             raise ValueError("predator_father_provisioning_carry must be a boolean")
+        for key, value in (
+            ("predator_father_provisioning_steer", self.father_steer),
+            ("predator_father_provisioning_void", self.father_void),
+            ("predator_mate_sense", self.mate_sense),
+            ("reproduction_predator_father_reward", self.father_reward),
+        ):
+            if not isinstance(value, bool):
+                raise ValueError(f"{key} must be a boolean")
+        if self.father_void and self.father_provisioning is None:
+            raise ValueError("predator_father_provisioning_void needs predator_father_provisioning")
+        if (self.mate_sense or self.father_reward) and not self.sexes:
+            raise ValueError("predator_mate_sense and reproduction_predator_father_reward need predator_sexes")
         if self.father_carry and (self.father_provisioning != "father" or self.father_range is None):
             raise ValueError(
                 'predator_father_provisioning_carry needs predator_father_provisioning "father" and a range'
@@ -858,6 +894,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             for predator in self.predators:
                 self._set_speed(predator)
         for child, parent in born:
+            # A son who came of age in this step can already be the father
+            # of a conception in it; he has not acted yet, so he starts
+            # with reward 0 (the father's birth reward is not paid then).
             rewards[child] = 0.0
             terminateds[child] = False
             truncateds[child] = False
@@ -956,7 +995,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
     def _move(self, animal, action, catcher, aways, catches):
         """One animal's update (SPEC.md, 3.2 and 3.3), given its contacts."""
         desired = self._desired_velocity(action, animal)
-        if animal.load > 0:
+        if animal.load > 0 and self.father_steer:
             home = self._youngest_child_carrier(animal)
             if home is not None:
                 # A father with a load heads for the mother, whatever his action.
@@ -1109,7 +1148,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 if nearest is None or distance < nearest:
                     nearest, recipient = distance, other
         received = 0.0
-        if recipient is not None:
+        if recipient is not None and not self.father_void:
             before = recipient.energy
             self._gain(recipient, amount)
             received = recipient.energy - before
@@ -1126,7 +1165,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             if recipient is not None and self.torus.distance(father.position, recipient.position) > self.father_range:
                 continue  # still on his way
             received = 0.0
-            if recipient is not None:
+            if recipient is not None and not self.father_void:
                 before = recipient.energy
                 self._gain(recipient, father.load)
                 received = recipient.energy - before
@@ -1268,6 +1307,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                     for generation, ancestor in enumerate(line):
                         if ancestor in active:
                             rewards[ancestor] = rewards.get(ancestor, 0.0) + self.independence_reward / 2**generation
+                    if self.father_reward and record[4] in active:
+                        rewards[record[4]] = rewards.get(record[4], 0.0) + self.independence_reward
         return born
 
     def _place_child(self, parent):
@@ -1331,6 +1372,20 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             if best is None or distance < best[0]:
                 best = (distance, other)
         return None if best is None else best[1]
+
+    def _mate_target(self, predator):
+        """The predator's mate target (see predator_mate_sense), or None."""
+        if predator.sex == "male":
+            carrier = self._youngest_child_carrier(predator)
+            if carrier is not None:
+                return carrier
+        if predator.dependents:
+            youngest = min(predator.dependents, key=lambda child: (child[0], -child[2]))
+            if len(youngest) > 4:
+                for other in self.predators:
+                    if other.id == youngest[4] and other.alive and other is not predator:
+                        return other
+        return None
 
     def _set_speed(self, animal):
         """Top speed at the animal's age."""
@@ -1467,6 +1522,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             self.births[species] += 1
             self.birth_log.append((parent.id, species, parent.age, self.time_step - 1))
             rewards[parent.id] = rewards.get(parent.id, 0.0) + self.birth_reward[species]
+            if father is not None and self.father_reward and father.id in active:
+                rewards[father.id] = rewards.get(father.id, 0.0) + self.birth_reward[species]
             infos.setdefault(parent.id, {})["births"] = 1
             infos[parent.id]["energy"] = parent.energy
         return born
@@ -1532,6 +1589,21 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                         math.hypot(dx, dy) / (math.hypot(self.width, self.height) / 2),
                     ]
             obs = np.append(obs, np.clip(np.asarray(kin, dtype=np.float32), -1.0, 1.0)).astype(np.float32)
+        if self.mate_sense:
+            mate = [0.0] * MATE_SIZE
+            if animal.species == "predator":
+                mate[0] = 1.0 if animal.sex == "male" else 0.0
+                mate[1] = animal.load / self.max_energy["predator"]
+                target = self._mate_target(animal)
+                if target is not None:
+                    dx, dy = self.torus.offset(animal.position, target.position)
+                    mate[2:] = [
+                        1.0,
+                        dx / (self.width / 2),
+                        dy / (self.height / 2),
+                        math.hypot(dx, dy) / (math.hypot(self.width, self.height) / 2),
+                    ]
+            obs = np.append(obs, np.clip(np.asarray(mate, dtype=np.float32), -1.0, 1.0)).astype(np.float32)
         return obs
 
 

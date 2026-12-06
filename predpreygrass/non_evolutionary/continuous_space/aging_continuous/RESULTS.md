@@ -1521,3 +1521,99 @@ the mother; one batch.
 
 **Next, as registered:** the training plan is written for the user to approve.
 Nothing is trained before that.
+
+## 14. Training: does food from fathers reach mothers under learned policies? (pre-registered 2026-12-06)
+
+**Why:** section 13 showed that a hard-coded walk to the mother, with the food
+handed over within 100 units, makes the slowed-mother world viable (171 of 200
+against 109). The walk was an override. This training removes the override and
+asks whether, under learned policies, fathers and the mothers of their children
+come together often enough for the food to arrive and to raise more children.
+Approved by the user after 13.1.
+
+**The world (`TRAIN_FATHERS`):** `SEXES` (8 founders, two sexes, only females
+bear, the father of a child is the nearest fertile male at its conception),
+carrying mothers at 85% speed, and:
+
+- **Carrying without steering:** a male with a living dependent child takes from
+  a catch only what lifts his energy to 12; the rest is a load (at most 24). He
+  moves by his own policy. Whenever he is within 100 units of the carrier of his
+  youngest dependent child the whole load is handed over automatically; there is
+  no give action. A load does not feed him and is lost if no such carrier lives.
+  As before he catches prey also when satiated.
+- **Mate sense:** six more inputs for predators (zeros for prey): whether it is
+  male, its load, whether it has a mate target alive, and the target's direction
+  (two inputs) and distance, at any distance. A male's target is the carrier of
+  his youngest dependent child; the target of a predator with dependent children
+  is the father of the youngest of them.
+- **Rewards:** 10 at a birth and 10 when a child comes of age, to the mother and
+  to the father alike (and, as in section 9, 5 to the mother's mother at a
+  coming of age). Handing over is not rewarded itself.
+- Both species are trained from scratch with the module's PPO settings, 3,000
+  iterations, 14 simulation workers per run, one policy per species (males and
+  females share the predator policy). The check script refuses other settings.
+
+**Control (`TRAIN_FATHERS_CONTROL`):** the same in everything, but what is handed
+over is lost instead of received. Fathers lose the same food, both see the same
+inputs and get the same rewards; only the arrival of the food differs. The
+control's hand-overs measure how much is handed over without it helping anyone.
+
+**Runs:** in pairs of one treatment and one control run, side by side. Pair 1
+first; pair 2 only if pair 1 meets all end tests. Launcher:
+[train_kin.py](train_kin.py) (arms `fathers_treatment`, `fathers_control`).
+
+**Measures** (checkpoints played by measure_lifespans.py with the run's own
+settings; [analysis/fathers_training_check.py](analysis/fathers_training_check.py)):
+per episode, the energy handed over (the loads given to a mother within range,
+arriving or not), the energy received, and the children coming of age.
+
+**Early check (pair 1, checkpoint of iteration 1,000, 100 episodes, seeds
+11000-11099):** the pair is stopped, and nothing further is run, if both hold:
+under 15 energy per episode is received in the treatment run, and the treatment
+does not hand over more than the control. (In section 9 nothing changed between
+iteration 1,500 and 3,000, so this check comes earlier.)
+
+**End tests per pair (final checkpoints, 200 episodes, seeds 12000-12199):**
+
+- **F1, food arrives:** at least 40 energy per episode is received in the
+  treatment run. (Section 13, frozen policies: about 6 without the walk, 120 with
+  the hard-coded walk.)
+- **F2, more is handed over than without a benefit:** energy handed over per
+  episode, treatment minus control, with the 95% bootstrap interval (10,000
+  resamples of seeds, paired by seed; percentile method, random seed 0) above 0.
+- **F3, more children:** children coming of age per episode, treatment minus
+  control, same interval above 0.
+
+**Verdict:** met only if both pairs meet F1, F2 and F3. If pair 1 fails any,
+pair 2 is not run and the result is not met. **Hard stop** either way: no
+retuning of range, rewards, inputs, handicap or training length without the user.
+
+**Reported, not tested:** coexistence, populations and births per run.
+
+**What to expect:** uncertain; more likely met than section 9, more likely not
+met than met. For it: the food matters much more here (section 13), the father
+is told where the mother is, and what he has to learn is one thing, to go to her
+when loaded. Against it: his own reward for it comes only when the child comes
+of age, up to 188 decisions later; the father is whoever was nearest at the
+conception, so the reward for the birth itself goes to males for being near
+females, in both arms, which can raise hand-overs in the control too and make F2
+fail although fathers are near; and trained mothers may manage alone, making F3
+fail.
+
+**Limits known in advance:** one run per arm in a pair and training randomness
+is not seeded, so a pair's difference can come from the two runs having learned
+different ways to hunt; that is why two pairs are required. The bootstrap pairs
+episodes by seed although the two arms play different policies; it covers
+episode-to-episode variation only, not run-to-run variation. Trained policies
+may make the world non-viable. The hand-over is automatic and the mate's
+position is given, so a pass shows food arriving under learned movement, not
+learned giving or recognition. Mothers sense the father too and can go to him,
+and more surviving families or better hunting also raise hand-overs: the tests
+do not tell who closes the distance, so a pass is not evidence that fathers in
+particular learned to return. A son who comes of age and is the father of a
+conception in that same step is not paid the birth reward for it (he has not
+acted yet). The bars (15, 40), the range, the load limit and the rewards are
+choices.
+
+**Seen before registering (disclosed):** a trial of 2 iterations of the control
+arm and 4 replayed episodes of it, to test the code path.
