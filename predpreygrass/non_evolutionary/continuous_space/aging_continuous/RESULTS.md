@@ -1230,3 +1230,31 @@ without a handicap and none without sexes, so it cannot say how much of this
 comes from only half the adults bearing children, from the slowed mothers, or
 from one sex dying out by chance. Whether a father's gifts would have rescued the
 population was not run: the registration required a viable reference first.
+
+### 11.2 Diagnostic: what breaks viability, the sexes or the handicap? (registered 2026-12-06, before the runs)
+
+Chosen by the user after the pilot. A description, not a test of provisioning:
+no verdict of section 11 changes, and H0 to H2 stay untested.
+
+Two runs of 50 episodes, frozen policies (BE-01), the pilot's seeds 7000-7049,
+no giving:
+
+| Run | World |
+|---|---|
+| `fathers_diag_sexes` | `SEXES` (8 founders, two sexes), carrying mothers at full speed |
+| `fathers_diag_nosexes` | `DEPENDENTS_MAIN` with 8 founders, no sexes (same-batch reference) |
+
+Viable means, as in the pilot, both species last in at least 38 of 50 episodes.
+
+Reading, fixed in advance:
+
+- Sexes without handicap viable: the handicap (already at 0.85) is what breaks
+  the pilot's world.
+- Sexes without handicap not viable, no-sexes run viable: two sexes alone break
+  it (only half the adults bear, or a sex is lost by chance; the runs do not
+  separate these two).
+- Neither viable: the cause lies outside sexes and handicap (8 founders or these
+  seeds), which would be unexpected.
+
+Hard stop: these two runs only. No further setting is tried and no run with
+giving is made without the user.
