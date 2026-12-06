@@ -1258,3 +1258,34 @@ Reading, fixed in advance:
 
 Hard stop: these two runs only. No further setting is tried and no run with
 giving is made without the user.
+
+**Result (2026-12-06):** the world with two sexes met the viability bar in this
+run of 50 episodes when carrying mothers keep full speed. Same seeds (7000-7049) as the pilot; the two pilot columns are
+repeated for comparison.
+
+| | No sexes, 8 founders | Sexes, no handicap | Sexes, handicap 0.85 | Sexes, handicap 0.7 |
+|---|---:|---:|---:|---:|
+| Both species last (of 50; 38 needed) | 47 | 41 | 24 | 21 |
+| Predators die out (of 50) | 3 | 9 | 26 | 29 |
+| Mean predators alive | 8.0 | 6.9 | 4.9 | 4.4 |
+| Mean prey alive | 28.7 | 38.5 | 50.8 | 53.6 |
+| Predator births | 2,793 | 1,102 | 493 | 381 |
+| Children reaching independence | 970 | 488 | 142 | 83 |
+| Share of children that died (cohort) | 57% | 49% | 70% | 78% |
+
+- **Reading as registered (first case):** sexes without a handicap met the bar
+  (41 of 50). That is consistent with the handicap, already at 0.85, being what
+  takes the pilot's world below the bar; with one run per column it is not
+  established.
+- With two sexes alone the numbers were lower: 41 against 47 episodes, and about
+  half the children reaching independence (488 against 970), as expected when
+  half the adults bear. The share of children that died was not higher (49%
+  against 57%).
+- A carrying mother at 85% speed goes with 17 fewer viable episodes (24 against
+  41) and less than a third of the children (142 against 488). The frozen
+  policies were trained without a handicap, so this says how they fare when
+  slowed, not what a mother who had learned under the handicap would do.
+- One run of 50 episodes per column, no intervals: a description. Nothing here
+  tests whether a father's gifts help.
+
+As registered, nothing further is run without the user.
