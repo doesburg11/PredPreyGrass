@@ -1,0 +1,55 @@
+{
+  "cells": {
+    "h70": {
+      "episodes": 50,
+      "coexist": 21,
+      "cohort": {
+        "independent": 83,
+        "hungry": 257,
+        "orphaned": 38
+      },
+      "cohort_resolved": 378,
+      "cohort_died": 295,
+      "cohort_died_share": 0.7804232804232805,
+      "independent_all": 83,
+      "births": 381,
+      "mature_without_children_steps": 1230252,
+      "mature_without_children_satiated": 272530,
+      "mature_without_children_satiated_share": 0.22152372034347434,
+      "mean_predators": 4.377945584942891,
+      "mean_prey": 53.620268017945705,
+      "outcomes": {
+        "coexist": 21,
+        "predators_extinct": 29
+      }
+    },
+    "h85": {
+      "episodes": 50,
+      "coexist": 24,
+      "cohort": {
+        "independent": 142,
+        "hungry": 280,
+        "orphaned": 46
+      },
+      "cohort_resolved": 468,
+      "cohort_died": 326,
+      "cohort_died_share": 0.6965811965811965,
+      "independent_all": 142,
+      "births": 493,
+      "mature_without_children_steps": 1358780,
+      "mature_without_children_satiated": 308929,
+      "mature_without_children_satiated_share": 0.22735762963835204,
+      "mean_predators": 4.851783656062702,
+      "mean_prey": 50.76043107422775,
+      "outcomes": {
+        "predators_extinct": 26,
+        "coexist": 24
+      }
+    }
+  },
+  "viable": {
+    "h70": false,
+    "h85": false
+  },
+  "chosen": null
+}

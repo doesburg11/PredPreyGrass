@@ -1202,3 +1202,31 @@ unchanged; these are the details it left open, as built
   0.7 on seeds 9000 and 9001, to test the command path; both coexisted.
 
 Everything above in this section was committed before the pilot and the runs.
+
+### 11.1 Pilot (2026-12-06): no handicap is viable; the screen stops before the main runs
+
+50 episodes of the reference per handicap, seeds 7000-7049 (commit d606aaf3 holds
+the registration and the code; [analysis/results/fathers_pilot.json](analysis/results/fathers_pilot.json)).
+
+| | Handicap 0.7 | Handicap 0.85 |
+|---|---:|---:|
+| Both species last (of 50; 38 needed) | 21 | 24 |
+| Predators die out (of 50) | 29 | 26 |
+| Mean predators alive | 4.4 | 4.9 |
+| Mean prey alive | 53.6 | 50.8 |
+| Predator births | 381 | 493 |
+| Children reaching independence | 83 | 142 |
+| Share of children that died (cohort) | 78% | 70% |
+
+- **Neither handicap is viable** (21 and 24 of 50; 38 were needed).
+- **Verdict: stopped at the pilot.** As registered, the main runs are not made,
+  no other handicap, founder number or setting is tried, and provisioning by
+  fathers goes back to the user. H0 to H2 were not tested.
+
+**Reading (description):** under the frozen policies the two-sex world with slowed
+mothers loses its predators in more than half the episodes, and 70 to 78% of
+children die (55% in section 4's world without sexes). The pilot had no arm
+without a handicap and none without sexes, so it cannot say how much of this
+comes from only half the adults bearing children, from the slowed mothers, or
+from one sex dying out by chance. Whether a father's gifts would have rescued the
+population was not run: the registration required a viable reference first.
