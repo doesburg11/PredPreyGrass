@@ -1076,3 +1076,68 @@ registration; [analysis/results/surplus_screen.json](analysis/results/surplus_sc
 **Limits:** as registered in advance (frozen policies trained without aging,
 hard-coded rule, one checkpoint, bar and age are choices). That a learned rule within 100 units
 would deliver less than this any-distance rule is an expectation, not a result.
+
+## 11. Fathers who provision: a best-case screen with two sexes (design agreed 2026-12-06)
+
+**Status:** the design below was agreed with the user on 2026-12-06 and written
+down before any code for it existed. The code is built after pair 1 of section 9
+has finished (it changes files those runs use). Anything the build or its review
+changes is listed in an "amendments" paragraph here before the first run.
+
+**Why:** the old have little to give (section 10: at best +16 to +18% children).
+Fertile predators eat about three times as much per unit of time as post-fertile
+ones, and in section 4 covering the children's cost gave 69% more children. This
+screen asks whether a fixed rule in which fathers pass their surplus to the
+mothers of their dependent children yields clearly more children. No training.
+
+**World:** `DEPENDENTS_MAIN` (catch share 0.75, child cost 0.005, aging on,
+predators only) plus three rules, all off by default:
+
+- **Two sexes.** A predator is male or female by a fair draw at birth. 8 founders:
+  4 males, 4 females.
+- **Only females bear.** A fertile female conceives as before (energy 12, spacing
+  300, at most 3 children). The father is the nearest fertile male at any
+  distance; with no fertile male alive there is no conception. Being near a male
+  is not required: that is a later loosening.
+- **A carrying mother is slower.** With at least one dependent child her top speed
+  is multiplied by a handicap (0.7 or 0.85, chosen by the pilot).
+
+**Arms** (frozen BE-01 policies, 200 episodes each, seeds 8000-8199, one batch):
+
+| Arm | Giving rule | Role |
+|---|---|---|
+| reference | none | baseline |
+| father gives | a male with living dependent children keeps energy 12 and passes the rest of each catch to the mother of his youngest dependent child, at any distance | tested |
+| any male gives | every male passes that surplus to the nearest carrying mother | reported |
+| father gives, within 100 | the tested rule, only within 100 units | reported |
+| father gives, no handicap | the tested rule and its own reference in a world with handicap 1.0 | reported |
+
+**Pilot, before the main runs:** 50 episodes of the reference per handicap, seeds
+7000-7049. A handicap is viable if both species last in at least 38 of 50.
+Chosen: 0.7 if viable, else 0.85 if viable, else stop (the two-sex world is not
+viable under the frozen policies; nothing more is tried).
+
+**Tests, set before the runs:**
+
+- **H0:** both species last in at least 150 of the 200 reference episodes.
+- **H1:** children reaching independence in the father-gives arm, summed over the
+  200 episodes, are at least 20% more than in the reference (in whole children;
+  not met if the reference raised none), and the 95% bootstrap interval of the
+  difference per episode (10,000 resamples of seeds, paired by seed) lies above 0.
+- **H2:** at most 20 fewer coexisting episodes (of 200) than in the reference.
+
+**Verdict:** passed only if all three hold. If passed, a training plan (giving
+within a short range, mate and children in the kin sense, reward at the end of
+infancy to both parents) is written for the user to approve; nothing is trained
+before that. If not passed, provisioning by fathers stops in this world and goes
+back to the user. **Hard stop** either way: no second handicap, bar, keep level or
+seed set is tried to change the verdict.
+
+**What to expect:** uncertain; more likely passed than sections 5 to 10. Against
+it: only half the adults bear children, so the reference may be thin or not
+viable, and with about 8 predators one sex can die out by chance.
+
+**Limits known in advance:** the policies were trained without sexes, aging,
+children or giving; a pass is a ceiling, not evidence that fathers would learn to
+give or to return to the mother; males that never give stop eating when satiated;
+the handicap values, the keep level 12 and the bar of 20% are choices.
