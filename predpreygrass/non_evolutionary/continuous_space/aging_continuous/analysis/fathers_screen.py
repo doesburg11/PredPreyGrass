@@ -3,6 +3,7 @@ carrying mothers, does a father's surplus raise children by a fifth?
 
     python -m predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.fathers_screen pilot
     python -m predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.fathers_screen main
+    python -m predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.fathers_screen direct   (section 12)
 
 Summaries are made by measure_lifespans.py with --settings SEXES and one
 --set per key of the arm (ARMS, and dependency_carry_speed).
@@ -14,6 +15,7 @@ import sys
 import numpy as np
 
 from predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.dependency_screen import (
+    RESAMPLES,
     RESULTS,
     counts,
     load,
@@ -86,5 +88,50 @@ def main():
     print(json.dumps(report, indent=2))
 
 
+DIRECT_HANDICAP = 0.85  # section 12: the milder of the pilot's two handicaps
+
+
+def lasting(reference, give, rng):
+    """Episodes in which both species last, giving arm against the
+    reference, paired by seed: the 95% bootstrap interval of the difference
+    in the share of such episodes."""
+    a = np.array([row["outcome"] == "coexist" for row in reference], dtype=float)
+    b = np.array([row["outcome"] == "coexist" for row in give], dtype=float)
+    draws = rng.integers(len(a), size=(RESAMPLES, len(a)))
+    low, high = np.percentile(b[draws].mean(axis=1) - a[draws].mean(axis=1), [2.5, 97.5])
+    return {"reference": int(a.sum()), "give": int(b.sum()), "difference_ci95": [float(low), float(high)]}
+
+
+def direct_report(rows):
+    """Section 12's verdict from the per-episode rows of the four arms."""
+    report = {"handicap": DIRECT_HANDICAP}
+    for name in ARMS:
+        if name != "reference":
+            report[name] = pair_report(rows["reference"], rows[name], np.random.default_rng(0))
+            del report[name]["verdict"]  # section 11's tests are not section 12's
+            for flag in ("met", "at_least_20pct_up"):  # children are described here, not tested
+                del report[name]["give"]["children"][flag]
+            report[name]["give"]["outcomes"] = outcomes(rows[name])
+            report[name]["lasting"] = lasting(rows["reference"], rows[name], np.random.default_rng(0))
+    report["reference_outcomes"] = outcomes(rows["reference"])
+    tested = report[TESTED]
+    report["verdict"] = {
+        "D0_reference_not_viable": not viable(tested["reference"]),
+        "D1_giving_viable": bool(viable(tested["give"])),
+        "D2_more_lasting_episodes": bool(tested["lasting"]["difference_ci95"][0] > 0),
+    }
+    report["tested"] = TESTED
+    report["met"] = all(report["verdict"].values())
+    return report
+
+
+def direct():
+    extra = {"dependency_carry_speed": DIRECT_HANDICAP}
+    rows = {name: _rows(f"direct_{name}", dict(arm, **extra), SEEDS) for name, arm in ARMS.items()}
+    report = direct_report(rows)
+    (RESULTS / "fathers_direct.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(report, indent=2))
+
+
 if __name__ == "__main__":
-    {"pilot": pilot, "main": main}[sys.argv[1]]()
+    {"pilot": pilot, "main": main, "direct": direct}[sys.argv[1]]()

@@ -1,6 +1,7 @@
 """Two sexes: only females bear, a carrying mother is slower, and the
 hard-coded rule by which males pass their surplus to mothers."""
 
+import numpy as np
 import pytest
 
 from predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis import fathers_screen, surplus_screen
@@ -263,3 +264,41 @@ def test_the_gate_of_a_fifth():
     assert surplus_screen.a_fifth_more(rows([5, 5]), rows([6, 6]), np.random.default_rng(0))["at_least_20pct_up"]
     assert not surplus_screen.a_fifth_more(rows([5, 6]), rows([6, 7]), np.random.default_rng(0))["at_least_20pct_up"]
     assert not surplus_screen.a_fifth_more(rows([0, 0]), rows([1, 1]), np.random.default_rng(0))["met"]
+
+
+def _episode(outcome, independent=1):
+    fates = {"independent": independent, "hungry": 0, "orphaned": 0, "unresolved": 0}
+    return {
+        "outcome": outcome, "physics_steps": 10, "predator_steps": 10, "prey_steps": 10, "predator_births": 1,
+        "energy_eaten": 1.0, "transfers": 0, "transfers_without_recipient": 0, "energy_offered": 0, "energy_received": 0, "post_fertile_steps": 1,
+        "children": {"cohort": dict(fates), "all": dict(fates)}, "mature_without_children": [10, 1],
+    }
+
+
+def test_direct_verdict_needs_a_failing_reference_and_a_viable_giving_arm():
+    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis import fathers_screen
+
+    def rows(lasting, of=20):
+        return [_episode("coexist" if i < lasting else "predators_extinct") for i in range(of)]
+
+    arms = lambda reference, give: {name: rows(reference if name == "reference" else give) for name in fathers_screen.ARMS}
+    met = fathers_screen.direct_report(arms(8, 18))
+    assert met["met"] and met["father"]["lasting"] == met["father"]["lasting"] | {"reference": 8, "give": 18}
+    # A viable reference: the premise fails, whatever the giving arm does.
+    assert not fathers_screen.direct_report(arms(16, 20))["met"]
+    # A giving arm below three quarters, or no better than the reference.
+    assert not fathers_screen.direct_report(arms(8, 14))["met"]
+    assert not fathers_screen.direct_report(arms(14, 15))["verdict"]["D2_more_lasting_episodes"]
+    # The bars at the registered size: 150 of 200 is viable, 149 is not.
+    def at(reference, give):
+        return fathers_screen.direct_report({n: rows(reference if n == "reference" else give, 200) for n in fathers_screen.ARMS})["verdict"]
+    assert at(149, 150) == {"D0_reference_not_viable": True, "D1_giving_viable": True, "D2_more_lasting_episodes": False}
+    assert not at(150, 200)["D0_reference_not_viable"] and not at(100, 149)["D1_giving_viable"]
+    # Only the reported arms doing well does not meet the test.
+    only_reported = {n: rows(18 if n in ("any_male", "father_local") else 8) for n in fathers_screen.ARMS}
+    assert not fathers_screen.direct_report(only_reported)["met"]
+    # Paired by seed: the same counts in other episodes give a wider interval.
+    reference = rows(10)
+    nested, crossed = rows(14), rows(14)[::-1]
+    width = lambda give: (lambda ci: ci[1] - ci[0])(fathers_screen.lasting(reference, give, np.random.default_rng(0))["difference_ci95"])
+    assert width(crossed) > width(nested)

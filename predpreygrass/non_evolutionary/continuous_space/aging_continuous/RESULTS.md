@@ -1289,3 +1289,64 @@ repeated for comparison.
   tests whether a father's gifts help.
 
 As registered, nothing further is run without the user.
+
+## 12. Fathers who provision, tested directly: does giving make the slowed-mother world viable? (pre-registered 2026-12-06)
+
+**Why:** section 11 required a viable world without giving before testing the
+giving rule, and stopped there. Section 11.2 suggests the handicap is what takes
+that world below the bar. A world in which mothers alone do not manage is the
+case in which a father's food could matter, so this section tests the rule in
+that world without the viability gate. Chosen by the user after 11.2. It is a
+new test with its own bars, not a second verdict of section 11, which stays
+"stopped at the pilot".
+
+**World:** `SEXES` (8 founders, two sexes, only females bear) with carrying
+mothers at 85% speed. Of the pilot's two handicaps this is the milder one; it is
+fixed here and 0.7 is not run. Frozen BE-01 policies, no training.
+
+**Arms** (200 episodes each, seeds 8000-8199, never used before; one batch):
+
+| Arm | Giving rule | Role |
+|---|---|---|
+| reference | none | baseline |
+| father gives | a male with living dependent children keeps energy 12 and passes the rest of each catch to the mother of his youngest dependent child, at any distance | tested |
+| any male gives | every male passes that surplus to the nearest carrying mother | reported |
+| father gives, within 100 | the tested rule, only within 100 units | reported |
+
+The rules are those of section 11 as built and amended there; the code of the
+environment is unchanged since commit d606aaf3.
+
+**Tests, set before the runs** (viable: both species last in at least 150 of 200
+episodes, the rule of section 4):
+
+- **D0 (premise):** the reference is not viable (fewer than 150).
+- **D1:** the father-gives arm is viable (at least 150).
+- **D2:** the father-gives arm has more lasting episodes than the reference: the
+  95% bootstrap interval of the difference in the share of lasting episodes
+  (10,000 resamples of seeds, paired by seed; percentile method, random seed 0)
+  lies above 0.
+
+**Verdict:** met only if all three hold. If D0 fails (the reference is viable on
+these seeds), the question is not answered as posed and the verdict is "not
+met"; the numbers are reported as a description. Children reaching independence,
+energy received and the two reported arms are described, not tested.
+
+**After the verdict, hard stop either way.** If met: a training plan (giving
+within a short range, mate and children in the kin sense, reward at the end of
+infancy to both parents) is written for the user to approve; nothing is trained
+before that. If not met: provisioning by fathers stops under the frozen policies
+and goes back to the user. No other handicap, keep level, bar or seed set is
+tried to change the verdict.
+
+**What to expect:** uncertain. For it: fertile males eat well and the rule has
+no distance limit. Against it: in the pilot the population averaged about 5
+predators, so a child's father is often dead (his children then receive
+nothing), and what a mother cannot hold is lost.
+
+**Limits known in advance:** the reference failing is partly known already
+(24 of 50 on other seeds); a pass shows a ceiling under a fixed rule with
+unlimited range, not that fathers would learn to give; a giving male also hunts
+when satiated (section 11's amendments), so a pass is about hunting more and
+passing it on together, not about the transfer alone; the policies were trained
+without sexes, aging, children, handicap or giving; the handicap 0.85, the keep
+level 12 and the bars are choices; one batch, no replication.
