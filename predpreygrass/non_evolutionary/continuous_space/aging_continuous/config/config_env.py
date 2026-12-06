@@ -230,7 +230,8 @@ TRAIN_KIN_CONTROL = dict(TRAIN_KIN, aging_predator_provisioning_void=True)
 # The fathers training (RESULTS.md, section 14): the two-sex world with
 # carrying mothers at 85% speed; a father carries his surplus and hands it
 # over within 100 units, but moves by his own policy; predators sense their
-# mate; both parents are rewarded at a birth and at a child's coming of age.
+# mate; both parents are rewarded alike: at a birth, for each year a
+# dependent child completes, and at its coming of age (no grandparent).
 # The control is the same, but what is handed over is lost.
 TRAIN_FATHERS = dict(
     SEXES,
@@ -243,5 +244,7 @@ TRAIN_FATHERS = dict(
     predator_mate_sense=True,
     reproduction_predator_independence_reward=10.0,
     reproduction_predator_father_reward=True,
+    reproduction_predator_yearly_reward=1.0,
+    reproduction_predator_independence_reward_grandparent=False,
 )
 TRAIN_FATHERS_CONTROL = dict(TRAIN_FATHERS, predator_father_provisioning_void=True)

@@ -1546,9 +1546,11 @@ carrying mothers at 85% speed, and:
   (two inputs) and distance, at any distance. A male's target is the carrier of
   his youngest dependent child; the target of a predator with dependent children
   is the father of the youngest of them.
-- **Rewards:** 10 at a birth and 10 when a child comes of age, to the mother and
-  to the father alike (and, as in section 9, 5 to the mother's mother at a
-  coming of age). Handing over is not rewarded itself.
+- **Rewards (as amended below, before the restart):** to the mother and to the
+  father alike, 10 at a conception, 1 each time a dependent child completes a
+  year (years 1 to 14) and 10 when it comes of age: 34 each for a child that is
+  raised. Nobody else is rewarded for a child. Handing over is not rewarded
+  itself.
 - Both species are trained from scratch with the module's PPO settings, 3,000
   iterations, 14 simulation workers per run, one policy per species (males and
   females share the predator policy). The check script refuses other settings.
@@ -1617,3 +1619,29 @@ choices.
 
 **Seen before registering (disclosed):** a trial of 2 iterations of the control
 arm and 4 replayed episodes of it, to test the code path.
+
+**Amendment (2026-12-06, 20:25), by the user's decision: yearly rewards, and the
+runs restarted.** The runs of pair 1 started at 19:17 under the first version of
+the rewards (10 at a conception and 10 at a coming of age to both parents, 5 to
+the mother's mother; commit bd8f7666). The user then asked why a father is not
+rewarded more often, and chose to restart with a reward of 1 to each parent for
+every year a dependent child completes, and without the 5 to the mother's
+mother. Reason: under the first version a father's own reward for a child's
+survival came only at its coming of age, up to 188 decisions later.
+
+- The first runs were stopped at iterations 80 and 81 of 3,000. No checkpoint of
+  them was played and no measure of this section was computed; all that was seen
+  was the training log's mean return per policy, which rose in both arms. Their
+  folders (`runs/aging_continuous_2026-12-06_19-17-23_754090` and
+  `..._19-17-29_220480`) are kept and not used.
+- Changed: the two reward settings (`reproduction_predator_yearly_reward` 1.0,
+  `reproduction_predator_independence_reward_grandparent` off). The yearly reward
+  goes to the predator carrying the child and to its father if alive; a child
+  that dies pays nothing further.
+- Unchanged: the world, the inputs, the control (same rewards, food lost), the
+  early check, F1 to F3, the verdict rule, the seeds and the hard stop.
+- An added expectation: the yearly reward pays for a living child whether or not
+  the father helped, in both arms; only the difference his food makes to a
+  child's survival can teach him to return.
+
+The restarted runs are pair 1 of this section.

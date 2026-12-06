@@ -125,3 +125,43 @@ def test_a_son_who_comes_of_age_and_fathers_in_the_same_step_starts_with_reward_
     _, rewards, *_ = env.step({agent: STOP for agent in env.active})
     son = env.predators[-1]
     assert son.sex == "male" and f2.dependents[0][4] == son.id and rewards[son.id] == 0 and rewards[f2.id] > 0
+
+
+def test_both_parents_are_paid_for_each_year_a_dependent_child_completes_and_no_grandparent():
+    from predpreygrass.non_evolutionary.continuous_space.aging_continuous.environment import YEAR
+
+    assert TRAIN_FATHERS["reproduction_predator_yearly_reward"] == 1.0
+    assert TRAIN_FATHERS["reproduction_predator_independence_reward_grandparent"] is False
+    env = world(
+        reproduction_predator_father_reward=True, reproduction_predator_independence_reward=10.0,
+        reproduction_predator_yearly_reward=1.0, reproduction_predator_independence_reward_grandparent=False,
+        dependency_duration=3 * YEAR, dependency_cost=0.0, energy_predator_satiation=None,
+    )
+    f0, m1, f2, m3 = env.predators
+    for predator in env.predators:
+        predator.energy = 11.0
+    f2.ancestors = frozenset({f0.id})  # f0 is the grandmother of f2's child
+    f2.dependents.append([0, 0, 0, None, m1.id, "female"])
+    paid = {p.id: [] for p in (f0, m1, f2, m3)}
+    for step in range(1, 3 * YEAR + 1):
+        for predator in (f0, m1, f2, m3):
+            predator.energy = 11.0  # nobody starves or conceives
+        rewards = env.step({agent: STOP for agent in env.active})[1]
+        for agent in paid:
+            if rewards.get(agent):
+                paid[agent].append((step, rewards[agent]))
+    assert paid[f2.id] == paid[m1.id] == [(YEAR, 1.0), (2 * YEAR, 1.0), (3 * YEAR, 10.0)]
+    assert paid[f0.id] == [] and paid[m3.id] == []
+    # A child that died pays nothing more; without the father flag only the carrier is paid.
+    env = world(reproduction_predator_yearly_reward=1.0, dependency_duration=3 * YEAR, dependency_cost=0.0, energy_predator_satiation=None)
+    f0, m1, f2, m3 = env.predators
+    f2.dependents.append([YEAR - 1, 0, 0, None, m1.id, "female"])
+    for predator in env.predators:
+        predator.energy = 11.0
+    rewards = env.step({agent: STOP for agent in env.active})[1]
+    assert rewards[f2.id] == 1.0 and rewards[m1.id] == 0
+    f2.dependents.clear()
+    for _ in range(YEAR):
+        for predator in env.predators:
+            predator.energy = 11.0
+        assert not env.step({agent: STOP for agent in env.active})[1].get(f2.id)

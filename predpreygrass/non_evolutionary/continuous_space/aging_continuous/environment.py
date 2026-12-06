@@ -232,6 +232,14 @@ DEFAULT_CONFIG = {
     # at its conception and reproduction_predator_independence_reward when
     # it comes of age (needs predator_sexes).
     "reproduction_predator_father_reward": False,
+    # A reward to the carrier of a dependent child each time the child
+    # completes a year (YEAR physics steps) before it comes of age, and to
+    # its father too with reproduction_predator_father_reward (needs
+    # dependency_duration).
+    "reproduction_predator_yearly_reward": 0.0,
+    # False: the grandparent's half of
+    # reproduction_predator_independence_reward is not paid.
+    "reproduction_predator_independence_reward_grandparent": True,
     # Founding families (predators only; 0: off, founders are unrelated).
     # The founders are founders_predator_families families of one parent
     # and founders_predator_family_children grown children of it, so
@@ -261,6 +269,7 @@ FIXES = {key: True for key in DEFAULT_CONFIG if key.startswith("fix_")}
 STAGES = ("immature", "fertile", "declining", "post_fertile")
 AGE_BAND = 500  # physics steps per band in the age_exposure record
 
+YEAR = 100  # physics steps (reproduction_predator_yearly_reward)
 KIN_SAMPLE = 100  # physics steps between records in kin_log
 
 DEPENDENCY_KEYS = ("duration", "cost", "floor", "hunger_limit", "max", "spacing", "subsidy", "fostering", "fostering_range")
@@ -440,6 +449,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.father_void = c["predator_father_provisioning_void"]
         self.mate_sense = c["predator_mate_sense"]
         self.father_reward = c["reproduction_predator_father_reward"]
+        self.yearly_reward = c["reproduction_predator_yearly_reward"]
+        self.grandparent_reward = c["reproduction_predator_independence_reward_grandparent"]
         for key in FIXES:
             if not isinstance(c[key], bool):
                 raise ValueError(f"{key} must be True or False")
@@ -648,6 +659,12 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         ):
             if not isinstance(value, bool):
                 raise ValueError(f"{key} must be a boolean")
+        if not plain(self.yearly_reward, 0):
+            raise ValueError("reproduction_predator_yearly_reward must be finite and nonnegative")
+        if self.yearly_reward and not self.dependent:
+            raise ValueError("reproduction_predator_yearly_reward needs dependency_duration")
+        if not isinstance(self.grandparent_reward, bool):
+            raise ValueError("reproduction_predator_independence_reward_grandparent must be a boolean")
         if self.father_void and self.father_provisioning is None:
             raise ValueError("predator_father_provisioning_void needs predator_father_provisioning")
         if (self.mate_sense or self.father_reward) and not self.sexes:
@@ -1289,6 +1306,12 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             duration = self.dependency["duration"]
             ready = [c for c in parent.dependents if c[0] >= duration]
             parent.dependents = [c for c in parent.dependents if c[0] < duration]
+            if self.yearly_reward:
+                for record in parent.dependents:
+                    if record[0] > 0 and record[0] % YEAR == 0:
+                        rewards[parent.id] = rewards.get(parent.id, 0.0) + self.yearly_reward
+                        if self.father_reward and len(record) > 4 and record[4] in active:
+                            rewards[record[4]] = rewards.get(record[4], 0.0) + self.yearly_reward
             for record in ready:
                 age, born_at, ancestors = record[0], record[2], record[3]
                 child = self._place_child(parent)
@@ -1303,7 +1326,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 if self.independence_reward:
                     # IDs rise with time of birth: the latest two ancestors
                     # are the parent and the grandparent.
-                    line = sorted(child.ancestors, key=_number, reverse=True)[:2]
+                    line = sorted(child.ancestors, key=_number, reverse=True)[: 2 if self.grandparent_reward else 1]
                     for generation, ancestor in enumerate(line):
                         if ancestor in active:
                             rewards[ancestor] = rewards.get(ancestor, 0.0) + self.independence_reward / 2**generation
