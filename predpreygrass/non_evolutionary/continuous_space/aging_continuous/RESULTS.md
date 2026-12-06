@@ -1471,3 +1471,53 @@ moves and before the costs of that step, so a father can hand over and die in
 the same step; his heading uses her position at the moment he moves, which with
 simultaneous movement can be her position after her own move in that step (a
 difference of one move, left as it is).
+
+### 13.1 Result (2026-12-06): met (D0, D1 and D2 hold)
+
+200 episodes per arm, seeds 10000-10199, registration and code in commit 031212a5
+([analysis/results/fathers_home.json](analysis/results/fathers_home.json)).
+
+| | Reference | Brings it home (tested) | Father gives, within 100 | Father gives, any distance |
+|---|---:|---:|---:|---:|
+| Both species last (of 200; 150 needed) | 109 | 171 | 112 | 189 |
+| Predators die out | 91 | 29 | 88 | 9 |
+| Prey die out | 0 | 0 | 0 | 2 |
+| Children reaching independence per episode | 3.2 | 10.6 | 3.3 | 15.0 |
+| Share of children that died (cohort) | 67% | 40% | 66% | 33% |
+| Mean predators alive | 5.0 | 7.0 | 4.9 | 8.3 |
+| Mean prey alive | 50.1 | 39.6 | 48.6 | 32.4 |
+| Energy offered per episode | 0 | 127 | 85 | 226 |
+| Energy received per episode | 0 | 120 | 6 | 202 |
+
+- **D0: holds.** The reference is not viable (109 of 200).
+- **D1: holds.** With fathers who carry their surplus home both species last in
+  171 of 200 episodes.
+- **D2: holds.** The share of lasting episodes is 31.0 points higher (95%
+  interval +22.0 to +40.0 points, paired by seed).
+- **Verdict: met.** Under the frozen policies and a hard-coded walk to the
+  mother, the slowed-mother world met the viability bar although food is handed
+  over only within 100 units.
+
+**Reading (description, not tested):**
+
+- Walking home lies between the two reported arms: 171 lasting episodes and 10.6
+  children per episode, against 112 and 3.3 without the walk and 189 and 15.0
+  with giving at any distance. About 94% of what is carried arrives (120 of
+  127), where without the walk about 6% did (6 of 85).
+- Less is offered than with giving at any distance (127 against 226 per
+  episode). A walking father is not hunting by his policy; the walking arm also
+  has fewer predators alive.
+- The three arms shared with section 12 give similar numbers on these new seeds
+  (reference 109 and 112, within 100: 112 and 104, any distance: 189 and 185).
+  Both batches use the same frozen policies and code, so this is a repetition on
+  other seeds and not an independent replication.
+
+**Limits:** as registered. The walk is a hard-coded override and the father
+finds the mother without sensing or remembering her, so this is a ceiling and
+not evidence that fathers would learn to return; the arm combines more hunting
+with the transfer; there is no arm in which the load is carried home and then
+lost, so the screen does not separate the food from the father's presence near
+the mother; one batch.
+
+**Next, as registered:** the training plan is written for the user to approve.
+Nothing is trained before that.
