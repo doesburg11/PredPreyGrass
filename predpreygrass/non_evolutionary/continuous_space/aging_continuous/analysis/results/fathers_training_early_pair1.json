@@ -1,0 +1,30 @@
+{
+  "stage": "early",
+  "treatment": {
+    "episodes": 100,
+    "coexist": 93,
+    "energy_received_per_episode": 130.44846348306965,
+    "energy_handed_over_per_episode": 150.56115843286133,
+    "energy_offered_per_episode": 169.39856899210946,
+    "children_independent_per_episode": 22.85,
+    "predator_births_per_episode": 44.97,
+    "mean_predators": 10.2468681341563,
+    "mean_prey": 48.83803644284148
+  },
+  "control": {
+    "episodes": 100,
+    "coexist": 96,
+    "energy_received_per_episode": 0.0,
+    "energy_handed_over_per_episode": 81.74197973095131,
+    "energy_offered_per_episode": 117.52137036684512,
+    "children_independent_per_episode": 18.37,
+    "predator_births_per_episode": 37.51,
+    "mean_predators": 8.80820270679032,
+    "mean_prey": 57.02842217695425
+  },
+  "verdict": {
+    "too_little_food_arrives": false,
+    "not_more_handed_over": false,
+    "kill": false
+  }
+}

@@ -1645,3 +1645,40 @@ survival came only at its coming of age, up to 188 decisions later.
   child's survival can teach him to return.
 
 The restarted runs are pair 1 of this section.
+
+### 14.1 Early check of pair 1 (2026-12-07): the pair continues
+
+Checkpoints of iteration 1,000, 100 episodes each, seeds 11000-11099
+([results/fathers_training_early_pair1.json](analysis/results/fathers_training_early_pair1.json)).
+
+| Per episode | Treatment (food arrives) | Control (food is lost) |
+|---|---:|---:|
+| Energy received | 130.4 | 0 |
+| Energy handed over | 150.6 | 81.7 |
+| Energy carried to a hand-over or lost | 169.4 | 117.5 |
+| Children coming of age | 22.9 | 18.4 |
+| Predator births | 45.0 | 37.5 |
+| Mean predators alive | 10.2 | 8.8 |
+| Mean prey alive | 48.8 | 57.0 |
+| Episodes in which both species last | 93 of 100 | 96 of 100 |
+
+**Kill rule:** not triggered. The treatment receives 130.4 energy per episode
+(the line is 15) and hands over more than the control (150.6 against 81.7).
+Either one alone would have kept the pair running. Both runs continue to
+iteration 3,000.
+
+**What this does and does not say.** The early check has no test other than the
+kill rule; the differences above carry no interval and are one run per arm. The
+control hands over 81.7 per episode although nothing arrives there, so a large
+part of the hand-overs happens without any benefit teaching it. The treatment
+also has more predators alive, which by itself gives more hand-overs, and the
+numbers do not tell whether fathers go to mothers or mothers to fathers. Whether
+F1 to F3 are met is decided at the final checkpoints only.
+
+**Seen outside the registration (disclosed).** Asked by the user whether food
+was already handed over, the checkpoints of iterations 230 and 700 of both runs
+were played for 20 episodes each (seeds 13000-13019, not the registered seeds;
+results not kept in the repository). Energy handed over per episode, treatment
+against control: 201 against 135 at iteration 230, and 171 against 93 at
+iteration 700; received in the treatment: 166 and 141. Nothing was changed after
+these looks, and they decide nothing.
