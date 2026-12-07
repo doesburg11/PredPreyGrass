@@ -1671,7 +1671,7 @@ iteration 3,000.
 kill rule; the differences above carry no interval and are one run per arm. The
 control hands over 81.7 per episode although nothing arrives there, so a large
 part of the hand-overs happens without any benefit teaching it. The treatment
-also has more predators alive, which by itself gives more hand-overs, and the
+also has more predators alive, which could contribute to more hand-overs, and the
 numbers do not tell whether fathers go to mothers or mothers to fathers. Whether
 F1 to F3 are met is decided at the final checkpoints only.
 
