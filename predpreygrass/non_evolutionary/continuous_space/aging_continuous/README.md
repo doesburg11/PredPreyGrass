@@ -38,6 +38,17 @@ more children (interval includes 0), so section 7's pass is not replicated. Both
 sets together: +8.5%, below the 10% bar. As registered, no training plan; the
 line stops until a new decision. Nothing was learned or trained in this module.**
 
+**Fathers (2026-12-06 to 12-09, sections 11 to 14): two sexes, mothers slowed to
+85% while they carry children, and fathers who pass on what they catch beyond
+their own need. As fixed rules this made the slowed-mother world viable (section
+12: 185 of 200 lasting episodes against 112; section 13, carrying it home: 171
+against 109). Then with trained policies and no steering rule (section 14): in
+two pairs of runs food from fathers reached mothers and more children were
+raised than in a control where the food is lost; met under an amended rule (the
+second pair was judged at iteration 1,000). The hand-over is automatic and the
+mother's position is given; loaded fathers moved toward her only weakly, so this
+is food arriving in a pre-arranged setting, not learned giving.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:
