@@ -3,6 +3,10 @@
 Section 1, a screen without training, was not passed (2026-12-08): no fixed rule
 of giving raised predator births. Section 2, the training experiment, was
 registered to run only if the screen passed, so it is not run.
+Section 3, a second screen with one giving family among two that do not give,
+was not passed either (2026-12-08): the giving family's share of the predators
+showed no gain. Giving food among adult relatives is closed in this world, for
+these frozen policies and fixed rules of giving.
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
@@ -306,3 +310,46 @@ share was 0.27 (never) and 0.63 (rescue). Two episodes say nothing, but they
 were seen.
 
 Everything above in this section was committed before the runs were started.
+
+### 3.1 Result (2026-12-08): not passed
+
+Neither rule raised the marked family's share. As registered, the second set of
+seeds was not run.
+
+400 episodes per arm, seeds 7000 to 7399
+([analysis/results/give_mixed.json](analysis/results/give_mixed.json)):
+
+| Arm | Marked family's share at the end | Difference from never (95% interval) | Both species to the end | H1 | H2 |
+|---|---|---|---|---|---|
+| never | 0.340 | | 294 | | |
+| rescue | 0.336 | -1.3% (-9.7 to +8.3) | 286 | not met | met |
+| hungrier | 0.334 | -1.6% (-12.2 to +10.6) | 298 | not met | met |
+
+Reported, not tested (per episode; "others" is per other family):
+
+| Arm | Energy given | Alive at the end, marked / others | Births, marked / others | Starved, marked / others | Episodes in which the marked family died out |
+|---|---|---|---|---|---|
+| never | 0 | 4.29 / 4.17 | 10.1 / 10.1 | 8.8 / 8.9 | 93 |
+| rescue | 5 | 4.26 / 4.19 | 9.3 / 9.8 | 8.1 / 8.6 | 97 |
+| hungrier | 140 | 4.24 / 4.21 | 7.9 / 10.3 | 6.7 / 9.1 | 93 |
+
+Predators never died out in any arm. Episodes lasted 7,081 (never), 6,951
+(rescue) and 7,078 (hungrier) physics steps on average.
+
+**What this says and does not say.** With these frozen policies, a family that
+gave by either rule ended with a similar share of the predators as a family that
+did not: the observed differences are near 0, and neither rule gave the
+registered gain. The intervals are wide (about 10% either
+way), so a gain or a loss of a few percent is not excluded; a gain of 10% as the
+point estimate was not found. In the hungrier arm the giving family had fewer
+births (7.9 against 10.3 per other family) and fewer deaths by starvation (6.7
+against 9.1), with a similar number alive at the end. That is a description, not
+a test. It is compatible with its members living longer and breeding less;
+how long they lived was not measured. This matches what section 1 showed for the whole
+population. As in section 1, the policies did not adapt to gifts, and only fixed
+rules were tried.
+
+**Hard stop.** Giving among adult relatives is closed in this world, for these
+frozen policies and fixed rules, on total
+births (section 1) and on a giving family's share (this section). No new rules,
+amounts, ranges, keep levels or measures without the user.

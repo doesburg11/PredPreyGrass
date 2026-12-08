@@ -4,8 +4,11 @@
 been trained. A registered screen with frozen policies was not passed
 ([RESULTS.md](RESULTS.md), section 1): three fixed rules of giving food to family
 all lowered predator births (by 10 to 27%) instead of raising them by the 10%
-asked. As registered, the training experiment (section 2) is not run; the line
-stops until a new decision.**
+asked. As registered, the training experiment (section 2) is not run. A second
+screen (section 3), in which one family gave and two did not, was not passed
+either: the giving family's share of the predators did not change (-1 to -2%,
+intervals about 10% either way). Giving food among adult relatives is closed in
+this world, for these frozen policies and fixed rules; the line stops until a new decision.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 predators belong to families and the reward for a birth can be shared within the
@@ -84,6 +87,7 @@ predators learn to tell family from others, is not built.
 | [train.py](train.py), [train_family.py](train_family.py) | Training; `train_family.py control|half|all` starts one arm. |
 | [measure_families.py](measure_families.py) | Plays a checkpoint (or random actions) and writes the measures per episode. |
 | [analysis/give_screen.py](analysis/give_screen.py) | The screen of RESULTS.md, section 1. |
+| [analysis/give_mixed.py](analysis/give_mixed.py) | The mixed-family screen of RESULTS.md, section 3. |
 | [eval.py](eval.py), [render.py](render.py), [tournament.py](tournament.py), [checkpoints.py](checkpoints.py) | As in the base module. |
 | [tests/](tests/) | The base's tests, and `test_family.py` for what is added. |
 
