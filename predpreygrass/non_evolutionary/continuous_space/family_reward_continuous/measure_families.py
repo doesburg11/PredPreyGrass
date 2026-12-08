@@ -30,7 +30,7 @@ def sample_positions(env):
     samples = []
     for animal in env.predators:
         others = [
-            (env.torus.distance(animal.position, other.position), other.family == animal.family)
+            (env.torus.distance(animal.position, other.position), animal.family is not None and other.family == animal.family)
             for other in env.predators
             if other is not animal
         ]
@@ -39,6 +39,32 @@ def sample_positions(env):
         kin = [distance for distance, same in others if same]
         samples.append((bool(kin), min(kin) if kin else None, min(others)[1]))
     return samples
+
+
+class Recorder:
+    """Counts and samples after every physics step, so that neither depends
+    on where decisions end: predator_steps sums the number of predators
+    alive after each physics step, and positions are sampled after every
+    physics step whose number is a multiple of SAMPLE_EVERY."""
+
+    def __init__(self, env):
+        self.env = env
+        self.predator_steps = 0
+        self.samples = self.with_kin = self.near_kin = self.nearest_is_kin = 0
+        self._physics_step = env._physics_step
+        env._physics_step = self._step
+
+    def _step(self, actions):
+        result = self._physics_step(actions)
+        env = self.env
+        self.predator_steps += len(env.predators)
+        if env.time_step % SAMPLE_EVERY == 0:
+            for has_kin, distance, kin_nearest in sample_positions(env):
+                self.samples += 1
+                self.with_kin += has_kin
+                self.near_kin += has_kin and distance <= NEAR
+                self.nearest_is_kin += kin_nearest
+        return result
 
 
 def play(job):
@@ -76,13 +102,9 @@ def play(job):
     family_of = {a.id: a.family for a in env.predators}
     births = [0] * max(families, 1)
     family_reward = 0.0
-    predator_steps = 0
-    with_kin = near_kin = nearest_is_kin = samples = 0
-    next_sample = 0
+    recorder = Recorder(env)
     while True:
-        before = env.time_step
         obs, _, terms, truncs, infos = env.step(act(obs))
-        predator_steps += len(env.predators) * (env.time_step - before)
         for agent, info in infos.items():
             if not agent.startswith("predator"):
                 continue
@@ -90,13 +112,6 @@ def play(job):
                 family_of[agent] = info.get("family")
                 births[info.get("family") or 0] += 1
             family_reward += info.get("family_reward", 0.0)
-        if env.time_step >= next_sample:
-            next_sample = env.time_step + SAMPLE_EVERY
-            for has_kin, distance, kin_nearest in sample_positions(env):
-                samples += 1
-                with_kin += has_kin
-                near_kin += has_kin and distance <= NEAR
-                nearest_is_kin += kin_nearest
         if terms["__all__"] or truncs["__all__"]:
             break
     alive = [0] * max(families, 1)
@@ -110,12 +125,12 @@ def play(job):
         "predator_births_per_family": births,
         "predators_alive_per_family": alive,
         "prey_births": env.births["prey"],
-        "predator_steps": predator_steps,
+        "predator_steps": recorder.predator_steps,
         "family_reward": family_reward,
-        "samples": samples,
-        "samples_with_kin": with_kin,
-        "samples_near_kin": near_kin,
-        "samples_nearest_is_kin": nearest_is_kin,
+        "samples": recorder.samples,
+        "samples_with_kin": recorder.with_kin,
+        "samples_near_kin": recorder.near_kin,
+        "samples_nearest_is_kin": recorder.nearest_is_kin,
     }
 
 

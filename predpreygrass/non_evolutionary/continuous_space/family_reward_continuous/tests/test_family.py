@@ -191,3 +191,66 @@ def test_kin_inputs():
 def test_bad_settings_are_refused(settings):
     with pytest.raises(ValueError):
         make(**settings)
+
+
+def test_kin_inputs_do_not_match_families_across_species():
+    """Family numbers are per species: a prey of family 0 is not kin of a
+    predator of family 0."""
+    env = make(family_prey_count=2, family_observe_kin=True)
+    env.reset(seed=0)
+    base_size = SELF_SIZE + SLOT_SIZE * 4 + GRASS_SIZE + 1
+    watcher, prey, other = env.predators[0], env.prey[0], env.prey[1]
+    assert watcher.family == prey.family == other.family == 0
+    for animal in env.predators + env.prey:
+        animal.position = Vector(700, 700)
+    watcher.position = Vector(100, 100)  # heading up (0, -1)
+    prey.position = Vector(100, 50)
+    values = env._observe(watcher)
+    assert values[SELF_SIZE + SLOT_SIZE] == 1.0  # the prey is seen
+    assert list(values[base_size:]) == [0.0, 0.0, 0.0, 0.0]
+    # A prey does see its own family: prey head left (-1, 0).
+    prey.position = Vector(400, 400)
+    other.position = Vector(350, 400)
+    values = env._observe(prey)
+    assert values[SELF_SIZE + SLOT_SIZE] == 1.0  # the other prey is seen
+    assert list(values[base_size:]) == [0.0, 1.0, 0.0, 0.0]
+
+
+def test_measure_without_families_counts_no_kin():
+    from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.measure_families import sample_positions
+
+    env = PredPreyGrassContinuous()
+    env.reset(seed=0)
+    samples = sample_positions(env)
+    assert len(samples) == 6
+    assert all(sample == (False, None, False) for sample in samples)
+
+
+def test_recorder_counts_every_physics_step_and_samples_on_a_fixed_grid(monkeypatch):
+    from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous import measure_families
+
+    env = make()
+    env.reset(seed=0)
+    recorder = measure_families.Recorder(env)
+    sampled_at = []
+    original = measure_families.sample_positions
+
+    def spy(world):
+        sampled_at.append(world.time_step)
+        return original(world)
+
+    monkeypatch.setattr(measure_families, "sample_positions", spy)
+    # A birth in the first physics step ends that decision after one step:
+    # the newborn counts from that step on, and the samples do not shift.
+    env.predators[4].energy = 12.5
+    env.step(stop_all(env))
+    assert env.time_step == 1 and recorder.predator_steps == 10
+    expected = 10
+    while env.time_step < 250:
+        before, count = env.time_step, len(env.predators)
+        env.step(stop_all(env))
+        assert len(env.predators) == count  # nobody is born or dies here
+        expected += count * (env.time_step - before)
+    assert recorder.predator_steps == expected
+    assert sampled_at == [100, 200]
+    assert recorder.samples == 2 * len(env.predators)

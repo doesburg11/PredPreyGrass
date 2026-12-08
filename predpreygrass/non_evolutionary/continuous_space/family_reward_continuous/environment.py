@@ -745,7 +745,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         values = []
         reach = observer.view_distance
         if self.observe_kin:
-            self._kin += [1.0 if a.family is not None and a.family == observer.family else 0.0 for _, _, _, a in seen[:count]]
+            # Family numbers are per species: 0 of one is not 0 of the other.
+            self._kin += [
+                1.0 if a.family is not None and a.species == observer.species and a.family == observer.family else 0.0
+                for _, _, _, a in seen[:count]
+            ]
             self._kin += [0.0] * (count - len(seen[:count]))
         for distance, dx, dy, animal in seen[:count]:
             values += [
