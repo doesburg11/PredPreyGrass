@@ -1,0 +1,47 @@
+{
+  "stage": "final_at_1000",
+  "treatment": {
+    "episodes": 200,
+    "coexist": 192,
+    "energy_received_per_episode": 121.8709821213973,
+    "energy_handed_over_per_episode": 141.22452067581034,
+    "energy_offered_per_episode": 161.30393780837227,
+    "children_independent_per_episode": 23.21,
+    "predator_births_per_episode": 45.815,
+    "mean_predators": 10.032214803921507,
+    "mean_prey": 50.465898695450704
+  },
+  "control": {
+    "episodes": 200,
+    "coexist": 194,
+    "energy_received_per_episode": 0.0,
+    "energy_handed_over_per_episode": 87.68714407151289,
+    "energy_offered_per_episode": 124.675307213248,
+    "children_independent_per_episode": 19.665,
+    "predator_births_per_episode": 40.48,
+    "mean_predators": 9.095682135451725,
+    "mean_prey": 52.84190645183024
+  },
+  "handed_over_difference": {
+    "difference": 53.537376604297506,
+    "ci95": [
+      44.65536029002354,
+      62.311251797787286
+    ],
+    "above_zero": true
+  },
+  "children_difference": {
+    "difference": 3.5450000000000017,
+    "ci95": [
+      2.3500000000000014,
+      4.774999999999999
+    ],
+    "above_zero": true
+  },
+  "verdict": {
+    "F1_food_arrives": true,
+    "F2_more_handed_over": true,
+    "F3_more_children": true,
+    "pair_met": true
+  }
+}

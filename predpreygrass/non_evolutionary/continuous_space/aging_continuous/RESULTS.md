@@ -1867,3 +1867,71 @@ run per arm, the difference between the arms can come from the two runs having
 learned different ways to move and hunt, and is not evidence that the arriving
 food taught it. The measure is net approach over single decisions; it does not
 show how often a loaded father reaches her.
+
+### 14.4 Pair 2 at iteration 1,000, and the verdict (2026-12-09): met under the amended rule
+
+Pair 2, checkpoints of iteration 1,000 (amendment of 2026-12-08), 200 episodes
+each, seeds 12000-12199
+([results/fathers_training_final_at_1000_pair2.json](analysis/results/fathers_training_final_at_1000_pair2.json)).
+Both runs were stopped after the check, at about iteration 1,010.
+
+| Per episode | Treatment (food arrives) | Control (food is lost) |
+|---|---:|---:|
+| Energy received | 121.9 | 0 |
+| Energy handed over | 141.2 | 87.7 |
+| Energy carried to a hand-over or lost | 161.3 | 124.7 |
+| Children coming of age | 23.2 | 19.7 |
+| Predator births | 45.8 | 40.5 |
+| Mean predators alive | 10.0 | 9.1 |
+| Mean prey alive | 50.5 | 52.8 |
+| Episodes in which both species last | 192 of 200 | 194 of 200 |
+
+| Test | Bar | Pair 1 (iteration 3,000) | Pair 2 (iteration 1,000) |
+|---|---|---|---|
+| F1, food arrives | at least 40 energy received per episode | 112.9, met | 121.9, met |
+| F2, more handed over than without a benefit | difference above 0 | +65.1 (57.0 to 73.1), met | +53.5 (44.7 to 62.3), met |
+| F3, more children | difference above 0 | +6.7 (5.4 to 8.0), met | +3.5 (2.4 to 4.8), met |
+
+**Verdict of section 14: met under the amended rule.** Both pairs meet F1, F2
+and F3; pair 2 was judged at iteration 1,000 instead of 3,000, by a choice made
+with pair 1's results known. It is not the verdict "met" as first registered.
+
+**Reported, not tested.** Pair 2's two worlds last about equally often (192 and
+194 of 200), unlike pair 1 at iteration 3,000 (193 and 180). The share of
+dependent children that die is 40% in the treatment and 43% in the control.
+Pair 2's differences are close to pair 1's at the same iteration (14.1: 151
+against 82 handed over, 22.9 against 18.4 children; 100 episodes, other seeds)
+and smaller than pair 1's at iteration 3,000.
+
+**What the section shows, and what it does not.**
+
+- In two pairs of runs, with fathers moving by a learned policy and no steering
+  rule, food from fathers reached mothers (113 and 122 energy per episode), more
+  was handed over where the food arrives than where it is lost, and more
+  children were raised there.
+- The worlds were viable under trained policies in all four runs (180 to 194 of
+  200 episodes), with carrying mothers slowed to 85%.
+- It does not show that the arriving food taught fathers to return. In pair 1
+  the treatment's hand-overs were as high at iteration 100 as later, and the gap
+  grew because the control fell. Loaded fathers moved toward the mother only
+  weakly (14.3: 9% of a direct walk; measured in pair 1 only).
+- The control hands over 64 to 88 energy per episode with no benefit, so much of
+  the handing over happens without being useful to anyone; fathers are within
+  100 units of the mother often enough for it.
+- The hand-over is automatic, the mate's position is given, the father is
+  whoever was nearest at the conception, and children are carried by the mother
+  for 15 years: the result is about food arriving in this pre-arranged setting,
+  not about giving, recognition or pairing being learned.
+- Two pairs, judged at different lengths of training; intervals cover
+  episode-to-episode variation within a pair only.
+
+**Seen outside the registration (disclosed).** At the user's request pair 2's
+hand-over curves were shown in TensorBoard from 2026-12-08 18:06 on (every 100th
+checkpoint, 20 episodes, seeds 13000-13019), up to iteration 1,000. Their values
+were not read by the assistant before the check ran, and nothing was changed
+after the amendment.
+
+**Hard stop.** Nothing further is run in this section. Options raised with the
+user for a next step, none chosen: a reward at the hand-over, separate policies
+for males and females, a smaller hand-over range, a home base where the child
+stays, a lasting pair, a stronger handicap.
