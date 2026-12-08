@@ -32,10 +32,12 @@ def test_gift_none_local_keeps_the_world_stream():
 
 
 def test_measure_return_informed_kin():
-    turns = [(20_000, 1, 2, 0, False),      # returned by the turn at 20_010
+    turns = [(20_001, 1, 2, 0, False),      # returned by the turn at 20_010
              (20_005, 3, 4, 1, False),      # never returned
              (20_010, 2, 1, 0, True),       # returned by the turn at 26_000 (after the scoring window: still counts)
              (26_000, 1, 2, 2, True),       # outside the scoring window
+             (20_000, 5, 6, 1, True),       # step 20_000 is before both windows
+             (30_001, 4, 3, 0, False),      # after the last step: ignored, so 3 -> 4 stays unreturned
              (19_000, 4, 3, 0, False)]      # before the window; earlier than 3 -> 4, so no return for it
     turns.sort()
     m = S.measure(turns)
@@ -83,3 +85,25 @@ def test_kin_codes_and_global_births():
     assert kids and all(k.dr_parent is not None for k in kids)
     k = next(k for k in kids if k.dr_parent == p.carnivore_id)
     assert w.occupant[(k.row, k.col)] is k and (k.row, k.col) not in w.corpses
+
+
+def test_window_ends_and_verdict_only_for_the_stated_run(tmp_path, monkeypatch, capsys):
+    assert S.measure([(25_000, 1, 2, 0, False), (30_000, 2, 1, 0, False)])["w"] == 1.0     # both ends inclusive
+    assert S.measure([(25_001, 1, 2, 0, False), (30_000, 2, 1, 0, False)])["scored"] == 0
+    monkeypatch.setattr(S, "HERE", tmp_path)
+    turns = [[20_001 + i, 1 + i % 2, 2 - i % 2, 0, 1] for i in range(400)]
+
+    def run(v, seed, end_step, steps):
+        return {"rule": v[0], "gift": v[1], "birth": v[2], "seed": seed, "end": "budget", "end_step": end_step, "sec": 0,
+                "mean_n": 100.0, "prey_end": 500, "deaths": 300, "csteps": 100 * (steps - S.WARM), "turnovers_10k": 3.0,
+                "turns": turns}
+    S.report([run(v, s, 30_000, 30_000) for v in S.VARIANTS for s in S.SEEDS], 30_000)
+    assert "Screen: PASSED" in capsys.readouterr().out
+    S.report([run(v, s, 20_500, 20_500) for v in S.VARIANTS for s in S.SEEDS], 20_500)
+    assert "NO VERDICT" in capsys.readouterr().out
+    res = [run(v, s, 30_000, 30_000) for v in S.VARIANTS for s in S.SEEDS]
+    for r in res[:2]:                      # two runs of one variant with too few scored turns: bar 1 fails
+        r["turns"] = turns[:50]
+    S.report(res, 30_000)
+    out = capsys.readouterr().out
+    assert "Bar 1 viable (>= 3 of 4 runs in every variant): FAILS" in out and "NOT PASSED" in out

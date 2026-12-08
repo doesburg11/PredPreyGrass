@@ -22,8 +22,10 @@ VARIANTS = (("partner", "none", "local"), ("partner", "none", "global"), ("partn
 SEEDS = (100, 101, 102, 103)
 STEPS = 30_000
 WARM = 20_000          # immigration ends
-W_END = 25_000         # turns in [WARM, W_END) are scored for a return before the end of the run
+W_END = 25_000         # turns in steps WARM + 1 .. W_END are scored for a return up to the run's last step
+MIN_SCORED = 200       # a run with fewer scored turns counts as not usable (bars 1 to 4)
 BARS = {"runs": 3, "w": 0.50, "kin": 0.05, "steps_25": 100_000}
+# The world counts steps 1 .. STEPS (the counter is raised before the actions of a step).
 
 
 def make_cfg(rule, gift, birth, seed):
@@ -31,13 +33,16 @@ def make_cfg(rule, gift, birth, seed):
             "dr_birth": birth}
 
 
-def measure(turns, warm=WARM, w_end=W_END):
-    """turns: list of (step, donor, recipient, kin, informed) in order of occurrence."""
+def measure(turns, warm=WARM, w_end=W_END, steps=STEPS):
+    """turns: list of (step, donor, recipient, kin, informed) in order of occurrence. Scored for a return: turns in
+    steps warm + 1 .. w_end; a return is a later turn in the other direction up to step `steps`. Informed and kin
+    shares: turns in steps warm + 1 .. steps."""
+    turns = [t for t in turns if t[0] <= steps]
     last = {}                                    # (donor, recipient) -> index of the pair's last turn
     for i, t in enumerate(turns):
         last[(t[1], t[2])] = i
-    scored = [(i, t) for i, t in enumerate(turns) if warm <= t[0] < w_end]
-    late = [t for t in turns if t[0] >= warm]
+    scored = [(i, t) for i, t in enumerate(turns) if warm < t[0] <= w_end]
+    late = [t for t in turns if t[0] > warm]
     out = {"scored": len(scored), "late": len(late)}
     out["w"] = float(np.mean([last.get((t[2], t[1]), -1) > i for i, t in scored])) if scored else float("nan")
     out["informed"] = float(np.mean([t[4] for t in late])) if late else float("nan")
@@ -70,14 +75,23 @@ def one(job):
         span = steps - WARM
         mean_n = csteps / span
         deaths = sum(w.deaths["carnivore"].values()) - d0
-        m = measure(w.dr_turns)
-        out.update(m, mean_n=mean_n, prey_end=cnt["agent"], deaths=deaths,
-                   turnovers_10k=deaths / mean_n * 10_000 / span, turns_per_cstep=m["late"] / csteps)
+        late = [t for t in w.dr_turns if t[0] > WARM]
+        out.update(mean_n=mean_n, prey_end=cnt["agent"], deaths=deaths, csteps=csteps,
+                   turnovers_10k=deaths / mean_n * 10_000 / span, turns=[[int(x) for x in t] for t in late])
     return out
 
 
+def usable(r, steps):
+    """A run counts for the bars if it reached the last step with both species and has enough scored turns."""
+    return r["end"] == "budget" and r["end_step"] == steps and r.get("scored", 0) >= MIN_SCORED
+
+
 def report(res, steps):
-    L = [__doc__.split("\n\n")[0], "", f"{steps} steps; w from turns in steps {WARM}-{W_END - 1}; other measures from step {WARM} on.",
+    for r in res:
+        if "turns" in r:
+            m = measure([tuple(t) for t in r["turns"]], steps=steps)
+            r.update(m, turns_per_cstep=m["late"] / r["csteps"])
+    L = [__doc__.split("\n\n")[0], "", f"{steps} steps; w from turns in steps {WARM + 1}-{W_END}, returns up to step {steps}; other measures from steps {WARM + 1}-{steps}.",
          "rule gift birth seed | end (step) | predators, prey at end | turns per predator-step | w | informed | kin "
          "(parent-offspring) | turnovers per 10k steps | sec"]
     for r in res:
@@ -87,10 +101,10 @@ def report(res, steps):
             continue
         L.append(head + f" | {r['mean_n']:6.1f} {r['prey_end']:5d} | {r['turns_per_cstep']:.4f} | {r['w']:.3f} | "
                  f"{r['informed']:.3f} | {r['kin']:.3f} ({r['kin_parent']:.3f}) | {r['turnovers_10k']:.2f} | {r['sec']:.0f}")
-    L += ["", "variant | runs surviving | median: predators, w, informed, kin, turnovers per 10k steps, steps for 25 turnovers"]
+    L += ["", f"variant | usable runs (reached the last step, both species alive, >= {MIN_SCORED} scored turns) | median: predators, w, informed, kin, turnovers per 10k steps, steps for 25 turnovers"]
     med = {}
     for v in VARIANTS:
-        ok = [r for r in res if (r["rule"], r["gift"], r["birth"]) == v and "w" in r]
+        ok = [r for r in res if (r["rule"], r["gift"], r["birth"]) == v and usable(r, steps)]
         n_all = sum((r["rule"], r["gift"], r["birth"]) == v for r in res)
         if not ok:
             med[v] = None
@@ -111,7 +125,9 @@ def report(res, steps):
           f"Bar 2 partners meet again (median w >= {BARS['w']}, rule P, gift all, both birth rules): {'holds' if b2 else 'FAILS'}",
           f"Bar 3 global births remove relatives (median kin share <= {BARS['kin']}): {'holds' if b3 else 'FAILS'}",
           f"Bar 4 selection has time (25 turnovers within {BARS['steps_25']} steps, both birth rules): {'holds' if b4 else 'FAILS'}",
-          f"Screen: {'PASSED' if (b1 and b2 and b3 and b4) else 'NOT PASSED (kill rule applies)'}"]
+          f"Screen: {'PASSED' if (b1 and b2 and b3 and b4) else 'NOT PASSED (kill rule applies)'}"
+          if (steps == STEPS and len(res) == len(VARIANTS) * len(SEEDS)) else
+          "Screen: NO VERDICT (not the stated duration or set of runs; diagnostic only)"]
     txt = "\n".join(L) + "\n"
     (HERE / "screen_output.txt").write_text(txt)
     print(txt)

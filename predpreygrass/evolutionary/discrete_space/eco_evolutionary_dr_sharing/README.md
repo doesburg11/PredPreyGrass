@@ -43,21 +43,26 @@ rung 11a). `world.py` (`DrProbeWorld`), `screen.py`.
 - **Variants:** rule P × {none, all} × {local, global}, and rule R × all × {local, global}: 6 variants,
   seeds 100 to 103, 30,000 steps (immigration ends at step 20,000). Unregistered seeds.
 - **Measured** (per run, medians over a variant's surviving runs reported):
-  - **w, the return probability:** of the donor turns i → j in steps 20,000 to 24,999, the share followed by a later
-    turn j → i before step 30,000;
-  - informed share: share of turns (steps 20,000 to 29,999) in which the recipient has had an earlier donor turn
+  - **w, the return probability:** of the donor turns i → j in steps 20,001 to 25,000, the share followed by a later
+    turn j → i up to the last step, 30,000 (the world counts steps 1 to 30,000);
+  - informed share: share of turns (steps 20,001 to 30,000) in which the recipient has had an earlier donor turn
     towards this donor;
   - kin share: share of turns between parent and offspring or between siblings (same parent);
   - donor turns per predator per step; predator numbers; predator deaths per mean number of predators
-    (turnovers) per 10,000 steps.
+    (turnovers) per 10,000 steps, both over steps 20,001 to 30,000.
+- **Usable run:** reaches step 30,000 with predators and prey alive and has at least 200 scored turns (steps
+  20,001 to 25,000). Medians are taken over a variant's usable runs. Recency in rule P is by step.
 
 **Bars (all must hold; decided on rule P with gift `all`, the bracket closest to a cooperating population):**
 
-1. **Viable:** in each of the 6 variants at least 3 of 4 runs reach step 30,000 with predators and prey alive.
+1. **Viable:** in each of the 6 variants at least 3 of 4 runs are usable.
 2. **Partners meet again:** median w ≥ 0.50 with global births (the arm meant to remove relatives), and with local
    births.
 3. **Global births remove relatives:** median kin share ≤ 0.05 with global births.
-4. **Selection has time:** at the measured turnover, 25 turnovers after immigration ends fit in 100,000 steps.
+4. **Selection has time:** at the median turnover rate of the usable runs, 25 turnovers fit in 100,000 steps,
+   with local and with global births.
+(Clarified after the Codex review of the probe code and before any run: window ends, the usable-run rule, and how
+bar 4 is aggregated. The verdict is printed only for the stated 30,000 steps and full set of runs.)
 
 **Kill rule:** if any bar fails, the goal rung is not attempted: no strategy model, no registered run, hard stop,
 and the ladder's closing stands with this screen added. No second encounter rule, radius or gift size is tried.
