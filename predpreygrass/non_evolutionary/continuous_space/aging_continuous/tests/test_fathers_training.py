@@ -113,7 +113,11 @@ def test_the_check_script_applies_the_registered_rules():
     assert not check.verdict("final", arm(38, 50, 6), arm(0, 9, 3), rng())["verdict"]["F1_food_arrives"]
     assert not check.verdict("final", arm(45, 50, 6), arm(0, 50, 3), rng())["verdict"]["F2_more_handed_over"]
     assert not check.verdict("final", arm(45, 50, 3), arm(0, 9, 3), rng())["verdict"]["pair_met"]
-    assert check.KILL_BELOW == 15 and check.NEEDED == 40 and check.ITERATION == {"early": "iter_001000", "final": "checkpoint"}
+    assert check.KILL_BELOW == 15 and check.NEEDED == 40 and check.ITERATION == {"early": "iter_001000", "final": "checkpoint", "final_at_1000": "iter_001000"}
+    assert check.SEEDS["final_at_1000"] == check.SEEDS["final"] == list(range(12000, 12200))
+    amended = check.verdict("final_at_1000", arm(45, 50, 6), arm(0, 9, 3), rng())
+    assert amended["stage"] == "final_at_1000" and amended["verdict"]["pair_met"]
+    assert not check.verdict("final_at_1000", arm(38, 50, 6), arm(0, 9, 3), rng())["verdict"]["pair_met"]
 
 
 def test_a_son_who_comes_of_age_and_fathers_in_the_same_step_starts_with_reward_zero():

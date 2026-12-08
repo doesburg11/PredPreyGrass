@@ -1646,6 +1646,39 @@ survival came only at its coming of age, up to 188 decisions later.
 
 The restarted runs are pair 1 of this section.
 
+**Amendment (2026-12-08, 18:25), by the user's decision: pair 2 is decided at
+iteration 1,000.** Pair 2 was started at 12:17 as registered (14.2). At 18:22 it
+stood at iterations 469 (treatment) and 545 (control), with the full 3,000 some
+29 to 34 hours away. The user asked whether so much training is worth it when
+the curves show no progress after iteration 100, and chose to decide pair 2 at
+iteration 1,000.
+
+- **Changed:** for pair 2 only, F1, F2 and F3 are computed on the checkpoints of
+  iteration 1,000 instead of the final ones (check stage `final_at_1000`). Both
+  runs are stopped once those checkpoints are played.
+- **Unchanged:** the three tests and their bars, 200 episodes, seeds
+  12000-12199, the bootstrap, the settings of both arms, and the hard stop.
+- **How the verdict is worded:** if pair 2 meets F1 to F3 at iteration 1,000 the
+  section is "met under the amended rule", not "met": the two pairs are then
+  judged at different lengths of training (3,000 and 1,000 iterations). If pair
+  2 fails any, the section is not met.
+- **What was known when this was chosen (so the choice is not blind):** all of
+  pair 1's results (14.1 to 14.3), including that pair 1's early check at
+  iteration 1,000 already had 130 energy received, 69 more handed over than the
+  control (56 to 82) and 4.5 more children (2.8 to 6.2; the two intervals
+  computed after the fact for the user, same bootstrap, 100 episodes). The
+  shortening was therefore chosen knowing that pair 1's sample at that point
+  (100 episodes, other seeds than the end tests) met the three numerical bars;
+  that is not the registered end test and does not establish that it would
+  have been passed there. Of pair 2, the training log's returns were seen, and its hand-over
+  curves (20 episodes per point, seeds 13000-13019) had been shown in
+  TensorBoard from 18:06 on, up to iterations 400 and 500; their values were not
+  read when the amendment was written and were not part of the reasons.
+- **What is lost:** whether pair 2 would differ later in training. In pair 1 the
+  control's hand-overs and children still fell after iteration 1,000, which
+  widened the gap; in pair 2 the shortening could change the outcome in either
+  direction.
+
 ### 14.1 Early check of pair 1 (2026-12-07): the pair continues
 
 Checkpoints of iteration 1,000, 100 episodes each, seeds 11000-11099

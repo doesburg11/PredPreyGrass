@@ -3,7 +3,7 @@ end tests of one pair of runs, from summaries of their checkpoints written
 by measure_lifespans.py (with --settings base).
 
     python -m predpreygrass.non_evolutionary.continuous_space.aging_continuous.analysis.fathers_training_check \
-        early|final <pair number> <treatment summary> <control summary>
+        early|final|final_at_1000 <pair number> <treatment summary> <control summary>
 """
 
 import json
@@ -13,8 +13,10 @@ from pathlib import Path
 import numpy as np
 
 RESULTS = Path(__file__).resolve().parent / "results"
-SEEDS = {"early": list(range(11000, 11100)), "final": list(range(12000, 12200))}
-ITERATION = {"early": "iter_001000", "final": "checkpoint"}  # the checkpoint folder's name
+# final_at_1000: the end tests on the checkpoint of iteration 1,000 (pair 2,
+# by the amendment of 2026-12-08 in section 14).
+SEEDS = {"early": list(range(11000, 11100)), "final": list(range(12000, 12200)), "final_at_1000": list(range(12000, 12200))}
+ITERATION = {"early": "iter_001000", "final": "checkpoint", "final_at_1000": "iter_001000"}  # the checkpoint folder's name
 KILL_BELOW = 15.0  # energy received per episode, early
 NEEDED = 40.0  # energy received per episode, at the end
 RESAMPLES = 10_000
@@ -103,6 +105,8 @@ def verdict(stage, treatment, control, rng):
 
 def main():
     stage, pair, treatment_path, control_path = sys.argv[1:5]
+    if stage not in SEEDS:
+        raise SystemExit(f"unknown stage {stage}")
     report = verdict(stage, load(treatment_path, "treatment", stage), load(control_path, "control", stage), np.random.default_rng(0))
     (RESULTS / f"fathers_training_{stage}_pair{pair}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
