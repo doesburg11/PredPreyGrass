@@ -1,9 +1,11 @@
 # A family reward in the continuous Predator-Prey-Grass environment
 
 **Status: built 2026-12-08, with a give action added the same day. Nothing has
-been trained. Registered in [RESULTS.md](RESULTS.md): a screen with frozen
-policies (can giving by a fixed rule raise predator births at all?), and a
-training experiment that runs only if the screen is passed.**
+been trained. A registered screen with frozen policies was not passed
+([RESULTS.md](RESULTS.md), section 1): three fixed rules of giving food to family
+all lowered predator births (by 10 to 27%) instead of raising them by the 10%
+asked. As registered, the training experiment (section 2) is not run; the line
+stops until a new decision.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 predators belong to families and the reward for a birth can be shared within the

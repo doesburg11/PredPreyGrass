@@ -1,7 +1,8 @@
 # family_reward_continuous: results
 
-Nothing has been run yet. Section 1 is a screen without training; section 2 is the
-training experiment, which runs only if the screen is passed.
+Section 1, a screen without training, was not passed (2026-12-08): no fixed rule
+of giving raised predator births. Section 2, the training experiment, was
+registered to run only if the screen passed, so it is not run.
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
@@ -81,7 +82,52 @@ nothing, but they were seen.
 
 Everything above in this section was committed before the runs were started.
 
-## 2. Training: do predators learn to give when the family is paid? (pre-registered 2026-12-08; runs only if section 1 is passed)
+### 1.1 Result (2026-12-08): not passed
+
+No rule raised predator births; all three lowered them. As registered, the second
+set of seeds was not run, and there is no training (section 2).
+
+200 episodes per arm, seeds 5000 to 5199
+([analysis/results/give_screen.json](analysis/results/give_screen.json)):
+
+| Arm | Predator births per episode | Difference from never (95% interval) | Both species to the end | H1 | H2 |
+|---|---|---|---|---|---|
+| never | 32.1 | | 163 | | |
+| always | 24.6 | -23.4% (-27.4 to -19.3) | 143 | not met | met |
+| hungrier | 23.5 | -26.6% (-30.4 to -22.7) | 139 | not met | not met |
+| rescue | 29.0 | -9.6% (-13.9 to -5.3) | 152 | not met | met |
+
+Reported, not tested:
+
+| Arm | Energy given per episode | Predators starved per episode | Mean predators | Episode length (physics steps) | Episodes ended by prey dying out |
+|---|---|---|---|---|---|
+| never | 0 | 28.4 | 12.0 | 7,390 | 37 |
+| always | 980 | 20.7 | 12.1 | 6,829 | 57 |
+| hungrier | 419 | 19.9 | 12.0 | 6,814 | 61 |
+| rescue | 18 | 25.3 | 12.1 | 7,125 | 48 |
+
+Predators never died out in any arm.
+
+**Looked at afterwards (not registered):** per 1,000 physics steps lived by
+predators, births were 0.36 (never), 0.30 (always), 0.29 (hungrier) and 0.34
+(rescue), and deaths by starvation 0.32, 0.25, 0.24 and 0.29. So with giving,
+fewer predators starved and fewer were born, the mean number of predators stayed
+at 12, and more episodes ended early because the prey died out. This is
+consistent with gifts reducing starvation while births are lower, with the
+number of predators set by the prey available. The screen cannot tell this
+explanation from others.
+
+**What this says and does not say.** With these frozen policies, these three
+rules and these give settings, moving food between family members did not raise
+births; even giving only to a member about to starve lowered them. It does not
+say that no way of giving could help, nor what predators would learn if trained
+with the give action and a family share: BE-01's predators did not adapt to
+gifts. But the registered condition for spending training on it is not met.
+
+**Hard stop.** No training, and no new rules, amounts, ranges or keep levels
+without the user.
+
+## 2. Training: do predators learn to give when the family is paid? (pre-registered 2026-12-08; not run: section 1 was not passed)
 
 **Why:** as an upper bound on what a reward through relatives can do here: if
 every family member is paid equally for every birth in the family, do predators
