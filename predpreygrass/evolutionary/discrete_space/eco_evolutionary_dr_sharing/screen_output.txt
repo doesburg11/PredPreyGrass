@@ -1,0 +1,44 @@
+Encounter screen of the direct-reciprocity goal rung (stated in README.md before this was run; no strategies, no
+selection). Six variants (rule P x gift none/all x births local/global; rule R x gift all x births local/global),
+seeds SEEDS, STEPS steps on the erl_coevolution step-1 world.
+
+30000 steps; w from turns in steps 20001-25000, returns up to step 30000; other measures from steps 20001-30000.
+rule gift birth seed | end (step) | predators, prey at end | turns per predator-step | w | informed | kin (parent-offspring) | turnovers per 10k steps | sec
+partner none local  100 | budget (30000) |  117.9   613 | 0.0267 | 0.487 | 0.521 | 0.616 (0.535) | 35.47 | 1000
+partner none local  101 | budget (30000) |   89.5  1090 | 0.0248 | 0.489 | 0.517 | 0.655 (0.577) | 36.13 | 984
+partner none local  102 | budget (30000) |  130.9   980 | 0.0298 | 0.498 | 0.527 | 0.597 (0.517) | 36.46 | 1005
+partner none local  103 | budget (30000) |  115.4   441 | 0.0263 | 0.525 | 0.546 | 0.644 (0.561) | 34.13 | 987
+partner none global 100 | prey_extinct (3271) | n/a
+partner none global 101 | carnivore_extinct (20329) | n/a
+partner none global 102 | carnivore_extinct (20138) | n/a
+partner none global 103 | carnivore_extinct (20144) | n/a
+partner all  local  100 | budget (30000) |  141.2   363 | 0.0232 | 0.478 | 0.490 | 0.517 (0.436) | 32.36 | 975
+partner all  local  101 | budget (30000) |  117.1   401 | 0.0231 | 0.486 | 0.499 | 0.517 (0.443) | 31.76 | 910
+partner all  local  102 | budget (30000) |  142.4   924 | 0.0257 | 0.489 | 0.484 | 0.480 (0.394) | 33.18 | 976
+partner all  local  103 | budget (30000) |  106.7   794 | 0.0224 | 0.488 | 0.483 | 0.519 (0.432) | 32.75 | 970
+partner all  global 100 | prey_extinct (1523) | n/a
+partner all  global 101 | carnivore_extinct (20074) | n/a
+partner all  global 102 | prey_extinct (847) | n/a
+partner all  global 103 | carnivore_extinct (20017) | n/a
+random  all  local  100 | prey_extinct (1857) | n/a
+random  all  local  101 | budget (30000) |  114.6   606 | 0.0217 | 0.445 | 0.458 | 0.523 (0.442) | 29.52 | 844
+random  all  local  102 | prey_extinct (996) | n/a
+random  all  local  103 | budget (30000) |  118.7   454 | 0.0211 | 0.469 | 0.472 | 0.531 (0.444) | 28.76 | 792
+random  all  global 100 | prey_extinct (3302) | n/a
+random  all  global 101 | prey_extinct (1268) | n/a
+random  all  global 102 | carnivore_extinct (20208) | n/a
+random  all  global 103 | prey_extinct (1401) | n/a
+
+variant | usable runs (reached the last step, both species alive, >= 200 scored turns) | median: predators, w, informed, kin, turnovers per 10k steps, steps for 25 turnovers
+partner none local | 4/4 | 116.7, 0.494, 0.524, 0.630, 35.80, 6983
+partner none global | 0/4 | n/a
+partner all local | 4/4 | 129.1, 0.487, 0.487, 0.517, 32.56, 7679
+partner all global | 0/4 | n/a
+random all local | 2/4 | 116.6, 0.457, 0.465, 0.527, 29.14, 8580
+random all global | 0/4 | n/a
+
+Bar 1 viable (>= 3 of 4 runs in every variant): FAILS
+Bar 2 partners meet again (median w >= 0.5, rule P, gift all, both birth rules): FAILS
+Bar 3 global births remove relatives (median kin share <= 0.05): FAILS
+Bar 4 selection has time (25 turnovers within 100000 steps, both birth rules): FAILS
+Screen: NOT PASSED (kill rule applies)

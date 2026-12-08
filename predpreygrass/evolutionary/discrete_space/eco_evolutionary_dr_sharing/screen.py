@@ -88,7 +88,7 @@ def usable(r, steps):
 
 def report(res, steps):
     for r in res:
-        if "turns" in r:
+        if isinstance(r.get("turns"), list):      # extinct runs keep only the turn count under this key
             m = measure([tuple(t) for t in r["turns"]], steps=steps)
             r.update(m, turns_per_cstep=m["late"] / r["csteps"])
     L = [__doc__.split("\n\n")[0], "", f"{steps} steps; w from turns in steps {WARM + 1}-{W_END}, returns up to step {steps}; other measures from steps {WARM + 1}-{steps}.",
@@ -126,7 +126,8 @@ def report(res, steps):
           f"Bar 3 global births remove relatives (median kin share <= {BARS['kin']}): {'holds' if b3 else 'FAILS'}",
           f"Bar 4 selection has time (25 turnovers within {BARS['steps_25']} steps, both birth rules): {'holds' if b4 else 'FAILS'}",
           f"Screen: {'PASSED' if (b1 and b2 and b3 and b4) else 'NOT PASSED (kill rule applies)'}"
-          if (steps == STEPS and len(res) == len(VARIANTS) * len(SEEDS)) else
+          if (steps == STEPS and sorted((r["rule"], r["gift"], r["birth"], r["seed"]) for r in res)
+              == sorted((*v, s) for v in VARIANTS for s in SEEDS)) else
           "Screen: NO VERDICT (not the stated duration or set of runs; diagnostic only)"]
     txt = "\n".join(L) + "\n"
     (HERE / "screen_output.txt").write_text(txt)

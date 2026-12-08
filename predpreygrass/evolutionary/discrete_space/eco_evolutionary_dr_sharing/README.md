@@ -6,9 +6,17 @@ implementation, in which predators that hunt alone share part of a catch with pa
 `eco_evolutionary_erl_coevolution` step-1 world (150 × 150, learning prey that flee, hand-coded carnivores that
 search and hunt, carcasses eaten in bites), like the indirect-reciprocity port `eco_evolutionary_ir_sharing`.
 
-**Status (2026-12-08): encounter screen stated below and run next; no strategies, no selection, no registered run
-yet.** The ladder was closed on 2026-12-08 and reopened the same day for this rung at the user's request. Agreed in
-advance: **one screen and at most one registered run, then a hard stop.** The gift keeps the ladder's assumed
+**Status (2026-12-08): STOPPED at the encounter screen (not passed; all four bars fail). No strategy model, no
+registered run. Hard stop, as agreed in advance.** Details in `RESULTS.md`.
+
+- With newborns on a random cell, the birth rule meant to keep relatives apart, 0 of 12 runs lasted: prey died out
+  early in 6 and predators died out within 329 steps of the end of immigration in the other 6.
+- With newborns next to the parent, the runs lasted (4 of 4 under the design's rule), but about half of all donor
+  turns were between close relatives (0.48 to 0.52), and the chance of a return turn was 0.48 to 0.49, just under
+  the bar of 0.50.
+
+The ladder was closed on 2026-12-08 and reopened the same day for this rung at the user's request. Agreed in
+advance: one screen and at most one registered run, then a hard stop. The gift keeps the ladder's assumed
 conversion (cost 0.5, worth 1.5 to the recipient, b / c = 3); this rung does not test where that benefit comes from.
 
 ## What changes against rung 13d

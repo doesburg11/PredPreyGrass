@@ -107,3 +107,10 @@ def test_window_ends_and_verdict_only_for_the_stated_run(tmp_path, monkeypatch, 
     S.report(res, 30_000)
     out = capsys.readouterr().out
     assert "Bar 1 viable (>= 3 of 4 runs in every variant): FAILS" in out and "NOT PASSED" in out
+    dup = [run(v, S.SEEDS[0], 30_000, 30_000) for v in S.VARIANTS for _ in S.SEEDS]      # not the stated seeds
+    S.report(dup, 30_000)
+    assert "NO VERDICT" in capsys.readouterr().out
+    res = [run(v, s, 30_000, 30_000) for v in S.VARIANTS for s in S.SEEDS]
+    res[0].update(end="prey_extinct", end_step=700, turns=12)                             # an extinct run: count only
+    S.report(res, 30_000)
+    assert "Screen: PASSED" in capsys.readouterr().out
