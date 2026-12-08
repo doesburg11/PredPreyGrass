@@ -1,25 +1,96 @@
 # family_reward_continuous: results
 
-Nothing has been run. Section 1 is a draft of the first experiment.
+Nothing has been run yet. Section 1 is a screen without training; section 2 is the
+training experiment, which runs only if the screen is passed.
 
-## 1. Draft: do predators learn to give when the family is paid? (NOT registered)
-
-**This is a draft for the user to change and approve. Nothing below is fixed, and
-no run may start from it. Once approved it is committed as registered, before the
-runs.**
+## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
 **Why:** the first kin rules in aging_continuous (giving and fostering by old
-predators, as fixed rules) gave small or unreplicated gains. This asks a simpler
-thing, as an upper bound: if every
-family member is paid equally for every birth in the family, do predators learn
-to give food to family, which costs them their own births? If not even then,
-weaker forms (a smaller share, a share by degree of relatedness) need not be
-tried in this world.
+predators, as fixed rules) gave small or unreplicated gains. Before any training
+here, this asks whether the give action can help at all: a gift moves energy and
+makes none, so it raises births only if the receiver makes more of the energy
+than the giver would. If no fixed rule of giving raises predator births with
+frozen policies, training predators to give is not worth its compute.
 
-**The world:** `GIVE`: the base world with 9 founding predators in 3 families of
-3 that start together, kin inputs, and the give action (0.25 energy per physics
-step to the nearest family member within 50 units that is not full, never below
-energy 5). All arms have these, so they differ in the reward only.
+**The world:** the base world with 9 founding predators in 3 families of 3 that
+start together, and the give action (0.25 energy per physics step to the nearest
+family member within 50 units that is not full, never below energy 5). No kin
+inputs, so that run BE-01 of base_environment_continuous (33 inputs) plays in it.
+BE-01's policies choose every move; the script
+([analysis/give_screen.py](analysis/give_screen.py)) adds the give part of each
+predator's action by a fixed rule, decided anew at every decision from the state
+at that moment. The choice then holds for the physics steps of that decision (8
+at most), while the environment picks the receiver anew in every physics step. So
+within a decision a gift can go to a member for which the rule's condition no
+longer holds. Actions are sampled from the policies, as in training.
+
+**Arms** (the same seeds in each):
+
+- **never:** the reference. Nobody gives.
+- **always:** every predator gives all the time.
+- **hungrier:** a predator gives if its receiver has less energy than itself.
+- **rescue:** a predator gives if its receiver has less than 2.5 energy (half of
+  what a newborn starts with).
+
+**Runs:** 200 episodes per arm, seeds 5000 to 5199. Then, for every rule that
+passes, and only for those, 200 more episodes of that rule and of the reference
+on seeds 6000 to 6199.
+
+**Tests per rule, on each set of seeds:**
+
+- **H1, more births:** mean predator births per episode are at least 10% above
+  the reference's, with the 95% bootstrap interval of the relative difference
+  above 0. The interval: 10,000 resamples of the episodes, drawn independently
+  within each arm (not paired by seed); per resample the rule's mean divided by
+  the reference's mean, minus 1; the 2.5th and 97.5th percentiles; generator
+  seed 0 for each rule. A resample in which the reference has no births at all
+  counts as a difference of 0.
+- **H2, the world holds:** the number of episodes in which both species last to
+  the end is at most 20 below the reference's.
+
+**Verdict:** a rule passes a set of seeds if it meets H1 and H2 there. The screen
+is passed if at least one rule passes both sets (the same rule in both). If no
+rule passes the first set, the second is not run. The script judges one set of
+seeds at a time; the second set is started by hand for the rules that passed. **Hard stop** if the screen is not passed: no
+training (section 2), and no new rules, amounts, ranges or keep levels without
+the user.
+
+**Reported, not tested:** predators starved, mean number of predators, episode
+length, prey births, energy given per episode.
+
+**What to expect:** uncertain. "always" is the least likely: two members that
+both give only pass energy back and forth, and a giver near its own birth loses
+it. "rescue" gives where energy should be worth most, to a member about to
+starve, but such moments may be too rare to move births by 10%.
+
+**Limits known in advance:** BE-01's predators were trained without families or
+giving, from 6 unrelated founders; they do not adapt to gifts, so this is what
+giving does to their unchanged hunting, not what predators would learn. Three
+rules are tested, so one may pass the first set by chance; the second set is
+there for that. Births per episode depend on how long episodes last. The
+thresholds (10%, 20 episodes), the rules and the level 2.5 are choices.
+
+**Seen before registering (disclosed):** 8 episodes with random actions in the
+family world without the give action (seeds 0 to 7), to test the measuring
+script. A trial of 2 training iterations of `GIVE_SHARE_ALL` on 2 workers, and 4
+episodes played from its checkpoint (1.7 energy given per episode), to test
+training with the give action. A trial of this screen on 2 episodes per arm
+(seeds 0 and 1) to test the script and time it: predator births per episode were
+25.0 (never), 17.0 (always), 26.5 (hungrier) and 29.5 (rescue). Two episodes say
+nothing, but they were seen.
+
+Everything above in this section was committed before the runs were started.
+
+## 2. Training: do predators learn to give when the family is paid? (pre-registered 2026-12-08; runs only if section 1 is passed)
+
+**Why:** as an upper bound on what a reward through relatives can do here: if
+every family member is paid equally for every birth in the family, do predators
+learn to give food to family, which costs them their own births? If not even
+then, weaker forms (a smaller share, a share by degree of relatedness) need not
+be tried in this world.
+
+**The world:** `GIVE`: the family world of section 1 with kin inputs. All arms
+have these, so they differ in the reward only.
 
 **Arms:**
 
@@ -30,14 +101,6 @@ energy 5). All arms have these, so they differ in the reward only.
 
 The share 0.5 (`GIVE_SHARE_HALF`) is run only after a met result, as a separate
 registration.
-
-**Step 0, before any training (proposal):** a screen with frozen policies, as in
-aging_continuous. The base module's run BE-01 plays in the family world without
-kin inputs (its 33 inputs), with a fixed rule added by a script: always give, or
-give only to a member below some energy. It asks whether giving can raise
-predator births in this world at all. If the best fixed rule does not raise
-predator births by 10% (interval above 0, 200 episodes per arm), no training.
-This screen needs its own registration and a small script that is not written.
 
 **Runs:** both species trained from scratch, 3,000 iterations, in pairs of one
 control and one shared run side by side
@@ -51,21 +114,25 @@ are required.
 
 - **Energy given** per 1,000 physics steps lived by predators (the main measure;
   per predator time, so that an arm with more predators does not count as giving
-  more).
+  more): 1,000 times all energy given in the run's episodes, divided by all
+  physics steps lived by predators in them (one ratio over the episodes together,
+  not the mean of the episodes' ratios).
 - **Predator births per episode.**
 - Reported, not tested: how often both species last to the end, mean number of
-  predators, prey births, the share of predators with a family member within 100
-  units.
+  predators, prey births, and, of the samples of predators that have a living
+  family member, the share with one within 100 units.
 
 **Halfway check (pair 1, checkpoints of iteration 1,500, 100 episodes, seeds
 3000 to 3099):** the pair is stopped, and nothing further is run, if the shared
 run gives no more energy per 1,000 predator steps than the control run.
 
-**Tests per pair (proposal):**
+**Tests per pair:**
 
 - **T1, more is given:** energy given per 1,000 predator steps in the shared run
   is at least twice the control's, with the 95% bootstrap interval of the
-  difference (10,000 resamples of episodes within each arm) above 0.
+  difference (shared minus control) above 0. The interval: 10,000 resamples of
+  whole episodes, independently within each arm, the ratio above recomputed per
+  resample, 2.5th and 97.5th percentiles, generator seed 0.
 - **T2, not at the cost of births:** predator births per episode in the shared
   run are not more than 10% below the control's.
 
@@ -86,9 +153,12 @@ to unlearn it is weak, which makes "twice the control's" a real hurdle.
 the world non-viable (predators or prey dying out early). The thresholds (twice,
 10%), the give settings and the number of iterations are choices.
 
-**Seen before drafting (disclosed):** 8 episodes with random actions in the
-family world without the give action (seeds 0 to 7), to test the measuring
-script. A trial of 2 training iterations of `GIVE_SHARE_ALL` on 2 workers, and 4
-episodes played from its checkpoint, to test the code path (training with 96
-predator actions, saving, replaying, measuring); those 4 episodes showed 1.7
-energy given per episode by the hardly trained predators.
+**Not written yet:** the script that computes the halfway check and T1 and T2
+from measure_families.py's output. It is written and tested before the first
+training run, to the definitions above.
+
+**Start:** not before section 1 is passed, and not without the user's go: the
+runs need the GPU, which other training is using.
+
+The user approved the thresholds of this section on 2026-12-08. Everything above
+in this section was committed before any training run.

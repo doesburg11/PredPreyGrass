@@ -1,9 +1,9 @@
 # A family reward in the continuous Predator-Prey-Grass environment
 
 **Status: built 2026-12-08, with a give action added the same day. Nothing has
-been trained or measured. The first experiment is a draft in
-[RESULTS.md](RESULTS.md) and is not registered: its measures and thresholds are
-proposals.**
+been trained. Registered in [RESULTS.md](RESULTS.md): a screen with frozen
+policies (can giving by a fixed rule raise predator births at all?), and a
+training experiment that runs only if the screen is passed.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 predators belong to families and the reward for a birth can be shared within the
@@ -81,6 +81,7 @@ predators learn to tell family from others, is not built.
 | [config/](config/) | Settings; the named worlds are in `config_env.py`. |
 | [train.py](train.py), [train_family.py](train_family.py) | Training; `train_family.py control|half|all` starts one arm. |
 | [measure_families.py](measure_families.py) | Plays a checkpoint (or random actions) and writes the measures per episode. |
+| [analysis/give_screen.py](analysis/give_screen.py) | The screen of RESULTS.md, section 1. |
 | [eval.py](eval.py), [render.py](render.py), [tournament.py](tournament.py), [checkpoints.py](checkpoints.py) | As in the base module. |
 | [tests/](tests/) | The base's tests, and `test_family.py` for what is added. |
 

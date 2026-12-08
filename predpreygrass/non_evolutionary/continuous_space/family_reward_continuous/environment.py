@@ -763,16 +763,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 offers.append((giver, amount))
         full = self.max_energy["predator"]
         for giver, amount in offers:
-            nearest = None
-            for other in self.predators:
-                if other is giver or other.family != giver.family or other.energy >= full:
-                    continue
-                distance = self.torus.distance(giver.position, other.position)
-                if distance <= self.give_range and (nearest is None or distance < nearest[0]):
-                    nearest = (distance, other)
-            if nearest is None:
+            receiver = self.receiver_of(giver)
+            if receiver is None:
                 continue
-            receiver = nearest[1]
             amount = min(amount, full - receiver.energy)
             giver.energy -= amount
             receiver.energy += amount
@@ -782,6 +775,20 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 info = infos.setdefault(animal.id, {})
                 info[key] = info.get(key, 0.0) + amount
                 info["energy"] = animal.energy
+
+    def receiver_of(self, giver):
+        """Who would receive from this predator now: the nearest living
+        member of its family within give_predator_range that is not full,
+        or None."""
+        full = self.max_energy["predator"]
+        nearest = None
+        for other in self.predators:
+            if other is giver or other.family != giver.family or other.energy >= full:
+                continue
+            distance = self.torus.distance(giver.position, other.position)
+            if distance <= self.give_range and (nearest is None or distance < nearest[0]):
+                nearest = (distance, other)
+        return None if nearest is None else nearest[1]
 
     def _birth_reward(self, parent, rewards, infos):
         """The birth reward: all to the parent, or with a family share,
