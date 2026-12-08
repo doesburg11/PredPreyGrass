@@ -64,6 +64,8 @@ def main():
                 iteration == args.until and (run / "checkpoint" / "rllib_checkpoint.json").exists()
             ):
                 time.sleep(120)
+            if not checkpoint.exists():  # the last iteration is saved in the checkpoint folder itself
+                checkpoint = run / "checkpoint"
             subprocess.run(
                 [sys.executable, "-m", f"{MODULE}.measure_lifespans", "--settings", "base",
                  "--checkpoint", str(checkpoint), "--episodes", str(EPISODES), "--seed", str(SEED),
