@@ -98,7 +98,20 @@ def play(job):
     fates = [(born_at, fate) for _, born_at, _, fate, _ in env.dependent_log]
     fates += [(child[2], "unresolved") for p in env.predators for child in p.dependents]
     children = fates_by_group(fates, cohort_end)
+    # Two sexes: every conception with the child's fate, and the males
+    # that could be a father (analysis/pair_bonding_screen.py).
+    fate_of = {(parent, born_at): fate for parent, born_at, _, fate, _ in env.dependent_log}
+    conceptions = [list(row) + [fate_of.get((row[0], row[1]), "unresolved")] for row in env.conception_log]
+    died_at = {d[0]: d[2] for d in env.death_log}
+    males = [
+        # id, kind, first physics step as a possible father, number of such
+        # steps, founder, age at death (None: alive at the end)
+        [agent, kind, first, steps, agent in initial, died_at.get(agent)]
+        for agent, (kind, first, steps) in env.male_log.items()
+    ]
     return {
+        "conceptions": conceptions,
+        "males": males,
         "seed": seed,
         "band_steps": band_steps,
         "band_energy": band_energy,
@@ -329,6 +342,8 @@ def main():
             "energy_handed_over": e["energy_handed_over"],
             "post_fertile_steps": e["stage_steps"]["post_fertile"],
             "children": e["children"],
+            "conceptions": e["conceptions"],
+            "males": e["males"],
             "fostered": e["fostered"],
             "elders": e["elders"],
             # [physics steps, of which satiated]

@@ -221,6 +221,18 @@ DEFAULT_CONFIG = {
     # A control: what a male hands over or passes on is lost instead of
     # received.
     "predator_father_provisioning_void": False,
+    # Two kinds of male (needs the "father" rule): every male is a
+    # "provider" or a "keeper" for life, and the "father" rule applies to
+    # providers only. Half of the founding males (rounded down), drawn from
+    # a random stream of its own, are providers; a son's kind is a fair
+    # draw at conception from that stream. The kind is not inherited.
+    "predator_male_kinds": False,
+    # Who the father of a child is (needs predator_sexes). "nearest": the
+    # nearest fertile male. "last_giver": the male who most recently handed
+    # the mother food of which she received more than 0, if he is alive and
+    # fertile, at any distance; otherwise the nearest fertile male (earlier
+    # givers are not looked up).
+    "predator_father_choice": "nearest",
     # Mate sense (needs predator_sexes): MATE_SIZE more inputs at the end
     # of every observation (zeros for prey): whether the predator is male,
     # its load, whether it has a mate target alive, and the target's dx, dy
@@ -330,6 +342,8 @@ class Animal:
         "last_birth",
         "sex",
         "load",
+        "kind",
+        "last_giver",
     )
 
     def __init__(self, agent_id, species, position, velocity, energy, settings):
@@ -338,10 +352,13 @@ class Animal:
         self.ancestors = frozenset()  # IDs of parent, grandparent, ...
         # Per child, oldest first: [age, unfed steps, physics step of birth,
         # its ancestors if it was fostered (None: those of its carrier)],
-        # and with predator_sexes also [..., its father's id, its sex].
+        # and with predator_sexes also [..., its father's id, its sex],
+        # and with predator_male_kinds also [..., a son's kind or None].
         self.dependents = []
         self.sex = None  # "female" or "male" with predator_sexes
         self.load = 0.0  # food a father carries home (predator_father_provisioning_carry)
+        self.kind = None  # "provider" or "keeper": a male with predator_male_kinds
+        self.last_giver = None  # id of the last male from whom it received more than 0
         self.last_birth = None  # physics step of its latest birth
         self.id = agent_id
         self.species = species
@@ -447,6 +464,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.father_carry = c["predator_father_provisioning_carry"]
         self.father_steer = c["predator_father_provisioning_steer"]
         self.father_void = c["predator_father_provisioning_void"]
+        self.male_kinds = c["predator_male_kinds"]
+        self.father_choice = c["predator_father_choice"]
         self.mate_sense = c["predator_mate_sense"]
         self.father_reward = c["reproduction_predator_father_reward"]
         self.yearly_reward = c["reproduction_predator_yearly_reward"]
@@ -481,6 +500,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.birth_rng = random.Random()
         self.aging_rng = random.Random()
         self.sex_rng = random.Random()
+        self.kind_rng = random.Random()
         self.next_id = {}
         self.births = {}
         # This episode's records, for analysis (not part of the dynamics).
@@ -501,6 +521,16 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         # "independent", "hungry" (died unfed) or "orphaned" (died with its
         # parent), the new agent's id or None)
         self.dependent_log = []
+        # With predator_sexes, for analysis. conception_log: (mother id,
+        # physics step of birth, father id, his kind or None, whether he is
+        # the male the mother's memory named (predator_father_choice), the
+        # nearest fertile male's id, the child's sex). With the mother's id and the
+        # step of birth a row joins dependent_log (without fostering).
+        self.conception_log = []
+        # Per male that could be a father (alive, mature, not post-fertile,
+        # when births are decided), by id: [kind or None, first such
+        # physics step, number of such steps].
+        self.male_log = {}
         # Physics steps of mature predators, by "<life stage>|with" or
         # "|without" children: [steps, of which satiated].
         self.carry_exposure = {}
@@ -637,6 +667,14 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("predator_sexes must be True or False")
         if self.sexes and not self.dependent:
             raise ValueError("predator_sexes needs dependency_duration")
+        if not isinstance(self.male_kinds, bool):
+            raise ValueError("predator_male_kinds must be True or False")
+        if self.male_kinds and self.father_provisioning != "father":
+            raise ValueError('predator_male_kinds needs predator_father_provisioning "father"')
+        if self.father_choice not in ("nearest", "last_giver"):
+            raise ValueError('predator_father_choice must be "nearest" or "last_giver"')
+        if self.father_choice != "nearest" and not self.sexes:
+            raise ValueError("predator_father_choice needs predator_sexes")
         if not plain(self.carry_speed, 0) or not 0 < self.carry_speed <= 1:
             raise ValueError("dependency_carry_speed must be in (0, 1]")
         if self.carry_speed != 1 and not self.dependent:
@@ -749,6 +787,9 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.aging_rng = random.Random(None if seed is None else seed + 2)
         # Its own stream too: the sexes of children.
         self.sex_rng = random.Random(None if seed is None else seed + 3)
+        # Its own stream too: the kinds of males (predator_male_kinds).
+        self.kind_rng = random.Random(None if seed is None else seed + 4)
+        self.conception_log, self.male_log = [], {}
         self.death_log, self.birth_log, self.meal_log, self.transfer_log = [], [], [], []
         self.dependent_log, self.kin_log, self.carry_exposure, self.subsidy_paid = [], [], {}, 0.0
         self.foster_log, self.elder_log = [], []
@@ -770,6 +811,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         if self.sexes:
             for index, animal in enumerate(self.predators):
                 animal.sex = "male" if index % 2 else "female"
+        if self.male_kinds:
+            males = [animal for animal in self.predators if animal.sex == "male"]
+            providers = set(self.kind_rng.sample(range(len(males)), len(males) // 2))
+            for index, animal in enumerate(males):
+                animal.kind = "provider" if index in providers else "keeper"
         if self.families:
             self._found_families()
         for animal in ([] if self.families else self.predators) + self.prey:
@@ -1123,6 +1169,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         if self.provisioning is not None and self._stage(predator, 1) == "post_fertile":
             return "elder"
         if self.father_provisioning is not None and predator.sex == "male":
+            if self.male_kinds and predator.kind != "provider":
+                return None
             if self.father_provisioning == "father":
                 if self._youngest_child_carrier(predator) is not None:
                     return "father"
@@ -1169,6 +1217,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             before = recipient.energy
             self._gain(recipient, amount)
             received = recipient.energy - before
+            if received > 0:
+                recipient.last_giver = giver.id
         self.transfer_log.append((giver.id, None if recipient is None else recipient.id, amount, received, self.time_step - 1))
 
     def _deliver(self):
@@ -1186,6 +1236,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 before = recipient.energy
                 self._gain(recipient, father.load)
                 received = recipient.energy - before
+                if received > 0:
+                    recipient.last_giver = father.id
             self.transfer_log.append(
                 (father.id, None if recipient is None else recipient.id, father.load, received, self.time_step - 1)
             )
@@ -1319,6 +1371,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                     child.ancestors = ancestors
                 if self.sexes:
                     child.sex = record[5]
+                if self.male_kinds:
+                    child.kind = record[6]
                 child.age = age
                 self._set_speed(child)
                 born.append((child.id, parent.id))
@@ -1482,17 +1536,39 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                     died.append(animal)
         self._die(died, "died_of_age", terminateds, truncateds, infos)
 
-    def _father(self, mother):
+    def _can_father(self, animal):
+        return animal.sex == "male" and animal.alive and self._fertility(animal) > 0.0
+
+    def _nearest_father(self, mother):
         """The nearest living male that is mature and not post-fertile
         (the first in list order of equals), or None."""
         best = None
         for other in self.predators:
-            if other.sex != "male" or not other.alive or self._fertility(other) <= 0.0:
+            if not self._can_father(other):
                 continue
             distance = self.torus.distance(mother.position, other.position)
             if best is None or distance < best[0]:
                 best = (distance, other)
         return None if best is None else best[1]
+
+    def _father(self, mother):
+        """The father of a child conceived now, or None: by
+        predator_father_choice the male the mother remembers, if he can be
+        a father, and otherwise the nearest male that can."""
+        if self.father_choice == "last_giver" and mother.last_giver is not None:
+            for other in self.predators:
+                if other.id == mother.last_giver:
+                    if self._can_father(other):
+                        return other
+                    break
+        return self._nearest_father(mother)
+
+    def _count_males(self):
+        """male_log: the males that could be a father in this physics step."""
+        for animal in self.predators:
+            if self._can_father(animal):
+                record = self.male_log.setdefault(animal.id, [animal.kind, self.time_step - 1, 0])
+                record[2] += 1
 
     def _reproduce(self, rewards, terminateds, truncateds, infos):
         """Births at the energy threshold (SPEC.md, section 6). Returns
@@ -1503,6 +1579,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         active = set(self.active)
         born = []
         d = self.dependency
+        if self.sexes:
+            self._count_males()
         for parent in self.predators + self.prey:
             species = parent.species
             if (
@@ -1535,6 +1613,12 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 child = [0, 0, self.time_step - 1, None]
                 if self.sexes:
                     child += [father.id, "female" if self.sex_rng.random() < 0.5 else "male"]
+                    if self.male_kinds:
+                        son = child[5] == "male"
+                        child.append(("provider" if self.kind_rng.random() < 0.5 else "keeper") if son else None)
+                    remembered = self.father_choice == "last_giver" and father.id == parent.last_giver
+                    nearest = self._nearest_father(parent).id
+                    self.conception_log.append((parent.id, child[2], father.id, father.kind, remembered, nearest, child[5]))
                 parent.dependents.append(child)
                 waiting += 1
             else:
