@@ -1,8 +1,9 @@
 # A family reward in the continuous Predator-Prey-Grass environment
 
-**Status: built 2026-12-08. Nothing has been trained or measured. The first
-experiment is a draft in [RESULTS.md](RESULTS.md) and is not registered: its
-measures and thresholds are proposals, and one design question is open (below).**
+**Status: built 2026-12-08, with a give action added the same day. Nothing has
+been trained or measured. The first experiment is a draft in
+[RESULTS.md](RESULTS.md) and is not registered: its measures and thresholds are
+proposals.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 predators belong to families and the reward for a birth can be shared within the
@@ -36,6 +37,7 @@ in [SPEC.md](SPEC.md), section 11.
 | Families | The founders form a number of families of equal size. Members start beside their family's first founder. A newborn belongs to its parent's family. | `family_<species>_count` |
 | Family share | A share of each birth's reward is split equally over the living members of the parent's family, the parent included. The rest goes to the parent. | `family_<species>_share` (0 to 1) |
 | Kin inputs | One more input per observation slot: whether the animal seen there is of the observer's family. | `family_observe_kin` |
+| Give action | With every move a predator also chooses whether to give. If it does, it passes energy to the nearest family member in reach that is not full. | `give_predator`, `give_predator_rate`, `_range`, `_keep` |
 
 With birth reward 10, share `a` and `n` living family members, the parent gets
 `(1 - a) * 10 + a * 10 / n` and every other member `a * 10 / n`. A birth always
@@ -47,21 +49,29 @@ Named worlds in [config/config_env.py](config/config_env.py):
 - `FAMILIES`: 9 founding predators in 3 families of 3, kin inputs on, share 0.
   The control arm.
 - `FAMILIES_SHARE_HALF`, `FAMILIES_SHARE_ALL`: the same with share 0.5 and 1.
+- `GIVE`, `GIVE_SHARE_HALF`, `GIVE_SHARE_ALL`: the three worlds above with the
+  give action. These are the arms of the experiment.
 
-## Open design question: predators cannot help each other here
+## The give action
 
-The base rules are unchanged, so a predator has no way to give food. It can
-affect the births of its family only through where it hunts: leaving prey to a
-relative, staying with or away from relatives, or not hunting an area bare. A
-shared reward may therefore find little to work on, and a result of "no
-difference" would not tell whether the shared reward fails or the world offers
-nothing to share.
+Without it a predator can affect its family's births only through where it
+hunts, and a shared reward would have little to work on. With `give_predator` a
+predator chooses, with every move, whether to give. While it does, it passes 0.25
+energy per physics step (2 per decision) to the nearest member of its family
+within 50 units that is not full. It never gives below energy 5, what a newborn
+starts with. Nothing is lost on the way, and with nobody in reach nothing
+happens.
 
-The alternative is to add a give action: a predator may pass energy to a family
-member in reach, at its own cost. Giving would then be a costly act that only a
-family share can pay for, and "how much is given at which share" becomes a clear
-measure. That is a change of the world's rules and of the action space, and it is
-not built. It should be decided before the first run.
+Giving costs the giver: energy is what brings its own next birth (at 12). A
+predator paid only for its own births gains nothing from it, so in the control
+arm giving should be learned away, apart from what kin inputs and chance leave.
+With a family share, a gift can pay when the receiver makes more of the energy
+than the giver would, for example when it is close to a birth or to starving.
+How much energy is given at which share is the experiment's main measure.
+
+Choices made here, all settings: the amount, the range, the keep level, and that
+only family members can receive. Giving to any predator, to see whether
+predators learn to tell family from others, is not built.
 
 ## Files
 

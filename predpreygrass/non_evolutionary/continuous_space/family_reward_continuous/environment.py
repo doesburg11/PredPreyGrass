@@ -4,8 +4,9 @@ with families and a reward shared within a family (README.md).
 Copied from base_environment_continuous. Added: founding families
 (family_<species>_count), a share family_<species>_share of every birth
 reward that goes to the parent's living family members, and optional kin
-inputs (family_observe_kin). All off by default: the environment then
-replays the base environment bit for bit.
+inputs (family_observe_kin), and a give action for predators
+(give_predator). All off by default: the environment then replays the base
+environment bit for bit.
 
 Predators and prey move on a torus with steering physics, prey graze grass
 clusters that move as they are grazed, both species pay energy to live and
@@ -39,6 +40,7 @@ ENV_NAME = "predpreygrass_family_reward_continuous"
 SPECIES = ("predator", "prey")
 DIRECTIONS = 16
 SPEEDS = (1.0, 0.5, 0.0)  # full, half, stopped
+MOVES = DIRECTIONS * len(SPEEDS)  # a move: direction + DIRECTIONS * speed
 SELF_SIZE = 4  # own vx, vy (/ top speed), sin and cos of own heading
 SLOT_SIZE = 6  # seen flag, dx, dy, distance (/ view distance), vx, vy
 GRASS_SIZE = 4  # seen flag, dx, dy, distance (/ view distance)
@@ -133,6 +135,17 @@ DEFAULT_CONFIG = {
     # prey slots), 1 if the animal seen is of the observer's family. Off:
     # the observation is the base's.
     "family_observe_kin": False,
+    # Give action (predators only; needs predator families). On: a
+    # predator's action space doubles, to move (0..47) + 48 * give. In
+    # every physics step in which its action says give, a predator passes
+    # up to give_predator_rate energy to the nearest living member of its
+    # family within give_predator_range that is not full: no more than it
+    # has above give_predator_keep, nor than the receiver can hold. With
+    # nobody to receive, nothing happens and nothing is lost.
+    "give_predator": False,
+    "give_predator_rate": 0.25,
+    "give_predator_range": 50.0,
+    "give_predator_keep": 5.0,
 }
 
 # Every fix on: the cleaned-up world.
@@ -266,15 +279,22 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.families = {species: c[f"family_{species}_count"] for species in SPECIES}
         self.family_share = {species: c[f"family_{species}_share"] for species in SPECIES}
         self.observe_kin = c["family_observe_kin"]
+        self.give = c["give_predator"]
+        self.give_rate = c["give_predator_rate"]
+        self.give_range = c["give_predator_range"]
+        self.give_keep = c["give_predator_keep"]
         self._validate()
 
         slots = self.observe_count["predator"] + self.observe_count["prey"]
         self.obs_size = SELF_SIZE + SLOT_SIZE * slots + GRASS_SIZE + 1 + (slots if self.observe_kin else 0)
         obs_space = Box(-1.0, 1.0, shape=(self.obs_size,), dtype=np.float32)
-        action_space = Discrete(DIRECTIONS * len(SPEEDS))
+        action_space = {
+            "predator": Discrete(MOVES * (2 if self.give else 1)),
+            "prey": Discrete(MOVES),
+        }
         self.possible_agents = [f"{species}_{i}" for species in SPECIES for i in range(self.pool[species])]
         self.observation_spaces = {agent: obs_space for agent in self.possible_agents}
-        self.action_spaces = {agent: action_space for agent in self.possible_agents}
+        self.action_spaces = {agent: action_space[agent.split("_")[0]] for agent in self.possible_agents}
         self.observation_space = Dict(self.observation_spaces)
         self.action_space = Dict(self.action_spaces)
         # For RLlib callers that still use get_agent_ids().
@@ -292,6 +312,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self._kin = []  # kin inputs of the observation being built
         self.next_id = {}
         self.births = {}
+        self.energy_given = 0.0  # this episode
+        self.gifts = 0  # physics steps in which a predator gave
 
     def _validate(self):
         c = self.config
@@ -367,6 +389,20 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("family_observe_kin must be True or False")
         if c["family_observe_kin"] and not any(self.families.values()):
             raise ValueError("family_observe_kin requires families")
+        if not isinstance(c["give_predator"], bool):
+            raise ValueError("give_predator must be True or False")
+        if c["give_predator"] and not self.families["predator"]:
+            raise ValueError("give_predator requires family_predator_count")
+        for key, positive in (("give_predator_rate", True), ("give_predator_range", True), ("give_predator_keep", False)):
+            value = c[key]
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value < 0
+                or (positive and value == 0)
+            ):
+                raise ValueError(f"{key} must be finite and {'positive' if positive else 'nonnegative'}")
 
     # --- Episode ---------------------------------------------------------
 
@@ -393,6 +429,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.time_step = 0
         self.next_id = dict(self.count)
         self.births = {species: 0 for species in SPECIES}
+        self.energy_given = 0.0
+        self.gifts = 0
         self.active = [a.id for a in self.predators + self.prey]
         self.agents = list(self.active)
         obs = self._observations()
@@ -435,7 +473,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError(f"no action for acting agents {missing}")
         obs, rewards, terminateds, truncateds, infos = {}, {}, {}, {}, {}
         actions = {agent: action_dict[agent] for agent in self.active}
-        totals = {"grass_eaten": {}, "births": {}}
+        totals = {"grass_eaten": {}, "births": {}, "given": {}, "received": {}}
         zeros = np.zeros(self.obs_size, dtype=np.float32)
         for _ in range(self.action_repeat):
             step_agents, step_rewards, step_terms, step_truncs, step_infos, born = self._physics_step(actions)
@@ -507,6 +545,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         }
 
         self._energy(catches, eaten, terminateds, truncateds, infos)
+        if self.give:
+            self._give(actions, infos)
 
         born = self._reproduce(rewards, terminateds, truncateds, infos) if self.active else []
         for child, parent in born:
@@ -531,8 +571,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         return agents, rewards, terminateds, truncateds, infos, bool(born)
 
     def _desired_velocity(self, action, animal):
-        if not isinstance(action, (int, np.integer)) or isinstance(action, bool) or not 0 <= action < DIRECTIONS * len(SPEEDS):
+        limit = MOVES * (2 if self.give and animal.species == "predator" else 1)
+        if not isinstance(action, (int, np.integer)) or isinstance(action, bool) or not 0 <= action < limit:
             raise ValueError("action must be an integer in the action space")
+        action = int(action) % MOVES  # the give part is used by _give
         velocity = direction_vector(int(action) % DIRECTIONS, DIRECTIONS)
         velocity.normalize()
         velocity.mult(animal.max_speed)
@@ -703,6 +745,43 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             infos.setdefault(parent.id, {})["births"] = 1
             infos[parent.id]["energy"] = parent.energy
         return born
+
+    def _give(self, actions, infos):
+        """Gifts of this physics step (DEFAULT_CONFIG, give_predator),
+        after food, costs and starvation and before births. What a giver
+        can spare is fixed before any gift arrives, so a gift is not
+        passed on in the same step; givers are served in the order of
+        self.predators."""
+        acting = set(self.active)
+        offers = []
+        for giver in self.predators:
+            action = actions.get(giver.id)
+            if action is None or action < MOVES or giver.id not in acting:
+                continue
+            amount = min(self.give_rate, giver.energy - self.give_keep)
+            if amount > 0:
+                offers.append((giver, amount))
+        full = self.max_energy["predator"]
+        for giver, amount in offers:
+            nearest = None
+            for other in self.predators:
+                if other is giver or other.family != giver.family or other.energy >= full:
+                    continue
+                distance = self.torus.distance(giver.position, other.position)
+                if distance <= self.give_range and (nearest is None or distance < nearest[0]):
+                    nearest = (distance, other)
+            if nearest is None:
+                continue
+            receiver = nearest[1]
+            amount = min(amount, full - receiver.energy)
+            giver.energy -= amount
+            receiver.energy += amount
+            self.energy_given += amount
+            self.gifts += 1
+            for animal, key in ((giver, "given"), (receiver, "received")):
+                info = infos.setdefault(animal.id, {})
+                info[key] = info.get(key, 0.0) + amount
+                info["energy"] = animal.energy
 
     def _birth_reward(self, parent, rewards, infos):
         """The birth reward: all to the parent, or with a family share,

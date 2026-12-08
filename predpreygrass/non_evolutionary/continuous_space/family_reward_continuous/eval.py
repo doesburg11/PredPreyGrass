@@ -156,7 +156,7 @@ def main():
             while True:
                 acting = {agent: obs[agent] for agent in env.active}
                 if modules is None:
-                    actions = {agent: int(action_rng.integers(48)) for agent in sorted(acting)}
+                    actions = {agent: int(action_rng.integers(env.action_spaces[agent].n)) for agent in sorted(acting)}
                 else:
                     actions = select_actions(modules, acting, generator, args.stochastic)
                 obs, _, terms, truncs, infos = env.step(actions)

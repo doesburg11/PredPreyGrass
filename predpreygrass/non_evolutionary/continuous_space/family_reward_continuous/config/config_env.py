@@ -95,6 +95,14 @@ config_env = {
     "family_predator_share": 0.0,  # Share of a birth's reward split over the family.
     "family_prey_share": 0.0,
     "family_observe_kin": False,  # One more input per slot: seen animal is family.
+    # Give action for predators: with every move a predator chooses whether
+    # to give. Per physics step it then passes up to the rate to the nearest
+    # family member within the range that is not full, keeping at least
+    # the keep level itself.
+    "give_predator": False,
+    "give_predator_rate": 0.25,  # Energy per physics step (2 per full decision).
+    "give_predator_range": 50.0,  # Arena units; predators touch at 32.
+    "give_predator_keep": 5.0,  # A newborn's energy: below it nothing is given.
 }
 
 # The family world: 9 founding predators in 3 families of 3 that start
@@ -104,3 +112,9 @@ FAMILIES = {"predator_count": 9, "family_predator_count": 3, "family_observe_kin
 # The same world with the birth reward split within the family.
 FAMILIES_SHARE_HALF = dict(FAMILIES, family_predator_share=0.5)
 FAMILIES_SHARE_ALL = dict(FAMILIES, family_predator_share=1.0)
+# The family world with the give action: the arms of the experiment
+# (RESULTS.md). GIVE is the control: giving is possible but every reward
+# goes to the parent alone.
+GIVE = dict(FAMILIES, give_predator=True)
+GIVE_SHARE_HALF = dict(GIVE, family_predator_share=0.5)
+GIVE_SHARE_ALL = dict(GIVE, family_predator_share=1.0)

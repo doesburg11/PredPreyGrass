@@ -75,10 +75,9 @@ def play(job):
     if checkpoint is None:
         env = PredPreyGrassContinuous(settings)
         rng = np.random.default_rng(seed)
-        size = env.action_spaces["predator_0"].n
 
         def act(obs):
-            return {agent: int(rng.integers(size)) for agent in sorted(env.active)}
+            return {agent: int(rng.integers(env.action_spaces[agent].n)) for agent in sorted(env.active)}
 
     else:
         import torch
@@ -127,6 +126,8 @@ def play(job):
         "prey_births": env.births["prey"],
         "predator_steps": recorder.predator_steps,
         "family_reward": family_reward,
+        "energy_given": env.energy_given,
+        "gifts": env.gifts,
         "samples": recorder.samples,
         "samples_with_kin": recorder.with_kin,
         "samples_near_kin": recorder.near_kin,
@@ -149,6 +150,11 @@ def summarize(episodes):
         "prey_births_per_episode": total("prey_births") / len(episodes),
         "mean_predators": total("predator_steps") / total("physics_steps"),
         "family_reward_per_episode": total("family_reward") / len(episodes),
+        "energy_given_per_episode": total("energy_given") / len(episodes),
+        # Energy given per 1,000 physics steps lived by predators.
+        "energy_given_per_1000_predator_steps": 1000 * total("energy_given") / total("predator_steps")
+        if total("predator_steps")
+        else None,
         # Of the samples of predators with a living family member: the
         # share with one within NEAR units.
         "near_kin_share": total("samples_near_kin") / with_kin if with_kin else None,

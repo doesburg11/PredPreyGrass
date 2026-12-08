@@ -2,8 +2,8 @@
 
 This is the specification of base_environment_continuous, which this module
 copies. With every family setting at its default, everything below holds
-unchanged. Families, the family share of the birth reward and the kin
-inputs are specified in section 11.
+unchanged. Families, the family share of the birth reward, the kin inputs
+and the give action are specified in section 11.
 
 A standalone continuous-space Predator-Prey-Grass environment, replacing the
 `marl-aquarium` package (unmaintained since 2024) and the layers of patches
@@ -302,7 +302,7 @@ reproduces `add_walls` exactly; `environment.FIXES` turns them all on.
   AW-22: 72 against 71 of 100 episodes coexisting (two runs of 50 each),
   the same behaviour and arms race (RESULTS.md).
 
-## 11. Families, the family share and kin inputs
+## 11. Families, the family share, kin inputs and the give action
 
 All off by default; `tests/test_regression.py` then still passes on the
 base's reference digests (sections 1 to 10 hold bit for bit). The settings
@@ -347,7 +347,38 @@ order. An input is 1 if that slot shows an animal of the observer's own
 family, else 0 (also for an empty slot and for animals without a family).
 With the default slots that is 4 more inputs, 37 in all, for both species.
 
-**Not there.** No animal can give food or otherwise help another directly:
-the base's rules for moving, eating and breeding are unchanged. Relatedness
+**Give action (`give_predator`, default off; predators only; needs
+predator families).** A predator's action space doubles to 96: action
+`a` means move `a mod 48` (section 3.1) and give if `a >= 48`. Prey keep
+48 actions. In every physics step of the decision, after food, costs and
+starvation (section 5) and before births (section 6):
+
+- A predator **offers** if its action says give, it is alive and acting,
+  and its energy is above `give_predator_keep` (default 5, a newborn's
+  energy). It offers `min(give_predator_rate, energy - keep)`; the rate is
+  0.25 by default, 2 over a full decision. Offers are fixed from the
+  energies before any gift of this step, so a gift is not passed on in the
+  same step.
+- The **receiver** is the nearest living member of the giver's family,
+  other than itself, within `give_predator_range` (default 50; distance on
+  the torus between centres, the range included) with energy below the
+  maximum. A full member is passed over for the next nearest.
+- The receiver gets the offer, or as much of it as it can hold; the giver
+  loses what the receiver gets. Nothing is lost on the way. With no
+  receiver nothing happens.
+- Givers are served in the order of the predator list, so when two give to
+  the same nearly full member, the earlier one fills it.
+
+A gift can bring the receiver to the birth threshold in the same physics
+step; it cannot save a member that starved in that step. Giving is not
+rewarded. The infos of giver and receiver carry `given` and `received`
+(summed over the decision, like `births`), and the environment counts
+`energy_given` and `gifts` (physics steps in which a predator gave) per
+episode. With the give part of every action off, the world is the same as
+without the give action (`tests/test_give.py`).
+
+**Not there.** Without the give action no animal can help another directly:
+the base's rules for moving, eating and breeding are unchanged. Giving to
+predators outside the family is not possible. Relatedness
 by degree (child, sibling, grandchild) is not computed; a family is one
 founding group and all its descendants.
