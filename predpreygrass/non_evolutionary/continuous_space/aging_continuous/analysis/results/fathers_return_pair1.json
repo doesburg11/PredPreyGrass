@@ -1,0 +1,107 @@
+{
+ "treatment": {
+  "episodes": 50,
+  "share_of_decisions_loaded": 0.24195786412812134,
+  "cells": {
+   "100_to_200|loaded": {
+    "decisions": 16662,
+    "father_toward": 0.08351854492559756,
+    "mother_toward": 0.02524432199599644
+   },
+   "100_to_200|unloaded": {
+    "decisions": 53856,
+    "father_toward": 0.03553132255711013,
+    "mother_toward": -0.050566534901669145
+   },
+   "200_to_400|loaded": {
+    "decisions": 25181,
+    "father_toward": 0.10057351476996981,
+    "mother_toward": -0.031855220219833794
+   },
+   "200_to_400|unloaded": {
+    "decisions": 47052,
+    "father_toward": 0.0702907599648882,
+    "mother_toward": -0.034976863494638626
+   },
+   "over_400|loaded": {
+    "decisions": 1871,
+    "father_toward": 0.10089796062965706,
+    "mother_toward": -0.029127408652399853
+   },
+   "over_400|unloaded": {
+    "decisions": 2469,
+    "father_toward": 0.09489950699889395,
+    "mother_toward": -0.045909510177263885
+   }
+  },
+  "father_toward_loaded": 0.09408674006750709,
+  "father_toward_loaded_ci95": [
+   0.08785080437733965,
+   0.10021247496392141
+  ],
+  "loaded_minus_unloaded": 0.03599158746840041,
+  "loaded_minus_unloaded_ci95": [
+   0.028736549660066456,
+   0.04337759355614265
+  ],
+  "loaded_decisions_left_out_of_the_difference": 0,
+  "resamples_undefined": {
+   "loaded": 0,
+   "difference": 0
+  }
+ },
+ "control": {
+  "episodes": 50,
+  "share_of_decisions_loaded": 0.4476989827423706,
+  "cells": {
+   "100_to_200|loaded": {
+    "decisions": 10467,
+    "father_toward": 0.03380356268256785,
+    "mother_toward": 0.023047573935615715
+   },
+   "100_to_200|unloaded": {
+    "decisions": 19206,
+    "father_toward": -0.00019296843822740474,
+    "mother_toward": -0.07101462955862112
+   },
+   "200_to_400|loaded": {
+    "decisions": 35812,
+    "father_toward": 0.040824762052080604,
+    "mother_toward": -0.025748515102891115
+   },
+   "200_to_400|unloaded": {
+    "decisions": 34770,
+    "father_toward": 0.032435800466729565,
+    "mother_toward": -0.060918355447629184
+   },
+   "over_400|loaded": {
+    "decisions": 8755,
+    "father_toward": 0.04795317591972097,
+    "mother_toward": -0.041568236273816526
+   },
+   "over_400|unloaded": {
+    "decisions": 6178,
+    "father_toward": 0.038687285310861505,
+    "mother_toward": -0.03794295818211772
+   }
+  },
+  "father_toward_loaded": 0.0406234023400935,
+  "father_toward_loaded_ci95": [
+   0.0362788412498558,
+   0.045342262599974405
+  ],
+  "loaded_minus_unloaded": 0.013398809023812915,
+  "loaded_minus_unloaded_ci95": [
+   0.007021804604835436,
+   0.01965357176671831
+  ],
+  "loaded_decisions_left_out_of_the_difference": 0,
+  "resamples_undefined": {
+   "loaded": 0,
+   "difference": 0
+  }
+ },
+ "loaded_fathers_approach_her": true,
+ "more_than_unloaded_fathers": true,
+ "loaded_fathers_head_for_the_mother": true
+}

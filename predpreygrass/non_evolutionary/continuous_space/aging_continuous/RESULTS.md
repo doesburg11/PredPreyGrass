@@ -1733,3 +1733,44 @@ iteration 100 (seeds 1 and 2) to test the code path.
 
 **No decision is tied to it.** It informs the choice of a next step, which is
 the user's.
+
+**Result (2026-12-08): shown, and small.** Both parts of the reading hold in the
+treatment ([results/fathers_return_pair1.json](analysis/results/fathers_return_pair1.json);
+50 episodes per arm, no decisions left out, no undefined resamples).
+
+| Father's speed toward the mother (share of top speed) | Treatment | Control |
+|---|---:|---:|
+| Loaded, all decisions over 100 units away | 0.094 (0.088 to 0.100) | 0.041 (0.036 to 0.045) |
+| Loaded minus unloaded, same distances | 0.036 (0.029 to 0.043) | 0.013 (0.007 to 0.020) |
+| Share of his decisions with a load | 24% | 45% |
+
+| By distance at the start | Treatment, loaded | Treatment, unloaded | Control, loaded | Control, unloaded |
+|---|---:|---:|---:|---:|
+| 100 to 200 | 0.084 | 0.036 | 0.034 | 0.000 |
+| 200 to 400 | 0.101 | 0.070 | 0.041 | 0.032 |
+| Over 400 | 0.101 | 0.095 | 0.048 | 0.039 |
+| Decisions (the three bands) | 16,662 / 25,181 / 1,871 | 53,856 / 47,052 / 2,469 | 10,467 / 35,812 / 8,755 | 19,206 / 34,770 / 6,178 |
+
+- **(a) Loaded fathers approach her:** 0.094 of top speed in the treatment, the
+  interval above 0. That is about a tenth of the straight walk at full speed
+  that section 13 imposed.
+- **(b) More than unloaded fathers:** by 0.036, the interval above 0. The
+  difference is largest near her (100 to 200 units: 0.084 against 0.036) and
+  almost gone beyond 400 units.
+- **Control:** the same two numbers are also above 0 there, at less than half
+  the size (0.041 and 0.013), although nothing arrives in the control. The
+  control's fathers carry a load in 45% of their decisions against 24% in the
+  treatment, which fits loads being handed over sooner in the treatment.
+- **Mothers:** in most cells the mother's speed toward the father is slightly
+  below 0 (between -0.07 and 0.03) in both arms; the numbers give no sign that
+  mothers close the distance.
+
+**What this does and does not say.** In this one treatment run, fathers that
+carry a load move toward the mother of their youngest child more than fathers
+without a load, and more than loaded fathers do in the control run. The movement
+is weak: about 9% of a direct walk. Unloaded fathers also approach her on
+average, in both arms, so part of the approach is not tied to the load. With one
+run per arm, the difference between the arms can come from the two runs having
+learned different ways to move and hunt, and is not evidence that the arriving
+food taught it. The measure is net approach over single decisions; it does not
+show how often a loaded father reaches her.
