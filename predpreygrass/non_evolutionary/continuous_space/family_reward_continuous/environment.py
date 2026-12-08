@@ -27,7 +27,12 @@ from gymnasium.spaces import Box, Dict, Discrete
 from ray.rllib.env.multi_agent_env import MultiAgentEnv
 from ray.tune.registry import register_env
 
-from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.geometry import Torus, Vector, direction_vector, heading_degrees
+from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.geometry import (
+    Torus,
+    Vector,
+    direction_vector,
+    heading_degrees,
+)
 from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.grass import Grass
 
 ENV_NAME = "predpreygrass_family_reward_continuous"

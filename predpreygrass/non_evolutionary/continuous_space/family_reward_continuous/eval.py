@@ -21,7 +21,11 @@ import numpy as np
 import torch
 from ray.rllib.core.columns import Columns
 
-from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.checkpoints import SPECIES, checkpoint_env_config, load_modules
+from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.checkpoints import (
+    SPECIES,
+    checkpoint_env_config,
+    load_modules,
+)
 from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.config.config_env import config_env
 from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.config.config_eval import config_eval
 from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.environment import PredPreyGrassContinuous

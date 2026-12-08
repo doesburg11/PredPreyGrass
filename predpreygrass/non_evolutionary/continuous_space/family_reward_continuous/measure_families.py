@@ -29,7 +29,11 @@ def sample_positions(env):
     whether the nearest predator of all is family)."""
     samples = []
     for animal in env.predators:
-        others = [(env.torus.distance(animal.position, o.position), o.family == animal.family) for o in env.predators if o is not animal]
+        others = [
+            (env.torus.distance(animal.position, other.position), other.family == animal.family)
+            for other in env.predators
+            if other is not animal
+        ]
         if not others:
             continue
         kin = [distance for distance, same in others if same]
@@ -53,7 +57,10 @@ def play(job):
     else:
         import torch
 
-        from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.checkpoints import checkpoint_env_config, load_modules
+        from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.checkpoints import (
+            checkpoint_env_config,
+            load_modules,
+        )
         from predpreygrass.non_evolutionary.continuous_space.family_reward_continuous.eval import select_actions
 
         torch.set_num_threads(1)
