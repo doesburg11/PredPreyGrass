@@ -1682,3 +1682,54 @@ results not kept in the repository). Energy handed over per episode, treatment
 against control: 201 against 135 at iteration 230, and 171 against 93 at
 iteration 700; received in the treatment: 166 and 141. Nothing was changed after
 these looks, and they decide nothing.
+
+### 14.3 Measurement: do loaded fathers head for the mother? (registered 2026-12-08, before it is run)
+
+**Why:** the tests of this section cannot tell whether fathers go to the mother
+or are simply near her (limits above). The curves seen during training (14.1 and
+the looks disclosed there and in 14.2) were level from iteration 100 on, which
+fits fathers being near by chance. This measurement asks directly whether a
+father's movement differs when he carries a load. It needs no training and
+changes no test or verdict of this section. Proposed to the user as the step
+before choosing what to change next.
+
+**What is played:** the final checkpoints of pair 1, treatment and control, each
+with its own settings, 50 episodes, seeds 14000-14049
+([analysis/fathers_return.py](analysis/fathers_return.py)).
+
+**What is measured:** at every decision, for each male whose mate target (the
+living carrier of his youngest dependent child) is more than 100 units away:
+over that decision, his displacement along the direction to where she was, per
+physics step, as a share of the predators' top speed (1: straight at her at full
+speed, as the override of section 13 did; 0: no net approach; below 0: away).
+The same for her toward him. Decisions are split by whether he carried a load at
+their start, and by the distance at their start (100 to 200, 200 to 400, over
+400). Decisions in which either dies are left out.
+
+**Reading, fixed in advance:**
+
+- **Loaded fathers head for the mother** only if both hold in the treatment,
+  each with its 95% bootstrap interval above 0 (10,000 resamples of episodes,
+  percentile method, random seed 0): (a) the loaded fathers' mean speed toward
+  her, over all their decisions; and (b) that speed minus the unloaded fathers',
+  per distance band, the bands weighted by the loaded decisions in them. A band
+  without loaded or without unloaded decisions cannot be compared and is left
+  out of (b); the loaded decisions left out are reported, as are resamples in
+  which a number is undefined. Otherwise this is not shown.
+- **Reported beside it, not tested:** how near to 1 the loaded fathers' speed
+  toward her is, the same two numbers in the control,
+  the mothers' speed toward the father, and the share of decisions with a load.
+
+**Limits known in advance:** one run per arm. A loaded father has just caught
+prey and an unloaded one may have just left the mother, so the two differ in
+more than the load; the distance bands take out only part of that. A difference
+in the treatment that is also there in the control does not by itself show
+learning from the food arriving (the control's fathers get the same rewards and
+inputs), and the two runs may reach similar numbers in different ways. The measure is
+net approach over one decision of 8 steps, not whether he arrives. The first
+version of the script (before a review by Codex changed the reading rule to the
+one above) was tried on 2 episodes of the treatment's checkpoint of
+iteration 100 (seeds 1 and 2) to test the code path.
+
+**No decision is tied to it.** It informs the choice of a next step, which is
+the user's.
