@@ -1760,7 +1760,8 @@ treatment ([results/fathers_return_pair1.json](analysis/results/fathers_return_p
 - **Control:** the same two numbers are also above 0 there, at less than half
   the size (0.041 and 0.013), although nothing arrives in the control. The
   control's fathers carry a load in 45% of their decisions against 24% in the
-  treatment, which fits loads being handed over sooner in the treatment.
+  treatment, which is consistent with, but does not establish, loads being
+  handed over sooner in the treatment.
 - **Mothers:** in most cells the mother's speed toward the father is slightly
   below 0 (between -0.07 and 0.03) in both arms; the numbers give no sign that
   mothers close the distance.
