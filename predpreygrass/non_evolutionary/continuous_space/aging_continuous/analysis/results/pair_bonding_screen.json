@@ -1,0 +1,206 @@
+{
+  "children_independent": {
+    "nearest": {
+      "provider": 1347,
+      "keeper": 787
+    },
+    "returns": {
+      "provider": 1376,
+      "keeper": 634
+    }
+  },
+  "P0": true,
+  "P1": true,
+  "P2": true,
+  "verdict": "passed",
+  "R_nearest": {
+    "value": 1.6808162582078536,
+    "interval": [
+      1.5114447343355115,
+      1.8692382261296867
+    ]
+  },
+  "R_returns": {
+    "value": 2.1569023757014043,
+    "interval": [
+      1.909637457202924,
+      2.446702527844168
+    ]
+  },
+  "Q": {
+    "value": 1.2832469731112495,
+    "interval": [
+      1.1833757525890511,
+      1.3953727498633355
+    ]
+  },
+  "reported": {
+    "founders": {
+      "R_nearest": {
+        "value": 1.7142857142857144,
+        "interval": [
+          1.5047169811320753,
+          1.955032372598162
+        ]
+      },
+      "R_returns": {
+        "value": 2.0999999999999996,
+        "interval": [
+          1.8241206030150754,
+          2.4273003502173762
+        ]
+      },
+      "Q": {
+        "value": 1.2249999999999996,
+        "interval": [
+          1.1293335781542444,
+          1.3317688654074096
+        ]
+      }
+    },
+    "later_born": {
+      "R_nearest": {
+        "value": 1.6453934671947055,
+        "interval": [
+          1.3922919279995853,
+          1.94627967550642
+        ]
+      },
+      "R_returns": {
+        "value": 2.238972269868497,
+        "interval": [
+          1.80050468923849,
+          2.81230069192531
+        ]
+      },
+      "Q": {
+        "value": 1.3607518897506057,
+        "interval": [
+          1.166225686201228,
+          1.6100080988679277
+        ]
+      }
+    },
+    "per_step_as_possible_father": {
+      "R_nearest": {
+        "value": 1.7065559144003584,
+        "interval": [
+          1.5460909785529902,
+          1.87976537000292
+        ]
+      },
+      "R_returns": {
+        "value": 2.1854125058024505,
+        "interval": [
+          1.9487417495013288,
+          2.461904192639261
+        ]
+      },
+      "Q": {
+        "value": 1.2805982431406888,
+        "interval": [
+          1.184567710933875,
+          1.3880444736260915
+        ]
+      }
+    },
+    "arms": {
+      "nearest": {
+        "episodes": 300,
+        "coexist": 238,
+        "conceptions": 4877,
+        "independent_per_episode": 7.113333333333333,
+        "energy_handed_over_per_episode": 56.14298777154728,
+        "energy_received_per_episode": 53.580012742599614,
+        "father_is_remembered_male_share": 0.0,
+        "father_is_not_nearest_share": 0.0,
+        "later_children": 3046,
+        "later_children_same_father_share": 0.4179251477347341,
+        "provider": {
+          "males": 1169,
+          "founders": 600,
+          "steps_as_possible_father_per_male": 2278.2189905902483,
+          "died": 831,
+          "mean_age_at_death_of_the_dead": 5884.141997593261,
+          "conceptions": 2610,
+          "conceptions_per_male": 2.23267750213858,
+          "children": {
+            "independent": 1347,
+            "hungry": 758,
+            "orphaned": 263,
+            "unresolved": 242
+          },
+          "episodes_with_independent_children": 262,
+          "largest_share_from_one_episode": 0.014847809948032665,
+          "largest_share_from_one_father": 0.0066815144766146995
+        },
+        "keeper": {
+          "males": 1148,
+          "founders": 600,
+          "steps_as_possible_father_per_male": 2313.1071428571427,
+          "died": 794,
+          "mean_age_at_death_of_the_dead": 5952.324937027708,
+          "conceptions": 2267,
+          "conceptions_per_male": 1.9747386759581882,
+          "children": {
+            "independent": 787,
+            "hungry": 1058,
+            "orphaned": 242,
+            "unresolved": 180
+          },
+          "episodes_with_independent_children": 240,
+          "largest_share_from_one_episode": 0.017789072426937738,
+          "largest_share_from_one_father": 0.011435832274459974
+        }
+      },
+      "returns": {
+        "episodes": 300,
+        "coexist": 230,
+        "conceptions": 4607,
+        "independent_per_episode": 6.7,
+        "energy_handed_over_per_episode": 51.74763439211413,
+        "energy_received_per_episode": 49.91692097451701,
+        "father_is_remembered_male_share": 0.26242674191447796,
+        "father_is_not_nearest_share": 0.109398741046234,
+        "later_children": 2848,
+        "later_children_same_father_share": 0.5990168539325843,
+        "provider": {
+          "males": 1130,
+          "founders": 600,
+          "steps_as_possible_father_per_male": 2274.2469026548674,
+          "died": 819,
+          "mean_age_at_death_of_the_dead": 5857.377289377289,
+          "conceptions": 2781,
+          "conceptions_per_male": 2.461061946902655,
+          "children": {
+            "independent": 1376,
+            "hungry": 876,
+            "orphaned": 295,
+            "unresolved": 234
+          },
+          "episodes_with_independent_children": 264,
+          "largest_share_from_one_episode": 0.013808139534883721,
+          "largest_share_from_one_father": 0.005813953488372093
+        },
+        "keeper": {
+          "males": 1123,
+          "founders": 600,
+          "steps_as_possible_father_per_male": 2304.308103294746,
+          "died": 791,
+          "mean_age_at_death_of_the_dead": 5973.451327433629,
+          "conceptions": 1826,
+          "conceptions_per_male": 1.6260017809439002,
+          "children": {
+            "independent": 634,
+            "hungry": 862,
+            "orphaned": 182,
+            "unresolved": 148
+          },
+          "episodes_with_independent_children": 222,
+          "largest_share_from_one_episode": 0.017350157728706624,
+          "largest_share_from_one_father": 0.011041009463722398
+        }
+      }
+    }
+  }
+}

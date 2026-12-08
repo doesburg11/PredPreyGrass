@@ -1936,7 +1936,7 @@ user for a next step, none chosen: a reward at the hand-over, separate policies
 for males and females, a smaller hand-over range, a home base where the child
 stays, a lasting pair, a stronger handicap.
 
-## 15. Pair bonding, step 2: do providers father more children when mothers return to them? (pre-registered 2026-12-08)
+## 15. Pair bonding, step 2: do providers father more children when mothers return to them? (pre-registered 2026-12-08; passed 2026-12-09)
 
 **Status: agreed with the user on 2026-12-08 (about 20:40 CET), before any code for it existed and before any
 run** (commits 99ea89c9 draft, 762a5550 agreed; the text stood in `PREREG_PAIR_BONDING_SCREEN.md` until the
@@ -2157,3 +2157,95 @@ and what else has to be disclosed:
   the analysis now checks for every episode that conceptions, fathers, kinds and children's fates fit
   together, and refuses the data otherwise. Not added: tests of the exact boundaries of the bars, and a
   comparison of the full provider behaviour with section 13's rule beyond the shared code path.
+
+### 15.2 Result (2026-12-09): passed (P0, P1 and P2 hold)
+
+Code: commit of 15.1 (the build). Run on 2026-12-09, 00:29 to 00:36 CET, both arms in one batch, 300 episodes
+each, seeds 20000-20299. Summaries: `analysis/results/pair_bonding_nearest.json`,
+`pair_bonding_returns.json`; verdict and reported measures: `analysis/results/pair_bonding_screen.json`. The
+analysis's check of every episode's records (15.1) raised nothing.
+
+| | nearest (comparison) | returns (tested) |
+|---|---|---|
+| Counted males: providers, keepers (M) | 1,169, 1,148 | 1,130, 1,123 |
+| Children reaching independence: of providers, of keepers (C) | 1,347, 787 | 1,376, 634 |
+| Per counted male: providers, keepers | 1.15, 0.69 | 1.22, 0.56 |
+| **Provider lead R** (95% interval) | 1.68 (1.51 to 1.87) | **2.16 (1.91 to 2.45)** |
+| **Gain from returning Q** = R returns / R nearest | | **1.28 (1.18 to 1.40)** |
+
+- **P0 (at least 100 children per kind and arm): holds** (the smallest count is 634).
+- **P1 (R of the returns arm at least 1.20, interval above 1): holds** (2.16, interval 1.91 to 2.45).
+- **P2 (interval of Q above 1): holds** (1.28, interval 1.18 to 1.40).
+
+**Verdict: passed.** In this world, with these fixed rules and frozen policies, providers fathered about
+twice as many children that grew up per counted male as keepers in the returns arm (the male who last fed a
+mother fathers her next child), and their lead was larger there than in the nearest arm.
+
+Reported, not tested:
+
+| | nearest | returns |
+|---|---|---|
+| Episodes in which both species last (of 300; the others: predators extinct) | 238 | 230 |
+| Children reaching independence per episode | 7.11 | 6.70 |
+| Conceptions | 4,877 | 4,607 |
+| Energy handed over, received (per episode) | 56.1, 53.6 | 51.7, 49.9 |
+| Conceptions in which the father is the remembered male | none (rule off) | 26.2% |
+| Conceptions in which the father is not the nearest fertile male | 0% | 10.9% |
+| Second and later children of a mother with the same father as the one before | 41.8% (of 3,046) | 59.9% (of 2,848) |
+| Conceptions per counted male: providers, keepers | 2.23, 1.97 | 2.46, 1.63 |
+| Children of providers: independent, hungry, orphaned, unresolved | 1,347, 758, 263, 242 | 1,376, 876, 295, 234 |
+| Children of keepers: independent, hungry, orphaned, unresolved | 787, 1,058, 242, 180 | 634, 862, 182, 148 |
+| Of children with a known fate, share that reached independence: providers, keepers | 56.9%, 37.7% | 54.0%, 37.8% |
+| Steps as a possible father per counted male: providers, keepers | 2,278, 2,313 | 2,274, 2,304 |
+| Counted males that died, mean age at death: providers, keepers | 831 at 5,884; 794 at 5,952 | 819 at 5,857; 791 at 5,973 |
+| Episodes with independent children: of providers, of keepers | 262, 240 | 264, 222 |
+| Largest share of C from one episode: providers, keepers | 1.5%, 1.8% | 1.4%, 1.7% |
+| Largest share of C from one father: providers, keepers | 0.7%, 1.1% | 0.6%, 1.1% |
+
+| Other ways of counting | R nearest | R returns | Q |
+|---|---|---|---|
+| Founders only (600 of each kind per arm) | 1.71 (1.50 to 1.96) | 2.10 (1.82 to 2.43) | 1.22 (1.13 to 1.33) |
+| Later-born males only | 1.65 (1.39 to 1.95) | 2.24 (1.80 to 2.81) | 1.36 (1.17 to 1.61) |
+| Per step as a possible father instead of per male | 1.71 (1.55 to 1.88) | 2.19 (1.95 to 2.46) | 1.28 (1.18 to 1.39) |
+
+#### What the numbers show (looked at after the verdict, not registered)
+
+- **Providers lead under the nearest rule already** (R 1.68, interval above 1), as the registration expected
+  might happen. Under that rule providers and keepers have a similar number of conceptions per male (2.23 and
+  1.97, a ratio of 1.13); the larger part of the lead goes with the fate of the children: 57% of providers'
+  children with a known fate grew up, against 38% of keepers'.
+- **The larger lead in the returns arm coincided with a change in who fathered, not with more children
+  growing up.** From the nearest to
+  the returns arm, conceptions per provider rose (2.23 to 2.46) and per keeper fell (1.97 to 1.63), while the
+  share of children that grew up stayed about the same for both kinds (57% to 54%, and 38% to 38%). The
+  number of providers' children that grew up hardly changed (1,347 to 1,376); that of keepers fell (787 to
+  634). In total fewer children grew up per episode under the returns rule (6.70 against 7.11), and less
+  energy was handed over. These differences between the arms were not tested.
+- **The rule changed the father in about one conception in nine** (10.9%); in the other conceptions decided
+  by the memory the remembered male was also the nearest.
+
+#### Limits
+
+Those stated in advance hold (see "Limits known in advance"). In short, and with what the data add:
+
+- **A rule, not a behaviour.** The returns rule hands the next conception to the male who fed her, at any
+  distance. Nobody chooses, searches or returns by a policy. In this screen the arm with that rule had the
+  larger provider lead (P2); that does not show that mothers or males would learn or evolve such a rule, or
+  that the lead would hold in another setting.
+- **Why providers lead is not separated.** The provider kind combines the transfer with more hunting (he
+  catches when satiated) and with walking to the mother, which also keeps him near her. The share of the lead
+  that comes from the food itself was not measured (no arm in which providers' food is lost).
+- **The lead is a share, not a gain for the population.** Under the returns rule keepers lost more children
+  that grew up than providers gained (153 fewer against 29 more), and the total fell.
+- **Equal numbers of both kinds, not inherited.** Whether providers would spread from being rare, and what
+  happens when most males provide, is not shown; with the kind drawn at random each generation, nothing
+  evolved here.
+- Counts are per male within one episode of at most 8,000 steps; children still dependent at the end are not
+  counted. One batch, no replication. The bars (1.20; 100 children) were choices.
+- Four of the 300 seeds per arm had been played once before in a test of the run script (15.1); nothing was
+  changed afterwards.
+
+**Hard stop.** As registered, nothing further is built or run. The next step is a design for step 3 (the kind
+of male and the mother's rule become heritable, learning only for movement), to be written for the user and
+approved before any code.
+
