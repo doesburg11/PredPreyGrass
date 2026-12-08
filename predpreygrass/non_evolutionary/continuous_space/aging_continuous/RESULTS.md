@@ -1683,6 +1683,65 @@ against control: 201 against 135 at iteration 230, and 171 against 93 at
 iteration 700; received in the treatment: 166 and 141. Nothing was changed after
 these looks, and they decide nothing.
 
+### 14.2 End tests of pair 1 (2026-12-08): F1, F2 and F3 met; pair 2 follows
+
+Final checkpoints (iteration 3,000), 200 episodes each, seeds 12000-12199
+([results/fathers_training_final_pair1.json](analysis/results/fathers_training_final_pair1.json)).
+
+| Per episode | Treatment (food arrives) | Control (food is lost) |
+|---|---:|---:|
+| Energy received | 112.9 | 0 |
+| Energy handed over | 129.3 | 64.2 |
+| Energy carried to a hand-over or lost | 144.9 | 91.9 |
+| Children coming of age | 21.0 | 14.3 |
+| Predator births | 42.4 | 30.6 |
+| Mean predators alive | 9.4 | 7.4 |
+| Mean prey alive | 52.0 | 66.0 |
+| Episodes in which both species last | 193 of 200 | 180 of 200 |
+
+| Test | Bar | Result | |
+|---|---|---|---|
+| F1, food arrives | at least 40 energy received per episode | 112.9 | met |
+| F2, more handed over than without a benefit | difference above 0 | +65.1 (57.0 to 73.1) | met |
+| F3, more children | difference above 0 | +6.7 (5.4 to 8.0) | met |
+
+**Pair 1 meets all three end tests.** By the registered rule the section's
+verdict is still open: it is met only if pair 2 meets them too. Pair 2 is run
+next, with nothing changed.
+
+**Reported, not tested.** Both worlds are viable (193 and 180 of 200 episodes
+with both species lasting; the bar of earlier sections is 150). In every episode
+that did not last, the predators died out: 7 in the treatment, 20 in the
+control. The share of dependent children that die is 41% in the treatment and
+45% in the control; the larger part of the difference in children raised goes
+with more births (42.4 against 30.6).
+
+**What this does and does not say.** In this pair, under learned movement, food
+from fathers reaches mothers, more is handed over where it arrives than where it
+is lost, and more children are raised there. It is one run per arm: the
+intervals cover episode-to-episode variation only, and the difference can come
+from the two runs having learned different ways to hunt. The treatment has more
+predators alive, which could contribute to more hand-overs. As registered, a
+pass shows food arriving under learned movement, not learned giving or
+recognition. Whether loaded fathers move toward the mother was measured
+separately (14.3).
+
+**Level over training.** In the looks disclosed below, the treatment's energy
+handed over per episode was about as high at iteration 100 (184) as later (110
+to 190 throughout); the control's fell from about 115 to 135 early to about 50
+to 65 from iteration 2,100 on. The gap between the arms grew mainly because the
+control fell, not because the treatment rose.
+
+**Seen outside the registration (disclosed).** Besides the looks named in 14.1:
+from 2026-12-07 on, at the user's request to see handing over in TensorBoard,
+every 100th checkpoint of both runs was played for 20 episodes (seeds
+13000-13019; [analysis/handover_tensorboard.py](analysis/handover_tensorboard.py))
+and the means were shown as curves and reported to the user during training,
+including the treatment's final checkpoint before the end tests ran. Section
+14.3 was registered and its treatment half played before the end tests ran.
+Nothing of the registered tests, seeds or settings was changed after any of
+these looks.
+
 ### 14.3 Measurement: do loaded fathers head for the mother? (registered 2026-12-08, before it is run)
 
 **Why:** the tests of this section cannot tell whether fathers go to the mother
