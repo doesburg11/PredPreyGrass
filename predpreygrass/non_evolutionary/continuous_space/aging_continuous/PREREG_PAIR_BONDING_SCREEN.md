@@ -1,10 +1,12 @@
-# Pair bonding, step 2: do providers father more children when mothers return to them? (draft pre-registration, 2026-12-08)
+# Pair bonding, step 2: do providers father more children when mothers return to them? (pre-registered 2026-12-08)
 
-**Status: draft, not yet agreed with the user. No code for it exists and nothing has been run.** Revised
+**Status: agreed with the user on 2026-12-08 (about 20:40 CET), before any code for it existed and before any
+run.** The user also decided: the code is built after the training runs of section 14 (pair 2) have finished,
+and courtship feeding (giving before a female's first child) is left for a later step. Revised
 once after a Codex review of the draft (gpt-6.1-sol, medium): the father rule, the counts, the statistic and
 its handling of zero counts, the founders' kinds and the wording of the verdicts were made exact. The code
 changes `environment.py` and `config/`, which the training runs of section 14 (pair 2) use, so it is built
-only after those runs have finished. When agreed, this text moves into [RESULTS.md](RESULTS.md) as its own
+only after those runs have finished. This text then moves into [RESULTS.md](RESULTS.md) as its own
 section; anything the build or its review changes is listed there in an "amendments" paragraph before the
 first run.
 
