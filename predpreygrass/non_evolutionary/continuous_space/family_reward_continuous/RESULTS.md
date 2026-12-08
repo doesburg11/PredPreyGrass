@@ -208,3 +208,101 @@ runs need the GPU, which other training is using.
 
 The user approved the thresholds of this section on 2026-12-08. Everything above
 in this section was committed before any training run.
+
+## 3. Mixed-family screen: does a giving family grow at the expense of the others? (pre-registered 2026-12-08)
+
+The user reopened the line on 2026-12-08 for this one screen, after the hard
+stop of section 1.
+
+**Why:** section 1 gave every predator the same rule and counted all predator
+births. That total is limited by the prey, so it measures whether giving makes
+the whole population more productive. A reward or a trait that works through
+relatives is about something else: whether a family that gives does better than
+families that do not, in the same world. Section 1 could not show that. If a
+giving family gains no share either, giving food among adult relatives is closed
+in this world on both measures.
+
+**The world:** as in section 1 (9 founding predators in 3 families of 3, the
+give action with the same settings, no kin inputs, run BE-01's frozen policies
+choosing every move). The script is
+[analysis/give_mixed.py](analysis/give_mixed.py).
+
+**The marked family:** in every episode one family is marked: family number
+(seed modulo 3). Only its members, the founders and all their descendants, give
+by the rule; the other two families never give. In the reference arm nobody
+gives, and the same family is marked, so that the two arms of a seed play the
+same episode until the first gift.
+
+**Arms** (the same seeds in each):
+
+- **never:** the reference.
+- **rescue:** a marked predator gives if its receiver has less than 2.5 energy.
+- **hungrier:** a marked predator gives if its receiver has less energy than
+  itself.
+
+"always" is left out: in section 1 it mostly passed energy back and forth.
+
+**Runs:** 400 episodes per arm, seeds 7000 to 7399. Then, for every rule that
+passes, and only for those, 400 more episodes of that rule and of the reference
+on seeds 8000 to 8399.
+
+**Measure:** the marked family's share of the predators alive at the end of the
+episode (whenever it ends). An episode without any predator left counts as a
+share of one third.
+
+**Tests per rule, on each set of seeds:**
+
+- **H1, a larger share:** the mean share of the marked family is at least 10%
+  above the reference's (from about 0.33 to about 0.37), with the 95% bootstrap
+  interval of the relative difference above 0. The interval: 10,000 resamples of
+  the seeds, the two arms paired by seed (the same seeds drawn in both); per
+  resample the rule's mean share divided by the reference's mean share, minus 1;
+  the 2.5th and 97.5th percentiles; generator seed 0 for each rule. A resample in
+  which the reference's mean share is 0 counts as a difference of 0. If the
+  reference's mean share over all episodes is 0, there is no difference to
+  report and H1 is not met.
+- **H2, the world holds:** the number of episodes in which both species last to
+  the end is at most 40 below the reference's (10% of the episodes).
+
+**Verdict:** a rule passes a set of seeds if it meets H1 and H2 there. The screen
+is passed if at least one rule passes both sets (the same rule in both). If no
+rule passes the first set, the second is not run. The script judges one set of
+seeds at a time; the commands are `give_mixed --name mixed --seed 7000
+--episodes 400` and, for the rules that passed only, `give_mixed --name
+mixed_2 --seed 8000 --episodes 400 --rules <those rules>`. **Hard stop** if the screen is
+not passed: giving among adult relatives is closed in this world; no new rules,
+amounts, ranges, keep levels or measures without the user. If it is passed,
+nothing is started either: the next step (the tendency to give as a heritable
+trait, in an evolutionary module) is a new decision for the user.
+
+**Reported, not tested:** per arm, for the marked family and per other family:
+predators alive at the end, births and deaths by starvation per episode; the
+number of episodes in which the marked family died out; energy given; episode
+length.
+
+**What to expect:** uncertain, and a small effect is the most likely. A gift
+within the family leaves the family's energy the same, so the family gains only
+if its members make more of the energy after it is moved. In section 1, with
+everybody giving, births and deaths by starvation both fell by about the same
+amount (looked at afterwards there). With one family of three giving, far less
+energy is given than in section 1 (rescue: 18 per episode there with everybody
+giving). The share at the end of an episode varies a lot from episode to
+episode, since a family is a few animals; 400 episodes may be too few to see a
+difference near the threshold.
+
+**Limits known in advance:** as in section 1: the policies are frozen and were
+trained without families or giving, so this is what giving does to their
+unchanged hunting. A passed screen would show that a family with a fixed rule of
+giving gains share against families without it; it would not show that giving
+can evolve from rare, nor that predators learn it. Two rules are tested, so one
+may pass the first set by chance; the second set is there for that. Episodes end
+at different moments (the prey may die out), so "the end" is not the same moment
+in every episode. The thresholds (10%, 40 episodes), the rules and the measure
+are choices.
+
+**Seen before registering (disclosed):** a trial on 2 episodes per arm (never and
+rescue, seeds 0 and 1) to test the script and time it: the marked family's mean
+share was 0.27 (never) and 0.63 (rescue). Two episodes say nothing, but they
+were seen.
+
+Everything above in this section was committed before the runs were started.
