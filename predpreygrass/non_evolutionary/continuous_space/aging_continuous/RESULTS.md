@@ -2354,6 +2354,46 @@ for food to the mother of his youngest dependent child only. The bars (0.12,
 section, nothing was run: the code was tested with the unit tests only
 ([tests/test_fathers_reward.py](tests/test_fathers_reward.py)).
 
+### 16.1 Early check of pair 1 (2026-12-09): the pair continues
+
+Checkpoints of iteration 300, 100 episodes each, seeds 15000-15099, and for the
+movement 50 episodes each, seeds 15100-15149
+([results/fathers_reward_early_pair1.json](analysis/results/fathers_reward_early_pair1.json)).
+
+| Per episode | Reward | Reference |
+|---|---:|---:|
+| Energy received by mothers | 192.4 | 150.4 |
+| Energy handed over | 228.9 | 185.5 |
+| Energy eaten | 1,237 | 1,279 |
+| Children coming of age | 22.1 | 22.5 |
+| Predator births | 43.2 | 44.5 |
+| Mean predators alive | 10.0 | 10.0 |
+| Mean prey alive | 55.4 | 56.5 |
+| Episodes in which both species last | 97 of 100 | 96 of 100 |
+
+| Movement (share of top speed) | Reward | Reference |
+|---|---:|---:|
+| Loaded fathers' speed toward the mother | 0.118 | 0.102 |
+| The same, loaded minus unloaded | 0.083 | 0.040 |
+| Share of a father's decisions within 100 units of her | 32% | 22% |
+| Share of a father's decisions with a load | 20% | 28% |
+
+**Kill rule:** not triggered. It needs both conditions. The second holds: the
+reward arm's loaded fathers move toward her at 0.118 of top speed, under the
+line of 0.12. The first does not: the reward arm's mothers receive more energy
+per episode than the reference's (192.4 against 150.4). Both runs continue to
+iteration 1,000.
+
+**What this does and does not say.** The early check has no test other than the
+kill rule; the numbers above carry no interval, are one run per arm, and come
+from iteration 300 of 1,000. The reward arm's mothers receive about 28% more
+than the reference's here, while the children coming of age are similar (22.1
+against 22.5). Fathers in the reward arm spend more of their decisions near her
+and fewer with a load, which fits handing over sooner after a catch; the
+registration named staying near her as one way to earn the reward. Their speed
+toward her when loaded and far is only a little above the reference's. Whether
+D0, T1 and T2 are met is decided at the final checkpoints only.
+
 ## 17. Pair bonding, step 3: does returning to a nearby provider pay a mother, and do both traits spread when inherited? (pre-registered 2026-12-09; part 3a stopped by the futility rule 2026-12-09)
 
 **Status: agreed with the user on 2026-12-09 ("agreed, build and run 3a"), before any code for it existed and

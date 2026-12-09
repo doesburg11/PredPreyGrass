@@ -1,0 +1,110 @@
+{
+  "stage": "early",
+  "reward": {
+    "episodes": 100,
+    "coexist": 97,
+    "energy_received_per_episode": 192.43421405832225,
+    "energy_handed_over_per_episode": 228.86701925125735,
+    "energy_eaten_per_episode": 1237.3569781174247,
+    "children_independent_per_episode": 22.14,
+    "predator_births_per_episode": 43.22,
+    "mean_predators": 10.04847730094426,
+    "mean_prey": 55.40511907338292
+  },
+  "reference": {
+    "episodes": 100,
+    "coexist": 96,
+    "energy_received_per_episode": 150.39538133339045,
+    "energy_handed_over_per_episode": 185.47462767508802,
+    "energy_eaten_per_episode": 1279.4867258257975,
+    "children_independent_per_episode": 22.5,
+    "predator_births_per_episode": 44.45,
+    "mean_predators": 9.951784773661513,
+    "mean_prey": 56.52406413742871
+  },
+  "movement": {
+    "reward": {
+      "episodes": 50,
+      "father_toward_loaded": 0.11836052046947726,
+      "loaded_minus_unloaded": 0.08332058957444648,
+      "share_of_decisions_loaded": 0.19618069863545923,
+      "share_of_decisions_within_range": 0.324252092727551,
+      "cells": {
+        "100_to_200|loaded": {
+          "decisions": 20889,
+          "father_toward": 0.11737871435047598,
+          "mother_toward": 0.026378241886448668
+        },
+        "100_to_200|unloaded": {
+          "decisions": 58620,
+          "father_toward": 0.022781265676730774,
+          "mother_toward": -0.010651742856753651
+        },
+        "200_to_400|loaded": {
+          "decisions": 12207,
+          "father_toward": 0.11944504992086614,
+          "mother_toward": 0.01355036334849373
+        },
+        "200_to_400|unloaded": {
+          "decisions": 22419,
+          "father_toward": 0.0550236090954198,
+          "mother_toward": 0.011114485735146834
+        },
+        "over_400|loaded": {
+          "decisions": 190,
+          "father_toward": 0.1566241889258673,
+          "mother_toward": -0.028032336561858464
+        },
+        "over_400|unloaded": {
+          "decisions": 313,
+          "father_toward": 0.09888465696303347,
+          "mother_toward": 0.012140125593768248
+        }
+      }
+    },
+    "reference": {
+      "episodes": 50,
+      "father_toward_loaded": 0.10236084200083517,
+      "loaded_minus_unloaded": 0.03965681834819918,
+      "share_of_decisions_loaded": 0.2755292169142384,
+      "share_of_decisions_within_range": 0.21803995652398944,
+      "cells": {
+        "100_to_200|loaded": {
+          "decisions": 17160,
+          "father_toward": 0.10082729506990219,
+          "mother_toward": 0.0029297905513400767
+        },
+        "100_to_200|unloaded": {
+          "decisions": 45888,
+          "father_toward": 0.03462577692857868,
+          "mother_toward": -0.03315717040162785
+        },
+        "200_to_400|loaded": {
+          "decisions": 23654,
+          "father_toward": 0.10291895971487988,
+          "mother_toward": -0.042617683161775506
+        },
+        "200_to_400|unloaded": {
+          "decisions": 31034,
+          "father_toward": 0.08017270467861765,
+          "mother_toward": -0.04141256345317789
+        },
+        "over_400|loaded": {
+          "decisions": 1722,
+          "father_toward": 0.10997637564009001,
+          "mother_toward": -0.039165385775386585
+        },
+        "over_400|unloaded": {
+          "decisions": 1211,
+          "father_toward": 0.10255218439378225,
+          "mother_toward": -0.05172378963499114
+        }
+      }
+    }
+  },
+  "verdict": {
+    "not_more_food_arrives": false,
+    "loaded_fathers_do_not_head_for_her": true,
+    "kill": false
+  }
+}
