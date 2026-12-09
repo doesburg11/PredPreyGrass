@@ -1,13 +1,13 @@
-# Helpers at the nest: does food from relatives other than the parents raise more children? (draft 2026-12-09)
+# Helpers at the nest: does food from relatives other than the parents raise more children? (pre-registered 2026-12-09)
 
-**Status: draft for the user, not agreed. Nothing is built or run.** Revised once after a Codex review
+**Status: agreed with the user on 2026-12-09, with the three proposals below (males only as helpers, the 8 unrelated founders, a bar of 10%). Step 0 is built ([analysis/helpers_step0.py](analysis/helpers_step0.py)) and not yet run; the helper rule is not built.** The draft was revised once after a Codex review
 of the draft (gpt-6.1-sol, medium): relations defined exactly, target and load rules made exact, the
 food-lost arm made a test, the open choices locked before step 0, and three claims narrowed. Chosen by the
 user on 2026-12-08 ("option 2, after pair 2"): carry the family-reward idea of
 [family_reward_continuous](../family_reward_continuous/) into the one world where giving raised children.
-Three choices below are still the user's (marked **open**); the values given are proposals. All three are
-fixed when the draft is agreed, before step 0 is run, and none is changed after seeing its result. When
-agreed, the text moves into [RESULTS.md](RESULTS.md) as its own section, numbered then.
+The three choices marked **open** below were settled by the user on 2026-12-09 as proposed, before step 0
+was run, and none is changed after seeing its result. The text stays in this file while another session
+edits RESULTS.md; it moves there as its own section, unchanged, when that is safe.
 
 ## Why
 
@@ -41,7 +41,7 @@ timing or targeting could do better.
 
 ## The helper rule (new, off by default)
 
-- **Who helps (open; proposal: adult males without a living dependent child of their own).** Fertile
+- **Who helps (open; agreed: mature males, post-fertile ones included, without a living dependent child of their own).** Fertile
   females give birth at energy 12 and have little surplus; post-fertile predators had little to give in
   sections 5 to 10. The alternative adds post-fertile females (grandmothers).
 - **Relatives (exact):** a dependent child is the helper's relative if it is (a) his maternal sibling:
@@ -70,19 +70,24 @@ the supply of kin first. It needs a measuring script only, no
 change to the environment.
 
 - **Run:** the reference world, 100 episodes, seeds 14000-14099.
-- **Measure:** counted after the moves of every physics step. Helper-steps: one per living male who is
-  mature (post-fertile males included, if the user includes them; see "who helps"), has no living
+- **Measure:** counted at the end of every physics step. Helper-steps: one per living male who is
+  mature (post-fertile males included), has no living
   dependent child of his own, and has at least one living target as defined above, counted once however
   many targets he has. Father-steps: one per living male with a living dependent child of his own. Both
   summed over the 100 episodes. If there are no father-steps, step 0 is not passed.
 - **Bar:** helper-steps at least 25% of father-steps. Reasoning (an estimate, not a prediction): fathers
   brought about 120 energy per episode for about 7 more children (section 13), so 10% more children needs
   roughly 15% of that flow; 25% leaves room for helpers being further away.
+- **Command:** `python -m predpreygrass.non_evolutionary.continuous_space.aging_family_provisioning.analysis.helpers_step0 --episodes 100 --seed 14000`,
+  writing `analysis/results/helpers_step0.json`.
+- **Seen before registering (disclosed):** a trial of 2 episodes on seeds 0 and 1 to test the script and
+  time it: helper-steps were 32% of father-steps (7,944 against 24,453), all in one of the two episodes.
+  Two episodes say nothing, but they were seen.
 - **Below the bar: stop.** The rule is not built, this registration ends, and the result goes back to
   the user. A world with other founders (for example families, as in section 7) would be a new
   registration, not a second try of this one.
 
-## Founders (open; proposal: the 8 unrelated founders of section 13)
+## Founders (open; agreed: the 8 unrelated founders of section 13)
 
 The alternative starts from families, as section 7 did: a new world with its own viability check. Chosen
 before step 0 and not changed after it.
@@ -106,7 +111,7 @@ births differ, the episodes diverge.
 **Tests:**
 
 - **H0:** the reference is viable: both species last in at least 150 of 200 episodes.
-- **H1 (bar open; proposal 10%):** children coming of age in the tested arm, summed over the 200 episodes,
+- **H1 (bar open; agreed 10%):** children coming of age in the tested arm, summed over the 200 episodes,
   are at least 10% more than in the reference, and the 95% bootstrap interval of the difference per episode
   (10,000 resamples of seeds, paired by seed, percentile method, generator seed 0) lies above 0. Section 7
   used 10%, section 11 used 20%.
