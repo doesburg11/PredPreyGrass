@@ -3304,3 +3304,63 @@ integers). The paired bootstrap now resamples the per-seed differences, the same
 rounding of a difference of two means. Tests added for the exact bars and just below them, the strict
 lower end, the pairing and the checkpoint check; a targeted re-review found no further defect. The
 registration is unchanged.
+
+### 19.2 Result (2026-12-10): passed (W2 and W3 pass; W1 does not)
+
+Code: commit e3d624e9. Run on 2026-12-09 23:33 to 2026-12-10 00:11 CET, nine arms of 200 episodes, seeds
+70000-70199, one batch (`runs/delivery_screen.sh`, unit `delivery-screen`). Arms:
+`analysis/results/delivery_<world>_<rule>.json`; verdict:
+[results/delivery_screen.json](analysis/results/delivery_screen.json).
+
+| World | Rule | Both species last (of 200) | Energy received per episode | Children coming of age per episode | Predator births per episode | Of children with a known fate, share that died |
+|---|---|---:|---:|---:|---:|---:|
+| W1, today | L0, lost | 193 | 0 | 18.5 | 39.1 | 41.1% |
+| | L1, as trained | 196 | 122.2 | 24.4 | 47.4 | 35.4% |
+| | L2, at once | 199 | 178.9 | 26.6 | 50.4 | 34.9% |
+| W2, costly children | L0, lost | 141 | 0 | 5.2 | 16.6 | 64.3% |
+| | L1, as trained | 175 | 78.3 | 9.5 | 24.7 | 53.7% |
+| | L2, at once | 184 | 155.1 | 13.0 | 31.7 | 48.5% |
+| W3, slower mothers | L0, lost | 183 | 0 | 11.7 | 27.3 | 47.5% |
+| | L1, as trained | 189 | 121.5 | 18.7 | 38.8 | 38.3% |
+| | L2, at once | 195 | 200.2 | 22.1 | 44.9 | 36.5% |
+
+| World | V: L2 lasting (bar 150) | M: food L2 / L1 (bar 1.25) | C: children L2 − L1 (98⅓% interval) | C: L2 / L1 (bar 1.10) | Passes |
+|---|---:|---:|---:|---:|---|
+| W1 | 199, met | 1.46, met | +2.17 (+1.00 to +3.24) | 1.089, **not met** | no |
+| W2 | 184, met | 1.98, met | +3.52 (+2.32 to +4.71) | 1.37, met | **yes** |
+| W3 | 195, met | 1.65, met | +3.45 (+1.94 to +4.94) | 1.18, met | **yes** |
+
+**Verdict: passed** (W2 and W3 pass). In both, under the same trained checkpoint, the rule that delivers a
+father's surplus at once went with more food reaching mothers and more children coming of age than the rule
+the policies were trained with. In W1 the children's interval lies above 0, but the rise (8.9%) is below the
+registered bar of 10%, so W1 does not pass.
+
+**Reported, not tested:**
+
+- **Children with food as trained against food lost (L1 − L0, 95% intervals):** +5.9 children per episode (+5.0 to +6.9)
+  in W1, +4.2 (+3.3 to +5.1) in W2, +7.0 (+5.9 to +8.1) in W3. Under this checkpoint, the food that
+  arrives as trained goes with more children in every world, today's included.
+- **Births and survival.** In every world the rise in children goes with more births. The share of children
+  that died also falls from L1 to L2: clearly in W2 (53.7% to 48.5%; children per birth 0.383 to 0.409),
+  slightly in W3 (38.3% to 36.5%; 0.482 to 0.493) and W1 (35.4% to 34.9%). So in W3 and W1 the gain comes
+  mostly with more births, in W2 also with better survival per child.
+- **Populations.** More food to mothers goes with more predators and fewer prey in every world (W2: 6.3 to
+  7.2 predators, 69 to 64 prey). Predators died out in 25 of 200 W2 episodes under L1 and 16 under L2.
+- **Losses.** With L2 nothing is discarded without a recipient (L1: 29 to 32 energy per episode), and 16 to
+  29 per episode are handed over but not held, about as under L1.
+
+**What this does and does not say.** One checkpoint, one batch, and a rule rather than a behaviour: in L2
+the food arrives at once wherever the mother is, and the fathers' behaviour may differ from L1 because their
+load input stays 0. Within those limits, in worlds where a child costs more or a carrying mother is slower,
+more food from fathers went with more children coming of age, by 18 to 37% over the rule the policies
+were trained with. In today's world the rise was smaller (9%) and did not reach the bar. The comparison with
+section 16 shows the difference between the two sections' designs: there, two runs trained to different
+policies received 122 and 212 and raised the same number of children; here, the same checkpoint under a
+different delivery rule went with more food and more children. Section 16's flat result is therefore
+compatible with the comparison of two different policies; section 16 did not isolate food delivery, and
+its result does not show that food from fathers stops mattering. The policies were not trained in W2 or W3.
+
+**Next, as registered:** a plan is written for the user to approve (which world, and which of the stopped
+steps to retry there). Nothing is trained or run before that.
+
+**Seen outside the registration (disclosed):** none. No arm file was opened before the check ran.

@@ -1,0 +1,324 @@
+{
+  "worlds": {
+    "W1": {
+      "arms": {
+        "L0": {
+          "episodes": 200,
+          "coexist": 193,
+          "outcomes": {
+            "coexist": 193,
+            "predators_extinct": 7
+          },
+          "children_independent_per_episode": 18.485,
+          "predator_births_per_episode": 39.08,
+          "children_independent_per_birth": 0.47300409416581374,
+          "share_of_children_died_of_known_fates": 0.41074274784826265,
+          "energy_received_per_episode": 0.0,
+          "energy_handed_over_per_episode": 128.41032817452458,
+          "handed_over_not_received_per_episode": 128.41032817452458,
+          "discarded_without_recipient_per_episode": 28.862121734841597,
+          "energy_eaten_per_episode": 1309.8002167675484,
+          "mean_predators": 8.966977148620046,
+          "mean_prey": 53.30412248835458,
+          "mean_physics_steps": 7987.045
+        },
+        "L1": {
+          "episodes": 200,
+          "coexist": 196,
+          "outcomes": {
+            "coexist": 196,
+            "predators_extinct": 4
+          },
+          "children_independent_per_episode": 24.42,
+          "predator_births_per_episode": 47.375,
+          "children_independent_per_birth": 0.5154617414248021,
+          "share_of_children_died_of_known_fates": 0.3537973008732469,
+          "energy_received_per_episode": 122.1685162850576,
+          "energy_handed_over_per_episode": 145.37553950252226,
+          "handed_over_not_received_per_episode": 23.2070232174647,
+          "discarded_without_recipient_per_episode": 29.119607407407138,
+          "energy_eaten_per_episode": 1408.9362627066314,
+          "mean_predators": 10.495222085196387,
+          "mean_prey": 47.9056123040153,
+          "mean_physics_steps": 7983.085
+        },
+        "L2": {
+          "episodes": 200,
+          "coexist": 199,
+          "outcomes": {
+            "coexist": 199,
+            "predators_extinct": 1
+          },
+          "children_independent_per_episode": 26.59,
+          "predator_births_per_episode": 50.4,
+          "children_independent_per_birth": 0.5275793650793651,
+          "share_of_children_died_of_known_fates": 0.34876316433994614,
+          "energy_received_per_episode": 178.89972048625273,
+          "energy_handed_over_per_episode": 203.33305291873668,
+          "handed_over_not_received_per_episode": 24.43333243248384,
+          "discarded_without_recipient_per_episode": 0.0,
+          "energy_eaten_per_episode": 1433.5664988213996,
+          "mean_predators": 11.15497070540778,
+          "mean_prey": 45.125701738924995,
+          "mean_physics_steps": 7999.77
+        }
+      },
+      "children_L2_minus_L1": {
+        "difference": 2.169999999999998,
+        "interval": [
+          1.001625,
+          3.235
+        ],
+        "quantiles": [
+          0.008333333333333333,
+          0.9916666666666667
+        ]
+      },
+      "energy_received_ratio_L2_over_L1": 1.4643684471768763,
+      "children_ratio_L2_over_L1": 1.0888615888615887,
+      "children_L1_minus_L0": {
+        "difference": 5.935000000000002,
+        "interval": [
+          4.98,
+          6.875
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "children_L2_minus_L0": {
+        "difference": 8.105,
+        "interval": [
+          7.095,
+          9.105
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "tests": {
+        "V_viable": true,
+        "M_more_food": true,
+        "C_more_children": false
+      },
+      "passes": false
+    },
+    "W2": {
+      "arms": {
+        "L0": {
+          "episodes": 200,
+          "coexist": 141,
+          "outcomes": {
+            "coexist": 141,
+            "predators_extinct": 59
+          },
+          "children_independent_per_episode": 5.22,
+          "predator_births_per_episode": 16.635,
+          "children_independent_per_birth": 0.31379621280432823,
+          "share_of_children_died_of_known_fates": 0.6433208062863,
+          "energy_received_per_episode": 0.0,
+          "energy_handed_over_per_episode": 64.28138731326217,
+          "handed_over_not_received_per_episode": 64.28138731326217,
+          "discarded_without_recipient_per_episode": 20.977724341517504,
+          "energy_eaten_per_episode": 736.7510303082659,
+          "mean_predators": 5.16933729034664,
+          "mean_prey": 74.48498386411401,
+          "mean_physics_steps": 7401.205
+        },
+        "L1": {
+          "episodes": 200,
+          "coexist": 175,
+          "outcomes": {
+            "coexist": 175,
+            "predators_extinct": 25
+          },
+          "children_independent_per_episode": 9.455,
+          "predator_births_per_episode": 24.71,
+          "children_independent_per_birth": 0.38263860785107245,
+          "share_of_children_died_of_known_fates": 0.5373134328358209,
+          "energy_received_per_episode": 78.34916211057005,
+          "energy_handed_over_per_episode": 95.07776738591251,
+          "handed_over_not_received_per_episode": 16.728605275342424,
+          "discarded_without_recipient_per_episode": 28.63605709024313,
+          "energy_eaten_per_episode": 926.89745741704,
+          "mean_predators": 6.331752534127806,
+          "mean_prey": 69.1903683100513,
+          "mean_physics_steps": 7733.43
+        },
+        "L2": {
+          "episodes": 200,
+          "coexist": 184,
+          "outcomes": {
+            "coexist": 184,
+            "predators_extinct": 16
+          },
+          "children_independent_per_episode": 12.975,
+          "predator_births_per_episode": 31.72,
+          "children_independent_per_birth": 0.40904791929382095,
+          "share_of_children_died_of_known_fates": 0.4849146486701072,
+          "energy_received_per_episode": 155.08739242228452,
+          "energy_handed_over_per_episode": 170.95277412947186,
+          "handed_over_not_received_per_episode": 15.865381707187288,
+          "discarded_without_recipient_per_episode": 0.0,
+          "energy_eaten_per_episode": 1065.6267981152887,
+          "mean_predators": 7.170744464278139,
+          "mean_prey": 64.19424559741597,
+          "mean_physics_steps": 7896.215
+        }
+      },
+      "children_L2_minus_L1": {
+        "difference": 3.5199999999999996,
+        "interval": [
+          2.32,
+          4.705
+        ],
+        "quantiles": [
+          0.008333333333333333,
+          0.9916666666666667
+        ]
+      },
+      "energy_received_ratio_L2_over_L1": 1.9794390679432903,
+      "children_ratio_L2_over_L1": 1.3722897937599154,
+      "children_L1_minus_L0": {
+        "difference": 4.235,
+        "interval": [
+          3.315,
+          5.14
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "children_L2_minus_L0": {
+        "difference": 7.755,
+        "interval": [
+          6.85,
+          8.650125
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "tests": {
+        "V_viable": true,
+        "M_more_food": true,
+        "C_more_children": true
+      },
+      "passes": true
+    },
+    "W3": {
+      "arms": {
+        "L0": {
+          "episodes": 200,
+          "coexist": 183,
+          "outcomes": {
+            "coexist": 183,
+            "predators_extinct": 17
+          },
+          "children_independent_per_episode": 11.7,
+          "predator_births_per_episode": 27.255,
+          "children_independent_per_birth": 0.42927903137039075,
+          "share_of_children_died_of_known_fates": 0.47533632286995514,
+          "energy_received_per_episode": 0.0,
+          "energy_handed_over_per_episode": 104.50953434520552,
+          "handed_over_not_received_per_episode": 104.50953434520552,
+          "discarded_without_recipient_per_episode": 29.66443425893169,
+          "energy_eaten_per_episode": 991.7208140351032,
+          "mean_predators": 7.114087419680826,
+          "mean_prey": 67.54719297623541,
+          "mean_physics_steps": 7896.62
+        },
+        "L1": {
+          "episodes": 200,
+          "coexist": 189,
+          "outcomes": {
+            "coexist": 189,
+            "predators_extinct": 11
+          },
+          "children_independent_per_episode": 18.685,
+          "predator_births_per_episode": 38.795,
+          "children_independent_per_birth": 0.4816342312153628,
+          "share_of_children_died_of_known_fates": 0.38292602377807133,
+          "energy_received_per_episode": 121.48492619906332,
+          "energy_handed_over_per_episode": 146.28030147466606,
+          "handed_over_not_received_per_episode": 24.79537527560269,
+          "discarded_without_recipient_per_episode": 31.575887265159178,
+          "energy_eaten_per_episode": 1174.7144153261916,
+          "mean_predators": 9.06954538904717,
+          "mean_prey": 58.680658115271925,
+          "mean_physics_steps": 7911.38
+        },
+        "L2": {
+          "episodes": 200,
+          "coexist": 195,
+          "outcomes": {
+            "coexist": 195,
+            "predators_extinct": 5
+          },
+          "children_independent_per_episode": 22.135,
+          "predator_births_per_episode": 44.865,
+          "children_independent_per_birth": 0.49336899587651845,
+          "share_of_children_died_of_known_fates": 0.3646670493685419,
+          "energy_received_per_episode": 200.22365846816427,
+          "energy_handed_over_per_episode": 228.9736978311879,
+          "handed_over_not_received_per_episode": 28.750039363023557,
+          "discarded_without_recipient_per_episode": 0.0,
+          "energy_eaten_per_episode": 1234.38107881496,
+          "mean_predators": 9.838944826472478,
+          "mean_prey": 55.763345213549705,
+          "mean_physics_steps": 7988.07
+        }
+      },
+      "children_L2_minus_L1": {
+        "difference": 3.450000000000003,
+        "interval": [
+          1.94,
+          4.943375000000006
+        ],
+        "quantiles": [
+          0.008333333333333333,
+          0.9916666666666667
+        ]
+      },
+      "energy_received_ratio_L2_over_L1": 1.6481358200776357,
+      "children_ratio_L2_over_L1": 1.1846400856301849,
+      "children_L1_minus_L0": {
+        "difference": 6.984999999999999,
+        "interval": [
+          5.86,
+          8.1
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "children_L2_minus_L0": {
+        "difference": 10.435000000000002,
+        "interval": [
+          9.34,
+          11.525
+        ],
+        "quantiles": [
+          0.025,
+          0.975
+        ]
+      },
+      "tests": {
+        "V_viable": true,
+        "M_more_food": true,
+        "C_more_children": true
+      },
+      "passes": true
+    }
+  },
+  "passing_worlds": [
+    "W2",
+    "W3"
+  ],
+  "passed": true
+}
