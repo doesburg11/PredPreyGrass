@@ -1,3 +1,7 @@
 # Raw step runs (large); summary.json and plots are committed.
 results/**/*.npz
 results/**/worker_*.jsonl
+# Raw per-seed outputs of step 2c and the transfer runs (large); kept on disk only.
+results/step2c/ppg/*.pkl
+results/transfers/**/*.json
+!results/transfers/**/summary.json
