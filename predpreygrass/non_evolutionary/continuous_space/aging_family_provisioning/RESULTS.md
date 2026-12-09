@@ -2472,3 +2472,665 @@ runs.
 
 **Seen outside the registration (disclosed).** None: no checkpoint of either run
 was played other than for the early check (16.1) and these end tests.
+
+## 17. Pair bonding, step 3: does returning to a nearby provider pay a mother, and do both traits spread when inherited? (pre-registered 2026-12-09; part 3a stopped by the futility rule 2026-12-09)
+
+**Status: agreed with the user on 2026-12-09 ("agreed, build and run 3a"), before any code for it existed and
+before any run** (draft: commit 87b4bb6e, where the text stood in `PREREG_PAIR_BONDING_HERITABLE.md`; it is
+moved here unchanged, without its build notes, except that "section 16" became section 17 because another
+registration took that number). Decided by the user beforehand: the mother has to be near the male who fed
+her. Agreed is part 3a; part 3b needs the user's confirmation after 3a. The draft had been revised once after
+a Codex review (gpt-6.1-sol, medium): the calculation was marked as an illustration, the measures and the
+rules of part 3b were made exact, and the wording of the verdicts was narrowed.
+
+#### Why two parts
+
+Step 2 (section 15) passed: with providers and keepers mixed, providers fathered more children that grew up,
+and more so when the male who last fed a mother fathered her next child. Two things in it were imposed and
+are changed here.
+
+1. **The rule worked at any distance.** Now the remembered male must be near her when she conceives. That is
+   a new ingredient, and it is tested on its own first.
+2. **The rule held for every female of an arm.** For a rule to spread by inheritance, a female that follows
+   it must do better than a female in the same population that does not. Step 2 could not measure that.
+
+A calculation from step 2's data says the second point is in doubt, and the draft is built around it.
+
+**An illustrative calculation from step 2's numbers (2026-12-09, no new run).** It is not an estimate of
+the mothers' advantage: it compares two arms and uses differences between kinds of father that were
+observed, not tested.
+
+- *The male trait.* Providers led under the nearest rule as well (1.68 times the children per male), and at
+  equal numbers of both kinds they had no fewer conceptions per male than keepers (2.23 against 1.97). Each
+  child has one certain father, so a provider feeds his own children. This suggests, and does not show, that
+  a heritable provider trait spreads without any rule of the mothers: step 2 measured the lead at an equal
+  mix only, not when providers are rare or nearly all. If it does spread in every arm, that is the evolution
+  of paternal care, and it does not show that pair bonding is needed for it.
+- *The female trait.* What a mother can gain by returning is a larger share of provider fathers for her
+  later children, whose children are fed. Under the any-distance rule the share of conceptions with a
+  provider father was 60.4% against 53.5% under the nearest rule (among second and later children: 66.3%
+  against 55.9%), and 54% of providers' children with a known fate grew up against 38% of keepers'. Holding
+  the number of conceptions and those two rates fixed, that is about 0.069 x 0.16 = 0.011 more children that
+  grow up per conception, on about 0.46: **an advantage of 2 to 3%**. Against it: per conception, children
+  with unresolved fates included, 43.6% grew up in the returns arm and 43.8% in the nearest arm, so across
+  the arms no gain was seen. The nearness requirement can only reduce how often the rule changes the father.
+  The advantage needs both kinds of male to be present.
+
+So the working expectation, which may be wrong, is: providers spread in every arm, and the mothers' rule
+stays close to neutral. Part 3a measures the mothers' advantage directly and cheaply before any heredity is
+built. A failure of 3a would mean that no advantage of the rule to a mother was found in this world, and the
+line goes back to the user (see "If 3a fails" for what could be changed).
+
+#### Part 3a: a screen without heredity
+
+##### World
+
+As in section 15: `SEXES`, carrying mothers at 85% speed, frozen BE-01 policies, providers and keepers among
+the males exactly as there (not inherited; two of four founding males, sons a fair draw). Two additions,
+both off by default.
+
+**Two kinds of female**, for life, not inherited: a **returner** or a **non-returner**. Two of the four
+founding females, drawn at random from a random stream of its own, are returners; a daughter's kind is a
+fair draw at conception from that stream.
+
+**Who the father is.**
+
+- For a non-returner: the nearest fertile male when she conceives, as in sections 11 to 14.
+- For a returner: the male who most recently handed her food that she received (more than 0), if he is
+  alive, fertile and **within 100 units of her** at that moment (the hand-over range; distance as the
+  environment measures it). Otherwise the nearest fertile male. All other details as in section 15: one
+  remembered male, no expiry, not used up, no lookup of earlier givers, a hand-over earlier in the same
+  step counts, the later giver in the environment's order is remembered.
+
+Nobody moves differently: the override that sends a loaded provider to the mother is section 13's, and
+mothers move by their frozen policy. "Near" is therefore decided by where the policies and that override
+happen to put them.
+
+##### Run
+
+One arm, 6,000 episodes, new seeds 30000-35999, one batch. There is no second arm: the comparison is between
+the two kinds of female, and of male, within the same episodes.
+
+##### What is measured
+
+Within an episode, as in section 15: a child still dependent when the episode ends is unresolved, not grown
+up.
+
+- A female **counts** once, from the first step in which she could conceive by age (alive, mature, not
+  post-fertile); a male as in section 15.
+- **The mothers' lead:** F = (children of returners that reach independence / returners that count) /
+  (the same for non-returners), from sums over all episodes.
+- **The provider lead:** R as in section 15, over all mothers.
+- **The mechanism:** D = the share of provider fathers among second and later conceptions of returners,
+  minus the same share for non-returners. A conception is second or later when the same mother conceived
+  before in that episode. Each share is provider-fathered conceptions over all such conceptions of that kind
+  of female, summed over episodes, whatever the child's fate. D is weighted by conception, so it can also
+  move with which mothers have many children.
+
+Intervals: 95% bootstrap, percentile method, 10,000 resamples, random seed 0. The unit is the episode: one
+resample draws 6,000 episodes with replacement and recomputes every sum for both kinds from them. A
+measure that cannot be computed in the data or in any resample makes its test "not answered"; nothing is
+dropped or added.
+
+##### Tests, set before the run
+
+- **A0 (enough to measure):** each kind of female and each kind of male has at least 1,000 children that
+  reach independence, and each kind of female at least 1,000 second and later conceptions. A floor on the
+  number of events, not a guarantee of power.
+- **A1 (returners conceive more often with providers):** the interval of D lies above 0.
+- **A2 (returning pays the mother):** F is at least 1.02 and its interval lies above 1.
+- **A3 (providers still lead):** R is at least 1.20 and its interval lies above 1.
+
+**Verdict of 3a: passed only if A0, A1, A2 and A3 hold; "not answered" if A0 fails or a test cannot be
+computed; "not passed" otherwise.** If A1 holds and A2 does not, the report reads: returners conceive more
+often with providers; a gain in children was not established. The bar of 1.02 is low on purpose: it is
+about the size of the illustrative calculation. With about 20,000 children that grow up per kind of female,
+a rough count-based guess puts the interval of F near 0.02 on each side (not verified; episodes vary), so
+an advantage of 2% may well go undetected. That is accepted as the agreed stop; it would not show that so
+small an advantage could not move a trait over many generations.
+
+F is the output of a female within an episode. It can differ between the kinds through the number of
+conceptions, through the share of children that grow up, and through how long a female is fertile within
+the episode, not only through the fathers she ends up with. The kinds are assigned at random, so the
+comparison is fair, but A2 alone does not say by which of these routes.
+
+Reported and not tested, as explanation and not as further gates: per kind of female, and for founders and
+later-born females separately, the conceptions per counted female, the children that grow up per
+conception, the steps in which she could conceive, and the unresolved children. Also: the share of returners' conceptions in which the remembered male was alive and
+fertile but farther than 100 units; the share in which the father was not the nearest male; children per
+episode; episodes in which both species last; everything
+reported in section 15.2.
+
+##### After the verdict of 3a: hard stop either way
+
+- **Passed:** part 3b is built as written below, after the user confirms.
+- **Not passed or not answered:** part 3b is not built. No other range, share of kinds, bar or seed set is
+  tried.
+
+##### If 3a fails: what could be changed (the user's choice, nothing here is planned)
+
+The theory screen points at the reason: providing costs a male no matings here, so providers win without
+any help from mothers, and mothers have little to choose. Ways to make the choice matter, each a new step
+with its own registration:
+
+- a male's dilemma as in Gavrilets (2012): children of one litter can have other fathers than the provider;
+- a cost of providing in matings: a male that walks food home is not available as nearest male elsewhere
+  (this is already in the world, and step 2 showed it does not outweigh the gain);
+- courtship feeding: giving before a first child, so that a mother can choose before she has conceived.
+
+#### Part 3b: heritable traits (only after 3a passes and the user confirms)
+
+##### Genes
+
+Every predator carries three genes, each with two forms: **male kind** (provider or keeper, expressed in
+males), **mother's rule** (returner or non-returner, expressed in females) and a **marker** (expressed in
+nobody). A child takes each gene from its mother or its father with probability 1/2, each gene on its own,
+and each gene then changes to its other form with probability 0.01 (at conception only; a founder takes
+genes over unchanged). Behaviour is as in 3a; policies stay
+frozen, so nothing is learned.
+
+##### Rounds
+
+An episode holds only a few generations, so the population is carried over rounds.
+
+- A round is 60 episodes of 8 founders (4 females, 4 males), as in 3a.
+- Round 1: each founder's genes are drawn independently: provider with probability 0.10, returner with
+  probability 0.10, the marker's first form with probability 0.50.
+- Round n + 1: each of the 480 founders takes the genes of one child, of its own sex, drawn at random with
+  replacement from all children that reached independence in the episodes of round n, whether or not they
+  were still alive at the end of their episode and whether or not they had children themselves. Ages and
+  places of founders are drawn as the environment does it.
+- 30 rounds. A run stops early, as failed, if a round yields no independent child of one sex.
+- Seeds: run k (0 to 4) plays episode e (0 to 59) of round n (1 to 30) with seed 40000 + 10000 k + 100 (n - 1)
+  + e, the same in both arms. The draws of founders' genes use a random stream of their own, seeded with
+  (k, n), also the same in both arms.
+- **Frequency of a gene at round n:** its share among the 480 founders of round n, females and males
+  together (every founder carries every gene).
+
+This is one particular way of joining episodes into generations, and it is itself a form of selection: a
+child counts as soon as it is independent, so early births count for more, and a mother and her grown
+daughter can both be drawn from. Drawing founders adds drift; it does not shift a frequency on average.
+
+##### Arms
+
+Five runs per arm, the same seeds in both arms.
+
+| Arm | Mother's rule gene | Role |
+|---|---|---|
+| tie | expressed: returners use the near-return rule | tested |
+| no tie | carried and inherited, not expressed: every female takes the nearest male | unexpressed control |
+
+##### Tests, set before the runs
+
+Frequencies are those of round 31 (founders drawn after round 30; they are drawn and not played). A run
+that failed (no child of one sex) does not meet B1, and its seed pair counts against B2 and B3; with any
+failed run B2 is not met.
+
+- **B1 (providers spread from rare):** the provider frequency is at least 0.80 in at least 4 of 5 runs of
+  the tie arm.
+- **B2 (the mothers' rule spreads):** the returner frequency in the tie arm is higher than in the no-tie
+  arm in 5 of 5 seed pairs, and by at least 0.15 on average. In the no-tie arm the gene is not expressed;
+  it still drifts, is pushed toward 0.5 by mutation, and can rise or fall along with families that do well
+  for other reasons. The comparison removes what the two arms share of that, not all of it.
+- **B3 (the tie helps providers):** the round in which the provider frequency first reaches 0.50 is earlier
+  in the tie arm than in the no-tie arm in at least 4 of 5 seed pairs. A run that never reaches 0.50 counts
+  as later than any run that does; equal rounds, or two runs that never reach it, count as not earlier.
+
+**Verdict of 3b: "met: both inherited traits rose under these rules" only if B1 and B2 hold.** That would
+support, and not prove, selection on the mothers' rule; it would not show a lasting tie between one male
+and one female, which is not measured here. B1 alone reads: the provider trait spread; the mothers' rule
+did not. B3 is reported with the verdict and does not decide it. The marker's
+frequency is reported per run as a check on drift.
+
+**Check at round 10, with a kill rule.** All runs stop, and the verdict is "stopped by the futility rule",
+if in the frequencies of round 11 (founders drawn after round 10) either
+(a) the provider frequency is below 0.10 in all five runs of the tie arm, or (b) it is above 0.95 in all ten
+runs and the mean returner frequency of the tie arm is less than 0.05 above that of the no-tie arm. Under
+(b) few keepers are left for mothers to avoid. The rule is a decision about compute made in advance, not a
+claim that the traits could not have moved later.
+
+Compute: about 3.5 hours for the ten runs, if they are run one after another on this machine.
+
+##### After the verdict of 3b: hard stop either way
+
+No other starting frequencies, mutation rate, round size or number of rounds is tried to change a verdict.
+
+#### Limits known in advance
+
+- **Still a rule, not a behaviour.** Nearness is required, but nobody steers toward anybody except the
+  loaded provider by section 13's override. Whether mothers and males would learn to stay together is not
+  asked.
+- **Paternity is certain,** so this is not Gavrilets' problem (see the theory screen). A pass would be
+  about a mother choosing providers, not about a male securing paternity.
+- **In 3a the kinds are random and equally common;** F is measured at that mix only.
+- **In 3b selection is on children that grow up within one episode,** carried over rounds by drawing
+  founders from them. That is one way of joining episodes into generations; it leaves out children still
+  dependent at the end, and it mixes the whole population each round, so no local structure survives.
+- **The marker and the no-tie arm show drift only for this round size.** Five runs per arm is few.
+- Fixed policies trained without sexes, children, handicap or giving. The ranges (100), the handicap
+  (0.85), the bars and the starting frequencies are choices. 3a is one batch.
+- Step 1 (the Gavrilets rebuild) was not met in full, and step 2 was one batch that has not been repeated;
+  3a repeats its provider lead on new seeds in a changed world (A3), which is not an exact replication.
+
+### 17.1 Build of part 3a, and amendments (2026-12-09, before the registered run)
+
+Built in a separate checkout of the repository (branch `pair-bonding-3a`), because training runs of section
+16 were using the code of the main checkout; the registered run is played from that checkout. Nothing in the
+registered world, seeds, measures, tests or bars was changed. One rule was added (the first point). What the
+build fixed where the text left a choice, and what has to be disclosed:
+
+- **Amendment, not agreed separately: a futility check after the first 1,000 episodes** (seeds 30000 to
+  30999). The run takes about two hours on this machine next to the training runs, not the half hour
+  estimated for the user, and the user's standing rule asks for an early check with a kill rule on runs of
+  hours. The rule: if in those 1,000 episodes the father is not the nearest fertile male in fewer than 2% of
+  the returners' conceptions, the run stops and the verdict is "stopped by the futility rule" (reported as
+  not passed; A0 to A3 are then not computed on the full sample). Reason for the bar: the rule can only help
+  a mother through conceptions in which it changes the father; by the illustrative calculation each such
+  conception is worth at most about 0.16 / 0.46 = 0.35 of a child that grows up, so the bar of A2 (1.02)
+  needs the father to change in roughly 6% of her conceptions. Below 2% it is out of reach by that reasoning.
+  The check looks at no count of children and can only stop the run; it cannot produce a pass. It was
+  written after the smoke test below, whose printed share (0.6% in 168 conceptions) prompted it. The stop
+  can be undone: the remaining 5,000 episodes have fixed seeds and can be played later if the user wants the
+  full sample.
+- **Settings, both off by default:** `predator_female_kinds` (needs the "last_giver" rule) and
+  `predator_father_choice_range`. With both off the environment plays as before: all earlier tests pass, and
+  six episodes of section 15's returns arm (seeds 20000 to 20005) were replayed with the new code and gave
+  the same conceptions, fathers, fates, counted males and energy as stored.
+- **The females' random stream** is seeded with the episode seed + 5; the males' stream (seed + 4) is used
+  as in section 15, so the founding males' kinds are those of section 15 for a given seed.
+- **"Could conceive by age"** is checked once per physics step when births are decided (female, alive,
+  mature, not post-fertile); a female counts from the first such step.
+- **Distance** is the environment's own (on the torus), between the positions at the moment of conception;
+  "within 100" includes 100.
+- **Second and later conceptions** are ordered by step of birth within the episode; a founder's first
+  conception in the episode is her first.
+- **D, F and R** cannot be computed with a zero in a denominator (no counted animal of a kind, no child of
+  the kind in the denominator of a lead, no later conception of a kind); F or R of 0 is a number.
+- **The bootstrap** draws 6,000 episodes with replacement per resample (as counts per episode) and recomputes
+  every sum from them; 10,000 resamples, random seed 0.
+- **Files.** The run's two summaries (about 40 MB) are not put in the repository. The analysis writes the
+  counts per episode (`analysis/results/pair_bonding_mothers_table.json`), from which the verdict can be
+  recomputed, and the verdict with the reported measures (`pair_bonding_mothers_screen.json`).
+- **Seeds 30000-35999** were unused in this module at build time.
+- **Seen before the registered run (disclosed):** to test the run script, 20 episodes were played with seeds
+  0 to 19, which are not part of the registered block. Printed: outcomes, the summed counts of the analysis
+  table (children that grew up: 70 of returners, 71 of non-returners, 93 of providers, 48 of keepers) and
+  the shares of the remembered male: he could be a father in 31% of the returners' 168 conceptions, was
+  farther than 100 units in 71% of those, and the father was not the nearest male in 0.6%. No registered
+  seed was played.
+- **Commands:** `measure_lifespans --settings SEXES --set dependency_carry_speed=0.85
+  --set predator_father_provisioning="father" --set predator_father_provisioning_keep=12.0
+  --set predator_father_provisioning_range=100 --set predator_father_provisioning_carry=true
+  --set predator_male_kinds=true --set predator_father_choice="last_giver"
+  --set predator_father_choice_range=100 --set predator_female_kinds=true`, with `--episodes 1000 --seed
+  30000` and `--episodes 5000 --seed 31000`; then `analysis.pair_bonding_mothers interim` after the first
+  part and `analysis.pair_bonding_mothers` at the end. Tests: `tests/test_pair_bonding_mothers.py`.
+- **Review:** Codex (gpt-6.1-sol, medium) reviewed the code, the tests and this section before the run. It
+  confirmed the rules, the counts, the statistics and the verdict logic, and found three defects, all fixed
+  before the run: the final analysis did not enforce the futility check (it now gives no verdict on the full
+  sample without the check's go-ahead); the record "the rule named him as father" had changed meaning for
+  the nearest rule and for non-returners (restored: true only when the rule named him); and a report could
+  fail without any conception of a returner. A targeted re-review of the fixes found no remaining defect.
+  Not added: a test that plays an episode through `measure_lifespans` end to end (the replay of section
+  15's episodes above covers that path once).
+
+### 17.2 Result of part 3a (2026-12-09): stopped by the futility rule; part 3b is not built
+
+Code: commit 5f95684e (branch `pair-bonding-3a`). Run on 2026-12-09, 11:14 to 11:30 CET: the first 1,000
+episodes (seeds 30000 to 30999), then the futility check of 17.1. Files: `analysis/results/
+pair_bonding_mothers_part1.json` (the summary), `pair_bonding_mothers_interim.json` (the check),
+`pair_bonding_mothers_screen.json` (the verdict). The check of every episode's records raised nothing.
+
+**The check:** in 69 of the returners' 7,796 conceptions (0.9%) the father was not the nearest fertile male.
+The bar was 2%, so the run stopped. **Verdict of 3a: stopped by the futility rule (not passed).** The tests
+A0 to A3 were not applied; the remaining 5,000 episodes were not played.
+
+Where the rule acted and where it did not (a description of the 1,000 episodes):
+
+| Of the returners' 7,796 conceptions | Number | Share |
+|---|---|---|
+| She remembered a male who was alive and could be a father | 2,038 | 26.1% |
+| ... and he was within 100 units (so the rule named him) | 515 | 6.6% |
+| ... and he was not the nearest male anyway (the rule changed the father) | 69 | 0.9% |
+
+In three quarters of the conceptions at which she remembered a male who could be a father, he was farther
+than 100 units away (median distance 207). When he was near, he was nearly always the nearest male as well.
+
+**Description of the 1,000 episodes, not a test** (the registered tests were set for 6,000 episodes; these
+numbers were looked at after the stop):
+
+| | Returners | Non-returners |
+|---|---|---|
+| Counted females | 3,693 | 3,661 |
+| Conceptions per counted female | 2.11 | 2.10 |
+| Children that grew up per counted female | 0.926 | 0.924 |
+| Children that grew up per conception | 43.9% | 44.0% |
+| Share of provider fathers among second and later conceptions | 56.6% (of 4,813) | 56.7% (of 4,720) |
+
+- F (the mothers' lead) 1.002, interval 0.94 to 1.07; D (the mechanism) -0.001, interval -0.024 to 0.022.
+  The estimates show little apparent difference between the two kinds of female, in children or in fathers. The intervals are
+  wide: an advantage of a few percent is not excluded by 1,000 episodes. The interval of F is also much
+  wider than the count-based guess in the registration; with 6,000 episodes it would have been about 0.03
+  on each side, so the bar of 1.02 would have been at the edge of what the full run could detect.
+- The provider lead R was 1.71 (1.61 to 1.82) on these new seeds and in this changed world (4,265 children
+  of 3,690 providers against 2,537 of 3,758 keepers). That is close to section 15's nearest arm (1.68), as
+  expected when the rule hardly changes a father; it is a description, not the registered test A3.
+- Both species lasted in 766 of the 1,000 episodes.
+
+#### Reading, with its limits
+
+- **In this world a mother is seldom near the male who fed her when she conceives next.** The policies were
+  trained without sexes or children; a provider walks to her only while he carries food, hands it over from
+  up to 100 units, and leaves. Nothing keeps the two together between a hand-over and her next conception.
+  So in these episodes a rule that requires nearness had few occasions to act. This says something about these frozen
+  policies and this override, not about whether a tie could pay if males and females stayed together.
+- **The contrast with section 15 is consistent with its larger lead arising because the rule worked at any
+  distance.** With
+  nearness required, the father changed in 0.9% of conceptions instead of 10.9%.
+- The futility rule was an amendment written after a smoke test and not agreed separately (17.1). It stopped
+  the run on a measure of how often the rule acts, not on children. The stop can be undone by playing the
+  remaining 5,000 episodes; with the father changed in under 1% of conceptions, the registered bar of A2
+  may by the reasoning of 17.1 stay out of reach, which was not tested.
+- One world, one range (100), one batch of 1,000 episodes.
+
+**Hard stop.** Part 3b (heritable traits) is not built. No other range, share of kinds or bar is tried. What
+could be changed is listed under "If 3a fails"; the data add one more option to that list: a male that stays
+near the mother of his dependent child (by a rule or by training), so that "near" can happen at all. Each
+would be a new step with its own registration, for the user to choose.
+
+## 18. Pair bonding, step 4: does a male that stays near the mother of his child father her next child, and does it pay him? (pre-registered 2026-12-09)
+
+**Status: agreed with the user on 2026-12-09 ("Do it"), before any code for it existed and before any run**
+(draft: commit 3fbe4e01, where the text stood in `PREREG_PAIR_BONDING_STAYS.md`; it is moved here unchanged,
+without its status line and build notes). Chosen by the user after step 3a: a male that stays near the mother
+of his dependent child. The draft had been revised once after a Codex review (gpt-6.1-sol, medium): a test
+that giving adds to staying was added (T3 compares with both kinds of keeper), the bond measure was named for
+what it is (how often the same father recurs), the claims from earlier steps and the verdict's wording were
+narrowed, and the futility check was made exact. A screen without training and without heredity, with a hard
+stop either way.
+
+#### Why
+
+Step 2 (section 15) tied fathering to feeding by a rule that worked at any distance, and providers gained
+by it. Step 3a (section 17) required the male to be near, and the rule then hardly ever acted: at the
+conceptions where she remembered a male who was alive and fertile, he was more than 100 units away in three
+quarters of the cases, and when he was near he was the nearest male anyway in 446 of 515. Under these
+policies the two are seldom together when she conceives.
+
+This step adds a male that stays, and takes the special rule for the father away again. **A
+male stays near the mother of his dependent child; the father of a child is simply the nearest fertile
+male, as in sections 11 to 14.** If staying works, he is often the nearest male when she conceives again, and
+the same father recurs because of where the two are, without any rule that names him.
+
+Staying can be worth something to a male for two reasons that must be kept apart: he guards (he is there
+when she conceives, whatever he gives), and he provides (his children are fed). The screen therefore has
+males that stay and give, stay and keep, leave and give, leave and keep, in the same population.
+
+**What the earlier data suggest (an illustration, not a prediction).** Under the nearest rule a mother's
+next child had the same father as the one before in 42% of the cases (section 15.2). A new count on that
+arm's stored data (2026-12-09; the 3,046 second and later conceptions of section 15's nearest arm): nine in
+ten came within 1,075 steps of the mother's conception before, less than the 1,500 steps a child is
+dependent. So a male that stays while his child is dependent could often still be there, provided the child
+and he are alive, he is fertile, and she still carries his youngest child. When the any-distance rule
+changed the father in 11% of conceptions, providers had about 10% more conceptions per male; that gives a
+possible scale for conceptions and does not predict children that grow up (in section 15 the total number
+that grew up was lower under that rule). What staying costs cannot be read from the old runs: a male that
+stays hunts only around her, where she hunts too. The outcome is open.
+
+#### World
+
+As in section 15: `SEXES`, carrying mothers at 85% speed, frozen BE-01 policies. The father of every child
+is the nearest fertile male at conception (no memory, no returners). One addition, off by default.
+
+**Four kinds of male**, for life, not inherited: every male gives or keeps, and stays or leaves.
+
+| Kind | Food | Place |
+|---|---|---|
+| leaving keeper | never gives (section 15's keeper) | moves by his policy |
+| leaving provider | brings it home (section 13's rule, section 15's provider) | moves by his policy, except while he carries food |
+| staying keeper | never gives | stays |
+| staying provider | brings it home | stays |
+
+- **Stays:** while a male of a staying kind has a living dependent child, and he is farther than 100 units
+  from the animal that carries his youngest dependent child, his action is overridden: he heads for her at
+  top speed, as a father with a load does in section 13, still catching what he touches. Within 100 units
+  he moves by his own policy. When he has no living dependent child he moves as every male does.
+- **Hunting when satiated** stays as it is: a provider with a dependent child also hunts when satiated; a
+  keeper does not. Staying changes nothing in that.
+- **The kinds:** the four founding males are one of each kind, in an order drawn at random from the males'
+  random stream; a son's kind is drawn from the four with equal chance at conception, from that stream.
+
+#### Run
+
+One arm, 4,000 episodes, new seeds 50000-53999, in two parts with a futility check between them (below).
+The comparisons are between kinds of male within the same episodes.
+
+#### What is measured
+
+Within an episode, as in section 15. M is the number of males of a kind that count: a male counts once,
+from the first step in which he could be a father (alive, mature, not post-fertile, when births are
+decided). C is the number of children fathered by males of a kind that reach independence within their
+episode. A child still dependent at the end is unresolved.
+
+- **Children per male** of a kind: C / M, from sums over all episodes.
+- **S, what staying is worth to a provider:** children per staying provider / children per leaving
+  provider.
+- **K, the lead over males that neither give nor stay:** children per staying provider / children per
+  leaving keeper.
+- **G, what giving is worth to a male that stays:** children per staying provider / children per staying
+  keeper.
+- **B, how much more often the same father recurs:** take every second or later conception of a mother
+  within an episode (ordered by step) and the father of her conception before it. B = the share with the
+  same father again when that earlier father was a staying provider, minus that share when he was a leaving
+  provider. All such conceptions count, whatever has become of the earlier father or his child, and every
+  conception counts once, so mothers with many children weigh more.
+
+What these measures are: S, K and G are a male's output within an episode at this mix of kinds. They can
+differ through conceptions with the mother he stays with, through conceptions with other females he
+happens to be near, through his children's survival, through how long he lives and is fertile within the
+episode, and through what his presence takes from other males (each child has one father). B is a rate of
+recurrence; it is not the effect of staying on one otherwise equal pair, because staying also changes which
+mothers a male has children with, when they conceive again, and who survives.
+
+Intervals: 95% bootstrap, percentile method (the 2.5th and 97.5th percentiles as numpy computes them),
+10,000 resamples, numpy's default generator with seed 0, as in section 17. The unit is the episode: a
+resample draws 4,000 episodes with replacement and recomputes every sum from them. A measure that cannot be
+computed in the data or in any resample (a zero in a denominator) makes its test "not answered"; nothing is
+dropped or added.
+
+#### Tests, set before the run
+
+- **T0 (enough to measure):** each of the four kinds has at least 1,000 children that reach independence,
+  and at least 1,000 second or later conceptions follow a conception by a staying provider, and as many
+  one by a leaving provider. A floor on events, not a guarantee of power.
+- **T1 (the same father recurs more often when he stays):** B is at least 0.10 and its interval lies above 0.
+- **T2 (a staying provider has more children than a leaving provider):** S is at least 1.10 and its
+  interval lies above 1.
+- **T3 (and more than both kinds of keeper):** K and G are each at least 1.20 and their intervals lie above
+  1. G is the test that giving adds to staying: without it a pass could be guarding alone.
+
+**Verdict: passed only if T0, T1, T2 and T3 hold; "not answered" if T0 fails or a test cannot be computed;
+"not passed" otherwise.** A pass reads: at this mix of kinds, a male that both gives and stays recurs as
+father more often and has more children that grow up within an episode than a male of each other kind. If
+T1 holds and T2 does not, the report reads: a staying provider fathers her next child more often; a gain in
+children that grow up was not established. If T2 holds and G fails: staying paid; that giving adds to it
+was not established.
+
+**Futility check, part of this registration.** The run is played in two parts: seeds 50000-50499 first. If
+in those 500 episodes B is below 0.05 or cannot be computed, the run stops and the verdict is "stopped by
+the futility rule" (reported as not passed); the tests are then not applied. The check looks at B only. The
+final analysis refuses to give a verdict unless the check was made on exactly those 500 seeds and allowed
+the run to go on, so the check can stop the run and cannot produce a pass. It is a decision about compute:
+half of T1's bar, on an eighth of the sample, and it can wrongly stop a run whose B would have met the bar
+(with roughly 1,000 conceptions per group in 500 episodes, B is expected to be known to about 0.04 either
+way, a guess).
+
+Reported and not tested, as explanation:
+
+- **Guarding without giving:** children per staying keeper / per leaving keeper, with its interval, and the
+  recurrence measure for keepers. This says whether staying pays a male who gives nothing. Also the ratio
+  of S to that ratio (does staying pay more together with giving).
+- Per kind: conceptions with the mother he was staying with or would have stayed with (the carrier of his
+  youngest dependent child at that moment) and with other females.
+- B again, split by whether the earlier father was alive and fertile at the later conception, whether he
+  still had a living dependent child with her, and whether she carried his youngest dependent child.
+- Children per leaving provider / per leaving keeper (section 15's lead under the nearest rule, on new
+  seeds, with four kinds present).
+- Per kind: conceptions per male; the share of children with a known fate that grew up; unresolved
+  children; energy eaten per step alive; energy handed over; steps as a possible father; number that died
+  and their mean age at death; the share of his steps with a dependent child in which the override moved
+  him.
+- Per kind of father: his distance to the mother at the conception.
+- The share of second and later conceptions at which the earlier father still had a living dependent child
+  with her.
+- Per mother: children that grow up per conception, by the kind of the father.
+- Episodes in which both species last; children that grow up per episode; S, K and B for founders and for
+  later-born males separately; S, K and G per step as a possible father instead of per male.
+
+#### After the verdict: hard stop either way
+
+- **Passed:** the next step would be to ask whether staying can be inherited and spread, or learned; a
+  design is written for the user. Nothing is built before that.
+- **Not passed, not answered or stopped:** the line goes back to the user. No other distance, mix of kinds,
+  bar or seed set is tried.
+
+#### What to expect
+
+Open. For a pass: the male is where she is when she conceives, and the gap between her conceptions is
+mostly shorter than a child's dependency. Against it: he hunts in a small area that he shares with her, so
+he may catch less, give less, and she may catch less; a child that dies ends his staying; and several
+males can stay near the same mother. T2 is the harder test.
+
+#### Limits known in advance
+
+- **Staying is a hard-coded override, not a behaviour.** A pass shows what this way of staying is worth to
+  a male under these policies. It does not show that staying would be learned or would evolve, and another
+  way of staying could be worth more or less.
+- **A tie by place, not by choice.** No female chooses; the father is whoever is nearest. A staying keeper
+  is held near her by the same override as a staying provider, which is why both are in the screen.
+- **A pass is about output at this mix,** not about one pair: see "What these measures are".
+- **He stays only while he has a living dependent child.** The tie can end between two children. A tie that
+  lasts beyond that is a different rule and is not tested.
+- **Paternity is certain,** as in all steps in this world; this is not Gavrilets' problem of offspring
+  fathered by others.
+- **The kinds are drawn at random with equal chance (one of each among the founding males) and not
+  inherited;** the numbers that count can differ by kind and are reported. The leads are measured at that mix;
+  whether a kind would spread from being rare is not shown.
+- Counts are per male within one episode; children still dependent at the end are left out; a male that
+  matures late counts as much as a founder.
+- Policies trained without sexes, children, handicap, giving or staying. The distance (100), the handicap
+  (0.85), the keep level (12) and the bars are choices. One batch. The size of 4,000 episodes is a guess from section 17.2 (the provider
+  lead there was known to about 6% either way after 1,000 episodes with two kinds); with four kinds an
+  interval of S of about 5% either way is hoped for, not assured.
+- Steps 2 and 3a were one batch each; step 2's pass has not been repeated as such.
+
+### 18.1 Build (2026-12-09, before the registered run)
+
+Built in the separate checkout of section 17 (branch `pair-bonding-3a`, with main merged in), because the
+training runs of section 16 use the code of the main checkout; the registered run is played from that
+checkout. Nothing in the registered world, seeds, measures, tests or bars was changed. What the build fixed
+where the text left a choice, and what has to be disclosed:
+
+- **The setting:** `predator_male_stay_range` (100; None: off), which needs `predator_male_kinds`. The four
+  kinds are `STAY_KINDS` in [environment.py](environment.py). The founding males get the four kinds in an
+  order shuffled by the kinds' own random stream; a son's kind is drawn from the four by that stream at
+  conception. The other draws are unchanged, so with the same seed the founders' positions, ages and sexes
+  are those of step 2's world (tested). Providers fall under the "bring it home" rule of section 13, keepers
+  do not.
+- **The override** is decided at the start of a male's move, from the positions at that moment. "Farther
+  than 100" is strict. "A living dependent child" is a dependent child carried by a living predator, as for
+  the hand-over; the target is the carrier of his youngest one. A provider with a load already heads for the
+  same carrier by section 13's rule; staying changes nothing there. The override also acts for a staying
+  male past his fertile age if he still has a living dependent child, as the text reads.
+- **Counts of the override** (`stay_log`): for every male, the physics steps in which he moved while he had a
+  living dependent child, and of those the steps in which he was farther than 100 from its carrier. For a
+  staying male these are the steps the override moved him; for a leaving male, the steps it would have.
+- **Energy eaten per male** is counted in his steps as a possible father (meals in those steps over those
+  steps), not over all his steps alive as the draft's list says: the records count a male's steps only from
+  when he could be a father. Reported only.
+- **The earlier father** of a conception is taken from the episode's conception records (the mother's
+  conception before, by step); the analysis checks it against the environment's own record of the mother's
+  last father. Each conception now also records the carrier of the father's youngest dependent child before
+  it, the distance between mother and father, and the three flags of the split of B.
+- **The bootstrap** draws the 4,000 episodes with replacement as counts from a multinomial, as in section 17
+  (the same distribution as drawing episode by episode), numpy's default generator with seed 0.
+- **The futility gate:** the script's `interim` step computes B on seeds 50000 to 50499 and writes the
+  decision. The final analysis gives no verdict unless that file says the run goes on and was made on 500
+  episodes with the bar 0.05; it then recomputes B from the first 500 rows of the stored table (which keeps
+  each row's seed and must hold seeds 50000 to 53999 in order) and stops with an error unless that B equals
+  the file's and is at least 0.05. The run script deletes every earlier output of this section before it
+  starts and stops at the first command that fails.
+- **Code:** [analysis/pair_bonding_stays.py](analysis/pair_bonding_stays.py), the run script
+  `runs/pair_bonding_stays.sh` (not tracked, as for section 17), tests
+  [tests/test_pair_bonding_stays.py](tests/test_pair_bonding_stays.py). Two lines of section 17's tests
+  were changed to the longer conception records.
+- **Codex review of the build** (gpt-6.1-sol, medium), before the run: it found that the final analysis
+  checked the futility decision only when the raw summaries were present, so a table with a stale go-ahead
+  could have given a verdict; that the run script went on after a failed command and could have announced an
+  old result; and that the per-mother measure of the reported list was missing. All three were fixed as
+  described above. It confirmed the kinds, the override, the father rule, S, K, G, B, T0 to T3 and the
+  bootstrap against the text, and that with staying off the earlier steps' episodes play exactly as before
+  (seeds 0 to 2 of both arms of section 15). All 265 tests of the module pass.
+- **Smoke test, disclosed:** 20 episodes on seeds 0 to 19 (outside the registered block), 27 seconds. The
+  numbers were looked at: 30 males of each kind; S 0.67, K 0.55, G 1.00, B 0.22; staying males were farther
+  than 100 from her in 33% to 36% of their steps with a child, leaving males in 84% to 95%. Nothing was
+  changed after seeing them. The full run is expected to take about an hour and a half next to the training
+  runs.
+
+### 18.2 Result (2026-12-09): not passed; hard stop
+
+The futility check let the run go on: B was 0.074 in the first 500 episodes (bar 0.05;
+[results/pair_bonding_stays_interim.json](analysis/results/pair_bonding_stays_interim.json)). All 4,000
+episodes were played (seeds 50000 to 53999, about an hour). Verdict and measures:
+[results/pair_bonding_stays_screen.json](analysis/results/pair_bonding_stays_screen.json); counts per
+episode: [results/pair_bonding_stays_table.json](analysis/results/pair_bonding_stays_table.json); the
+records: `pair_bonding_stays_part1.json` and `pair_bonding_stays_part2.json.gz` (gzipped, 27 MB unpacked).
+
+| Kind of male | Males | Children that grew up, per male | Same father again after him | Steps with a child farther than 100 from her | Energy handed over, per male | Mean age at death | Children that grew up, of known fates |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| staying provider | 6,089 | 0.634 | 57.3% of 6,224 | 36% | 4.3 | 5,194 | 35.5% |
+| leaving provider | 6,094 | 1.136 | 51.7% of 8,859 | 86% | 13.4 | 6,003 | 54.9% |
+| staying keeper | 6,192 | 0.438 | 52.3% of 5,224 | 36% | 0 | 5,324 | 26.6% |
+| leaving keeper | 6,111 | 0.612 | 41.1% of 6,232 | 95% | 0 | 5,993 | 35.4% |
+
+**Tests:**
+- **T0 met.** Every kind had at least 2,710 children that grew up; 6,224 and 8,859 later conceptions
+  followed a staying and a leaving provider.
+- **T1 not met.** B = 0.056 [0.039, 0.072]: the same father recurred more often after a staying provider,
+  but by less than the bar of 0.10.
+- **T2 not met.** S = 0.56 [0.53, 0.59]: a staying provider had about half the children that grew up of a
+  leaving provider.
+- **T3 not met.** K = 1.04 [0.98, 1.10] fails; G = 1.45 [1.36, 1.54] would have met its bar.
+
+**Verdict: not passed.** None of the registered partial readings applies (both T1 and T2 failed).
+
+#### Reading, with its limits (reported, not tested)
+
+- **Staying, as this rule makes it, went with fewer children that grew up for both kinds.** A staying keeper
+  had 0.72 [0.67, 0.76] of a leaving keeper's children that grew up; a staying provider 0.56 of a leaving
+  provider's (S / that ratio 0.78 [0.72, 0.85], so the shortfall was larger for providers). Staying males
+  died younger (mean age at death 809 steps lower for providers, 669 for keepers), spent fewer steps as a possible father (about 1,960
+  against 2,250), ate less per step (0.015 against 0.017 for providers, 0.017 against 0.020 for keepers),
+  and a staying provider handed over about a third of what a leaving provider did (4.3 against 13.4 per
+  male). Fewer of their children grew up. Which of these drives which is not separated here. Two candidate
+  reasons, neither tested: the override may cost him energy by sending him at top speed; and he hunts where she
+  hunts.
+- **Where the pair were still together, the same father recurred more often after a staying provider.** When the earlier father was alive and fertile at
+  her next conception and she carried his youngest dependent child, he fathered it again in 82% of the cases
+  after a staying provider and 57% after a leaving provider. But the earlier father could no longer father
+  in 27% of the cases after a staying provider (1,669 of 6,224), against 16% after a leaving provider (1,416
+  of 8,859), which pulls the overall difference down. These groups are selected by who survived, so the
+  split describes, it does not isolate an effect of staying.
+- **Giving went with more children that grew up among staying and among leaving males:** G = 1.45 among staying males, and a
+  leaving provider had 1.86 [1.76, 1.95] of a leaving keeper's (section 15's nearest arm: 1.68, on other
+  seeds and with two kinds).
+- Both species lasted in 2,450 of the 4,000 episodes; 4.31 children grew up per episode.
+
+**What this does and does not say.** Within this world and at this mix of kinds, males held near the mother
+of their child by a hard-coded rule were followed by the same father somewhat more often at her next
+conception, but had fewer children that grew up than males that did not stay, whether they gave or not. It does not show that staying cannot pay: a
+different way of staying (not at top speed, or one that keeps hunting on the way) was not tested, the
+policies were trained without staying, and one batch was played.
+
+**Hard stop.** No other distance, speed, mix of kinds, bar or seed set is tried. The line goes back to the
+user.

@@ -1,0 +1,16 @@
+{
+  "episodes": 500,
+  "B": 0.07372113971459726,
+  "bar": 0.05,
+  "counts": {
+    "L_staying_provider": 712,
+    "R_staying_provider": 416,
+    "L_leaving_provider": 948,
+    "R_leaving_provider": 484,
+    "L_staying_keeper": 621,
+    "R_staying_keeper": 332,
+    "L_leaving_keeper": 762,
+    "R_leaving_keeper": 323
+  },
+  "kill": false
+}

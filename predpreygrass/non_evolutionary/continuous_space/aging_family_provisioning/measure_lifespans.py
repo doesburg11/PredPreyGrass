@@ -101,7 +101,8 @@ def play(job):
     # Two sexes: every conception with the child's fate, and the males
     # that could be a father (analysis/pair_bonding_screen.py).
     fate_of = {(parent, born_at): fate for parent, born_at, _, fate, _ in env.dependent_log}
-    conceptions = [list(row) + [fate_of.get((row[0], row[1]), "unresolved")] for row in env.conception_log]
+    # The fate comes after the first seven fields, the rest after it.
+    conceptions = [list(row[:7]) + [fate_of.get((row[0], row[1]), "unresolved")] + list(row[7:]) for row in env.conception_log]
     died_at = {d[0]: d[2] for d in env.death_log}
     males = [
         # id, kind, first physics step as a possible father, number of such
@@ -109,9 +110,27 @@ def play(job):
         [agent, kind, first, steps, agent in initial, died_at.get(agent)]
         for agent, (kind, first, steps) in env.male_log.items()
     ]
+    # id, kind, first physics step in which she could conceive by age, number of such steps, founder
+    females = [[agent, kind, first, steps, agent in initial] for agent, (kind, first, steps) in env.female_log.items()]
+    # Per male that could be a father: [energy eaten in his steps as a
+    # possible father, energy he handed over to a recipient, energy received
+    # from him] (analysis/pair_bonding_stays.py).
+    male_energy = {agent: [0.0, 0.0, 0.0] for agent in env.male_log}
+    for agent, _, _, gained, step in env.meal_log:
+        if agent in male_energy:
+            _, first, steps = env.male_log[agent]
+            if first <= step < first + steps:
+                male_energy[agent][0] += gained
+    for giver, recipient, offered, received, _ in env.transfer_log:
+        if giver in male_energy and recipient is not None:
+            male_energy[giver][1] += offered
+            male_energy[giver][2] += received
     return {
+        "male_energy": male_energy,
+        "stay": env.stay_log,
         "conceptions": conceptions,
         "males": males,
+        "females": females,
         "seed": seed,
         "band_steps": band_steps,
         "band_energy": band_energy,
@@ -344,6 +363,9 @@ def main():
             "children": e["children"],
             "conceptions": e["conceptions"],
             "males": e["males"],
+            "females": e["females"],
+            "male_energy": e["male_energy"],
+            "stay": e["stay"],
             "fostered": e["fostered"],
             "elders": e["elders"],
             # [physics steps, of which satiated]
