@@ -1,0 +1,9 @@
+{
+  "verdict": "stopped by the futility rule",
+  "interim": {
+    "episodes": 1000,
+    "returners_father_is_not_nearest_share": 0.008850692662904053,
+    "bar": 0.02,
+    "kill": true
+  }
+}

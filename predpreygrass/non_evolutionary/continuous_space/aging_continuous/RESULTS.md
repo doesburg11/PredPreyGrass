@@ -2354,7 +2354,7 @@ for food to the mother of his youngest dependent child only. The bars (0.12,
 section, nothing was run: the code was tested with the unit tests only
 ([tests/test_fathers_reward.py](tests/test_fathers_reward.py)).
 
-## 17. Pair bonding, step 3: does returning to a nearby provider pay a mother, and do both traits spread when inherited? (pre-registered 2026-12-09)
+## 17. Pair bonding, step 3: does returning to a nearby provider pay a mother, and do both traits spread when inherited? (pre-registered 2026-12-09; part 3a stopped by the futility rule 2026-12-09)
 
 **Status: agreed with the user on 2026-12-09 ("agreed, build and run 3a"), before any code for it existed and
 before any run** (draft: commit 87b4bb6e, where the text stood in `PREREG_PAIR_BONDING_HERITABLE.md`; it is
@@ -2654,3 +2654,67 @@ build fixed where the text left a choice, and what has to be disclosed:
   fail without any conception of a returner. A targeted re-review of the fixes found no remaining defect.
   Not added: a test that plays an episode through `measure_lifespans` end to end (the replay of section
   15's episodes above covers that path once).
+
+### 17.2 Result of part 3a (2026-12-09): stopped by the futility rule; part 3b is not built
+
+Code: commit 5f95684e (branch `pair-bonding-3a`). Run on 2026-12-09, 11:14 to 11:30 CET: the first 1,000
+episodes (seeds 30000 to 30999), then the futility check of 17.1. Files: `analysis/results/
+pair_bonding_mothers_part1.json` (the summary), `pair_bonding_mothers_interim.json` (the check),
+`pair_bonding_mothers_screen.json` (the verdict). The check of every episode's records raised nothing.
+
+**The check:** in 69 of the returners' 7,796 conceptions (0.9%) the father was not the nearest fertile male.
+The bar was 2%, so the run stopped. **Verdict of 3a: stopped by the futility rule (not passed).** The tests
+A0 to A3 were not applied; the remaining 5,000 episodes were not played.
+
+Why the rule so seldom changed the father (a description of the 1,000 episodes):
+
+| Of the returners' 7,796 conceptions | Number | Share |
+|---|---|---|
+| She remembered a male who was alive and could be a father | 2,038 | 26.1% |
+| ... and he was within 100 units (so the rule named him) | 515 | 6.6% |
+| ... and he was not the nearest male anyway (the rule changed the father) | 69 | 0.9% |
+
+In three quarters of the conceptions at which she remembered a male who could be a father, he was farther
+than 100 units away (median distance 207). When he was near, he was nearly always the nearest male as well.
+
+**Description of the 1,000 episodes, not a test** (the registered tests were set for 6,000 episodes; these
+numbers were looked at after the stop):
+
+| | Returners | Non-returners |
+|---|---|---|
+| Counted females | 3,693 | 3,661 |
+| Conceptions per counted female | 2.11 | 2.10 |
+| Children that grew up per counted female | 0.926 | 0.924 |
+| Children that grew up per conception | 43.9% | 44.0% |
+| Share of provider fathers among second and later conceptions | 56.6% (of 4,813) | 56.7% (of 4,720) |
+
+- F (the mothers' lead) 1.002, interval 0.94 to 1.07; D (the mechanism) -0.001, interval -0.024 to 0.022.
+  No difference between the two kinds of female is visible, in children or in fathers. The intervals are
+  wide: an advantage of a few percent is not excluded by 1,000 episodes. The interval of F is also much
+  wider than the count-based guess in the registration; with 6,000 episodes it would have been about 0.03
+  on each side, so the bar of 1.02 would have been at the edge of what the full run could detect.
+- The provider lead R was 1.71 (1.61 to 1.82) on these new seeds and in this changed world (4,265 children
+  of 3,690 providers against 2,537 of 3,758 keepers). That is close to section 15's nearest arm (1.68), as
+  expected when the rule hardly changes a father; it is a description, not the registered test A3.
+- Both species lasted in 766 of the 1,000 episodes.
+
+#### Reading, with its limits
+
+- **In this world a mother is seldom near the male who fed her when she conceives next.** The policies were
+  trained without sexes or children; a provider walks to her only while he carries food, hands it over from
+  up to 100 units, and leaves. Nothing keeps the two together between a hand-over and her next conception.
+  So a rule that requires nearness has almost nothing to act on. This says something about these frozen
+  policies and this override, not about whether a tie could pay if males and females stayed together.
+- **Section 15's larger lead under the returns rule depended on the rule working at any distance.** With
+  nearness required, the father changed in 0.9% of conceptions instead of 10.9%.
+- The futility rule was an amendment written after a smoke test and not agreed separately (17.1). It stopped
+  the run on a measure of how often the rule acts, not on children. The stop can be undone by playing the
+  remaining 5,000 episodes; with the father changed in under 1% of conceptions, the registered bar of A2
+  would by the reasoning of 17.1 stay out of reach.
+- One world, one range (100), one batch of 1,000 episodes.
+
+**Hard stop.** Part 3b (heritable traits) is not built. No other range, share of kinds or bar is tried. What
+could be changed is listed under "If 3a fails"; the data add one more option to that list: a male that stays
+near the mother of his dependent child (by a rule or by training), so that "near" can happen at all. Each
+would be a new step with its own registration, for the user to choose.
+
