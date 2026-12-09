@@ -2997,3 +2997,61 @@ where the text left a choice, and what has to be disclosed:
   than 100 from her in 33% to 36% of their steps with a child, leaving males in 84% to 95%. Nothing was
   changed after seeing them. The full run is expected to take about an hour and a half next to the training
   runs.
+
+### 18.2 Result (2026-12-09): not passed; hard stop
+
+The futility check let the run go on: B was 0.074 in the first 500 episodes (bar 0.05;
+[results/pair_bonding_stays_interim.json](analysis/results/pair_bonding_stays_interim.json)). All 4,000
+episodes were played (seeds 50000 to 53999, about an hour). Verdict and measures:
+[results/pair_bonding_stays_screen.json](analysis/results/pair_bonding_stays_screen.json); counts per
+episode: [results/pair_bonding_stays_table.json](analysis/results/pair_bonding_stays_table.json); the
+records: `pair_bonding_stays_part1.json` and `pair_bonding_stays_part2.json.gz` (gzipped, 27 MB unpacked).
+
+| Kind of male | Males | Children that grew up, per male | Same father again after him | Steps with a child farther than 100 from her | Energy handed over, per male | Mean age at death | Children that grew up, of known fates |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| staying provider | 6,089 | 0.634 | 57.3% of 6,224 | 36% | 4.3 | 5,194 | 35.5% |
+| leaving provider | 6,094 | 1.136 | 51.7% of 8,859 | 86% | 13.4 | 6,003 | 54.9% |
+| staying keeper | 6,192 | 0.438 | 52.3% of 5,224 | 36% | 0 | 5,324 | 26.6% |
+| leaving keeper | 6,111 | 0.612 | 41.1% of 6,232 | 95% | 0 | 5,993 | 35.4% |
+
+**Tests:**
+- **T0 met.** Every kind had at least 2,710 children that grew up; 6,224 and 8,859 later conceptions
+  followed a staying and a leaving provider.
+- **T1 not met.** B = 0.056 [0.039, 0.072]: the same father recurred more often after a staying provider,
+  but by less than the bar of 0.10.
+- **T2 not met.** S = 0.56 [0.53, 0.59]: a staying provider had about half the children that grew up of a
+  leaving provider.
+- **T3 not met.** K = 1.04 [0.98, 1.10] fails; G = 1.45 [1.36, 1.54] would have met its bar.
+
+**Verdict: not passed.** None of the registered partial readings applies (both T1 and T2 failed).
+
+#### Reading, with its limits (reported, not tested)
+
+- **Staying, as this rule makes it, went with fewer children that grew up for both kinds.** A staying keeper
+  had 0.72 [0.67, 0.76] of a leaving keeper's children that grew up; a staying provider 0.56 of a leaving
+  provider's (S / that ratio 0.78 [0.72, 0.85], so the shortfall was larger for providers). Staying males
+  died younger (mean age at death 809 steps lower for providers, 669 for keepers), spent fewer steps as a possible father (about 1,960
+  against 2,250), ate less per step (0.015 against 0.017 for providers, 0.017 against 0.020 for keepers),
+  and a staying provider handed over about a third of what a leaving provider did (4.3 against 13.4 per
+  male). Fewer of their children grew up. Which of these drives which is not separated here. Two candidate
+  reasons, neither tested: the override may cost him energy by sending him at top speed; and he hunts where she
+  hunts.
+- **Where the pair were still together, the same father recurred more often after a staying provider.** When the earlier father was alive and fertile at
+  her next conception and she carried his youngest dependent child, he fathered it again in 82% of the cases
+  after a staying provider and 57% after a leaving provider. But the earlier father could no longer father
+  in 27% of the cases after a staying provider (1,669 of 6,224), against 16% after a leaving provider (1,416
+  of 8,859), which pulls the overall difference down. These groups are selected by who survived, so the
+  split describes, it does not isolate an effect of staying.
+- **Giving went with more children that grew up among staying and among leaving males:** G = 1.45 among staying males, and a
+  leaving provider had 1.86 [1.76, 1.95] of a leaving keeper's (section 15's nearest arm: 1.68, on other
+  seeds and with two kinds).
+- Both species lasted in 2,450 of the 4,000 episodes; 4.31 children grew up per episode.
+
+**What this does and does not say.** Within this world and at this mix of kinds, males held near the mother
+of their child by a hard-coded rule were followed by the same father somewhat more often at her next
+conception, but had fewer children that grew up than males that did not stay, whether they gave or not. It does not show that staying cannot pay: a
+different way of staying (not at top speed, or one that keeps hunting on the way) was not tested, the
+policies were trained without staying, and one batch was played.
+
+**Hard stop.** No other distance, speed, mix of kinds, bar or seed set is tried. The line goes back to the
+user.
