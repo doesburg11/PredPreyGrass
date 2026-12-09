@@ -2393,3 +2393,78 @@ and fewer with a load, which fits handing over sooner after a catch; the
 registration named staying near her as one way to earn the reward. Their speed
 toward her when loaded and far is only a little above the reference's. Whether
 D0, T1 and T2 are met is decided at the final checkpoints only.
+
+### 16.2 End tests of pair 1, and the verdict (2026-12-09): not met (T2 fails); no second pair
+
+Final checkpoints (iteration 1,000), 200 episodes each, seeds 16000-16199, and
+for the movement 100 episodes each, seeds 16200-16299
+([results/fathers_reward_final_pair1.json](analysis/results/fathers_reward_final_pair1.json)).
+
+| Per episode | Reward | Reference |
+|---|---:|---:|
+| Energy received by mothers | 212.4 | 121.8 |
+| Energy handed over | 252.5 | 144.7 |
+| Energy eaten | 1,317 | 1,384 |
+| Children coming of age | 23.7 | 23.7 |
+| Predator births | 45.9 | 46.3 |
+| Share of dependent children that die | 39.0% | 39.5% |
+| Mean predators alive | 10.4 | 10.4 |
+| Mean prey alive | 47.4 | 48.8 |
+| Episodes in which both species last | 197 of 200 | 195 of 200 |
+
+| Test | Bar | Result | |
+|---|---|---|---|
+| D0, the reward world is viable | at least 150 of 200 | 197 | met |
+| T1, more food arrives | difference above 0, and at least 1.25 times the reference | +90.6 (82.0 to 99.2); 1.74 times | met |
+| T2, more children | difference above 0 | 0.0 (-1.1 to +1.1) | **not met** |
+
+**Verdict: not met.** With the reward, mothers receive about three quarters more
+energy from fathers than in the reference, and the world stays viable, but no
+more children come of age. By the registered rule no second pair is run. **Hard
+stop:** no retuning of the reward's size, the range, the inputs or the training
+length without the user.
+
+The children's totals are the same in both arms (4,737 over the 200 episodes).
+That is a coincidence of the totals: the episodes differ one by one (the first
+seed has 21 in the reward arm and 23 in the reference).
+
+**Read beside the verdict, as registered (movement).** "Loaded fathers head for
+her more than in the reference" holds: +0.040 of top speed (0.033 to 0.046).
+
+| Movement (share of top speed) | Reward | Reference |
+|---|---:|---:|
+| Loaded fathers' speed toward the mother | 0.132 | 0.093 |
+| The same, loaded minus unloaded | 0.096 | 0.033 |
+| Share of a father's decisions within 100 units of her | 28% | 15% |
+| Share of a father's decisions with a load | 23% | 32% |
+
+Fathers in the reward arm spend almost twice as large a share of their
+decisions within reach of her, and less of it loaded. Their speed toward her
+when loaded and far is higher than the reference's, but still about 13% of a
+direct walk.
+
+**What this does and does not say.** It is one run per arm: the intervals cover
+episode-to-episode variation only, and the differences can come from the two
+runs having learned different ways to hunt. Within that limit, the rewarded
+fathers' policy goes with more food reaching mothers and with fathers staying
+nearer to her. It does not go with more children: births, the share of
+dependent children that die and the children coming of age are all about the
+same in both arms. The predators in the reward arm eat a little less in total
+(1,317 against 1,384 per episode) while handing over more. That fits food being
+shared out differently more than more food being caught, but the total catch
+was not measured. The result is consistent with what section 14 suggested, that mothers get most of their food
+by hunting themselves, and with food from fathers not being what limits
+child-raising in this world; the tests here do not establish either. The reward
+is imposed, so nothing here shows giving that pays for itself.
+
+**Compared with section 14 (not a test).** In section 14 the arm where food
+arrived raised more children than the arm where it was lost (F3). That
+comparison was against a world in which fathers' surplus vanished. Here both
+arms deliver the food, and the arm with 212 energy received per episode had
+the same number of children as the arm with 122. The two results fit together
+if the first units of delivered food matter and further ones do not, but no run
+here varies the amount alone, and the two sections are different training
+runs.
+
+**Seen outside the registration (disclosed).** None: no checkpoint of either run
+was played other than for the early check (16.1) and these end tests.

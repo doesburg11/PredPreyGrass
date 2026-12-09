@@ -49,6 +49,13 @@ second pair was judged at iteration 1,000). The hand-over is automatic and the
 mother's position is given; loaded fathers moved toward her only weakly, so this
 is food arriving in a pre-arranged setting, not learned giving.**
 
+**A reward at the hand-over (2026-12-09, section 16): the father is paid 1 for
+each unit of energy the mother receives from him, against a reference without
+that reward trained beside it. Not met: mothers received about three quarters
+more food (212 against 122 energy per episode) and fathers stayed nearer to
+her, but no more children came of age (23.7 in both arms). One run per arm, so
+no second pair as registered; hard stop.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:

@@ -1,0 +1,138 @@
+{
+  "stage": "final",
+  "reward": {
+    "episodes": 200,
+    "coexist": 197,
+    "energy_received_per_episode": 212.3764725560296,
+    "energy_handed_over_per_episode": 252.53611223041702,
+    "energy_eaten_per_episode": 1317.367259273958,
+    "children_independent_per_episode": 23.685,
+    "predator_births_per_episode": 45.895,
+    "mean_predators": 10.40359266333197,
+    "mean_prey": 47.42141041118169
+  },
+  "reference": {
+    "episodes": 200,
+    "coexist": 195,
+    "energy_received_per_episode": 121.8264713376629,
+    "energy_handed_over_per_episode": 144.69863547518798,
+    "energy_eaten_per_episode": 1384.2536146759608,
+    "children_independent_per_episode": 23.685,
+    "predator_births_per_episode": 46.275,
+    "mean_predators": 10.399631939513007,
+    "mean_prey": 48.794867496341055
+  },
+  "movement": {
+    "reward": {
+      "episodes": 100,
+      "father_toward_loaded": 0.13224202987877937,
+      "loaded_minus_unloaded": 0.09625721595809132,
+      "share_of_decisions_loaded": 0.22923587124021028,
+      "share_of_decisions_within_range": 0.2804773496015195,
+      "cells": {
+        "100_to_200|loaded": {
+          "decisions": 44566,
+          "father_toward": 0.12981748810766186,
+          "mother_toward": 0.026920326494093844
+        },
+        "100_to_200|unloaded": {
+          "decisions": 115046,
+          "father_toward": 0.016783794496730394,
+          "mother_toward": -0.01903272415556304
+        },
+        "200_to_400|loaded": {
+          "decisions": 37478,
+          "father_toward": 0.1344719786637293,
+          "mother_toward": -0.0063720024183692115
+        },
+        "200_to_400|unloaded": {
+          "decisions": 60942,
+          "father_toward": 0.0562143278156212,
+          "mother_toward": -0.0016912623073147917
+        },
+        "over_400|loaded": {
+          "decisions": 1029,
+          "father_toward": 0.15603027867301422,
+          "mother_toward": -0.046492988139884714
+        },
+        "over_400|unloaded": {
+          "decisions": 1597,
+          "father_toward": 0.13078647562505344,
+          "mother_toward": -0.026816454128860644
+        }
+      }
+    },
+    "reference": {
+      "episodes": 100,
+      "father_toward_loaded": 0.09254898374622907,
+      "loaded_minus_unloaded": 0.032830572434908986,
+      "share_of_decisions_loaded": 0.32270134998500605,
+      "share_of_decisions_within_range": 0.15289037973138297,
+      "cells": {
+        "100_to_200|loaded": {
+          "decisions": 39273,
+          "father_toward": 0.07687091960723595,
+          "mother_toward": 0.009799046709335337
+        },
+        "100_to_200|unloaded": {
+          "decisions": 97509,
+          "father_toward": 0.028763992065267842,
+          "mother_toward": -0.051731436735801335
+        },
+        "200_to_400|loaded": {
+          "decisions": 73332,
+          "father_toward": 0.1002202954343164,
+          "mother_toward": -0.054512806144353006
+        },
+        "200_to_400|unloaded": {
+          "decisions": 93592,
+          "father_toward": 0.07548520921321489,
+          "mother_toward": -0.059350636691921255
+        },
+        "over_400|loaded": {
+          "decisions": 8835,
+          "father_toward": 0.09856731812312257,
+          "mother_toward": -0.06060605176362356
+        },
+        "over_400|unloaded": {
+          "decisions": 6183,
+          "father_toward": 0.06644869804685573,
+          "mother_toward": -0.03751844646504617
+        }
+      }
+    }
+  },
+  "energy_received_difference": {
+    "difference": 90.55000121836677,
+    "ci95": [
+      81.99532736021217,
+      99.21720939236377
+    ],
+    "above_zero": true
+  },
+  "energy_received_ratio": 1.7432703272459718,
+  "children_difference": {
+    "difference": 0.0,
+    "ci95": [
+      -1.1099999999999994,
+      1.090124999999998
+    ],
+    "above_zero": false
+  },
+  "approach_difference": {
+    "difference": 0.0396930461325503,
+    "ci95": [
+      0.03308903376691772,
+      0.04605107503046814
+    ],
+    "resamples_undefined": 0,
+    "above_zero": true
+  },
+  "verdict": {
+    "D0_reward_world_viable": true,
+    "T1_more_food_arrives": true,
+    "T2_more_children": false,
+    "pair_met": false
+  },
+  "loaded_fathers_head_for_her_more_than_in_the_reference": true
+}
