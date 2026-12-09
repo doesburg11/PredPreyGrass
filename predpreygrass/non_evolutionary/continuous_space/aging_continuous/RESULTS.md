@@ -2666,7 +2666,7 @@ pair_bonding_mothers_part1.json` (the summary), `pair_bonding_mothers_interim.js
 The bar was 2%, so the run stopped. **Verdict of 3a: stopped by the futility rule (not passed).** The tests
 A0 to A3 were not applied; the remaining 5,000 episodes were not played.
 
-Why the rule so seldom changed the father (a description of the 1,000 episodes):
+Where the rule acted and where it did not (a description of the 1,000 episodes):
 
 | Of the returners' 7,796 conceptions | Number | Share |
 |---|---|---|
@@ -2689,7 +2689,7 @@ numbers were looked at after the stop):
 | Share of provider fathers among second and later conceptions | 56.6% (of 4,813) | 56.7% (of 4,720) |
 
 - F (the mothers' lead) 1.002, interval 0.94 to 1.07; D (the mechanism) -0.001, interval -0.024 to 0.022.
-  No difference between the two kinds of female is visible, in children or in fathers. The intervals are
+  The estimates show little apparent difference between the two kinds of female, in children or in fathers. The intervals are
   wide: an advantage of a few percent is not excluded by 1,000 episodes. The interval of F is also much
   wider than the count-based guess in the registration; with 6,000 episodes it would have been about 0.03
   on each side, so the bar of 1.02 would have been at the edge of what the full run could detect.
@@ -2703,14 +2703,15 @@ numbers were looked at after the stop):
 - **In this world a mother is seldom near the male who fed her when she conceives next.** The policies were
   trained without sexes or children; a provider walks to her only while he carries food, hands it over from
   up to 100 units, and leaves. Nothing keeps the two together between a hand-over and her next conception.
-  So a rule that requires nearness has almost nothing to act on. This says something about these frozen
+  So in these episodes a rule that requires nearness had few occasions to act. This says something about these frozen
   policies and this override, not about whether a tie could pay if males and females stayed together.
-- **Section 15's larger lead under the returns rule depended on the rule working at any distance.** With
+- **The contrast with section 15 is consistent with its larger lead arising because the rule worked at any
+  distance.** With
   nearness required, the father changed in 0.9% of conceptions instead of 10.9%.
 - The futility rule was an amendment written after a smoke test and not agreed separately (17.1). It stopped
   the run on a measure of how often the rule acts, not on children. The stop can be undone by playing the
   remaining 5,000 episodes; with the father changed in under 1% of conceptions, the registered bar of A2
-  would by the reasoning of 17.1 stay out of reach.
+  may by the reasoning of 17.1 stay out of reach, which was not tested.
 - One world, one range (100), one batch of 1,000 episodes.
 
 **Hard stop.** Part 3b (heritable traits) is not built. No other range, share of kinds or bar is tried. What
