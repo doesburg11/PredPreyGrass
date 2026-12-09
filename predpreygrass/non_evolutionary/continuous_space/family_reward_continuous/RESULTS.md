@@ -540,3 +540,16 @@ run on its own when iteration 1,500 is saved.
 The user agreed this section and its thresholds on 2026-12-09. Everything above
 in this section was committed before any of the code it needs was run, and
 before any training run.
+
+### 4.1 Built (2026-12-10), nothing measured yet
+
+The parts listed under "Not written yet" are written and tested (123 tests
+pass): `family_fake_labels` in [environment.py](environment.py) (SPEC section
+11; off, a family world with kin inputs replays the code before it, digest
+recorded from commit b26d56d6), the kin index in
+[measure_families.py](measure_families.py), and
+[analysis/kin_training.py](analysis/kin_training.py) for step 0, the halfway
+check, T1, T2, the secondary test and the verdict. The script refuses plays not
+on the registered seeds, true and fake plays of different checkpoints, and the
+same run in two pairs. `train_family.py families` and `families_all` launch the
+two arms; a trial of 2 iterations of `families_all` ran and saved checkpoints.

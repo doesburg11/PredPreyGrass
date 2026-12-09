@@ -135,6 +135,13 @@ DEFAULT_CONFIG = {
     # prey slots), 1 if the animal seen is of the observer's family. Off:
     # the observation is the base's.
     "family_observe_kin": False,
+    # Fake kin labels (RESULTS.md, section 4): the kin inputs mark fake
+    # families instead of the true ones. Founder i (0-based, within its
+    # family) of true family f is put in fake family (f + i) mod count; a
+    # newborn takes its parent's fake family. Only the kin inputs change:
+    # rewards, giving and the true families are as without. Off: the kin
+    # inputs mark the true families.
+    "family_fake_labels": False,
     # Give action (predators only; needs predator families). On: a
     # predator's action space doubles, to move (0..47) + 48 * give. In
     # every physics step in which its action says give, a predator passes
@@ -187,6 +194,7 @@ class Animal:
         "view_distance",
         "fov",
         "family",
+        "label",
         "parent",
     )
 
@@ -201,6 +209,7 @@ class Animal:
         self.energy = energy
         self.alive = True
         self.family = None  # None: no family (families off)
+        self.label = None  # the family the kin inputs show: family, or a fake one
         self.parent = None  # parent's ID; None for founders
         (
             self.radius,
@@ -279,6 +288,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.families = {species: c[f"family_{species}_count"] for species in SPECIES}
         self.family_share = {species: c[f"family_{species}_share"] for species in SPECIES}
         self.observe_kin = c["family_observe_kin"]
+        self.fake_labels = c["family_fake_labels"]
         self.give = c["give_predator"]
         self.give_rate = c["give_predator_rate"]
         self.give_range = c["give_predator_range"]
@@ -389,6 +399,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("family_observe_kin must be True or False")
         if c["family_observe_kin"] and not any(self.families.values()):
             raise ValueError("family_observe_kin requires families")
+        if not isinstance(c["family_fake_labels"], bool):
+            raise ValueError("family_fake_labels must be True or False")
+        if c["family_fake_labels"] and not any(self.families.values()):
+            raise ValueError("family_fake_labels requires families")
         if not isinstance(c["give_predator"], bool):
             raise ValueError("give_predator must be True or False")
         if c["give_predator"] and not self.families["predator"]:
@@ -443,6 +457,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         size = len(founders) // count
         for index, animal in enumerate(founders):
             animal.family = index // size
+            animal.label = (animal.family + index % size) % count if self.fake_labels else animal.family
             first = founders[index - index % size]
             if animal is not first:
                 angle = self.family_rng.uniform(0, 2 * math.pi)
@@ -731,6 +746,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             )
             child = self._animal(species, self.next_id[species], position)
             child.family = parent.family
+            child.label = parent.label
             child.parent = parent.id
             self._by_id[child.id] = child
             self.next_id[species] += 1
@@ -833,7 +849,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         if self.observe_kin:
             # Family numbers are per species: 0 of one is not 0 of the other.
             self._kin += [
-                1.0 if a.family is not None and a.species == observer.species and a.family == observer.family else 0.0
+                1.0 if a.label is not None and a.species == observer.species and a.label == observer.label else 0.0
                 for _, _, _, a in seen[:count]
             ]
             self._kin += [0.0] * (count - len(seen[:count]))

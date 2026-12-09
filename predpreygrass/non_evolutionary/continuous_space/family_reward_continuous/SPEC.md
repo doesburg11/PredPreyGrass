@@ -347,6 +347,18 @@ order. An input is 1 if that slot shows an animal of the observer's own
 family, else 0 (also for an empty slot and for animals without a family).
 With the default slots that is 4 more inputs, 37 in all, for both species.
 
+**Fake kin labels (`family_fake_labels`, default off; needs families).**
+For the kin-label intervention of RESULTS.md section 4. Every animal carries
+a label, the family its kin inputs show; off, the label is its family. On,
+founder `i` (0-based, in ID order within its family) of family `f` gets
+label `(f + i) mod k`, with `k` the species' family count; with 3 families
+of 3, every label is held by one founder of each family. A newborn takes
+its parent's label. A kin input is then 1 if the animal seen has the
+observer's label. Only the kin inputs use labels: families, the family
+share, giving and every other rule use the true families, and the setting
+draws no random numbers, so with the same actions the world is the same
+(`tests/test_fake_labels.py`).
+
 **Give action (`give_predator`, default off; predators only; needs
 predator families).** A predator's action space doubles to 96: action
 `a` means move `a mod 48` (section 3.1) and give if `a >= 48`. Prey keep

@@ -21,6 +21,9 @@ import numpy as np
 
 SAMPLE_EVERY = 100  # physics steps between samples of where predators are
 NEAR = 100.0  # arena units: "near" a family member
+# Thirds of an episode for the kin index (RESULTS.md, section 4): physics
+# steps up to and including these bounds.
+THIRDS = (2666, 5333)
 
 
 def sample_positions(env):
@@ -41,6 +44,31 @@ def sample_positions(env):
     return samples
 
 
+def kin_terms(env):
+    """The kin index's terms (RESULTS.md, section 4), always with the true
+    families: per living predator that has at least one living relative
+    and at least one living non-relative, [nearest other predator is a
+    relative] - k / m, with k its living relatives and m the other living
+    predators. Ties in distance go to the first in the predator list."""
+    terms = []
+    for animal in env.predators:
+        if animal.family is None:
+            continue
+        others = [(env.torus.distance(animal.position, other.position), other.family == animal.family) for other in env.predators if other is not animal]
+        m = len(others)
+        k = sum(same for _, same in others)
+        if not 1 <= k < m:
+            continue
+        nearest_is_kin = min(others, key=lambda entry: entry[0])[1]
+        terms.append(float(nearest_is_kin) - k / m)
+    return terms
+
+
+def third_of(physics_step):
+    """0, 1 or 2: the third of the episode a physics step falls in."""
+    return sum(physics_step > bound for bound in THIRDS)
+
+
 class Recorder:
     """Counts and samples after every physics step, so that neither depends
     on where decisions end: predator_steps sums the number of predators
@@ -51,6 +79,8 @@ class Recorder:
         self.env = env
         self.predator_steps = 0
         self.samples = self.with_kin = self.near_kin = self.nearest_is_kin = 0
+        self.kin_sum = [0.0, 0.0, 0.0]  # per third of the episode
+        self.kin_count = [0, 0, 0]
         self._physics_step = env._physics_step
         env._physics_step = self._step
 
@@ -64,6 +94,10 @@ class Recorder:
                 self.with_kin += has_kin
                 self.near_kin += has_kin and distance <= NEAR
                 self.nearest_is_kin += kin_nearest
+            terms = kin_terms(env)
+            third = third_of(env.time_step)
+            self.kin_sum[third] += sum(terms)
+            self.kin_count[third] += len(terms)
         return result
 
 
@@ -132,6 +166,11 @@ def play(job):
         "samples_with_kin": recorder.with_kin,
         "samples_near_kin": recorder.near_kin,
         "samples_nearest_is_kin": recorder.nearest_is_kin,
+        "kin_sum": sum(recorder.kin_sum),
+        "kin_count": sum(recorder.kin_count),
+        "kin_sum_by_third": recorder.kin_sum,
+        "kin_count_by_third": recorder.kin_count,
+        "families_alive": len({animal.family for animal in env.predators if animal.family is not None}),
     }
 
 
@@ -160,6 +199,15 @@ def summarize(episodes):
         "near_kin_share": total("samples_near_kin") / with_kin if with_kin else None,
         "nearest_is_kin_share": total("samples_nearest_is_kin") / total("samples") if total("samples") else None,
         "samples_with_kin": with_kin,
+        # RESULTS.md, section 4: one sum over all eligible samples divided
+        # by their number; per third of the episode as well.
+        "kin_index": total("kin_sum") / total("kin_count") if total("kin_count") else None,
+        "kin_samples": total("kin_count"),
+        "kin_index_by_third": [
+            sum(e["kin_sum_by_third"][t] for e in episodes) / n if (n := sum(e["kin_count_by_third"][t] for e in episodes)) else None
+            for t in range(3)
+        ],
+        "mean_families_alive_at_end": total("families_alive") / len(episodes),
     }
 
 
