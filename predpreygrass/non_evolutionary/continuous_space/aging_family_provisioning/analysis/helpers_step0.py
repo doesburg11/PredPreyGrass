@@ -1,4 +1,4 @@
-"""Helpers at the nest, step 0 (PREREG_FAMILY_HELPERS.md): is there kin to
+"""Helpers at the nest, step 0 (RESULTS.md, section 20): is there kin to
 help? No new rule: plays the reference world (section 13's fathers who
 bring it home) and counts, at the end of every physics step,
 
