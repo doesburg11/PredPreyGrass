@@ -7,6 +7,9 @@ Section 3, a second screen with one giving family among two that do not give,
 was not passed either (2026-12-08): the giving family's share of the predators
 showed no gain. Giving food among adult relatives is closed in this world, for
 these frozen policies and fixed rules of giving.
+Section 4 (pre-registered 2026-12-09, nothing run yet) trains share 0 against
+share 1 without the give action and ask whether predators then behave
+differently towards relatives (whether they use kin information differently).
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
@@ -353,3 +356,187 @@ rules were tried.
 frozen policies and fixed rules, on total
 births (section 1) and on a giving family's share (this section). No new rules,
 amounts, ranges, keep levels or measures without the user.
+
+## 4. Training without giving: does a family share change how predators treat relatives? (pre-registered 2026-12-09)
+
+The user reopened the line on 2026-12-09 for this question, after the hard stops
+of sections 1 and 3.
+
+**Why:** sections 1 to 3 asked one narrow question: whether moving food between
+relatives helps. A gift moves energy and makes none, so with predator numbers
+set by the prey a small or negative effect was likely from the start. A family
+reward can change other things. Under the base reward a predator loses nothing
+when it takes a prey a relative was about to catch, or hunts out the area where
+its relatives hunt; with a family share it may lose reward, if this costs
+relatives births. So the reward may change
+how predators act towards relatives (keeping away from them, or staying with
+them) and how hard they hunt, with no transfer of food at all. This section
+trains the two ends of the share and asks whether predators then use the
+information of who is family differently. There is no give action.
+
+This is still not kin selection: the share is set by hand and costs nothing to
+carry. A met result says what predators learn when relatives' births are paid,
+not that such a reward could evolve.
+
+**The world:** `FAMILIES`: 9 founding predators in 3 families of 3, kin inputs on
+(one input per observation slot: whether the animal seen there is family), no
+give action. All arms have these, so they differ in the reward only.
+
+**Arms:**
+
+- **Control (`FAMILIES`):** share 0. The parent gets 10 per birth, as in the
+  base.
+- **Shared (`FAMILIES_SHARE_ALL`):** share 1. Each birth's 10 is split equally
+  over the members of the parent's family that are alive and acting after that
+  physics step's deaths, the parent included and animals born in that step not
+  (SPEC section 11).
+
+**Runs:** both species trained from scratch for 3,000 iterations, 14
+simulation workers each, as pairs of one control and one shared run trained
+side by side (about 9 hours per pair, as for BE-01 and BE-02). Pair 1 first;
+pair 2 only if pair 1 meets the tests. Training randomness is not seeded, so one
+pair's difference can come from two runs that learned different ways to hunt;
+that is why two pairs are required. The bootstrap intervals below cover the
+evaluation episodes of a trained run, not the randomness of training; that is
+covered only by the two pairs.
+
+*Why 3,000 iterations and from scratch:* BE-01 and BE-02, the base runs, were
+trained for 3,000 iterations; their arms race levels off after about 2,000 to
+2,200 (base README), so 3,000 leaves a margin and makes the runs comparable to
+the base. Starting from BE-01's weights is not possible: the kin inputs make the
+observation 37 numbers instead of 33, and the checkpoint loader refuses networks
+of another shape. Without kin inputs a predator could not tell a relative from
+another predator, which this question needs.
+
+**The kin-label intervention.** Where predators stand relative to their family
+depends on more than behaviour towards family: newborns start beside their
+parent, and family sizes, births and deaths differ between arms. A measure of
+position alone can therefore differ between the arms with no predator treating
+relatives differently. So every trained run is played twice on the same seeds:
+
+- **true labels:** the kin inputs as in training;
+- **fake labels:** the kin inputs come from fake families. At reset the 9
+  founders are put into 3 fake families of 3, each with one founder of every
+  true family (founder `i` of true family `f` goes to fake family `(f + i) mod
+  3`); a newborn takes its parent's fake family. Everything else, the reward
+  included, is as with true labels. A predator then still sees "family" inputs
+  at about the same rate, but they no longer mark its relatives.
+
+Only the inputs differ, so whatever the difference between the two plays shows
+comes from the policy reacting to who is family. Behaviour then also changes the
+demography, so the two plays drift apart over an episode; that is part of the
+effect being measured.
+
+**Measures** (final checkpoints, 200 seeds per play, seeds 4000 to 4199, both
+plays on the same seeds; [measure_families.py](measure_families.py), positions
+sampled every 100 physics steps as now):
+
+- **Kin index** of a play, always computed with the true families: over all
+  eligible samples, the mean of `[nearest other predator is a true relative] -
+  k / m`, where `k` is the predator's number of living true relatives and `m`
+  the number of other living predators. A sample is eligible if `1 <= k < m`
+  (at least one relative and one non-relative alive). Computed as one sum over
+  all eligible samples of the play divided by their number. The per-episode sum
+  and number of eligible samples are recorded.
+- **Kin effect** of a run (the main measure): kin index with true labels minus
+  kin index with fake labels.
+- **Difference** (the tested quantity): the shared run's kin effect minus the
+  control run's.
+- **Predator births per episode**, with true labels.
+- Reported, not tested, per run and play: eligible samples, episodes in which
+  both species last to the end, mean number of predators, prey births per
+  episode, mean episode length, number of families alive at the end, share of
+  samples with a relative within 100 units, and the kin index per third of the
+  episode (physics steps 0-2,666, 2,667-5,333, 5,334-8,000).
+
+**Step 0, before any training (a check of the code, not of the thresholds):**
+BE-01's frozen policies in `FAMILIES` with the kin inputs off (BE-01 cannot read
+them), played with true and with fake labels on seeds 4000 to 4199. The
+policies do not see the labels, so the two plays must be the same episodes and
+the kin effect exactly 0. Training is not started until this holds. No policy
+that reads the kin inputs exists before training, so the evaluation noise of the
+difference cannot be measured in advance; the 95% interval of the halfway check
+is reported, and T1's interval guards against noise at the end.
+
+**Halfway check (pair 1, checkpoints of iteration 1,500, 100 seeds per play,
+seeds 3000 to 3099):** pair 1 is stopped, and nothing further is run, if any of
+- the difference is smaller than 0.015 in absolute value (half the threshold);
+- the shared run has fewer than 50 of 100 episodes in which both species last
+  to the end;
+- the control run has fewer than 50 of 100 such episodes.
+
+**Tests per pair (final checkpoints):**
+
+- **T1, the share changes how predators use kin information:** the difference
+  is at least 0.03 in absolute value, with its 95% bootstrap interval not
+  containing 0. The interval: 10,000 resamples; per resample the 200 seeds are
+  drawn with replacement independently for each run, the same drawn seeds for
+  the true and the fake play of that run (paired by seed); the four kin indexes
+  are recomputed from the drawn episodes' sums; 2.5th and 97.5th percentiles;
+  generator seed 0. A resample in which a play has no eligible sample counts as
+  a difference of 0. If a play has fewer than 1,000 eligible samples over its
+  200 episodes, T1 is not met.
+- **T2, the world holds:** with true labels the shared run has at least 100 of
+  200 episodes in which both species last to the end, and at most 20 fewer than
+  the control run; the control run also has at least 100.
+
+**Verdict:** met only if both pairs meet T1 and T2 and the difference has the
+same sign in both pairs. If pair 1 fails either test, pair 2 is not run and the
+result is not met. **What a met result says:** the family share changed how the
+trained predators' behaviour depends on the kin inputs, as seen in where
+relatives stand. The sign is reported as a description (positive: with true
+labels relatives end up nearer each other than with fake ones, by more in the
+shared run), not as proof that individuals approach or avoid relatives: the
+same aggregate can come from changes in births, deaths or which samples are
+eligible that follow from the behaviour. Nor does it say why (competition for
+prey, sharing an area, or something else), nor that it raises births. Saying
+that predators approach or avoid relatives would need further evidence, such
+as individual tracks, registered separately. **Hard stop** either way: no
+change of share, inputs, world or training length without the user.
+
+**Secondary, tested but not part of the verdict:** predator births per episode
+with true labels in the shared run are at least 10% above the control's, with
+the bootstrap interval of the relative difference (resampling as in T1, per
+resample the shared mean divided by the control mean, minus 1) above 0, in both
+pairs. A resample with a control mean of 0 counts as a difference of 0; if the
+control mean over all episodes is 0, the test is not met. This is the restraint
+idea: a family that pays for over-hunting its own area might leave prey to
+breed.
+
+**What to expect:** uncertain, with a real chance of no difference. With share 1
+a predator's own births pay it 10 / n instead of 10 (a third or less once the
+family has three or more members), so its signal for learning to hunt is
+weaker and noisier; the shared run may simply learn to hunt worse, and T2 is
+there for that. The control has no reason to treat relatives differently, but
+relatives are not like other predators (they start and are born nearby), so a
+control kin effect different from 0 is possible; the test is against it. Which
+direction is not predicted.
+
+**Limits known in advance:** two pairs, one run per arm in each. The kin index
+looks at the nearest predator only, not at who catches which prey. The fake
+labels are a different input pattern from the one seen in training, and a
+policy may react to the pattern itself; that is why the test is the difference
+between the arms, both played the same way. All predators play one policy, so
+the shared reward rewards it for family births as a whole; this is an imposed
+reward, not a trait that differs between families. The thresholds (0.03,
+0.015, 1,000 samples, 100 and 20 episodes, 10%), the number of iterations and
+the families of three are choices, not calibrated: no policy that reads the kin
+inputs exists before training. The fake labels are a pattern neither arm saw
+in training, and the two arms may react to that pattern differently; the
+difference between the arms does not cancel that.
+
+**Not written yet:** the fake-label setting in the environment (off by default,
+with a test that the world replays unchanged when off and that labels follow
+the rule above), the kin index in measure_families.py (with a test on a
+hand-placed world in which the answer is known), and the script that computes
+step 0, the halfway check, T1, T2 and the secondary test. All are written and
+tested before step 0, to the definitions above.
+
+**Start:** not before the user agrees this section and its thresholds. The GPU
+was free when this was written (2026-12-09); it is checked again before the
+start, and the pair runs under `systemd-run --user`, with the halfway check
+run on its own when iteration 1,500 is saved.
+
+The user agreed this section and its thresholds on 2026-12-09. Everything above
+in this section was committed before any of the code it needs was run, and
+before any training run.
