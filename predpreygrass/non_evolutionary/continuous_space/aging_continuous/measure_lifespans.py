@@ -112,7 +112,22 @@ def play(job):
     ]
     # id, kind, first physics step in which she could conceive by age, number of such steps, founder
     females = [[agent, kind, first, steps, agent in initial] for agent, (kind, first, steps) in env.female_log.items()]
+    # Per male that could be a father: [energy eaten in his steps as a
+    # possible father, energy he handed over to a recipient, energy received
+    # from him] (analysis/pair_bonding_stays.py).
+    male_energy = {agent: [0.0, 0.0, 0.0] for agent in env.male_log}
+    for agent, _, _, gained, step in env.meal_log:
+        if agent in male_energy:
+            _, first, steps = env.male_log[agent]
+            if first <= step < first + steps:
+                male_energy[agent][0] += gained
+    for giver, recipient, offered, received, _ in env.transfer_log:
+        if giver in male_energy and recipient is not None:
+            male_energy[giver][1] += offered
+            male_energy[giver][2] += received
     return {
+        "male_energy": male_energy,
+        "stay": env.stay_log,
         "conceptions": conceptions,
         "males": males,
         "females": females,
@@ -349,6 +364,8 @@ def main():
             "conceptions": e["conceptions"],
             "males": e["males"],
             "females": e["females"],
+            "male_energy": e["male_energy"],
+            "stay": e["stay"],
             "fostered": e["fostered"],
             "elders": e["elders"],
             # [physics steps, of which satiated]

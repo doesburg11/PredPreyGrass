@@ -102,11 +102,11 @@ def test_a_dead_or_infertile_remembered_male_is_recorded_as_such():
     m3.energy = 1e-9  # starves
     f0.energy = 13.0
     stop(env)
-    assert env.conception_log[-1][8:] == (False, None)
+    assert env.conception_log[-1][8:10] == (False, None)
     env = world()
     env.predators[0].energy = 13.0
     stop(env)
-    assert env.conception_log[-1][8:] == (False, None)  # she remembers nobody
+    assert env.conception_log[-1][8:10] == (False, None)  # she remembers nobody
 
 
 def test_a_female_counts_from_the_first_step_she_could_conceive():
@@ -131,7 +131,7 @@ def test_step_2s_arms_play_as_before_the_new_settings():
     env.predators[0].energy = 13.0
     env.step({agent: 47 for agent in env.active})
     row = env.conception_log[0]
-    assert len(row) == 10 and row[7] is None and env.predators[0].kind is None
+    assert len(row) == 16 and row[7] is None and env.predators[0].kind is None
 
 
 def _row(seed=1):
