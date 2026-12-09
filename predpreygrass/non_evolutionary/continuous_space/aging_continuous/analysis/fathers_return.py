@@ -60,7 +60,7 @@ def play(job):
     obs, _ = env.reset(seed=seed)
     top = env.top_speed["predator"]
     cells = {f"{band}|{group}": [0, 0.0, 0.0] for band, _, _ in BANDS for group in GROUPS}
-    male_decisions = loaded_decisions = 0
+    male_decisions = loaded_decisions = near_decisions = 0
     while True:
         before = []
         active = set(env.active)
@@ -74,6 +74,7 @@ def play(job):
             loaded_decisions += male.load > 0
             offset = env.torus.offset(male.position, mother.position)
             band = band_of(math.hypot(*offset))
+            near_decisions += band is None  # within the hand-over range
             if band is not None:
                 group = "loaded" if male.load > 0 else "unloaded"
                 before.append((male, mother, (male.position.x, male.position.y), (mother.position.x, mother.position.y), offset, f"{band}|{group}"))
@@ -92,7 +93,13 @@ def play(job):
             cells[cell][2] += toward((-offset[0], -offset[1]), mother_moved, steps, top)
         if terms["__all__"] or truncs["__all__"]:
             break
-    return {"seed": seed, "cells": cells, "male_decisions_with_target": male_decisions, "loaded_decisions": int(loaded_decisions)}
+    return {
+        "seed": seed,
+        "cells": cells,
+        "male_decisions_with_target": male_decisions,
+        "loaded_decisions": int(loaded_decisions),
+        "decisions_within_range": int(near_decisions),
+    }
 
 
 def pooled(rows):

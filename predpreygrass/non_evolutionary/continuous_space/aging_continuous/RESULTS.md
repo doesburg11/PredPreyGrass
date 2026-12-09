@@ -2249,3 +2249,107 @@ Those stated in advance hold (see "Limits known in advance"). In short, and with
 of male and the mother's rule become heritable, learning only for movement), to be written for the user and
 approved before any code.
 
+
+## 16. Training with a reward at the hand-over: does more food arrive? (pre-registered 2026-12-09)
+
+**Why:** section 14 found food from fathers arriving under learned movement,
+but with a weak learned return: loaded fathers moved toward the mother at about
+9% of a direct walk (14.3), and the food handed over did not rise during
+training. A father's only payment for bringing food was indirect (more of his
+children living to their yearly rewards). This section pays him directly at the
+hand-over, as a pre-arranged step, and asks whether more food then arrives and
+more children are raised. Chosen by the user on 2026-12-09 from the options
+listed in 14.4. It is separate from the pair-bonding line of section 15, whose
+settings stay off here.
+
+**The world (`TRAIN_FATHERS_REWARD`):** section 14's `TRAIN_FATHERS` in
+everything (two sexes, carrying mothers at 85% speed, fathers carry their
+surplus above 12 energy without a steering rule, automatic hand-over within 100
+units, mate sense, 10 at a conception, 1 per completed year and 10 at the coming
+of age to both parents), and one addition:
+
+- **The hand-over reward:** the father is rewarded 1 for each unit of energy
+  that the mother receives from a load he hands over
+  (`predator_father_handover_reward` 1.0). Nothing for what she cannot hold
+  (her energy is capped at 24) and nothing for a load that is lost. For scale: a
+  hand-over was about 4 energy on average in section 14, so about 4 reward,
+  against 10 for a conception. The mother is not rewarded for receiving.
+
+**Reference (`TRAIN_FATHERS`):** the same world without that reward, trained
+beside it in the same batch (not the runs of section 14). The food arrives in
+both arms; only the father's reward differs. There is no arm in which the food
+is lost: with the reward, such an arm would be paid for the same behaviour.
+
+**Runs:** one pair first (reward, reference), both species from scratch, the
+module's PPO settings, 14 simulation workers per run, **1,000 iterations** (in
+section 14 the measures had settled well before that). Launcher:
+[train_kin.py](train_kin.py), arms `reward_treatment` and `reward_reference`.
+The check script ([analysis/fathers_reward_check.py](analysis/fathers_reward_check.py))
+refuses other settings.
+
+**Measures:** per episode, the energy the mothers receive and the children
+coming of age (measure_lifespans.py, the run's own settings); and the movement
+measure of 14.3 ([analysis/fathers_return.py](analysis/fathers_return.py)): the
+loaded fathers' speed toward the mother, over all their decisions more than 100
+units from her, as a share of top speed.
+
+**Early check (checkpoints of iteration 300; 100 episodes, seeds 15000-15099,
+and for the movement 50 episodes, seeds 15100-15149):** the pair is stopped, and
+nothing further is run, if both hold: the reward arm's mothers do not receive
+more energy per episode than the reference's, and the reward arm's loaded
+fathers move toward her at under 0.12 of top speed (section 14's level was
+0.094). If the reward arm has no loaded decision beyond 100 units, that speed is
+undefined and the pair is not stopped.
+
+**End tests (final checkpoints; 200 episodes, seeds 16000-16199):**
+
+- **D0, the reward world is viable:** both species last in at least 150 of the
+  200 episodes of the reward arm.
+- **T1, more food arrives:** energy received per episode, reward arm minus
+  reference, with the 95% bootstrap interval above 0 (10,000 resamples of seeds,
+  paired by seed; percentile method, random seed 0), and the reward arm's mean
+  at least 1.25 times the reference's.
+- **T2, more children:** children coming of age per episode, reward arm minus
+  reference, same interval above 0.
+
+**Verdict:** met if D0, T1 and T2 hold in this pair, and then a second pair is
+run with nothing changed, and the section is met only if that pair meets them
+too. If any fails in the first pair, the section is not met and no second pair
+is run. **Hard stop** either way: no retuning of the reward's size, the range,
+the inputs or the training length without the user.
+
+**Read beside the verdict, fixed in advance, not part of it (movement; final
+checkpoints, 100 episodes, seeds 16200-16299):** "loaded fathers head for her
+more than in the reference" if the loaded fathers' speed toward the mother,
+reward arm minus reference, has its 95% bootstrap interval above 0 (resamples of
+episodes, paired by seed). Reported with it: that speed in each arm, the share
+of a father's decisions spent within 100 units of her, and the share with a
+load. A father can also earn the reward by staying near her, so that every
+catch is handed over at once; then few loaded decisions are far from her, and
+the nearness share is the number to read.
+
+**Reported, not tested:** coexistence and populations in both arms, births,
+energy eaten, energy handed over, the share of dependent children that die.
+
+**What to expect:** T1 more likely met than not: the reward is direct, frequent
+and large beside the other rewards, and the father is told where she is. T2 is
+less sure: in section 14 mothers hunted most of their food themselves, the
+mother's energy is capped, and a father who hunts for the reward keeps catching
+when satiated, which could thin out the prey. D0 could fail for that reason.
+
+**Limits known in advance:** one run per arm in a pair and training randomness
+is not seeded, so a pair's difference can come from the two runs having learned
+different ways to hunt; hence the second pair. The bootstrap pairs episodes by
+seed although the arms play different policies; it covers episode-to-episode
+variation only. The reward is imposed: a pass shows that under the rewarded
+policies more food is received and more children are raised than under the
+reference's. Rewarded training can also change hunting, nearness, births and
+the prey's policy, so the tests do not isolate what the delivered food itself
+contributes, and they do not show giving that pays for itself. The hand-over stays automatic, the mate's position
+is given, the father is the nearest male at the conception. A father is paid
+for food to the mother of his youngest dependent child only. The bars (0.12,
+1.25, 150 of 200), the reward's size and the 1,000 iterations are choices.
+
+**Seen before registering (disclosed):** all of sections 14 and 15. Of this
+section, nothing was run: the code was tested with the unit tests only
+([tests/test_fathers_reward.py](tests/test_fathers_reward.py)).

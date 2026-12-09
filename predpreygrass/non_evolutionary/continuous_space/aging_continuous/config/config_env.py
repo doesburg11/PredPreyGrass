@@ -248,3 +248,8 @@ TRAIN_FATHERS = dict(
     reproduction_predator_independence_reward_grandparent=False,
 )
 TRAIN_FATHERS_CONTROL = dict(TRAIN_FATHERS, predator_father_provisioning_void=True)
+
+# The hand-over reward (RESULTS.md, section 16): the fathers training world,
+# and the father is also rewarded for each unit of energy the mother
+# receives from him. The reference is TRAIN_FATHERS itself, trained beside it.
+TRAIN_FATHERS_REWARD = dict(TRAIN_FATHERS, predator_father_handover_reward=1.0)

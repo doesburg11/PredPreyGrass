@@ -249,6 +249,11 @@ DEFAULT_CONFIG = {
     # its father too with reproduction_predator_father_reward (needs
     # dependency_duration).
     "reproduction_predator_yearly_reward": 0.0,
+    # A reward to a father for each unit of energy that the carrier of his
+    # youngest dependent child receives from a load he hands over (needs
+    # predator_father_provisioning_carry). Nothing for what she cannot
+    # hold, or for a load lost (no carrier, or the void control).
+    "predator_father_handover_reward": 0.0,
     # False: the grandparent's half of
     # reproduction_predator_independence_reward is not paid.
     "reproduction_predator_independence_reward_grandparent": True,
@@ -469,6 +474,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.mate_sense = c["predator_mate_sense"]
         self.father_reward = c["reproduction_predator_father_reward"]
         self.yearly_reward = c["reproduction_predator_yearly_reward"]
+        self.handover_reward = c["predator_father_handover_reward"]
+        self.handover_rewards = {}  # father: reward earned in this physics step
         self.grandparent_reward = c["reproduction_predator_independence_reward_grandparent"]
         for key in FIXES:
             if not isinstance(c[key], bool):
@@ -703,6 +710,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError("reproduction_predator_yearly_reward needs dependency_duration")
         if not isinstance(self.grandparent_reward, bool):
             raise ValueError("reproduction_predator_independence_reward_grandparent must be a boolean")
+        if not plain(self.handover_reward, 0):
+            raise ValueError("predator_father_handover_reward must be finite and nonnegative")
+        if self.handover_reward and not self.father_carry:
+            raise ValueError("predator_father_handover_reward needs predator_father_provisioning_carry")
         if self.father_void and self.father_provisioning is None:
             raise ValueError("predator_father_provisioning_void needs predator_father_provisioning")
         if (self.mate_sense or self.father_reward) and not self.sexes:
@@ -942,7 +953,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             for agent in agents
         }
 
+        self.handover_rewards = {}
         self._energy(catches, eaten, terminateds, truncateds, infos)
+        for father, reward in self.handover_rewards.items():
+            # A father with a load acted in this step, so he is among its agents.
+            rewards[father] += reward
         self._age(terminateds, truncateds, infos)
 
         born = []
@@ -1238,6 +1253,10 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 received = recipient.energy - before
                 if received > 0:
                     recipient.last_giver = father.id
+                    if self.handover_reward:
+                        self.handover_rewards[father.id] = (
+                            self.handover_rewards.get(father.id, 0.0) + self.handover_reward * received
+                        )
             self.transfer_log.append(
                 (father.id, None if recipient is None else recipient.id, father.load, received, self.time_step - 1)
             )
