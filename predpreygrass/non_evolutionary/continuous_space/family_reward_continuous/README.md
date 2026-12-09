@@ -28,7 +28,7 @@ selected, and there is no cost that has to be overcome from rare. It is a reward
 that counts the births of family members, the end state that kin selection is
 said to produce. Whether a weight like this could spread by selection is a
 question for the evolutionary modules. A related line,
-[aging_continuous](../aging_continuous/), kept the individual reward and changed
+[aging_family_provisioning](../aging_family_provisioning/), kept the individual reward and changed
 the ecology instead (old predators giving food to descendants).
 
 ## What is added

@@ -10,7 +10,7 @@ these frozen policies and fixed rules of giving.
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
-**Why:** the first kin rules in aging_continuous (giving and fostering by old
+**Why:** the first kin rules in aging_family_provisioning (giving and fostering by old
 predators, as fixed rules) gave small or unreplicated gains. Before any training
 here, this asks whether the give action can help at all: a gift moves energy and
 makes none, so it raises births only if the receiver makes more of the energy
