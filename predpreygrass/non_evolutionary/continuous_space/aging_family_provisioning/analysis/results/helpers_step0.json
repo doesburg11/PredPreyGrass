@@ -1,0 +1,1329 @@
+{
+ "verdict": {
+  "episodes": 100,
+  "coexist": 83,
+  "helper_steps": 470324,
+  "father_steps": 1306332,
+  "ratio": 0.3600340495371774,
+  "by_relation": {
+   "sibling": 165202,
+   "sister_child": 209526,
+   "daughter_child": 152653
+  },
+  "episodes_with_helper_steps": 80,
+  "passed": true
+ },
+ "settings": {
+  "world": "SEXES",
+  "overrides": {
+   "dependency_carry_speed": 0.85,
+   "predator_father_provisioning": "father",
+   "predator_father_provisioning_keep": 12.0,
+   "predator_father_provisioning_range": 100,
+   "predator_father_provisioning_carry": true
+  },
+  "first_seed": 14000
+ },
+ "episodes": [
+  {
+   "seed": 14000,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1740,
+   "father_steps": 15288,
+   "by_relation": {
+    "sibling": 172,
+    "sister_child": 619,
+    "daughter_child": 949
+   },
+   "grown_with_known_father": 9
+  },
+  {
+   "seed": 14001,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9369,
+   "father_steps": 23869,
+   "by_relation": {
+    "sibling": 2095,
+    "sister_child": 3603,
+    "daughter_child": 5163
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14002,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 315,
+   "father_steps": 3452,
+   "by_relation": {
+    "sibling": 315,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 3
+  },
+  {
+   "seed": 14003,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1402,
+   "father_steps": 16117,
+   "by_relation": {
+    "sibling": 990,
+    "sister_child": 0,
+    "daughter_child": 412
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14004,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7077,
+   "father_steps": 20129,
+   "by_relation": {
+    "sibling": 6557,
+    "sister_child": 1143,
+    "daughter_child": 488
+   },
+   "grown_with_known_father": 20
+  },
+  {
+   "seed": 14005,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9471,
+   "father_steps": 25215,
+   "by_relation": {
+    "sibling": 2008,
+    "sister_child": 3821,
+    "daughter_child": 3740
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14006,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7789,
+   "father_steps": 18788,
+   "by_relation": {
+    "sibling": 1427,
+    "sister_child": 3760,
+    "daughter_child": 2912
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14007,
+   "physics_steps": 7780,
+   "coexist": false,
+   "helper_steps": 224,
+   "father_steps": 3529,
+   "by_relation": {
+    "sibling": 224,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14008,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7112,
+   "father_steps": 12057,
+   "by_relation": {
+    "sibling": 3969,
+    "sister_child": 2912,
+    "daughter_child": 231
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14009,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 191,
+   "father_steps": 11690,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 175,
+    "daughter_child": 16
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14010,
+   "physics_steps": 6314,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2645,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14011,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5470,
+   "father_steps": 15349,
+   "by_relation": {
+    "sibling": 1032,
+    "sister_child": 795,
+    "daughter_child": 3739
+   },
+   "grown_with_known_father": 11
+  },
+  {
+   "seed": 14012,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 692,
+   "father_steps": 11321,
+   "by_relation": {
+    "sibling": 115,
+    "sister_child": 0,
+    "daughter_child": 577
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14013,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1878,
+   "father_steps": 13162,
+   "by_relation": {
+    "sibling": 1069,
+    "sister_child": 0,
+    "daughter_child": 809
+   },
+   "grown_with_known_father": 11
+  },
+  {
+   "seed": 14014,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1116,
+   "father_steps": 8199,
+   "by_relation": {
+    "sibling": 1116,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 5
+  },
+  {
+   "seed": 14015,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7300,
+   "father_steps": 20844,
+   "by_relation": {
+    "sibling": 1277,
+    "sister_child": 3276,
+    "daughter_child": 3196
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14016,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 4066,
+   "father_steps": 15027,
+   "by_relation": {
+    "sibling": 2734,
+    "sister_child": 182,
+    "daughter_child": 1251
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14017,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1065,
+   "father_steps": 11307,
+   "by_relation": {
+    "sibling": 600,
+    "sister_child": 119,
+    "daughter_child": 346
+   },
+   "grown_with_known_father": 12
+  },
+  {
+   "seed": 14018,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 14327,
+   "father_steps": 17922,
+   "by_relation": {
+    "sibling": 4570,
+    "sister_child": 10105,
+    "daughter_child": 1847
+   },
+   "grown_with_known_father": 15
+  },
+  {
+   "seed": 14019,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5988,
+   "father_steps": 19709,
+   "by_relation": {
+    "sibling": 2423,
+    "sister_child": 2690,
+    "daughter_child": 1387
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14020,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 8142,
+   "father_steps": 12649,
+   "by_relation": {
+    "sibling": 1980,
+    "sister_child": 7428,
+    "daughter_child": 301
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14021,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 8349,
+   "father_steps": 13673,
+   "by_relation": {
+    "sibling": 3240,
+    "sister_child": 4219,
+    "daughter_child": 4174
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14022,
+   "physics_steps": 5089,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 3900,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14023,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5308,
+   "father_steps": 9647,
+   "by_relation": {
+    "sibling": 2934,
+    "sister_child": 0,
+    "daughter_child": 2374
+   },
+   "grown_with_known_father": 9
+  },
+  {
+   "seed": 14024,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5176,
+   "father_steps": 11119,
+   "by_relation": {
+    "sibling": 2632,
+    "sister_child": 3132,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 8
+  },
+  {
+   "seed": 14025,
+   "physics_steps": 5029,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2814,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14026,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 0,
+   "father_steps": 2293,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14027,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7360,
+   "father_steps": 9115,
+   "by_relation": {
+    "sibling": 3724,
+    "sister_child": 3970,
+    "daughter_child": 1130
+   },
+   "grown_with_known_father": 8
+  },
+  {
+   "seed": 14028,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 10260,
+   "father_steps": 25655,
+   "by_relation": {
+    "sibling": 3041,
+    "sister_child": 7601,
+    "daughter_child": 1971
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14029,
+   "physics_steps": 6359,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 5773,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14030,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 0,
+   "father_steps": 5016,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 4
+  },
+  {
+   "seed": 14031,
+   "physics_steps": 6061,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 3626,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 3
+  },
+  {
+   "seed": 14032,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 6221,
+   "father_steps": 15452,
+   "by_relation": {
+    "sibling": 1635,
+    "sister_child": 3033,
+    "daughter_child": 1574
+   },
+   "grown_with_known_father": 9
+  },
+  {
+   "seed": 14033,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2689,
+   "father_steps": 16244,
+   "by_relation": {
+    "sibling": 536,
+    "sister_child": 393,
+    "daughter_child": 2153
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14034,
+   "physics_steps": 7527,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2227,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14035,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 0,
+   "father_steps": 4861,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14036,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 376,
+   "father_steps": 4128,
+   "by_relation": {
+    "sibling": 376,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 2
+  },
+  {
+   "seed": 14037,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9222,
+   "father_steps": 19549,
+   "by_relation": {
+    "sibling": 1110,
+    "sister_child": 5640,
+    "daughter_child": 3727
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14038,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 12114,
+   "father_steps": 17902,
+   "by_relation": {
+    "sibling": 5280,
+    "sister_child": 7078,
+    "daughter_child": 785
+   },
+   "grown_with_known_father": 18
+  },
+  {
+   "seed": 14039,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2823,
+   "father_steps": 13260,
+   "by_relation": {
+    "sibling": 29,
+    "sister_child": 35,
+    "daughter_child": 2759
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14040,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7667,
+   "father_steps": 19976,
+   "by_relation": {
+    "sibling": 1193,
+    "sister_child": 4162,
+    "daughter_child": 3485
+   },
+   "grown_with_known_father": 16
+  },
+  {
+   "seed": 14041,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 14805,
+   "father_steps": 24566,
+   "by_relation": {
+    "sibling": 3039,
+    "sister_child": 6562,
+    "daughter_child": 6228
+   },
+   "grown_with_known_father": 16
+  },
+  {
+   "seed": 14042,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 10676,
+   "father_steps": 20626,
+   "by_relation": {
+    "sibling": 3834,
+    "sister_child": 5819,
+    "daughter_child": 2325
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14043,
+   "physics_steps": 4703,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2539,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14044,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5962,
+   "father_steps": 16727,
+   "by_relation": {
+    "sibling": 870,
+    "sister_child": 854,
+    "daughter_child": 4485
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14045,
+   "physics_steps": 4871,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2260,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14046,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5177,
+   "father_steps": 15869,
+   "by_relation": {
+    "sibling": 880,
+    "sister_child": 1904,
+    "daughter_child": 2693
+   },
+   "grown_with_known_father": 11
+  },
+  {
+   "seed": 14047,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5701,
+   "father_steps": 19403,
+   "by_relation": {
+    "sibling": 827,
+    "sister_child": 1800,
+    "daughter_child": 3374
+   },
+   "grown_with_known_father": 14
+  },
+  {
+   "seed": 14048,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 3488,
+   "father_steps": 13138,
+   "by_relation": {
+    "sibling": 1893,
+    "sister_child": 1593,
+    "daughter_child": 1412
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14049,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 0,
+   "father_steps": 3030,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14050,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 10554,
+   "father_steps": 24927,
+   "by_relation": {
+    "sibling": 5095,
+    "sister_child": 3450,
+    "daughter_child": 2817
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14051,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2856,
+   "father_steps": 17204,
+   "by_relation": {
+    "sibling": 1930,
+    "sister_child": 1359,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 15
+  },
+  {
+   "seed": 14052,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 12653,
+   "father_steps": 25250,
+   "by_relation": {
+    "sibling": 2702,
+    "sister_child": 6652,
+    "daughter_child": 3949
+   },
+   "grown_with_known_father": 18
+  },
+  {
+   "seed": 14053,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 180,
+   "father_steps": 5642,
+   "by_relation": {
+    "sibling": 180,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 7
+  },
+  {
+   "seed": 14054,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 0,
+   "father_steps": 4530,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14055,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 6456,
+   "father_steps": 18145,
+   "by_relation": {
+    "sibling": 1847,
+    "sister_child": 1127,
+    "daughter_child": 4063
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14056,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 4458,
+   "father_steps": 7540,
+   "by_relation": {
+    "sibling": 3034,
+    "sister_child": 977,
+    "daughter_child": 613
+   },
+   "grown_with_known_father": 4
+  },
+  {
+   "seed": 14057,
+   "physics_steps": 5165,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 3938,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14058,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7845,
+   "father_steps": 12595,
+   "by_relation": {
+    "sibling": 802,
+    "sister_child": 2673,
+    "daughter_child": 4670
+   },
+   "grown_with_known_father": 11
+  },
+  {
+   "seed": 14059,
+   "physics_steps": 5973,
+   "coexist": false,
+   "helper_steps": 834,
+   "father_steps": 5127,
+   "by_relation": {
+    "sibling": 256,
+    "sister_child": 256,
+    "daughter_child": 578
+   },
+   "grown_with_known_father": 3
+  },
+  {
+   "seed": 14060,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1292,
+   "father_steps": 17954,
+   "by_relation": {
+    "sibling": 663,
+    "sister_child": 0,
+    "daughter_child": 629
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14061,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1120,
+   "father_steps": 7354,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 778,
+    "daughter_child": 342
+   },
+   "grown_with_known_father": 3
+  },
+  {
+   "seed": 14062,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 4689,
+   "father_steps": 11502,
+   "by_relation": {
+    "sibling": 3434,
+    "sister_child": 1550,
+    "daughter_child": 713
+   },
+   "grown_with_known_father": 11
+  },
+  {
+   "seed": 14063,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9874,
+   "father_steps": 22042,
+   "by_relation": {
+    "sibling": 4627,
+    "sister_child": 803,
+    "daughter_child": 4444
+   },
+   "grown_with_known_father": 16
+  },
+  {
+   "seed": 14064,
+   "physics_steps": 3774,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2003,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14065,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 15273,
+   "father_steps": 22895,
+   "by_relation": {
+    "sibling": 3347,
+    "sister_child": 9080,
+    "daughter_child": 5177
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14066,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 14261,
+   "father_steps": 16519,
+   "by_relation": {
+    "sibling": 6164,
+    "sister_child": 8957,
+    "daughter_child": 2703
+   },
+   "grown_with_known_father": 15
+  },
+  {
+   "seed": 14067,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1207,
+   "father_steps": 5815,
+   "by_relation": {
+    "sibling": 423,
+    "sister_child": 392,
+    "daughter_child": 392
+   },
+   "grown_with_known_father": 5
+  },
+  {
+   "seed": 14068,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 11520,
+   "father_steps": 12025,
+   "by_relation": {
+    "sibling": 3004,
+    "sister_child": 5790,
+    "daughter_child": 4634
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14069,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 3826,
+   "father_steps": 21769,
+   "by_relation": {
+    "sibling": 974,
+    "sister_child": 2173,
+    "daughter_child": 1186
+   },
+   "grown_with_known_father": 18
+  },
+  {
+   "seed": 14070,
+   "physics_steps": 7529,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 3154,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14071,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9500,
+   "father_steps": 24579,
+   "by_relation": {
+    "sibling": 3398,
+    "sister_child": 3419,
+    "daughter_child": 3842
+   },
+   "grown_with_known_father": 21
+  },
+  {
+   "seed": 14072,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 6468,
+   "father_steps": 9749,
+   "by_relation": {
+    "sibling": 1098,
+    "sister_child": 5370,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 8
+  },
+  {
+   "seed": 14073,
+   "physics_steps": 4512,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 3017,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14074,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5033,
+   "father_steps": 16507,
+   "by_relation": {
+    "sibling": 2172,
+    "sister_child": 2306,
+    "daughter_child": 1246
+   },
+   "grown_with_known_father": 14
+  },
+  {
+   "seed": 14075,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9808,
+   "father_steps": 25926,
+   "by_relation": {
+    "sibling": 4503,
+    "sister_child": 3643,
+    "daughter_child": 2799
+   },
+   "grown_with_known_father": 20
+  },
+  {
+   "seed": 14076,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 3166,
+   "father_steps": 8453,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 407,
+    "daughter_child": 2759
+   },
+   "grown_with_known_father": 6
+  },
+  {
+   "seed": 14077,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 6465,
+   "father_steps": 14682,
+   "by_relation": {
+    "sibling": 2013,
+    "sister_child": 5202,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 13
+  },
+  {
+   "seed": 14078,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5002,
+   "father_steps": 14327,
+   "by_relation": {
+    "sibling": 2057,
+    "sister_child": 2163,
+    "daughter_child": 2171
+   },
+   "grown_with_known_father": 16
+  },
+  {
+   "seed": 14079,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7664,
+   "father_steps": 20417,
+   "by_relation": {
+    "sibling": 3696,
+    "sister_child": 1622,
+    "daughter_child": 2663
+   },
+   "grown_with_known_father": 19
+  },
+  {
+   "seed": 14080,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 10863,
+   "father_steps": 21019,
+   "by_relation": {
+    "sibling": 4806,
+    "sister_child": 6480,
+    "daughter_child": 933
+   },
+   "grown_with_known_father": 17
+  },
+  {
+   "seed": 14081,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 8543,
+   "father_steps": 23764,
+   "by_relation": {
+    "sibling": 4274,
+    "sister_child": 3165,
+    "daughter_child": 3808
+   },
+   "grown_with_known_father": 20
+  },
+  {
+   "seed": 14082,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 6418,
+   "father_steps": 21668,
+   "by_relation": {
+    "sibling": 2557,
+    "sister_child": 4551,
+    "daughter_child": 2469
+   },
+   "grown_with_known_father": 16
+  },
+  {
+   "seed": 14083,
+   "physics_steps": 6293,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 953,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 0
+  },
+  {
+   "seed": 14084,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2911,
+   "father_steps": 13798,
+   "by_relation": {
+    "sibling": 995,
+    "sister_child": 302,
+    "daughter_child": 1787
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14085,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2110,
+   "father_steps": 12513,
+   "by_relation": {
+    "sibling": 50,
+    "sister_child": 732,
+    "daughter_child": 1357
+   },
+   "grown_with_known_father": 8
+  },
+  {
+   "seed": 14086,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 3478,
+   "father_steps": 15207,
+   "by_relation": {
+    "sibling": 1713,
+    "sister_child": 478,
+    "daughter_child": 1348
+   },
+   "grown_with_known_father": 14
+  },
+  {
+   "seed": 14087,
+   "physics_steps": 6125,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 2305,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14088,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 1530,
+   "father_steps": 5317,
+   "by_relation": {
+    "sibling": 409,
+    "sister_child": 978,
+    "daughter_child": 143
+   },
+   "grown_with_known_father": 3
+  },
+  {
+   "seed": 14089,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7250,
+   "father_steps": 12971,
+   "by_relation": {
+    "sibling": 2837,
+    "sister_child": 2327,
+    "daughter_child": 2265
+   },
+   "grown_with_known_father": 9
+  },
+  {
+   "seed": 14090,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5892,
+   "father_steps": 11912,
+   "by_relation": {
+    "sibling": 1397,
+    "sister_child": 3601,
+    "daughter_child": 2009
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14091,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5105,
+   "father_steps": 22534,
+   "by_relation": {
+    "sibling": 4514,
+    "sister_child": 2826,
+    "daughter_child": 269
+   },
+   "grown_with_known_father": 23
+  },
+  {
+   "seed": 14092,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 7601,
+   "father_steps": 19104,
+   "by_relation": {
+    "sibling": 3274,
+    "sister_child": 5607,
+    "daughter_child": 182
+   },
+   "grown_with_known_father": 15
+  },
+  {
+   "seed": 14093,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2495,
+   "father_steps": 13221,
+   "by_relation": {
+    "sibling": 427,
+    "sister_child": 226,
+    "daughter_child": 2068
+   },
+   "grown_with_known_father": 15
+  },
+  {
+   "seed": 14094,
+   "physics_steps": 5503,
+   "coexist": false,
+   "helper_steps": 0,
+   "father_steps": 4155,
+   "by_relation": {
+    "sibling": 0,
+    "sister_child": 0,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 1
+  },
+  {
+   "seed": 14095,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 4488,
+   "father_steps": 14419,
+   "by_relation": {
+    "sibling": 2862,
+    "sister_child": 2835,
+    "daughter_child": 0
+   },
+   "grown_with_known_father": 10
+  },
+  {
+   "seed": 14096,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 2714,
+   "father_steps": 8799,
+   "by_relation": {
+    "sibling": 348,
+    "sister_child": 694,
+    "daughter_child": 1672
+   },
+   "grown_with_known_father": 7
+  },
+  {
+   "seed": 14097,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 5082,
+   "father_steps": 18489,
+   "by_relation": {
+    "sibling": 1191,
+    "sister_child": 1849,
+    "daughter_child": 2588
+   },
+   "grown_with_known_father": 18
+  },
+  {
+   "seed": 14098,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 4405,
+   "father_steps": 14020,
+   "by_relation": {
+    "sibling": 19,
+    "sister_child": 2009,
+    "daughter_child": 2377
+   },
+   "grown_with_known_father": 9
+  },
+  {
+   "seed": 14099,
+   "physics_steps": 8002,
+   "coexist": true,
+   "helper_steps": 9327,
+   "father_steps": 21921,
+   "by_relation": {
+    "sibling": 4364,
+    "sister_child": 2294,
+    "daughter_child": 2975
+   },
+   "grown_with_known_father": 18
+  }
+ ]
+}

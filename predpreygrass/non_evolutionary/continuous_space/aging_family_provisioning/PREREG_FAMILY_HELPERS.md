@@ -147,3 +147,15 @@ family_reward_continuous. The policies were trained without sexes, aging, childr
 relations, keep level 12, range 100, bars and seeds are choices. The 25% bar of step 0 assumes that
 children rise in proportion to food received, which earlier sections do not establish (section 16 is a
 case where they did not).
+
+## Step 0 result (2026-12-09): passed
+
+100 episodes of the reference world, seeds 14000-14099
+([analysis/results/helpers_step0.json](analysis/results/helpers_step0.json)): helper-steps were 36.0% of
+father-steps (470,324 against 1,306,332; bar 25%). By relation (a male can count in more than one):
+maternal sibling 165,202, maternal sister's child 209,526, daughter's child 152,653. 80 of the 100
+episodes had helper-steps; both species lasted to the end in 83.
+
+As registered, the helper rule is built next and the screen follows. Step 0 measures how often a male has
+a relative's dependent child alive, not how near he is to it or how much food he could bring; the bar's
+reasoning assumed that children rise in proportion to food received.
