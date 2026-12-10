@@ -67,6 +67,12 @@ with more children in that world. Not met: mothers received 1.66 times as much
 food, but fewer children came of age (12.1 against 13.6 per episode, interval
 below 0). One run per arm; hard stop.**
 
+**Pair bonding, step 5 (2026-12-10, section 22): does a male who stays near the
+mother of his child do better when the way back costs him less? Not met: at
+half speed a staying provider still had about half the children that grew up
+of a leaving one (0.54); with the way back free of movement cost (a diagnostic)
+0.67. By the registered stopping rule, the fathers line in this module closes.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:
