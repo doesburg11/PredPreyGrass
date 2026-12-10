@@ -1,0 +1,835 @@
+{
+  "events": {
+    "R": {
+      "staying_provider": 1986,
+      "leaving_provider": 3488,
+      "staying_keeper": 1424,
+      "leaving_keeper": 1947
+    },
+    "H": {
+      "staying_provider": 1937,
+      "leaving_provider": 3585,
+      "staying_keeper": 1516,
+      "leaving_keeper": 2080
+    },
+    "F": {
+      "staying_provider": 2134,
+      "leaving_provider": 3171,
+      "staying_keeper": 1476,
+      "leaving_keeper": 1898
+    }
+  },
+  "T0": true,
+  "W_F": {
+    "value": 1.18157302224156,
+    "interval": [
+      1.0797695208581926,
+      1.294453499170328
+    ]
+  },
+  "W_H": {
+    "value": 0.9402949912800195,
+    "interval": [
+      0.8563310636399135,
+      1.0310997820642585
+    ]
+  },
+  "S_H": {
+    "value": 0.5359003165636829,
+    "interval": [
+      0.49806726715279726,
+      0.5756906506156847
+    ]
+  },
+  "T1": "not met",
+  "T2": "not met",
+  "T3": "not met",
+  "reported": {
+    "R": {
+      "S": {
+        "value": 0.5699278646950614,
+        "interval": [
+          0.5310096403398246,
+          0.6109097467125488
+        ]
+      },
+      "K": {
+        "value": 1.0063084289731703,
+        "interval": [
+          0.9314417546323489,
+          1.086902593107273
+        ]
+      },
+      "G": {
+        "value": 1.3830481756868618,
+        "interval": [
+          1.2714898058429858,
+          1.505235085707968
+        ]
+      },
+      "B": {
+        "value": 0.04250414207085562,
+        "interval": [
+          0.01980325000498425,
+          0.06579188388134612
+        ]
+      },
+      "children_per_male": {
+        "staying_provider": 0.6361306854580397,
+        "leaving_provider": 1.11616,
+        "staying_keeper": 0.4599483204134367,
+        "leaving_keeper": 0.6321428571428571
+      },
+      "description": {
+        "episodes": 2000,
+        "episodes_both_species_last": 1247,
+        "independent_per_episode": 4.4225,
+        "per_kind": {
+          "staying_provider": {
+            "males": 3122,
+            "conceptions_per_male": 1.7940422805893659,
+            "with_the_mother_he_stays_or_would_stay_with": 1355,
+            "with_another_female_while_he_has_a_dependent_child": 1627,
+            "without_a_dependent_child": 2619,
+            "independent_share_of_known_fates": 0.3680504077094144,
+            "unresolved": 205,
+            "steps_as_possible_father_per_male": 1938.4234465086483,
+            "energy_eaten_per_step_as_possible_father": 0.01564314734816723,
+            "energy_handed_over_per_male": 4.327214898833751,
+            "energy_received_from_him_per_male": 4.2390388187610135,
+            "died": 2663,
+            "mean_age_at_death": 5178.515959444236,
+            "steps_with_a_dependent_child": 2904824,
+            "share_of_those_farther_than_the_range": 0.3634244277794455,
+            "distance_to_the_mother_at_conception_mean": 183.67807930759352,
+            "distance_to_the_mother_at_conception_median": 162.14967143675727,
+            "independent_per_conception": 0.35457953936797,
+            "per_mother_independent_per_conception": 0.33615356117440026
+          },
+          "leaving_provider": {
+            "males": 3125,
+            "conceptions_per_male": 2.1904,
+            "with_the_mother_he_stays_or_would_stay_with": 1873,
+            "with_another_female_while_he_has_a_dependent_child": 2360,
+            "without_a_dependent_child": 2612,
+            "independent_share_of_known_fates": 0.5438952128489006,
+            "unresolved": 432,
+            "steps_as_possible_father_per_male": 2249.99168,
+            "energy_eaten_per_step_as_possible_father": 0.017189998290286803,
+            "energy_handed_over_per_male": 13.191666682806016,
+            "energy_received_from_him_per_male": 12.77391491942047,
+            "died": 2507,
+            "mean_age_at_death": 5922.322297566813,
+            "steps_with_a_dependent_child": 4235417,
+            "share_of_those_farther_than_the_range": 0.8618452445178362,
+            "distance_to_the_mother_at_conception_mean": 200.84812855136497,
+            "distance_to_the_mother_at_conception_median": 190.51044753366855,
+            "independent_per_conception": 0.5095690284879474,
+            "per_mother_independent_per_conception": 0.47397980597426564
+          },
+          "staying_keeper": {
+            "males": 3096,
+            "conceptions_per_male": 1.6576227390180878,
+            "with_the_mother_he_stays_or_would_stay_with": 910,
+            "with_another_female_while_he_has_a_dependent_child": 1524,
+            "without_a_dependent_child": 2698,
+            "independent_share_of_known_fates": 0.28901968743657397,
+            "unresolved": 205,
+            "steps_as_possible_father_per_male": 1970.8885658914728,
+            "energy_eaten_per_step_as_possible_father": 0.01697597341097687,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2618,
+            "mean_age_at_death": 5331.401833460657,
+            "steps_with_a_dependent_child": 2665679,
+            "share_of_those_farther_than_the_range": 0.3639440457759543,
+            "distance_to_the_mother_at_conception_mean": 186.22106319307346,
+            "distance_to_the_mother_at_conception_median": 171.8725801833334,
+            "independent_per_conception": 0.2774746687451286,
+            "per_mother_independent_per_conception": 0.27184212975891286
+          },
+          "leaving_keeper": {
+            "males": 3080,
+            "conceptions_per_male": 1.8551948051948053,
+            "with_the_mother_he_stays_or_would_stay_with": 799,
+            "with_another_female_while_he_has_a_dependent_child": 2089,
+            "without_a_dependent_child": 2826,
+            "independent_share_of_known_fates": 0.3579044117647059,
+            "unresolved": 274,
+            "steps_as_possible_father_per_male": 2248.3376623376626,
+            "energy_eaten_per_step_as_possible_father": 0.01958418206036947,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2459,
+            "mean_age_at_death": 6057.249288328589,
+            "steps_with_a_dependent_child": 3551349,
+            "share_of_those_farther_than_the_range": 0.9515144808353108,
+            "distance_to_the_mother_at_conception_mean": 220.39448721440314,
+            "distance_to_the_mother_at_conception_median": 216.18097693472833,
+            "independent_per_conception": 0.3407420371018551,
+            "per_mother_independent_per_conception": 0.3308777693538875
+          }
+        },
+        "later_conceptions": 13402,
+        "later_with_a_dependent_child_of_the_earlier_father": 0.8273392031040143,
+        "recurrence_split": {
+          "staying_provider": {
+            "could_father_true": {
+              "conceptions": 2243,
+              "same_father_share": 0.7641551493535443
+            },
+            "could_father_false": {
+              "conceptions": 839,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2541,
+              "same_father_share": 0.6269185360094451
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 541,
+              "same_father_share": 0.22365988909426987
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1660,
+              "same_father_share": 0.7897590361445783
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1422,
+              "same_father_share": 0.28340365682137836
+            }
+          },
+          "leaving_provider": {
+            "could_father_true": {
+              "conceptions": 3784,
+              "same_father_share": 0.6075581395348837
+            },
+            "could_father_false": {
+              "conceptions": 692,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 4044,
+              "same_father_share": 0.5403066271018794
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 432,
+              "same_father_share": 0.2638888888888889
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 3108,
+              "same_father_share": 0.5588803088803089
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1368,
+              "same_father_share": 0.4108187134502924
+            }
+          },
+          "staying_keeper": {
+            "could_father_true": {
+              "conceptions": 1795,
+              "same_father_share": 0.7253481894150418
+            },
+            "could_father_false": {
+              "conceptions": 814,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 1909,
+              "same_father_share": 0.5882661079099005
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 700,
+              "same_father_share": 0.2557142857142857
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1157,
+              "same_father_share": 0.7692307692307693
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1452,
+              "same_father_share": 0.2837465564738292
+            }
+          },
+          "leaving_keeper": {
+            "could_father_true": {
+              "conceptions": 2633,
+              "same_father_share": 0.490315229775921
+            },
+            "could_father_false": {
+              "conceptions": 602,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2594,
+              "same_father_share": 0.4217424826522745
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 641,
+              "same_father_share": 0.3073322932917317
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1781,
+              "same_father_share": 0.41437394722066256
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1454,
+              "same_father_share": 0.38033012379642367
+            }
+          }
+        }
+      },
+      "staying": {
+        "staying_provider": {
+          "males": 3122,
+          "staying_steps_per_male": 331.2780269058296,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.3634244277794455,
+          "movement_energy_paid_in_staying_steps_per_male": 3.117877670129927,
+          "movement_energy_per_staying_step": 0.009411664574470034
+        },
+        "staying_keeper": {
+          "males": 3096,
+          "staying_steps_per_male": 313.3585271317829,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.3639440457759543,
+          "movement_energy_paid_in_staying_steps_per_male": 2.9395692563308615,
+          "movement_energy_per_staying_step": 0.009380849735404281
+        }
+      }
+    },
+    "H": {
+      "S": {
+        "value": 0.5359003165636829,
+        "interval": [
+          0.49806726715279726,
+          0.5756906506156847
+        ]
+      },
+      "K": {
+        "value": 0.9113864491844418,
+        "interval": [
+          0.8426458219121251,
+          0.9846458434200145
+        ]
+      },
+      "G": {
+        "value": 1.2552604920165662,
+        "interval": [
+          1.1536871563394164,
+          1.3653884190563375
+        ]
+      },
+      "B": {
+        "value": 0.025465385227553705,
+        "interval": [
+          0.001630122108366572,
+          0.04990420024990236
+        ]
+      },
+      "children_per_male": {
+        "staying_provider": 0.6075909661229612,
+        "leaving_provider": 1.133776091081594,
+        "staying_keeper": 0.4840357598978289,
+        "leaving_keeper": 0.6666666666666666
+      },
+      "children_per_male_over_R": {
+        "staying_provider": 0.9551354462416337,
+        "leaving_provider": 1.0157827650888707,
+        "staying_keeper": 1.0523698824744931,
+        "leaving_keeper": 1.054613935969868
+      },
+      "G_over_G_R": {
+        "value": 0.9076043149351377,
+        "interval": [
+          0.8099373332022485,
+          1.0167067911496976
+        ]
+      },
+      "description": {
+        "episodes": 2000,
+        "episodes_both_species_last": 1279,
+        "independent_per_episode": 4.559,
+        "per_kind": {
+          "staying_provider": {
+            "males": 3188,
+            "conceptions_per_male": 1.7534504391468004,
+            "with_the_mother_he_stays_or_would_stay_with": 1242,
+            "with_another_female_while_he_has_a_dependent_child": 1710,
+            "without_a_dependent_child": 2638,
+            "independent_share_of_known_fates": 0.36151549085479656,
+            "unresolved": 232,
+            "steps_as_possible_father_per_male": 1938.255018820577,
+            "energy_eaten_per_step_as_possible_father": 0.015090288338875912,
+            "energy_handed_over_per_male": 3.323044132089084,
+            "energy_received_from_him_per_male": 3.2646554170794913,
+            "died": 2670,
+            "mean_age_at_death": 5186.178651685394,
+            "steps_with_a_dependent_child": 2894282,
+            "share_of_those_farther_than_the_range": 0.5834030685330593,
+            "distance_to_the_mother_at_conception_mean": 188.43050112864293,
+            "distance_to_the_mother_at_conception_median": 171.42299520728497,
+            "independent_per_conception": 0.34651162790697676,
+            "per_mother_independent_per_conception": 0.3294215395670532
+          },
+          "leaving_provider": {
+            "males": 3162,
+            "conceptions_per_male": 2.2036685641998734,
+            "with_the_mother_he_stays_or_would_stay_with": 1862,
+            "with_another_female_while_he_has_a_dependent_child": 2482,
+            "without_a_dependent_child": 2624,
+            "independent_share_of_known_fates": 0.5444191343963554,
+            "unresolved": 383,
+            "steps_as_possible_father_per_male": 2244.1786843769764,
+            "energy_eaten_per_step_as_possible_father": 0.017289557225853503,
+            "energy_handed_over_per_male": 13.079244082625282,
+            "energy_received_from_him_per_male": 12.648369074149977,
+            "died": 2544,
+            "mean_age_at_death": 5925.060927672956,
+            "steps_with_a_dependent_child": 4260624,
+            "share_of_those_farther_than_the_range": 0.8625668446687621,
+            "distance_to_the_mother_at_conception_mean": 201.6290524794048,
+            "distance_to_the_mother_at_conception_median": 191.152077777219,
+            "independent_per_conception": 0.5144948335246843,
+            "per_mother_independent_per_conception": 0.48133999167707026
+          },
+          "staying_keeper": {
+            "males": 3132,
+            "conceptions_per_male": 1.7151979565772668,
+            "with_the_mother_he_stays_or_would_stay_with": 933,
+            "with_another_female_while_he_has_a_dependent_child": 1647,
+            "without_a_dependent_child": 2792,
+            "independent_share_of_known_fates": 0.29391236913532376,
+            "unresolved": 214,
+            "steps_as_possible_father_per_male": 1955.574393358876,
+            "energy_eaten_per_step_as_possible_father": 0.016111908284486193,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2643,
+            "mean_age_at_death": 5289.705637533107,
+            "steps_with_a_dependent_child": 2760798,
+            "share_of_those_farther_than_the_range": 0.5867180431165192,
+            "distance_to_the_mother_at_conception_mean": 195.92292205148172,
+            "distance_to_the_mother_at_conception_median": 184.36475846481613,
+            "independent_per_conception": 0.2822040208488459,
+            "per_mother_independent_per_conception": 0.27570997515086976
+          },
+          "leaving_keeper": {
+            "males": 3120,
+            "conceptions_per_male": 1.8993589743589743,
+            "with_the_mother_he_stays_or_would_stay_with": 810,
+            "with_another_female_while_he_has_a_dependent_child": 2275,
+            "without_a_dependent_child": 2841,
+            "independent_share_of_known_fates": 0.3666490393090076,
+            "unresolved": 253,
+            "steps_as_possible_father_per_male": 2253.559294871795,
+            "energy_eaten_per_step_as_possible_father": 0.019660071024144847,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2517,
+            "mean_age_at_death": 6042.943980929678,
+            "steps_with_a_dependent_child": 3680435,
+            "share_of_those_farther_than_the_range": 0.9513829207688765,
+            "distance_to_the_mother_at_conception_mean": 219.4452236544712,
+            "distance_to_the_mother_at_conception_median": 213.71231525844922,
+            "independent_per_conception": 0.3509956125548431,
+            "per_mother_independent_per_conception": 0.3424470321850234
+          }
+        },
+        "later_conceptions": 13794,
+        "later_with_a_dependent_child_of_the_earlier_father": 0.8243439176453531,
+        "recurrence_split": {
+          "staying_provider": {
+            "could_father_true": {
+              "conceptions": 2180,
+              "same_father_share": 0.7403669724770642
+            },
+            "could_father_false": {
+              "conceptions": 884,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2491,
+              "same_father_share": 0.5997591328783621
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 573,
+              "same_father_share": 0.2094240837696335
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1601,
+              "same_father_share": 0.749531542785759
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1463,
+              "same_father_share": 0.28298017771701983
+            }
+          },
+          "leaving_provider": {
+            "could_father_true": {
+              "conceptions": 3854,
+              "same_father_share": 0.601712506486767
+            },
+            "could_father_false": {
+              "conceptions": 772,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 4140,
+              "same_father_share": 0.5263285024154589
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 486,
+              "same_father_share": 0.2880658436213992
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 3094,
+              "same_father_share": 0.5542986425339367
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1532,
+              "same_father_share": 0.39425587467362927
+            }
+          },
+          "staying_keeper": {
+            "could_father_true": {
+              "conceptions": 1941,
+              "same_father_share": 0.7114889232354457
+            },
+            "could_father_false": {
+              "conceptions": 772,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2016,
+              "same_father_share": 0.5922619047619048
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 697,
+              "same_father_share": 0.2682926829268293
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1211,
+              "same_father_share": 0.749793559042114
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1502,
+              "same_father_share": 0.31491344873502
+            }
+          },
+          "leaving_keeper": {
+            "could_father_true": {
+              "conceptions": 2784,
+              "same_father_share": 0.48455459770114945
+            },
+            "could_father_false": {
+              "conceptions": 607,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2724,
+              "same_father_share": 0.42400881057268724
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 667,
+              "same_father_share": 0.2908545727136432
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1835,
+              "same_father_share": 0.41198910081743867
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1556,
+              "same_father_share": 0.38110539845758357
+            }
+          }
+        }
+      },
+      "staying": {
+        "staying_provider": {
+          "males": 3188,
+          "staying_steps_per_male": 522.7763488080301,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.5834030685330593,
+          "movement_energy_paid_in_staying_steps_per_male": 3.2981358496350865,
+          "movement_energy_per_staying_step": 0.00630888496993999
+        },
+        "staying_keeper": {
+          "males": 3132,
+          "staying_steps_per_male": 517.1807151979566,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.5867180431165192,
+          "movement_energy_paid_in_staying_steps_per_male": 3.266646540971084,
+          "movement_energy_per_staying_step": 0.006316257441503285
+        }
+      }
+    },
+    "F": {
+      "S": {
+        "value": 0.6734113895474225,
+        "interval": [
+          0.6258728010150777,
+          0.7241763166391878
+        ]
+      },
+      "K": {
+        "value": 1.1316518243144176,
+        "interval": [
+          1.0465895252664346,
+          1.2267750704284692
+        ]
+      },
+      "G": {
+        "value": 1.4599002329425115,
+        "interval": [
+          1.3426792402474896,
+          1.5905404011971196
+        ]
+      },
+      "B": {
+        "value": 0.11447925983386392,
+        "interval": [
+          0.09190454847680013,
+          0.13739108524086607
+        ]
+      },
+      "children_per_male": {
+        "staying_provider": 0.6937581274382315,
+        "leaving_provider": 1.030214424951267,
+        "staying_keeper": 0.4752092723760464,
+        "leaving_keeper": 0.6130490956072352
+      },
+      "children_per_male_over_R": {
+        "staying_provider": 1.0905905709275723,
+        "leaving_provider": 0.9229988755655704,
+        "staying_keeper": 1.0331797101658986,
+        "leaving_keeper": 0.9697951794916715
+      },
+      "G_over_G_R": {
+        "value": 1.0555671585463628,
+        "interval": [
+          0.9462723085123967,
+          1.1782201822527603
+        ]
+      },
+      "description": {
+        "episodes": 2000,
+        "episodes_both_species_last": 1242,
+        "independent_per_episode": 4.3395,
+        "per_kind": {
+          "staying_provider": {
+            "males": 3076,
+            "conceptions_per_male": 1.9505851755526658,
+            "with_the_mother_he_stays_or_would_stay_with": 1616,
+            "with_another_female_while_he_has_a_dependent_child": 1810,
+            "without_a_dependent_child": 2574,
+            "independent_share_of_known_fates": 0.37399228881878727,
+            "unresolved": 294,
+            "steps_as_possible_father_per_male": 2101.821196358908,
+            "energy_eaten_per_step_as_possible_father": 0.014889593493761092,
+            "energy_handed_over_per_male": 5.715622546751607,
+            "energy_received_from_him_per_male": 5.605592483465886,
+            "died": 2537,
+            "mean_age_at_death": 5630.951517540402,
+            "steps_with_a_dependent_child": 3256326,
+            "share_of_those_farther_than_the_range": 0.3590598729979738,
+            "distance_to_the_mother_at_conception_mean": 177.1428826862305,
+            "distance_to_the_mother_at_conception_median": 155.24286632398838,
+            "independent_per_conception": 0.3556666666666667,
+            "per_mother_independent_per_conception": 0.3356153776077253
+          },
+          "leaving_provider": {
+            "males": 3078,
+            "conceptions_per_male": 2.0155945419103314,
+            "with_the_mother_he_stays_or_would_stay_with": 1731,
+            "with_another_female_while_he_has_a_dependent_child": 2015,
+            "without_a_dependent_child": 2458,
+            "independent_share_of_known_fates": 0.5380960461564568,
+            "unresolved": 311,
+            "steps_as_possible_father_per_male": 2241.045484080572,
+            "energy_eaten_per_step_as_possible_father": 0.017301497955967592,
+            "energy_handed_over_per_male": 12.511253922280744,
+            "energy_received_from_him_per_male": 12.095476156197886,
+            "died": 2489,
+            "mean_age_at_death": 5939.255524306951,
+            "steps_with_a_dependent_child": 3947865,
+            "share_of_those_farther_than_the_range": 0.8606317591913604,
+            "distance_to_the_mother_at_conception_mean": 196.36620214976693,
+            "distance_to_the_mother_at_conception_median": 187.53636373962996,
+            "independent_per_conception": 0.5111218568665378,
+            "per_mother_independent_per_conception": 0.4732435862569118
+          },
+          "staying_keeper": {
+            "males": 3106,
+            "conceptions_per_male": 1.8100450740502254,
+            "with_the_mother_he_stays_or_would_stay_with": 1073,
+            "with_another_female_while_he_has_a_dependent_child": 1805,
+            "without_a_dependent_child": 2744,
+            "independent_share_of_known_fates": 0.2749115291488173,
+            "unresolved": 253,
+            "steps_as_possible_father_per_male": 2117.476175144881,
+            "energy_eaten_per_step_as_possible_father": 0.016266046944956192,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2519,
+            "mean_age_at_death": 5746.870980547837,
+            "steps_with_a_dependent_child": 3076702,
+            "share_of_those_farther_than_the_range": 0.36860703441542275,
+            "distance_to_the_mother_at_conception_mean": 186.6646138006281,
+            "distance_to_the_mother_at_conception_median": 172.43418029132857,
+            "independent_per_conception": 0.26254002134471716,
+            "per_mother_independent_per_conception": 0.2513289473684212
+          },
+          "leaving_keeper": {
+            "males": 3096,
+            "conceptions_per_male": 1.7325581395348837,
+            "with_the_mother_he_stays_or_would_stay_with": 743,
+            "with_another_female_while_he_has_a_dependent_child": 1900,
+            "without_a_dependent_child": 2721,
+            "independent_share_of_known_fates": 0.36747337850919654,
+            "unresolved": 199,
+            "steps_as_possible_father_per_male": 2247.3171834625323,
+            "energy_eaten_per_step_as_possible_father": 0.019587726468319043,
+            "energy_handed_over_per_male": 0.0,
+            "energy_received_from_him_per_male": 0.0,
+            "died": 2488,
+            "mean_age_at_death": 5988.2672829582,
+            "steps_with_a_dependent_child": 3433280,
+            "share_of_those_farther_than_the_range": 0.9480435618417373,
+            "distance_to_the_mother_at_conception_mean": 212.10413039094965,
+            "distance_to_the_mother_at_conception_median": 207.31129717477685,
+            "independent_per_conception": 0.35384041759880686,
+            "per_mother_independent_per_conception": 0.3397343638948119
+          }
+        },
+        "later_conceptions": 13358,
+        "later_with_a_dependent_child_of_the_earlier_father": 0.8288665967959276,
+        "recurrence_split": {
+          "staying_provider": {
+            "could_father_true": {
+              "conceptions": 2701,
+              "same_father_share": 0.7671232876712328
+            },
+            "could_father_false": {
+              "conceptions": 718,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2843,
+              "same_father_share": 0.6760464298276468
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 576,
+              "same_father_share": 0.2604166666666667
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1973,
+              "same_father_share": 0.7977698935631019
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1446,
+              "same_father_share": 0.34439834024896265
+            }
+          },
+          "leaving_provider": {
+            "could_father_true": {
+              "conceptions": 3508,
+              "same_father_share": 0.580102622576967
+            },
+            "could_father_false": {
+              "conceptions": 632,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 3768,
+              "same_father_share": 0.5177813163481954
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 372,
+              "same_father_share": 0.22580645161290322
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 2936,
+              "same_father_share": 0.5435967302452316
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1204,
+              "same_father_share": 0.3646179401993355
+            }
+          },
+          "staying_keeper": {
+            "could_father_true": {
+              "conceptions": 2145,
+              "same_father_share": 0.7151515151515152
+            },
+            "could_father_false": {
+              "conceptions": 618,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2040,
+              "same_father_share": 0.65
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 723,
+              "same_father_share": 0.28769017980636236
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1326,
+              "same_father_share": 0.7828054298642534
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1437,
+              "same_father_share": 0.3451635351426583
+            }
+          },
+          "leaving_keeper": {
+            "could_father_true": {
+              "conceptions": 2495,
+              "same_father_share": 0.4677354709418838
+            },
+            "could_father_false": {
+              "conceptions": 541,
+              "same_father_share": 0.0
+            },
+            "she_carries_his_child_true": {
+              "conceptions": 2421,
+              "same_father_share": 0.40850888062783974
+            },
+            "she_carries_his_child_false": {
+              "conceptions": 615,
+              "same_father_share": 0.2894308943089431
+            },
+            "she_carries_his_youngest_true": {
+              "conceptions": 1696,
+              "same_father_share": 0.4027122641509434
+            },
+            "she_carries_his_youngest_false": {
+              "conceptions": 1340,
+              "same_father_share": 0.3611940298507463
+            }
+          }
+        }
+      },
+      "staying": {
+        "staying_provider": {
+          "males": 3076,
+          "staying_steps_per_male": 372.2366710013004,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.3590598729979738,
+          "movement_energy_paid_in_staying_steps_per_male": 0.0,
+          "movement_energy_per_staying_step": 0.0
+        },
+        "staying_keeper": {
+          "males": 3106,
+          "staying_steps_per_male": 365.13007083065037,
+          "share_of_steps_with_a_child_farther_than_the_range": 0.36860703441542275,
+          "movement_energy_paid_in_staying_steps_per_male": 0.0,
+          "movement_energy_per_staying_step": 0.0
+        }
+      }
+    }
+  },
+  "interim": {
+    "episodes": 500,
+    "W_F": 1.207680480734684,
+    "W_H": 0.9340138148812692,
+    "bar": 1.05,
+    "kill": false
+  }
+}

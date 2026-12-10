@@ -3916,3 +3916,57 @@ both fixed: an invalid interim record was labelled "stopped early" instead of "n
 test); with the delivery steering off (not in these arms) a loaded male could be treated as staying (the
 staying step now requires no load explicitly; arm R still replays seeds 50000-50001 exactly). Tests added
 for consecutive staying and non-staying steps and for leaving males. 309 module tests pass.
+
+### 22.2 Result (2026-12-10): T1, T2 and T3 not met; the fathers line closes
+
+The futility check let the run go on: on seeds 60000-60499, W_F was 1.208 and W_H 0.934 (bar 1.05 for
+either; [results/pair_bonding_gentle_interim.json](analysis/results/pair_bonding_gentle_interim.json)). All
+2,000 seeds were played in each arm (about 1.5 hours). Verdicts and measures:
+[results/pair_bonding_gentle_screen.json](analysis/results/pair_bonding_gentle_screen.json); counts per episode
+and arm: [results/pair_bonding_gentle_table.json](analysis/results/pair_bonding_gentle_table.json); the records:
+`pair_bonding_gentle_{R,H,F}_part1.json` and `pair_bonding_gentle_{R,H,F}_part2.json.gz` (gzipped). Intervals:
+95% paired percentile bootstrap over seeds (10,000 resamples, seed 0).
+
+| Arm | S (staying / leaving provider) | K | G | B | Children that grew up, per male: SP / LP / SK / LK |
+|---|---|---|---|---|---|
+| R (top speed, paid) | 0.570 [0.531, 0.611] | 1.01 | 1.38 | 0.043 | 0.636 / 1.116 / 0.460 / 0.632 |
+| H (half speed, paid) | 0.536 [0.498, 0.576] | 0.91 | 1.26 | 0.025 | 0.608 / 1.134 / 0.484 / 0.667 |
+| F (top speed, free) | 0.673 [0.626, 0.724] | 1.13 | 1.46 | 0.114 | 0.694 / 1.030 / 0.475 / 0.613 |
+
+- **T0 met.** The fewest children that grew up for one kind in one arm was 1,424 (staying keepers, arm R;
+  bar 500).
+- **T1 not met.** W_F = 1.18 [1.08, 1.29]: the interval lies above 1, but the value is below the bar of 1.20.
+- **T2 not met.** W_H = 0.94 [0.86, 1.03].
+- **T3 not met.** S_H = 0.54 [0.50, 0.58]: at half speed a staying provider had about half the children that
+  grew up of a leaving provider (bar 1.10).
+
+**Reported, not tested:**
+
+- **Arm F against R, per male:** staying providers had 1.09 times the children that grew up, leaving providers
+  0.92 times. So part of W_F comes from leaving providers doing worse when staying males pay nothing on the way
+  back (they share the world), not only from staying providers doing better. Staying providers in F lived
+  longer (mean age at death 5,631 against 5,179 in R) and handed over more (5.7 against 4.3 per male); B rose
+  to 0.114 [0.092, 0.137].
+- **Arm H against R:** a staying male was farther than 100 units from her in 58% of his steps with a
+  dependent child, against 36%. He paid about the same movement energy in staying steps (3.3 against 3.1 per
+  staying provider), spread over more steps (523 against 331). Staying providers had 0.96 times their
+  children that grew up in R.
+- **Arm R next to section 18** (other seeds, same rule): S 0.57 against 0.56; children that grew up per male
+  0.636 / 1.116 / 0.460 / 0.632 against 0.634 / 1.136 / 0.438 / 0.612.
+- Both species lasted in 1,247 (R), 1,279 (H) and 1,242 (F) of 2,000 episodes; 4.42, 4.56 and 4.34 children
+  grew up per episode.
+
+**What this does and does not say.** Under this hard-coded rule, at this mix of kinds and with frozen
+policies, staying near the mother of his child cost a male about half his children that grew up, at top
+speed or at half speed. Taking away the energy cost of the way back (a diagnostic, not a behaviour)
+raised the staying/leaving-provider ratio by about 18% relative to arm R (W_F 1.18, interval above 1, below
+T1's bar of 1.20). The ratio was still only 0.67, so a staying provider remained about a third behind a
+leaving one. Removing the movement charge raised his relative output, but T1 was not met, and this
+diagnostic does not establish how much of the shortfall is due to that charge; other candidates named in
+section 18 (time steered instead of hunting, hunting where she hunts) are not separated here. It does not show that staying cannot
+pay in another form, in another world (for example where a child costs twice as much), or under learned
+policies.
+
+**Stopping rule applied: the fathers line in this module closes.** T3 is not met. As registered, no further
+fixed rules, rewards or settings for fathers' giving or staying are proposed; the project's next step for
+cooperation is looked for elsewhere, with the user.
