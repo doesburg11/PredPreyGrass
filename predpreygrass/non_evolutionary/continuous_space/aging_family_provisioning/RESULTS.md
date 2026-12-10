@@ -3678,3 +3678,44 @@ birth (0.429 against 0.428); the end tests (T1, T2) decide.
 
 The check came about two hours later than expected: both runs train at about 47 s per iteration, not the
 26 s assumed when launching. Nothing in the procedure changed.
+
+### 21.3 Result of pair 1 (2026-12-10): not met; hard stop
+
+Final checkpoints (iteration 1,000) of both runs, 200 episodes each (seeds 72000-72199) and 100 for the
+movement (seeds 72200-72299); intervals are 95% paired percentile bootstrap (10,000 resamples, seed 0). Result:
+[analysis/results/fathers_reward_costly_final_pair1.json](analysis/results/fathers_reward_costly_final_pair1.json).
+
+| Iteration 1,000 | Reward arm | Reference | Reward minus reference (95% interval) |
+|---|---|---|---|
+| Both species last (of 200) | 185 | 185 | |
+| Energy received by mothers per episode | 191.3 | 115.3 | +76.0 [+63.8, +88.4], 1.66x |
+| Children coming of age per episode (cohort) | 12.14 | 13.65 | −1.51 [−2.49, −0.50] |
+| All children coming of age per episode | 12.14 | 13.65 | −1.51 [−2.53, −0.52] |
+| Births per episode | 30.3 | 32.8 | |
+| Cohort children coming of age per birth | 0.400 | 0.416 | |
+| Share of dependent children that die (known fates) | 0.503 | 0.473 | |
+| Energy handed over per episode | 231.2 | 140.7 | |
+| Energy eaten per episode | 989.6 | 1125.9 | |
+| Mean predators / prey | 7.1 / 66.4 | 7.4 / 66.2 | |
+
+- **D0 met:** both species last in 185 of 200 episodes of the reward arm (bar 150).
+- **T1 met:** mothers receive 76.0 more energy per episode, interval above 0, 1.66 times the reference.
+- **T2 not met:** the reward arm has 1.51 fewer cohort children coming of age per episode, with the interval
+  wholly below 0.
+
+**Verdict: not met.** No second pair is run. **Hard stop:** no retuning of the reward's size, the cost, the
+range, the inputs or the training length without the user.
+
+**Read beside the verdict:** loaded fathers head for her more than in the reference (0.152 against 0.122 of
+top speed; +0.030 [+0.022, +0.038]). Within 100 units of her: 28% of the reward fathers' decisions against
+16%. With a load: 30% against 38%.
+
+**What this does and does not say.** In this pair, as in section 16 in today's world, the rewarded fathers
+bring more food to the mothers. Here, where a child costs twice as much, the rewarded policies also go with
+fewer children coming of age, not more. The run-to-run difference is not covered by the interval: with one
+run per arm, the lower count can come from the two runs having learned different ways to hunt, not from the
+reward. Reported, not tested: the reward arm eats about 12% less energy, has fewer births and a slightly
+lower share of children coming of age per birth. One possible reading is that fathers paid to deliver spend
+time near the mother instead of hunting, so the family's total intake falls. This pair does not show that.
+Section 19's W2 increase (L2 against L1, under one fixed checkpoint) was not observed in this separate
+reward-against-reference comparison, where both species were trained afresh in W2.
