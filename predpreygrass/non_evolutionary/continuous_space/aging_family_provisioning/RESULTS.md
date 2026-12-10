@@ -3650,3 +3650,31 @@ run: the decision rules were implemented as registered; it asked to state what a
 specify the stopping procedure, to label children per birth correctly, to narrow the reason for choosing
 W2, to weaken the prediction, to state what a pass can come with, and to test the input checks and the
 boundaries. All were applied above, and a targeted re-review found no further defect.
+
+### 21.2 Early check of pair 1 (2026-12-10): continue
+
+Checkpoints of iteration 300 of both runs (`runs/aging_family_provisioning_2026-12-10_05-25-54_568590`,
+reward; `..._05-26-19_627734`, reference), 100 episodes each (seeds 71000-71099) and 50 for the movement
+(seeds 71100-71149). Result: [analysis/results/fathers_reward_costly_early_pair1.json](analysis/results/fathers_reward_costly_early_pair1.json).
+
+| Iteration 300 | Reward arm | Reference |
+|---|---|---|
+| Both species last (of 100) | 95 | 95 |
+| Energy received by mothers per episode | 191.1 | 147.6 |
+| Energy handed over per episode | 238.9 | 181.5 |
+| Loaded fathers' speed toward the mother (share of top speed, >100 units away) | 0.116 | 0.090 |
+| Births per episode | 31.2 | 34.8 |
+| Children coming of age per episode (cohort) | 13.4 | 14.9 |
+| Cohort children coming of age per birth | 0.429 | 0.428 |
+
+- Rule (a): more food arrives in the reward arm (191.1 against 147.6), so (a) does not hold, although the
+  loaded fathers' speed toward her (0.116) is under 0.12.
+- Rule (b): both species last in 95 of 100 episodes in each arm, so (b) does not hold.
+
+**Verdict of the check: continue.** Training goes on to iteration 1,000. This is an interim reading, not a
+test: the numbers are point estimates without intervals, at under a third of training. At this point the
+reward arm has fewer births and fewer children coming of age than the reference, with nearly the same share per
+birth (0.429 against 0.428); the end tests (T1, T2) decide.
+
+The check came about two hours later than expected: both runs train at about 47 s per iteration, not the
+26 s assumed when launching. Nothing in the procedure changed.
