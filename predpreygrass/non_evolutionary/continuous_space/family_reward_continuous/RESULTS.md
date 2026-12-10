@@ -553,3 +553,15 @@ check, T1, T2, the secondary test and the verdict. The script refuses plays not
 on the registered seeds, true and fake plays of different checkpoints, and the
 same run in two pairs. `train_family.py families` and `families_all` launch the
 two arms; a trial of 2 iterations of `families_all` ran and saved checkpoints.
+
+### 4.2 Step 0 (2026-12-10): passed
+
+BE-01 in the family world without kin inputs, 200 episodes, seeds 4000 to 4199,
+with true and with fake labels
+([analysis/results/kin_step0_true.json](analysis/results/kin_step0_true.json),
+[kin_step0_fake.json](analysis/results/kin_step0_fake.json)): the two plays are
+the same episodes and the kin effect is exactly 0. Kin index 0.039 from 162,294
+eligible samples (BE-01 does not see families: this is how far birth beside the
+parent alone puts relatives nearest). Pair 1 is started; the halfway check runs
+on its own ([analysis/kin_halfway_watch.sh](analysis/kin_halfway_watch.sh)) and
+stops both runs if it says stop.
