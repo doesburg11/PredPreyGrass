@@ -1,7 +1,8 @@
 # A family reward in the continuous Predator-Prey-Grass environment
 
-**Status: built 2026-12-08, with a give action added the same day. Nothing has
-been trained. A registered screen with frozen policies was not passed
+**Status: built 2026-12-08, with a give action added the same day. A training
+run without giving (share 0 against share 1, [RESULTS.md](RESULTS.md) section 4)
+was stopped at its halfway check on 2026-12-10: not met. Before it, a registered screen with frozen policies was not passed
 ([RESULTS.md](RESULTS.md), section 1): three fixed rules of giving food to family
 all lowered predator births (by 10 to 27%) instead of raising them by the 10%
 asked. As registered, the training experiment (section 2) is not run. A second
