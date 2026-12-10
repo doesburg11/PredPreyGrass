@@ -602,3 +602,24 @@ take.
 
 **Hard stop.** No change of share, inputs, world, measure or training length
 without the user.
+
+### 4.4 Pair 2, run at the user's request (2026-12-10; outside the registration)
+
+The user asked on 2026-12-10 to run pair 2 anyway. This is outside the
+registration, which runs pair 2 only if pair 1 meets the tests. **The verdict of
+section 4 stays not met**: pair 1 was stopped at iteration about 1,680 and has no
+final checkpoint, so the registered verdict (both pairs meet T1 and T2) cannot be
+reached. Pair 2 is reported on its own, as a description, with the tests and
+seeds registered for a pair, and nothing about the world, share, inputs,
+measure or training length is changed.
+
+**How it runs** ([analysis/kin_pair2_run.sh](analysis/kin_pair2_run.sh), one
+`systemd-run --user` unit): it waits until the aging_family_provisioning training
+runs that hold the GPU have exited, then starts `train_family.py families`
+(share 0) and `families_all` (share 1) side by side, 3,000 iterations, 14 env
+runners each, from scratch. At iteration 1,500 it plays true and fake labels
+(100 episodes, seeds 3000-3099) and runs the halfway check; its decision is
+recorded but **does not stop the runs**. After both runs finish it plays the
+final checkpoints (200 episodes, seeds 4000-4199, true and fake labels) and runs
+T1, T2 and the secondary test. Results go to analysis/results/kin_pair2/.
+Nothing in this subsection was run when it was written.
