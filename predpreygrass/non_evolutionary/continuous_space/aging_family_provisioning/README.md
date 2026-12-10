@@ -61,6 +61,12 @@ more food (212 against 122 energy per episode) and fathers stayed nearer to
 her, but no more children came of age (23.7 in both arms). One run per arm, so
 no second pair as registered; hard stop.**
 
+**The same reward where children cost twice as much (2026-12-10, section 21),
+chosen after a delivery screen (section 19) in which more food from fathers went
+with more children in that world. Not met: mothers received 1.66 times as much
+food, but fewer children came of age (12.1 against 13.6 per episode, interval
+below 0). One run per arm; hard stop.**
+
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 animals have an age and grow old. The predators stand for humans. Four imposed
 (not evolved) rules are added:
