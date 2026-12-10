@@ -3529,3 +3529,124 @@ episodes had helper-steps; both species lasted to the end in 83.
 As registered, the helper rule is built next and the screen follows. Step 0 measures how often a male has
 a relative's dependent child alive, not how near he is to it or how much food he could bring; the bar's
 reasoning assumed that children rise in proportion to food received.
+
+## 21. The hand-over reward where children cost more: does more food arrive, and are more children raised? (pre-registered 2026-12-10)
+
+**Why:** section 16 paid fathers for the food they hand over, in today's world: more food reached mothers
+(212 against 122 energy per episode) but the children coming of age were the same. Section 19 then found,
+under one checkpoint, that more food from fathers went with clearly more children where a child costs
+twice as much (W2: +37%), and with less in today's world (+9%, below its bar). W2 had the largest observed
+proportional increase in section 19 (in absolute terms W2 and W3 were alike: +3.52 and +3.45 children per
+episode) and is chosen as the next candidate. This section repeats section 16 in W2. Chosen by the user on 2026-12-10 ("do as
+you recommend": the costly-children world, and section 16 redone there). No change to the environment.
+
+**The world:** section 16's in everything, with `dependency_cost` 0.01 instead of 0.005: each dependent child
+takes twice as much energy from its carrier per step.
+
+- **Reward arm (`TRAIN_FATHERS_COSTLY_REWARD`):** `TRAIN_FATHERS` with `dependency_cost` 0.01 and
+  `predator_father_handover_reward` 1.0 (the father is rewarded 1 for each unit of energy the mother receives
+  from a load he hands over).
+- **Reference (`TRAIN_FATHERS_COSTLY`):** the same without the hand-over reward, trained beside it in the
+  same batch.
+
+Everything else as section 16: two sexes, carrying mothers at 85% speed, fathers carry their surplus above
+12 energy without a steering rule, automatic hand-over within 100 units, mate sense, 10 at a conception, 1
+per completed year and 10 at the coming of age to both parents.
+
+**Runs:** one pair first (reward, reference), both species from scratch, the module's PPO settings, 14
+simulation workers per run, 1,000 iterations. Launcher: [train_kin.py](train_kin.py), arms
+`costly_reward` and `costly_reference`. The check script
+([analysis/fathers_reward_costly_check.py](analysis/fathers_reward_costly_check.py)) refuses other settings.
+
+**Measures:** per episode, from `measure_lifespans.py` with the run's own settings: energy received by
+mothers (`energy_received`), children coming of age (`children["cohort"]["independent"]`, as in section 19;
+section 16 used all children coming of age, `children["all"]["independent"]`, which is reported too), and
+whether both species last (`outcome == "coexist"`). All episodes are included. Movement as in sections 14.3
+and 16 ([analysis/fathers_return.py](analysis/fathers_return.py)): the loaded fathers' speed toward the
+mother over all their decisions more than 100 units from her, as a share of top speed.
+
+**Early check (checkpoints of iteration 300; 100 episodes, seeds 71000-71099, and for the movement 50
+episodes, seeds 71100-71149):** the pair is stopped, and nothing further is run, if either holds:
+
+- (a) as in section 16: the reward arm's mothers do not receive more energy per episode than the
+  reference's, and the reward arm's loaded fathers move toward her at under 0.12 of top speed (undefined
+  speed: this part does not hold);
+- (b) poor coexistence at iteration 300: in both arms, both species last in fewer than 50 of the 100
+  episodes.
+
+A stop by either rule ends the section with the verdict **"stopped by the early rule"** (not met), and no
+second pair is run. It does not show that the world cannot be learned or that the reward does not work
+later in training: both rules can stop slow learning.
+
+**Procedure (as in section 16):** the two runs are systemd units. A watcher unit plays the two iteration-300
+checkpoints while training goes on, runs the check, and stops both runs and the end-test unit if it says
+"kill". A second watcher waits for both runs to end, plays the final checkpoints and runs the end tests. A
+second pair, if any, is two new training runs from scratch, launched by hand after the first pair's verdict
+is written.
+
+**End tests (final checkpoints; 200 episodes, seeds 72000-72199):**
+
+- **D0, the reward world is viable:** both species last in at least 150 of the 200 episodes of the reward
+  arm.
+- **T1, more food arrives:** energy received per episode, reward arm minus reference, with the 95% bootstrap
+  interval above 0, and the reward arm's mean at least 1.25 times the reference's (if the reference's mean
+  is 0, the interval alone decides).
+- **T2, more children:** children coming of age per episode (cohort), reward arm minus reference, with the
+  95% bootstrap interval above 0.
+
+Bootstrap: 10,000 resamples of the paired per-seed differences, percentile method, random seed 0; bars on
+unrounded values; the 1.25 bar applied to the totals as 4 × reward ≥ 5 × reference.
+
+**Verdict:** met if D0, T1 and T2 hold in this pair; then a second pair is run with nothing changed (new
+training runs; seeds fixed now: early 73000-73099, movement 73100-73149; end 74000-74199, movement
+74200-74299), and the section is met only if that pair meets them
+too. If any fails in the first pair, the section is not met and no second pair is run. **Hard stop** either
+way: no retuning of the reward's size, the cost, the range, the inputs or the training length without the
+user.
+
+**Read beside the verdict, fixed in advance, not part of it (final checkpoints, 100 episodes, seeds
+72200-72299):** "loaded fathers head for her more than in the reference" if the loaded fathers' speed toward
+the mother, reward minus reference, has its 95% bootstrap interval above 0 (resamples of episodes, paired by
+seed); with that speed, the share of a father's decisions within 100 units of her and the share with a load,
+in each arm.
+
+**Reported, not tested:** coexistence and which species died out, births, cohort children coming of age per
+birth (all births in the denominator, also those too late for the cohort; not a survival probability), the share of
+dependent children that die, energy eaten and handed over, handed-over energy not received, mean
+populations, both arms; and all children coming of age (the measure of section 16).
+
+**What to expect:** T1 likely met, as in section 16. T2 is the open question. Section 19 supports trying
+this, but does not make a pass likely: section 19 varied the delivery rule under one checkpoint trained in
+today's world, and here both species are trained afresh in W2, which can remove the shortage of food for
+children, change the prey, or take longer to learn; and the reward changes what both species learn. D0 may fail: under the trained policies of today's world,
+W2 lasted in 175 to 184 of 200 episodes, and policies trained in W2 from scratch may do worse or better.
+Criterion (b) of the early check stops a pair whose populations mostly die out by iteration 300.
+
+**Limits known in advance:** as in section 16. One run per arm in a pair, training not seeded, so a pair's
+difference can come from the two runs having learned different ways to hunt; hence the second pair. The
+bootstrap covers episode-to-episode variation only. The reward is imposed: a pass shows that under the
+rewarded policies more food is received and more children are raised than under the reference's, not that
+giving pays for itself, nor what the delivered food alone contributes. T2 counts children coming of age in
+total: a pass can come with more births and no better survival per child, and D0 concerns the reward arm
+only, so the reference may last less often. These are read beside the verdict. T2 has no bar on the size of
+the increase (section 19 had 10%). The hand-over stays automatic, the
+mate's position is given, the father is the nearest male at the conception. The cost 0.01 was chosen
+after seeing section 19, where it had the largest observed proportional increase; fresh seeds do not make
+it the best world. The bars
+and the 1,000 iterations are choices.
+
+**Seen before registering (disclosed):** all of sections 1 to 20, including section 19's result in W2. Of this
+section, nothing was run.
+
+### 21.1 Build and review (2026-12-10, before the runs)
+
+Settings `TRAIN_FATHERS_COSTLY` and `TRAIN_FATHERS_COSTLY_REWARD` in
+[config/config_env.py](config/config_env.py); arms `costly_reward` and `costly_reference` in
+[train_kin.py](train_kin.py); check script
+[analysis/fathers_reward_costly_check.py](analysis/fathers_reward_costly_check.py), which reuses section 16's
+movement measure and interval; tests in [tests/test_fathers_reward_costly.py](tests/test_fathers_reward_costly.py).
+No change to the environment. Codex review (gpt-6.1-sol, medium) of the registration and code, before any
+run: the decision rules were implemented as registered; it asked to state what an early stop means, to
+specify the stopping procedure, to label children per birth correctly, to narrow the reason for choosing
+W2, to weaken the prediction, to state what a pass can come with, and to test the input checks and the
+boundaries. All were applied above, and a targeted re-review found no further defect.

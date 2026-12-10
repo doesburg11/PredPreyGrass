@@ -22,7 +22,7 @@ def test_the_arms_differ_only_in_the_reward():
     assert {k for k in TRAIN_FATHERS_REWARD if TRAIN_FATHERS_REWARD[k] != TRAIN_FATHERS.get(k)} == {"predator_father_handover_reward"}
     assert TRAIN_FATHERS_REWARD["predator_father_handover_reward"] == 1.0
     assert train_kin.ARMS["reward_treatment"] is TRAIN_FATHERS_REWARD and train_kin.ARMS["reward_reference"] is TRAIN_FATHERS
-    assert train_kin.ITERATIONS == {"reward_treatment": 1000, "reward_reference": 1000} == dict.fromkeys(train_kin.ITERATIONS, check.ITERATIONS)
+    assert {arm: train_kin.ITERATIONS[arm] for arm in ("reward_treatment", "reward_reference")} == dict.fromkeys(("reward_treatment", "reward_reference"), check.ITERATIONS) == {"reward_treatment": 1000, "reward_reference": 1000}
     env = PredPreyGrassContinuous(dict(config_env, **TRAIN_FATHERS_REWARD))
     env.reset(seed=0)
     assert env.handover_reward == 1.0

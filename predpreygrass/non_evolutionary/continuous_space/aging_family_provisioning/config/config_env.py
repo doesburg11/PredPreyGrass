@@ -253,3 +253,10 @@ TRAIN_FATHERS_CONTROL = dict(TRAIN_FATHERS, predator_father_provisioning_void=Tr
 # and the father is also rewarded for each unit of energy the mother
 # receives from him. The reference is TRAIN_FATHERS itself, trained beside it.
 TRAIN_FATHERS_REWARD = dict(TRAIN_FATHERS, predator_father_handover_reward=1.0)
+
+# The hand-over reward where children cost more (RESULTS.md, section 21):
+# section 16's two arms with each dependent child costing twice as much
+# (0.01 per step instead of 0.005), the world with the largest observed
+# proportional gain in children from more food in section 19.
+TRAIN_FATHERS_COSTLY = dict(TRAIN_FATHERS, dependency_cost=0.01)
+TRAIN_FATHERS_COSTLY_REWARD = dict(TRAIN_FATHERS_COSTLY, predator_father_handover_reward=1.0)
