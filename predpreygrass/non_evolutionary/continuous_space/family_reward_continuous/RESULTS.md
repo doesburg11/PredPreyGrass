@@ -10,6 +10,7 @@ these frozen policies and fixed rules of giving.
 Section 4 (pre-registered 2026-12-09, nothing run yet) trains share 0 against
 share 1 without the give action and ask whether predators then behave
 differently towards relatives (whether they use kin information differently).
+It was stopped at the halfway check of pair 1 (2026-12-10): not met.
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
@@ -565,3 +566,39 @@ eligible samples (BE-01 does not see families: this is how far birth beside the
 parent alone puts relatives nearest). Pair 1 is started; the halfway check runs
 on its own ([analysis/kin_halfway_watch.sh](analysis/kin_halfway_watch.sh)) and
 stops both runs if it says stop.
+
+### 4.3 Halfway check, pair 1 (2026-12-10): stop, not met
+
+Checkpoints of iteration 1,500, 100 episodes per play, seeds 3000 to 3099
+([analysis/results/kin_pair1/halfway.json](analysis/results/kin_pair1/halfway.json)).
+The difference between the arms was below the 0.015 the halfway check asks, so
+pair 1 was stopped (05:26, by the watcher, as registered), pair 2 is not run,
+and the result of section 4 is **not met**.
+
+| Run | Kin index, true labels | Kin index, fake labels | Kin effect | Both species to the end (of 100) |
+|---|---|---|---|---|
+| control (share 0) | 0.027 | 0.034 | -0.008 | 53 |
+| shared (share 1) | 0.020 | 0.032 | -0.012 | 61 |
+
+Difference (shared minus control): **-0.004** (95% interval -0.015 to +0.007).
+Eligible samples per play: 70,605 to 87,953. Neither survival floor (50 of 100)
+was reached.
+
+**Looked at afterwards (not registered):** predator births per episode with
+true labels were 26.9 (control) and 30.3 (shared), mean predators 11.9 and 13.5;
+one run per arm at iteration 1,500, so this is no evidence that the share raises
+births. Both runs have a kin effect slightly below 0, i.e. with their own kin
+inputs relatives end up nearest a little less often than with fake ones; this is
+in both arms alike, so it is not an effect of the share, and the halfway check
+does not test it.
+
+**What this says and does not say.** In this pair, halfway through training,
+paying the whole family for every birth did not change how the trained
+predators' behaviour depends on knowing who is family, as seen in where
+relatives stand, by the amount the halfway check asks. It is one pair, at
+iteration 1,500, on one measure (the nearest predator); it does not exclude a
+smaller effect, a later one, or one in where predators hunt or which prey they
+take.
+
+**Hard stop.** No change of share, inputs, world, measure or training length
+without the user.

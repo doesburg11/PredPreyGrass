@@ -1,0 +1,37 @@
+{
+ "indexes": {
+  "control_true": 0.02660000658407287,
+  "control_fake": 0.03418533293497152,
+  "shared_true": 0.020478707642338955,
+  "shared_fake": 0.03201783876052146
+ },
+ "control_effect": -0.007585326350898654,
+ "shared_effect": -0.011539131118182503,
+ "difference": -0.003953804767283849,
+ "low": -0.014632776919953001,
+ "high": 0.0069679974039201,
+ "coexist": {
+  "control": 53,
+  "shared": 61
+ },
+ "kin_samples": {
+  "control_true": 70605,
+  "control_fake": 75684,
+  "shared_true": 87953,
+  "shared_fake": 85458
+ },
+ "stop": [
+  "difference below 0.015 in absolute value"
+ ],
+ "decision": "stop",
+ "checkpoints": {
+  "control": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/runs/family_reward_continuous_2026-12-10_01-15-45_989239/checkpoint/iter_001500",
+  "shared": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/runs/family_reward_continuous_2026-12-10_01-15-45_989259/checkpoint/iter_001500"
+ },
+ "inputs": {
+  "control_true": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/analysis/results/kin_pair1/halfway_control_true.json",
+  "control_fake": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/analysis/results/kin_pair1/halfway_control_fake.json",
+  "shared_true": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/analysis/results/kin_pair1/halfway_shared_true.json",
+  "shared_fake": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/analysis/results/kin_pair1/halfway_shared_fake.json"
+ }
+}

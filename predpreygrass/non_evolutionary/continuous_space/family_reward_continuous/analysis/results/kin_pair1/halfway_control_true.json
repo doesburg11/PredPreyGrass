@@ -1,0 +1,3833 @@
+{
+ "checkpoint": "/home/doesburg/Projects/PredPreyGrass/predpreygrass/non_evolutionary/continuous_space/family_reward_continuous/runs/family_reward_continuous_2026-12-10_01-15-45_989239/checkpoint/iter_001500",
+ "random_world": null,
+ "settings": {},
+ "episodes": 100,
+ "first_seed": 3000,
+ "summary": {
+  "outcomes": {
+   "coexist": 53,
+   "prey_extinct": 47
+  },
+  "mean_physics_steps": 6235.12,
+  "predator_births_per_episode": 26.89,
+  "prey_births_per_episode": 354.73,
+  "mean_predators": 11.869922311038119,
+  "family_reward_per_episode": 0.0,
+  "energy_given_per_episode": 0.0,
+  "energy_given_per_1000_predator_steps": 0.0,
+  "near_kin_share": 0.2470820341602053,
+  "nearest_is_kin_share": 0.4576236765860659,
+  "samples_with_kin": 72482,
+  "kin_index": 0.02660000658407287,
+  "kin_samples": 70605,
+  "kin_index_by_third": [
+   0.04061332820660198,
+   0.015463160705679184,
+   0.01941746280002824
+  ],
+  "mean_families_alive_at_end": 2.31
+ },
+ "per_episode": [
+  {
+   "seed": 3000,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 34,
+   "predator_births_per_family": [
+    10,
+    16,
+    8
+   ],
+   "predators_alive_per_family": [
+    5,
+    4,
+    3
+   ],
+   "prey_births": 463,
+   "predator_steps": 98842,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 992,
+   "samples_with_kin": 992,
+   "samples_near_kin": 220,
+   "samples_nearest_is_kin": 331,
+   "kin_sum": -2.8854145854145834,
+   "kin_count": 992,
+   "kin_sum_by_third": [
+    -2.1783549783549763,
+    -10.309257409257409,
+    9.602197802197802
+   ],
+   "kin_count_by_third": [
+    289,
+    349,
+    354
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3001,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 37,
+   "predator_births_per_family": [
+    5,
+    26,
+    6
+   ],
+   "predators_alive_per_family": [
+    0,
+    11,
+    0
+   ],
+   "prey_births": 457,
+   "predator_steps": 94503,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 948,
+   "samples_with_kin": 890,
+   "samples_near_kin": 262,
+   "samples_nearest_is_kin": 514,
+   "kin_sum": 32.10573593073593,
+   "kin_count": 851,
+   "kin_sum_by_third": [
+    22.443722943722943,
+    0.8851037851037873,
+    8.776909201909206
+   ],
+   "kin_count_by_third": [
+    246,
+    326,
+    279
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3002,
+   "physics_steps": 4762,
+   "outcome": "prey_extinct",
+   "predator_births": 22,
+   "predator_births_per_family": [
+    11,
+    8,
+    3
+   ],
+   "predators_alive_per_family": [
+    7,
+    7,
+    0
+   ],
+   "prey_births": 256,
+   "predator_steps": 57805,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 573,
+   "samples_with_kin": 572,
+   "samples_near_kin": 126,
+   "samples_nearest_is_kin": 198,
+   "kin_sum": 8.907059607059598,
+   "kin_count": 572,
+   "kin_sum_by_third": [
+    31.077589077589074,
+    -22.170529470529477,
+    0.0
+   ],
+   "kin_count_by_third": [
+    308,
+    264,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3003,
+   "physics_steps": 6496,
+   "outcome": "prey_extinct",
+   "predator_births": 26,
+   "predator_births_per_family": [
+    14,
+    12,
+    0
+   ],
+   "predators_alive_per_family": [
+    6,
+    6,
+    0
+   ],
+   "prey_births": 363,
+   "predator_steps": 77279,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 762,
+   "samples_with_kin": 753,
+   "samples_near_kin": 166,
+   "samples_nearest_is_kin": 330,
+   "kin_sum": 12.531857031857031,
+   "kin_count": 753,
+   "kin_sum_by_third": [
+    5.909479409479408,
+    -4.363636363636363,
+    10.986013986013987
+   ],
+   "kin_count_by_third": [
+    305,
+    301,
+    147
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3004,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    0,
+    7,
+    29
+   ],
+   "predators_alive_per_family": [
+    0,
+    0,
+    10
+   ],
+   "prey_births": 463,
+   "predator_steps": 93546,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 937,
+   "samples_with_kin": 916,
+   "samples_near_kin": 291,
+   "samples_nearest_is_kin": 619,
+   "kin_sum": 24.358086358086354,
+   "kin_count": 805,
+   "kin_sum_by_third": [
+    15.196470196470194,
+    9.494949494949497,
+    -0.3333333333333375
+   ],
+   "kin_count_by_third": [
+    286,
+    315,
+    204
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3005,
+   "physics_steps": 1550,
+   "outcome": "prey_extinct",
+   "predator_births": 7,
+   "predator_births_per_family": [
+    2,
+    1,
+    4
+   ],
+   "predators_alive_per_family": [
+    5,
+    4,
+    7
+   ],
+   "prey_births": 97,
+   "predator_steps": 18681,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 182,
+   "samples_with_kin": 182,
+   "samples_near_kin": 31,
+   "samples_nearest_is_kin": 58,
+   "kin_sum": 4.977922077922076,
+   "kin_count": 182,
+   "kin_sum_by_third": [
+    4.977922077922076,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    182,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3006,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    4,
+    8,
+    19
+   ],
+   "predators_alive_per_family": [
+    0,
+    2,
+    9
+   ],
+   "prey_births": 454,
+   "predator_steps": 93974,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 938,
+   "samples_with_kin": 918,
+   "samples_near_kin": 237,
+   "samples_nearest_is_kin": 471,
+   "kin_sum": 22.992196692196703,
+   "kin_count": 918,
+   "kin_sum_by_third": [
+    0.32626262626262625,
+    5.215229215229224,
+    17.450704850704852
+   ],
+   "kin_count_by_third": [
+    284,
+    316,
+    318
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3007,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    26,
+    1,
+    4
+   ],
+   "predators_alive_per_family": [
+    11,
+    0,
+    2
+   ],
+   "prey_births": 488,
+   "predator_steps": 96103,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 962,
+   "samples_with_kin": 901,
+   "samples_near_kin": 250,
+   "samples_nearest_is_kin": 481,
+   "kin_sum": -1.7810189810189723,
+   "kin_count": 901,
+   "kin_sum_by_third": [
+    25.67365967365969,
+    -22.560472860472863,
+    -4.8942057942057975
+   ],
+   "kin_count_by_third": [
+    310,
+    303,
+    288
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3008,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 25,
+   "predator_births_per_family": [
+    14,
+    2,
+    9
+   ],
+   "predators_alive_per_family": [
+    4,
+    1,
+    8
+   ],
+   "prey_births": 443,
+   "predator_steps": 97841,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 982,
+   "samples_with_kin": 957,
+   "samples_near_kin": 226,
+   "samples_nearest_is_kin": 373,
+   "kin_sum": 30.08784548784548,
+   "kin_count": 957,
+   "kin_sum_by_third": [
+    4.119425019425021,
+    -0.733599733599734,
+    26.702020202020194
+   ],
+   "kin_count_by_third": [
+    294,
+    366,
+    297
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3009,
+   "physics_steps": 3053,
+   "outcome": "prey_extinct",
+   "predator_births": 17,
+   "predator_births_per_family": [
+    5,
+    7,
+    5
+   ],
+   "predators_alive_per_family": [
+    2,
+    7,
+    4
+   ],
+   "prey_births": 179,
+   "predator_steps": 36732,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 363,
+   "samples_with_kin": 363,
+   "samples_near_kin": 64,
+   "samples_nearest_is_kin": 109,
+   "kin_sum": 3.949472749472749,
+   "kin_count": 363,
+   "kin_sum_by_third": [
+    11.934321234321233,
+    -7.984848484848484,
+    0.0
+   ],
+   "kin_count_by_third": [
+    313,
+    50,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3010,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    13,
+    5,
+    13
+   ],
+   "predators_alive_per_family": [
+    6,
+    0,
+    5
+   ],
+   "prey_births": 449,
+   "predator_steps": 94252,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 943,
+   "samples_with_kin": 935,
+   "samples_near_kin": 191,
+   "samples_nearest_is_kin": 336,
+   "kin_sum": -0.5479520479520428,
+   "kin_count": 935,
+   "kin_sum_by_third": [
+    11.06666666666667,
+    -6.034199134199133,
+    -5.58041958041958
+   ],
+   "kin_count_by_third": [
+    273,
+    324,
+    338
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3011,
+   "physics_steps": 2133,
+   "outcome": "prey_extinct",
+   "predator_births": 11,
+   "predator_births_per_family": [
+    1,
+    3,
+    7
+   ],
+   "predators_alive_per_family": [
+    2,
+    4,
+    9
+   ],
+   "prey_births": 130,
+   "predator_steps": 24709,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 246,
+   "samples_with_kin": 246,
+   "samples_near_kin": 34,
+   "samples_nearest_is_kin": 64,
+   "kin_sum": -13.481168831168828,
+   "kin_count": 246,
+   "kin_sum_by_third": [
+    -13.481168831168828,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    246,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3012,
+   "physics_steps": 5653,
+   "outcome": "prey_extinct",
+   "predator_births": 30,
+   "predator_births_per_family": [
+    2,
+    23,
+    5
+   ],
+   "predators_alive_per_family": [
+    0,
+    10,
+    2
+   ],
+   "prey_births": 306,
+   "predator_steps": 69445,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 692,
+   "samples_with_kin": 670,
+   "samples_near_kin": 212,
+   "samples_nearest_is_kin": 379,
+   "kin_sum": 25.22049062049062,
+   "kin_count": 670,
+   "kin_sum_by_third": [
+    5.44445554445555,
+    14.836641136641132,
+    4.939393939393937
+   ],
+   "kin_count_by_third": [
+    306,
+    327,
+    37
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3013,
+   "physics_steps": 4739,
+   "outcome": "prey_extinct",
+   "predator_births": 21,
+   "predator_births_per_family": [
+    4,
+    15,
+    2
+   ],
+   "predators_alive_per_family": [
+    2,
+    12,
+    0
+   ],
+   "prey_births": 276,
+   "predator_steps": 55528,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 552,
+   "samples_with_kin": 532,
+   "samples_near_kin": 127,
+   "samples_nearest_is_kin": 258,
+   "kin_sum": 12.993822843822848,
+   "kin_count": 532,
+   "kin_sum_by_third": [
+    11.498717948717953,
+    1.4951048951048937,
+    0.0
+   ],
+   "kin_count_by_third": [
+    292,
+    240,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3014,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    14,
+    6,
+    16
+   ],
+   "predators_alive_per_family": [
+    7,
+    0,
+    6
+   ],
+   "prey_births": 443,
+   "predator_steps": 98504,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 988,
+   "samples_with_kin": 960,
+   "samples_near_kin": 245,
+   "samples_nearest_is_kin": 468,
+   "kin_sum": 53.74412254412253,
+   "kin_count": 960,
+   "kin_sum_by_third": [
+    20.392918192918188,
+    16.129759129759133,
+    17.22144522144521
+   ],
+   "kin_count_by_third": [
+    304,
+    312,
+    344
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3015,
+   "physics_steps": 2831,
+   "outcome": "prey_extinct",
+   "predator_births": 12,
+   "predator_births_per_family": [
+    4,
+    3,
+    5
+   ],
+   "predators_alive_per_family": [
+    5,
+    2,
+    5
+   ],
+   "prey_births": 162,
+   "predator_steps": 36232,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 355,
+   "samples_with_kin": 355,
+   "samples_near_kin": 74,
+   "samples_nearest_is_kin": 130,
+   "kin_sum": 23.332084582084587,
+   "kin_count": 355,
+   "kin_sum_by_third": [
+    19.968448218448223,
+    3.3636363636363624,
+    0.0
+   ],
+   "kin_count_by_third": [
+    331,
+    24,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3016,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 30,
+   "predator_births_per_family": [
+    10,
+    0,
+    20
+   ],
+   "predators_alive_per_family": [
+    5,
+    0,
+    7
+   ],
+   "prey_births": 449,
+   "predator_steps": 91762,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 919,
+   "samples_with_kin": 916,
+   "samples_near_kin": 218,
+   "samples_nearest_is_kin": 441,
+   "kin_sum": 22.23642468642469,
+   "kin_count": 916,
+   "kin_sum_by_third": [
+    13.92610167610168,
+    -0.9745254745254748,
+    9.284848484848485
+   ],
+   "kin_count_by_third": [
+    286,
+    310,
+    320
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3017,
+   "physics_steps": 6090,
+   "outcome": "prey_extinct",
+   "predator_births": 29,
+   "predator_births_per_family": [
+    3,
+    22,
+    4
+   ],
+   "predators_alive_per_family": [
+    2,
+    7,
+    3
+   ],
+   "prey_births": 334,
+   "predator_steps": 70609,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 695,
+   "samples_with_kin": 675,
+   "samples_near_kin": 179,
+   "samples_nearest_is_kin": 325,
+   "kin_sum": 35.5908868908869,
+   "kin_count": 675,
+   "kin_sum_by_third": [
+    35.88367188367188,
+    6.798124098124104,
+    -7.090909090909089
+   ],
+   "kin_count_by_third": [
+    293,
+    301,
+    81
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3018,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 28,
+   "predator_births_per_family": [
+    0,
+    24,
+    4
+   ],
+   "predators_alive_per_family": [
+    0,
+    11,
+    1
+   ],
+   "prey_births": 452,
+   "predator_steps": 94213,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 943,
+   "samples_with_kin": 911,
+   "samples_near_kin": 258,
+   "samples_nearest_is_kin": 573,
+   "kin_sum": -3.915501165501159,
+   "kin_count": 911,
+   "kin_sum_by_third": [
+    6.262121212121214,
+    -6.25034965034965,
+    -3.9272727272727237
+   ],
+   "kin_count_by_third": [
+    293,
+    332,
+    286
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3019,
+   "physics_steps": 2156,
+   "outcome": "prey_extinct",
+   "predator_births": 8,
+   "predator_births_per_family": [
+    2,
+    3,
+    3
+   ],
+   "predators_alive_per_family": [
+    4,
+    3,
+    4
+   ],
+   "prey_births": 109,
+   "predator_steps": 26453,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 260,
+   "samples_with_kin": 260,
+   "samples_near_kin": 49,
+   "samples_nearest_is_kin": 78,
+   "kin_sum": 4.5099900099900125,
+   "kin_count": 260,
+   "kin_sum_by_third": [
+    4.5099900099900125,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    260,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3020,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    28,
+    6,
+    1
+   ],
+   "predators_alive_per_family": [
+    10,
+    2,
+    0
+   ],
+   "prey_births": 467,
+   "predator_steps": 93986,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 939,
+   "samples_with_kin": 915,
+   "samples_near_kin": 287,
+   "samples_nearest_is_kin": 529,
+   "kin_sum": 53.483816183816174,
+   "kin_count": 915,
+   "kin_sum_by_third": [
+    8.957070707070708,
+    47.93941058941059,
+    -3.4126651126651235
+   ],
+   "kin_count_by_third": [
+    258,
+    327,
+    330
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3021,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    19,
+    2,
+    15
+   ],
+   "predators_alive_per_family": [
+    6,
+    0,
+    6
+   ],
+   "prey_births": 478,
+   "predator_steps": 96609,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 964,
+   "samples_with_kin": 958,
+   "samples_near_kin": 251,
+   "samples_nearest_is_kin": 434,
+   "kin_sum": 22.978227328227323,
+   "kin_count": 958,
+   "kin_sum_by_third": [
+    12.070046620046622,
+    -10.282029082029084,
+    21.190209790209785
+   ],
+   "kin_count_by_third": [
+    314,
+    313,
+    331
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3022,
+   "physics_steps": 7852,
+   "outcome": "prey_extinct",
+   "predator_births": 25,
+   "predator_births_per_family": [
+    0,
+    5,
+    20
+   ],
+   "predators_alive_per_family": [
+    0,
+    3,
+    10
+   ],
+   "prey_births": 450,
+   "predator_steps": 90580,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 903,
+   "samples_with_kin": 882,
+   "samples_near_kin": 245,
+   "samples_nearest_is_kin": 500,
+   "kin_sum": -6.161754911754901,
+   "kin_count": 882,
+   "kin_sum_by_third": [
+    0.8387112887112935,
+    -20.83682983682983,
+    13.836363636363632
+   ],
+   "kin_count_by_third": [
+    271,
+    342,
+    269
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3023,
+   "physics_steps": 3919,
+   "outcome": "prey_extinct",
+   "predator_births": 20,
+   "predator_births_per_family": [
+    12,
+    0,
+    8
+   ],
+   "predators_alive_per_family": [
+    10,
+    0,
+    4
+   ],
+   "prey_births": 224,
+   "predator_steps": 47220,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 475,
+   "samples_with_kin": 474,
+   "samples_near_kin": 101,
+   "samples_nearest_is_kin": 208,
+   "kin_sum": 17.067082917082928,
+   "kin_count": 474,
+   "kin_sum_by_third": [
+    5.004612054612065,
+    12.062470862470864,
+    0.0
+   ],
+   "kin_count_by_third": [
+    312,
+    162,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3024,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 30,
+   "predator_births_per_family": [
+    4,
+    18,
+    8
+   ],
+   "predators_alive_per_family": [
+    4,
+    6,
+    2
+   ],
+   "prey_births": 468,
+   "predator_steps": 94413,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 952,
+   "samples_with_kin": 907,
+   "samples_near_kin": 250,
+   "samples_nearest_is_kin": 423,
+   "kin_sum": 13.454406704406708,
+   "kin_count": 907,
+   "kin_sum_by_third": [
+    -7.366083916083917,
+    4.1573204573204565,
+    16.663170163170168
+   ],
+   "kin_count_by_third": [
+    296,
+    306,
+    305
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3025,
+   "physics_steps": 5346,
+   "outcome": "prey_extinct",
+   "predator_births": 18,
+   "predator_births_per_family": [
+    10,
+    8,
+    0
+   ],
+   "predators_alive_per_family": [
+    7,
+    9,
+    0
+   ],
+   "prey_births": 299,
+   "predator_steps": 63986,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 634,
+   "samples_with_kin": 627,
+   "samples_near_kin": 99,
+   "samples_nearest_is_kin": 181,
+   "kin_sum": -73.44527139527139,
+   "kin_count": 627,
+   "kin_sum_by_third": [
+    -30.35909090909091,
+    -43.086180486180474,
+    0.0
+   ],
+   "kin_count_by_third": [
+    289,
+    338,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3026,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    5,
+    13,
+    15
+   ],
+   "predators_alive_per_family": [
+    0,
+    6,
+    9
+   ],
+   "prey_births": 459,
+   "predator_steps": 96902,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 974,
+   "samples_with_kin": 967,
+   "samples_near_kin": 223,
+   "samples_nearest_is_kin": 341,
+   "kin_sum": 9.390126540126545,
+   "kin_count": 967,
+   "kin_sum_by_third": [
+    12.731818181818182,
+    -6.657575757575754,
+    3.315884115884116
+   ],
+   "kin_count_by_third": [
+    305,
+    320,
+    342
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3027,
+   "physics_steps": 5260,
+   "outcome": "prey_extinct",
+   "predator_births": 22,
+   "predator_births_per_family": [
+    6,
+    11,
+    5
+   ],
+   "predators_alive_per_family": [
+    4,
+    7,
+    4
+   ],
+   "prey_births": 303,
+   "predator_steps": 62803,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 626,
+   "samples_with_kin": 619,
+   "samples_near_kin": 149,
+   "samples_nearest_is_kin": 239,
+   "kin_sum": 36.058086358086356,
+   "kin_count": 619,
+   "kin_sum_by_third": [
+    19.88787878787879,
+    16.170207570207566,
+    0.0
+   ],
+   "kin_count_by_third": [
+    298,
+    321,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3028,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    0,
+    16,
+    16
+   ],
+   "predators_alive_per_family": [
+    0,
+    8,
+    3
+   ],
+   "prey_births": 472,
+   "predator_steps": 94914,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 948,
+   "samples_with_kin": 936,
+   "samples_near_kin": 235,
+   "samples_nearest_is_kin": 461,
+   "kin_sum": 9.227988677988687,
+   "kin_count": 936,
+   "kin_sum_by_third": [
+    17.979370629370624,
+    2.363769563769569,
+    -11.115151515151506
+   ],
+   "kin_count_by_third": [
+    289,
+    330,
+    317
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3029,
+   "physics_steps": 6577,
+   "outcome": "prey_extinct",
+   "predator_births": 26,
+   "predator_births_per_family": [
+    5,
+    14,
+    7
+   ],
+   "predators_alive_per_family": [
+    0,
+    10,
+    3
+   ],
+   "prey_births": 380,
+   "predator_steps": 75377,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 748,
+   "samples_with_kin": 729,
+   "samples_near_kin": 192,
+   "samples_nearest_is_kin": 369,
+   "kin_sum": 57.527433677433656,
+   "kin_count": 729,
+   "kin_sum_by_third": [
+    26.949811299811298,
+    21.068531468531457,
+    9.5090909090909
+   ],
+   "kin_count_by_third": [
+    292,
+    293,
+    144
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3030,
+   "physics_steps": 3288,
+   "outcome": "prey_extinct",
+   "predator_births": 11,
+   "predator_births_per_family": [
+    2,
+    4,
+    5
+   ],
+   "predators_alive_per_family": [
+    2,
+    5,
+    6
+   ],
+   "prey_births": 196,
+   "predator_steps": 34988,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 341,
+   "samples_with_kin": 331,
+   "samples_near_kin": 56,
+   "samples_nearest_is_kin": 117,
+   "kin_sum": 7.78162393162393,
+   "kin_count": 331,
+   "kin_sum_by_third": [
+    -0.21837606837606893,
+    7.999999999999999,
+    0.0
+   ],
+   "kin_count_by_third": [
+    253,
+    78,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3031,
+   "physics_steps": 6773,
+   "outcome": "prey_extinct",
+   "predator_births": 27,
+   "predator_births_per_family": [
+    7,
+    13,
+    7
+   ],
+   "predators_alive_per_family": [
+    4,
+    5,
+    3
+   ],
+   "prey_births": 363,
+   "predator_steps": 80000,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 792,
+   "samples_with_kin": 778,
+   "samples_near_kin": 155,
+   "samples_nearest_is_kin": 278,
+   "kin_sum": 19.45083805083805,
+   "kin_count": 778,
+   "kin_sum_by_third": [
+    4.077489177489179,
+    -5.168376068376064,
+    20.541724941724937
+   ],
+   "kin_count_by_third": [
+    309,
+    295,
+    174
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3032,
+   "physics_steps": 2656,
+   "outcome": "prey_extinct",
+   "predator_births": 16,
+   "predator_births_per_family": [
+    3,
+    10,
+    3
+   ],
+   "predators_alive_per_family": [
+    5,
+    9,
+    1
+   ],
+   "prey_births": 148,
+   "predator_steps": 31614,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 310,
+   "samples_with_kin": 306,
+   "samples_near_kin": 87,
+   "samples_nearest_is_kin": 123,
+   "kin_sum": 23.07449217449218,
+   "kin_count": 306,
+   "kin_sum_by_third": [
+    23.07449217449218,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    306,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3033,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 40,
+   "predator_births_per_family": [
+    32,
+    3,
+    5
+   ],
+   "predators_alive_per_family": [
+    11,
+    0,
+    0
+   ],
+   "prey_births": 466,
+   "predator_steps": 96100,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 963,
+   "samples_with_kin": 926,
+   "samples_near_kin": 297,
+   "samples_nearest_is_kin": 621,
+   "kin_sum": 0.8988344988344954,
+   "kin_count": 867,
+   "kin_sum_by_third": [
+    8.546853146853147,
+    -3.3146853146853164,
+    -4.333333333333335
+   ],
+   "kin_count_by_third": [
+    301,
+    313,
+    253
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3034,
+   "physics_steps": 6501,
+   "outcome": "prey_extinct",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    1,
+    24,
+    8
+   ],
+   "predators_alive_per_family": [
+    0,
+    9,
+    4
+   ],
+   "prey_births": 358,
+   "predator_steps": 79967,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 802,
+   "samples_with_kin": 800,
+   "samples_near_kin": 214,
+   "samples_nearest_is_kin": 407,
+   "kin_sum": 37.89437229437229,
+   "kin_count": 800,
+   "kin_sum_by_third": [
+    5.470762570762572,
+    7.855178155178155,
+    24.568431568431564
+   ],
+   "kin_count_by_third": [
+    304,
+    329,
+    167
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3035,
+   "physics_steps": 5072,
+   "outcome": "prey_extinct",
+   "predator_births": 15,
+   "predator_births_per_family": [
+    8,
+    4,
+    3
+   ],
+   "predators_alive_per_family": [
+    7,
+    3,
+    3
+   ],
+   "prey_births": 263,
+   "predator_steps": 56765,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 560,
+   "samples_with_kin": 559,
+   "samples_near_kin": 79,
+   "samples_nearest_is_kin": 170,
+   "kin_sum": 0.5428626928626894,
+   "kin_count": 559,
+   "kin_sum_by_third": [
+    -7.252020202020203,
+    7.7948828948828925,
+    0.0
+   ],
+   "kin_count_by_third": [
+    291,
+    268,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3036,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    1,
+    14,
+    16
+   ],
+   "predators_alive_per_family": [
+    0,
+    4,
+    8
+   ],
+   "prey_births": 445,
+   "predator_steps": 96941,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 969,
+   "samples_with_kin": 960,
+   "samples_near_kin": 209,
+   "samples_nearest_is_kin": 392,
+   "kin_sum": 2.676595626595631,
+   "kin_count": 960,
+   "kin_sum_by_third": [
+    11.99475524475525,
+    2.395904095904097,
+    -11.714063714063716
+   ],
+   "kin_count_by_third": [
+    302,
+    340,
+    318
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3037,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    30,
+    2,
+    0
+   ],
+   "predators_alive_per_family": [
+    13,
+    0,
+    0
+   ],
+   "prey_births": 452,
+   "predator_steps": 92471,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 930,
+   "samples_with_kin": 901,
+   "samples_near_kin": 321,
+   "samples_nearest_is_kin": 610,
+   "kin_sum": 14.76035076035075,
+   "kin_count": 862,
+   "kin_sum_by_third": [
+    15.463170163170165,
+    -1.6119103119103229,
+    0.9090909090909092
+   ],
+   "kin_count_by_third": [
+    282,
+    319,
+    261
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3038,
+   "physics_steps": 3350,
+   "outcome": "prey_extinct",
+   "predator_births": 19,
+   "predator_births_per_family": [
+    4,
+    14,
+    1
+   ],
+   "predators_alive_per_family": [
+    0,
+    12,
+    1
+   ],
+   "prey_births": 190,
+   "predator_steps": 41817,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 414,
+   "samples_with_kin": 408,
+   "samples_near_kin": 107,
+   "samples_nearest_is_kin": 200,
+   "kin_sum": 21.747402597402598,
+   "kin_count": 408,
+   "kin_sum_by_third": [
+    17.39075924075924,
+    4.356643356643357,
+    0.0
+   ],
+   "kin_count_by_third": [
+    316,
+    92,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3039,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    21,
+    12,
+    0
+   ],
+   "predators_alive_per_family": [
+    9,
+    3,
+    0
+   ],
+   "prey_births": 463,
+   "predator_steps": 95005,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 952,
+   "samples_with_kin": 931,
+   "samples_near_kin": 245,
+   "samples_nearest_is_kin": 480,
+   "kin_sum": 43.86703296703297,
+   "kin_count": 931,
+   "kin_sum_by_third": [
+    12.580086580086583,
+    31.263636363636373,
+    0.02331002331001475
+   ],
+   "kin_count_by_third": [
+    267,
+    316,
+    348
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3040,
+   "physics_steps": 6791,
+   "outcome": "prey_extinct",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    4,
+    5,
+    23
+   ],
+   "predators_alive_per_family": [
+    1,
+    0,
+    12
+   ],
+   "prey_births": 356,
+   "predator_steps": 81776,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 808,
+   "samples_with_kin": 789,
+   "samples_near_kin": 207,
+   "samples_nearest_is_kin": 415,
+   "kin_sum": 47.91673326673328,
+   "kin_count": 789,
+   "kin_sum_by_third": [
+    29.673165723165738,
+    16.415129315129313,
+    1.8284382284382286
+   ],
+   "kin_count_by_third": [
+    313,
+    306,
+    170
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3041,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    17,
+    10,
+    5
+   ],
+   "predators_alive_per_family": [
+    5,
+    4,
+    3
+   ],
+   "prey_births": 455,
+   "predator_steps": 94976,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 954,
+   "samples_with_kin": 940,
+   "samples_near_kin": 206,
+   "samples_nearest_is_kin": 363,
+   "kin_sum": 47.67030747030748,
+   "kin_count": 940,
+   "kin_sum_by_third": [
+    23.66073371073372,
+    20.119230769230764,
+    3.890342990342991
+   ],
+   "kin_count_by_third": [
+    304,
+    326,
+    310
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3042,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    15,
+    14,
+    3
+   ],
+   "predators_alive_per_family": [
+    6,
+    3,
+    0
+   ],
+   "prey_births": 467,
+   "predator_steps": 95895,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 961,
+   "samples_with_kin": 956,
+   "samples_near_kin": 244,
+   "samples_nearest_is_kin": 460,
+   "kin_sum": 74.6931068931069,
+   "kin_count": 956,
+   "kin_sum_by_third": [
+    19.06156066156066,
+    23.338461538461544,
+    32.293084693084694
+   ],
+   "kin_count_by_third": [
+    313,
+    330,
+    313
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3043,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    9,
+    3,
+    24
+   ],
+   "predators_alive_per_family": [
+    0,
+    0,
+    14
+   ],
+   "prey_births": 437,
+   "predator_steps": 96014,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 965,
+   "samples_with_kin": 928,
+   "samples_near_kin": 285,
+   "samples_nearest_is_kin": 555,
+   "kin_sum": 34.96847596847596,
+   "kin_count": 694,
+   "kin_sum_by_third": [
+    20.870152070152063,
+    7.461960261960263,
+    6.636363636363637
+   ],
+   "kin_count_by_third": [
+    300,
+    297,
+    97
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3044,
+   "physics_steps": 1991,
+   "outcome": "prey_extinct",
+   "predator_births": 7,
+   "predator_births_per_family": [
+    1,
+    3,
+    3
+   ],
+   "predators_alive_per_family": [
+    3,
+    5,
+    6
+   ],
+   "prey_births": 113,
+   "predator_steps": 23177,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 222,
+   "samples_with_kin": 222,
+   "samples_near_kin": 34,
+   "samples_nearest_is_kin": 61,
+   "kin_sum": -1.20337995337995,
+   "kin_count": 222,
+   "kin_sum_by_third": [
+    -1.20337995337995,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    222,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3045,
+   "physics_steps": 7731,
+   "outcome": "prey_extinct",
+   "predator_births": 39,
+   "predator_births_per_family": [
+    30,
+    8,
+    1
+   ],
+   "predators_alive_per_family": [
+    13,
+    0,
+    0
+   ],
+   "prey_births": 443,
+   "predator_steps": 95595,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 952,
+   "samples_with_kin": 940,
+   "samples_near_kin": 298,
+   "samples_nearest_is_kin": 619,
+   "kin_sum": 24.058691308691312,
+   "kin_count": 730,
+   "kin_sum_by_third": [
+    -0.5134698634698637,
+    22.061050061050068,
+    2.51111111111111
+   ],
+   "kin_count_by_third": [
+    315,
+    333,
+    82
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3046,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 29,
+   "predator_births_per_family": [
+    7,
+    3,
+    19
+   ],
+   "predators_alive_per_family": [
+    2,
+    0,
+    10
+   ],
+   "prey_births": 464,
+   "predator_steps": 93934,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 939,
+   "samples_with_kin": 936,
+   "samples_near_kin": 214,
+   "samples_nearest_is_kin": 383,
+   "kin_sum": 38.04937284937285,
+   "kin_count": 936,
+   "kin_sum_by_third": [
+    17.565967365967367,
+    -20.964502164502164,
+    41.44790764790765
+   ],
+   "kin_count_by_third": [
+    299,
+    324,
+    313
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3047,
+   "physics_steps": 4853,
+   "outcome": "prey_extinct",
+   "predator_births": 23,
+   "predator_births_per_family": [
+    0,
+    22,
+    1
+   ],
+   "predators_alive_per_family": [
+    0,
+    13,
+    0
+   ],
+   "prey_births": 266,
+   "predator_steps": 58338,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 578,
+   "samples_with_kin": 557,
+   "samples_near_kin": 165,
+   "samples_nearest_is_kin": 393,
+   "kin_sum": 24.087684537684545,
+   "kin_count": 531,
+   "kin_sum_by_third": [
+    24.532128982128985,
+    -0.4444444444444411,
+    0.0
+   ],
+   "kin_count_by_third": [
+    319,
+    212,
+    0
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3048,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    18,
+    10,
+    3
+   ],
+   "predators_alive_per_family": [
+    9,
+    5,
+    0
+   ],
+   "prey_births": 452,
+   "predator_steps": 96113,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 961,
+   "samples_with_kin": 949,
+   "samples_near_kin": 219,
+   "samples_nearest_is_kin": 419,
+   "kin_sum": 0.5515928515928525,
+   "kin_count": 949,
+   "kin_sum_by_third": [
+    18.9949494949495,
+    -11.209457209457213,
+    -7.233899433899433
+   ],
+   "kin_count_by_third": [
+    298,
+    310,
+    341
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3049,
+   "physics_steps": 4696,
+   "outcome": "prey_extinct",
+   "predator_births": 26,
+   "predator_births_per_family": [
+    13,
+    10,
+    3
+   ],
+   "predators_alive_per_family": [
+    7,
+    4,
+    2
+   ],
+   "prey_births": 269,
+   "predator_steps": 57492,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 562,
+   "samples_with_kin": 554,
+   "samples_near_kin": 123,
+   "samples_nearest_is_kin": 188,
+   "kin_sum": 8.596486846486844,
+   "kin_count": 554,
+   "kin_sum_by_third": [
+    -1.0832001332001377,
+    9.67968697968698,
+    0.0
+   ],
+   "kin_count_by_third": [
+    338,
+    216,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3050,
+   "physics_steps": 3802,
+   "outcome": "prey_extinct",
+   "predator_births": 23,
+   "predator_births_per_family": [
+    2,
+    5,
+    16
+   ],
+   "predators_alive_per_family": [
+    2,
+    5,
+    8
+   ],
+   "prey_births": 227,
+   "predator_steps": 43968,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 444,
+   "samples_with_kin": 444,
+   "samples_near_kin": 109,
+   "samples_nearest_is_kin": 203,
+   "kin_sum": 49.34847374847375,
+   "kin_count": 444,
+   "kin_sum_by_third": [
+    27.101709401709403,
+    22.246764346764344,
+    0.0
+   ],
+   "kin_count_by_third": [
+    301,
+    143,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3051,
+   "physics_steps": 5402,
+   "outcome": "prey_extinct",
+   "predator_births": 26,
+   "predator_births_per_family": [
+    18,
+    1,
+    7
+   ],
+   "predators_alive_per_family": [
+    10,
+    0,
+    5
+   ],
+   "prey_births": 302,
+   "predator_steps": 64491,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 646,
+   "samples_with_kin": 642,
+   "samples_near_kin": 162,
+   "samples_nearest_is_kin": 299,
+   "kin_sum": 22.165334665334665,
+   "kin_count": 642,
+   "kin_sum_by_third": [
+    12.780808080808079,
+    7.241669441669442,
+    2.1428571428571432
+   ],
+   "kin_count_by_third": [
+    300,
+    327,
+    15
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3052,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 29,
+   "predator_births_per_family": [
+    8,
+    4,
+    17
+   ],
+   "predators_alive_per_family": [
+    3,
+    1,
+    8
+   ],
+   "prey_births": 458,
+   "predator_steps": 94825,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 948,
+   "samples_with_kin": 916,
+   "samples_near_kin": 218,
+   "samples_nearest_is_kin": 423,
+   "kin_sum": 48.8485125985126,
+   "kin_count": 916,
+   "kin_sum_by_third": [
+    8.400649350649346,
+    35.30427350427351,
+    5.143589743589743
+   ],
+   "kin_count_by_third": [
+    277,
+    334,
+    305
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3053,
+   "physics_steps": 1137,
+   "outcome": "prey_extinct",
+   "predator_births": 8,
+   "predator_births_per_family": [
+    4,
+    2,
+    2
+   ],
+   "predators_alive_per_family": [
+    7,
+    3,
+    5
+   ],
+   "prey_births": 74,
+   "predator_steps": 13199,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 129,
+   "samples_with_kin": 129,
+   "samples_near_kin": 30,
+   "samples_nearest_is_kin": 47,
+   "kin_sum": 10.880952380952381,
+   "kin_count": 129,
+   "kin_sum_by_third": [
+    10.880952380952381,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    129,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3054,
+   "physics_steps": 1986,
+   "outcome": "prey_extinct",
+   "predator_births": 11,
+   "predator_births_per_family": [
+    3,
+    2,
+    6
+   ],
+   "predators_alive_per_family": [
+    5,
+    5,
+    5
+   ],
+   "prey_births": 118,
+   "predator_steps": 23881,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 227,
+   "samples_with_kin": 227,
+   "samples_near_kin": 62,
+   "samples_nearest_is_kin": 84,
+   "kin_sum": 16.03514818514818,
+   "kin_count": 227,
+   "kin_sum_by_third": [
+    16.03514818514818,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    227,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3055,
+   "physics_steps": 5416,
+   "outcome": "prey_extinct",
+   "predator_births": 23,
+   "predator_births_per_family": [
+    9,
+    0,
+    14
+   ],
+   "predators_alive_per_family": [
+    6,
+    1,
+    7
+   ],
+   "prey_births": 297,
+   "predator_steps": 56399,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 565,
+   "samples_with_kin": 539,
+   "samples_near_kin": 120,
+   "samples_nearest_is_kin": 183,
+   "kin_sum": -3.573287823287827,
+   "kin_count": 539,
+   "kin_sum_by_third": [
+    15.399239649239645,
+    -15.434065934065933,
+    -3.538461538461539
+   ],
+   "kin_count_by_third": [
+    280,
+    246,
+    13
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3056,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    8,
+    3,
+    21
+   ],
+   "predators_alive_per_family": [
+    3,
+    0,
+    7
+   ],
+   "prey_births": 435,
+   "predator_steps": 96201,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 961,
+   "samples_with_kin": 944,
+   "samples_near_kin": 210,
+   "samples_nearest_is_kin": 386,
+   "kin_sum": 12.459673659673662,
+   "kin_count": 944,
+   "kin_sum_by_third": [
+    12.533333333333335,
+    -4.4677544677544665,
+    4.394094794094794
+   ],
+   "kin_count_by_third": [
+    295,
+    332,
+    317
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3057,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    1,
+    32,
+    0
+   ],
+   "predators_alive_per_family": [
+    0,
+    10,
+    0
+   ],
+   "prey_births": 479,
+   "predator_steps": 93895,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 938,
+   "samples_with_kin": 905,
+   "samples_near_kin": 350,
+   "samples_nearest_is_kin": 733,
+   "kin_sum": -0.9851204351204275,
+   "kin_count": 474,
+   "kin_sum_by_third": [
+    3.0148795648795685,
+    -3.999999999999996,
+    0.0
+   ],
+   "kin_count_by_third": [
+    290,
+    184,
+    0
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3058,
+   "physics_steps": 4622,
+   "outcome": "prey_extinct",
+   "predator_births": 22,
+   "predator_births_per_family": [
+    2,
+    13,
+    7
+   ],
+   "predators_alive_per_family": [
+    0,
+    6,
+    6
+   ],
+   "prey_births": 260,
+   "predator_steps": 54438,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 542,
+   "samples_with_kin": 538,
+   "samples_near_kin": 136,
+   "samples_nearest_is_kin": 228,
+   "kin_sum": 28.28904428904429,
+   "kin_count": 538,
+   "kin_sum_by_third": [
+    11.40011655011655,
+    16.88892773892774,
+    0.0
+   ],
+   "kin_count_by_third": [
+    314,
+    224,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3059,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 40,
+   "predator_births_per_family": [
+    5,
+    34,
+    1
+   ],
+   "predators_alive_per_family": [
+    4,
+    11,
+    0
+   ],
+   "prey_births": 470,
+   "predator_steps": 95738,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 958,
+   "samples_with_kin": 927,
+   "samples_near_kin": 326,
+   "samples_nearest_is_kin": 619,
+   "kin_sum": -6.40936285936287,
+   "kin_count": 927,
+   "kin_sum_by_third": [
+    4.975396825396826,
+    -3.486713286713289,
+    -7.898046398046408
+   ],
+   "kin_count_by_third": [
+    274,
+    324,
+    329
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3060,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    2,
+    11,
+    22
+   ],
+   "predators_alive_per_family": [
+    0,
+    1,
+    8
+   ],
+   "prey_births": 484,
+   "predator_steps": 98029,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 985,
+   "samples_with_kin": 964,
+   "samples_near_kin": 270,
+   "samples_nearest_is_kin": 456,
+   "kin_sum": 29.446386946386955,
+   "kin_count": 964,
+   "kin_sum_by_third": [
+    15.453296703296706,
+    0.956177156177159,
+    13.036913086913088
+   ],
+   "kin_count_by_third": [
+    309,
+    319,
+    336
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3061,
+   "physics_steps": 1134,
+   "outcome": "prey_extinct",
+   "predator_births": 6,
+   "predator_births_per_family": [
+    2,
+    1,
+    3
+   ],
+   "predators_alive_per_family": [
+    5,
+    3,
+    6
+   ],
+   "prey_births": 71,
+   "predator_steps": 13648,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 134,
+   "samples_with_kin": 134,
+   "samples_near_kin": 33,
+   "samples_nearest_is_kin": 55,
+   "kin_sum": 15.652447552447557,
+   "kin_count": 134,
+   "kin_sum_by_third": [
+    15.652447552447557,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    134,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3062,
+   "physics_steps": 4181,
+   "outcome": "prey_extinct",
+   "predator_births": 18,
+   "predator_births_per_family": [
+    5,
+    6,
+    7
+   ],
+   "predators_alive_per_family": [
+    0,
+    6,
+    5
+   ],
+   "prey_births": 237,
+   "predator_steps": 49762,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 488,
+   "samples_with_kin": 482,
+   "samples_near_kin": 84,
+   "samples_nearest_is_kin": 178,
+   "kin_sum": -5.922533022533022,
+   "kin_count": 482,
+   "kin_sum_by_third": [
+    -1.6296037296037276,
+    -4.292929292929294,
+    0.0
+   ],
+   "kin_count_by_third": [
+    295,
+    187,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3063,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 43,
+   "predator_births_per_family": [
+    24,
+    9,
+    10
+   ],
+   "predators_alive_per_family": [
+    11,
+    2,
+    0
+   ],
+   "prey_births": 430,
+   "predator_steps": 97028,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 968,
+   "samples_with_kin": 947,
+   "samples_near_kin": 225,
+   "samples_nearest_is_kin": 410,
+   "kin_sum": 7.70826950826951,
+   "kin_count": 947,
+   "kin_sum_by_third": [
+    15.807858807858809,
+    8.477933177933181,
+    -16.57752247752248
+   ],
+   "kin_count_by_third": [
+    311,
+    311,
+    325
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3064,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 37,
+   "predator_births_per_family": [
+    24,
+    7,
+    6
+   ],
+   "predators_alive_per_family": [
+    6,
+    1,
+    5
+   ],
+   "prey_births": 452,
+   "predator_steps": 95102,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 953,
+   "samples_with_kin": 934,
+   "samples_near_kin": 213,
+   "samples_nearest_is_kin": 386,
+   "kin_sum": 30.941575091575096,
+   "kin_count": 934,
+   "kin_sum_by_third": [
+    0.18621933621933862,
+    17.69448329448329,
+    13.060872460872465
+   ],
+   "kin_count_by_third": [
+    272,
+    337,
+    325
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3065,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    18,
+    0,
+    18
+   ],
+   "predators_alive_per_family": [
+    8,
+    0,
+    4
+   ],
+   "prey_births": 443,
+   "predator_steps": 93405,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 934,
+   "samples_with_kin": 930,
+   "samples_near_kin": 192,
+   "samples_nearest_is_kin": 397,
+   "kin_sum": -34.717332667332656,
+   "kin_count": 930,
+   "kin_sum_by_third": [
+    -7.844805194805202,
+    3.5532689532689616,
+    -30.425796425796417
+   ],
+   "kin_count_by_third": [
+    309,
+    290,
+    331
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3066,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 28,
+   "predator_births_per_family": [
+    14,
+    14,
+    0
+   ],
+   "predators_alive_per_family": [
+    6,
+    5,
+    0
+   ],
+   "prey_births": 456,
+   "predator_steps": 91698,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 914,
+   "samples_with_kin": 909,
+   "samples_near_kin": 222,
+   "samples_nearest_is_kin": 445,
+   "kin_sum": 27.57430347430347,
+   "kin_count": 909,
+   "kin_sum_by_third": [
+    13.408258408258405,
+    -7.748484848484848,
+    21.914529914529915
+   ],
+   "kin_count_by_third": [
+    281,
+    289,
+    339
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3067,
+   "physics_steps": 7219,
+   "outcome": "prey_extinct",
+   "predator_births": 34,
+   "predator_births_per_family": [
+    1,
+    30,
+    3
+   ],
+   "predators_alive_per_family": [
+    0,
+    14,
+    0
+   ],
+   "prey_births": 406,
+   "predator_steps": 85859,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 855,
+   "samples_with_kin": 850,
+   "samples_near_kin": 284,
+   "samples_nearest_is_kin": 599,
+   "kin_sum": 33.43952158952158,
+   "kin_count": 463,
+   "kin_sum_by_third": [
+    25.63649128649128,
+    7.803030303030304,
+    0.0
+   ],
+   "kin_count_by_third": [
+    330,
+    133,
+    0
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3068,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    23,
+    5,
+    4
+   ],
+   "predators_alive_per_family": [
+    8,
+    1,
+    3
+   ],
+   "prey_births": 474,
+   "predator_steps": 92680,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 925,
+   "samples_with_kin": 884,
+   "samples_near_kin": 169,
+   "samples_nearest_is_kin": 388,
+   "kin_sum": 3.072877122877137,
+   "kin_count": 884,
+   "kin_sum_by_third": [
+    11.07198912198912,
+    -12.587534687534678,
+    4.588422688422695
+   ],
+   "kin_count_by_third": [
+    306,
+    285,
+    293
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3069,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    4,
+    11,
+    20
+   ],
+   "predators_alive_per_family": [
+    2,
+    3,
+    8
+   ],
+   "prey_births": 468,
+   "predator_steps": 91098,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 915,
+   "samples_with_kin": 883,
+   "samples_near_kin": 206,
+   "samples_nearest_is_kin": 354,
+   "kin_sum": 36.6424852924853,
+   "kin_count": 883,
+   "kin_sum_by_third": [
+    16.437362637362646,
+    14.792302142302141,
+    5.412820512820508
+   ],
+   "kin_count_by_third": [
+    298,
+    276,
+    309
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3070,
+   "physics_steps": 2955,
+   "outcome": "prey_extinct",
+   "predator_births": 15,
+   "predator_births_per_family": [
+    1,
+    7,
+    7
+   ],
+   "predators_alive_per_family": [
+    1,
+    4,
+    7
+   ],
+   "prey_births": 152,
+   "predator_steps": 34446,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 339,
+   "samples_with_kin": 329,
+   "samples_near_kin": 74,
+   "samples_nearest_is_kin": 130,
+   "kin_sum": 16.31565656565657,
+   "kin_count": 329,
+   "kin_sum_by_third": [
+    14.042929292929296,
+    2.272727272727274,
+    0.0
+   ],
+   "kin_count_by_third": [
+    296,
+    33,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3071,
+   "physics_steps": 1615,
+   "outcome": "prey_extinct",
+   "predator_births": 10,
+   "predator_births_per_family": [
+    3,
+    2,
+    5
+   ],
+   "predators_alive_per_family": [
+    3,
+    4,
+    6
+   ],
+   "prey_births": 94,
+   "predator_steps": 19335,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 193,
+   "samples_with_kin": 193,
+   "samples_near_kin": 42,
+   "samples_nearest_is_kin": 72,
+   "kin_sum": 14.999700299700297,
+   "kin_count": 193,
+   "kin_sum_by_third": [
+    14.999700299700297,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    193,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3072,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    16,
+    7,
+    10
+   ],
+   "predators_alive_per_family": [
+    8,
+    2,
+    2
+   ],
+   "prey_births": 452,
+   "predator_steps": 97770,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 977,
+   "samples_with_kin": 977,
+   "samples_near_kin": 242,
+   "samples_nearest_is_kin": 390,
+   "kin_sum": 66.22557997557999,
+   "kin_count": 977,
+   "kin_sum_by_third": [
+    26.754761904761907,
+    22.04459984459985,
+    17.426218226218232
+   ],
+   "kin_count_by_third": [
+    317,
+    333,
+    327
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3073,
+   "physics_steps": 4703,
+   "outcome": "prey_extinct",
+   "predator_births": 23,
+   "predator_births_per_family": [
+    3,
+    7,
+    13
+   ],
+   "predators_alive_per_family": [
+    0,
+    6,
+    8
+   ],
+   "prey_births": 270,
+   "predator_steps": 53468,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 540,
+   "samples_with_kin": 538,
+   "samples_near_kin": 136,
+   "samples_nearest_is_kin": 258,
+   "kin_sum": 57.06256521256521,
+   "kin_count": 538,
+   "kin_sum_by_third": [
+    31.69685314685314,
+    25.36571206571207,
+    0.0
+   ],
+   "kin_count_by_third": [
+    300,
+    238,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3074,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    4,
+    27,
+    5
+   ],
+   "predators_alive_per_family": [
+    1,
+    12,
+    0
+   ],
+   "prey_births": 451,
+   "predator_steps": 98310,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 987,
+   "samples_with_kin": 945,
+   "samples_near_kin": 304,
+   "samples_nearest_is_kin": 563,
+   "kin_sum": 42.16948606948606,
+   "kin_count": 945,
+   "kin_sum_by_third": [
+    28.766322566322565,
+    17.524708624708627,
+    -4.121545121545132
+   ],
+   "kin_count_by_third": [
+    299,
+    313,
+    333
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3075,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 39,
+   "predator_births_per_family": [
+    16,
+    0,
+    23
+   ],
+   "predators_alive_per_family": [
+    1,
+    0,
+    12
+   ],
+   "prey_births": 462,
+   "predator_steps": 94521,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 949,
+   "samples_with_kin": 934,
+   "samples_near_kin": 275,
+   "samples_nearest_is_kin": 464,
+   "kin_sum": -7.413686313686304,
+   "kin_count": 934,
+   "kin_sum_by_third": [
+    1.2797979797979804,
+    -19.79471639471639,
+    11.101232101232105
+   ],
+   "kin_count_by_third": [
+    277,
+    327,
+    330
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3076,
+   "physics_steps": 4055,
+   "outcome": "prey_extinct",
+   "predator_births": 19,
+   "predator_births_per_family": [
+    7,
+    6,
+    6
+   ],
+   "predators_alive_per_family": [
+    4,
+    4,
+    5
+   ],
+   "prey_births": 219,
+   "predator_steps": 46095,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 454,
+   "samples_with_kin": 454,
+   "samples_near_kin": 68,
+   "samples_nearest_is_kin": 120,
+   "kin_sum": -9.486868686868684,
+   "kin_count": 454,
+   "kin_sum_by_third": [
+    0.06060606060606111,
+    -9.547474747474745,
+    0.0
+   ],
+   "kin_count_by_third": [
+    282,
+    172,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3077,
+   "physics_steps": 1650,
+   "outcome": "prey_extinct",
+   "predator_births": 7,
+   "predator_births_per_family": [
+    3,
+    4,
+    0
+   ],
+   "predators_alive_per_family": [
+    6,
+    7,
+    2
+   ],
+   "prey_births": 90,
+   "predator_steps": 18915,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 186,
+   "samples_with_kin": 186,
+   "samples_near_kin": 30,
+   "samples_nearest_is_kin": 59,
+   "kin_sum": 1.4208791208791212,
+   "kin_count": 186,
+   "kin_sum_by_third": [
+    1.4208791208791212,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    186,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3078,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 39,
+   "predator_births_per_family": [
+    0,
+    28,
+    11
+   ],
+   "predators_alive_per_family": [
+    0,
+    9,
+    3
+   ],
+   "prey_births": 480,
+   "predator_steps": 96763,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 968,
+   "samples_with_kin": 960,
+   "samples_near_kin": 280,
+   "samples_nearest_is_kin": 536,
+   "kin_sum": 39.94538794538794,
+   "kin_count": 960,
+   "kin_sum_by_third": [
+    10.02231102231102,
+    17.61212121212122,
+    12.310955710955705
+   ],
+   "kin_count_by_third": [
+    301,
+    328,
+    331
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3079,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 37,
+   "predator_births_per_family": [
+    20,
+    15,
+    2
+   ],
+   "predators_alive_per_family": [
+    10,
+    3,
+    0
+   ],
+   "prey_births": 474,
+   "predator_steps": 93879,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 938,
+   "samples_with_kin": 929,
+   "samples_near_kin": 192,
+   "samples_nearest_is_kin": 433,
+   "kin_sum": 8.719863469863462,
+   "kin_count": 929,
+   "kin_sum_by_third": [
+    8.135936285936285,
+    5.91608391608391,
+    -5.332156732156734
+   ],
+   "kin_count_by_third": [
+    285,
+    327,
+    317
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3080,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 30,
+   "predator_births_per_family": [
+    6,
+    22,
+    2
+   ],
+   "predators_alive_per_family": [
+    3,
+    7,
+    0
+   ],
+   "prey_births": 438,
+   "predator_steps": 96634,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 965,
+   "samples_with_kin": 957,
+   "samples_near_kin": 221,
+   "samples_nearest_is_kin": 385,
+   "kin_sum": -35.95242535242534,
+   "kin_count": 957,
+   "kin_sum_by_third": [
+    -13.747397047397044,
+    -14.276923076923072,
+    -7.928105228105224
+   ],
+   "kin_count_by_third": [
+    297,
+    340,
+    320
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3081,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 36,
+   "predator_births_per_family": [
+    11,
+    12,
+    13
+   ],
+   "predators_alive_per_family": [
+    3,
+    5,
+    5
+   ],
+   "prey_births": 470,
+   "predator_steps": 96539,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 963,
+   "samples_with_kin": 962,
+   "samples_near_kin": 195,
+   "samples_nearest_is_kin": 313,
+   "kin_sum": 21.871717171717165,
+   "kin_count": 962,
+   "kin_sum_by_third": [
+    14.641647241647242,
+    -7.33869463869464,
+    14.568764568764564
+   ],
+   "kin_count_by_third": [
+    285,
+    335,
+    342
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3082,
+   "physics_steps": 2121,
+   "outcome": "prey_extinct",
+   "predator_births": 9,
+   "predator_births_per_family": [
+    2,
+    3,
+    4
+   ],
+   "predators_alive_per_family": [
+    4,
+    3,
+    7
+   ],
+   "prey_births": 140,
+   "predator_steps": 24344,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 242,
+   "samples_with_kin": 242,
+   "samples_near_kin": 37,
+   "samples_nearest_is_kin": 76,
+   "kin_sum": 5.185664335664335,
+   "kin_count": 242,
+   "kin_sum_by_third": [
+    5.185664335664335,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    242,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3083,
+   "physics_steps": 1751,
+   "outcome": "prey_extinct",
+   "predator_births": 12,
+   "predator_births_per_family": [
+    6,
+    0,
+    6
+   ],
+   "predators_alive_per_family": [
+    5,
+    0,
+    9
+   ],
+   "prey_births": 89,
+   "predator_steps": 21115,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 206,
+   "samples_with_kin": 201,
+   "samples_near_kin": 49,
+   "samples_nearest_is_kin": 62,
+   "kin_sum": -10.738250638250637,
+   "kin_count": 201,
+   "kin_sum_by_third": [
+    -10.738250638250637,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    201,
+    0,
+    0
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3084,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    14,
+    15,
+    4
+   ],
+   "predators_alive_per_family": [
+    8,
+    5,
+    0
+   ],
+   "prey_births": 477,
+   "predator_steps": 90754,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 912,
+   "samples_with_kin": 905,
+   "samples_near_kin": 234,
+   "samples_nearest_is_kin": 394,
+   "kin_sum": 59.27974247974248,
+   "kin_count": 905,
+   "kin_sum_by_third": [
+    8.333333333333337,
+    31.835298035298038,
+    19.111111111111107
+   ],
+   "kin_count_by_third": [
+    261,
+    346,
+    298
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3085,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    21,
+    12,
+    2
+   ],
+   "predators_alive_per_family": [
+    7,
+    5,
+    1
+   ],
+   "prey_births": 467,
+   "predator_steps": 99372,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 996,
+   "samples_with_kin": 954,
+   "samples_near_kin": 238,
+   "samples_nearest_is_kin": 428,
+   "kin_sum": 24.462087912087917,
+   "kin_count": 954,
+   "kin_sum_by_third": [
+    14.064663114663114,
+    -1.8076923076923093,
+    12.20511710511711
+   ],
+   "kin_count_by_third": [
+    291,
+    329,
+    334
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3086,
+   "physics_steps": 4288,
+   "outcome": "prey_extinct",
+   "predator_births": 15,
+   "predator_births_per_family": [
+    6,
+    7,
+    2
+   ],
+   "predators_alive_per_family": [
+    5,
+    4,
+    3
+   ],
+   "prey_births": 225,
+   "predator_steps": 47936,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 469,
+   "samples_with_kin": 468,
+   "samples_near_kin": 84,
+   "samples_nearest_is_kin": 150,
+   "kin_sum": 5.7050505050505045,
+   "kin_count": 468,
+   "kin_sum_by_third": [
+    -3.933333333333332,
+    9.638383838383836,
+    0.0
+   ],
+   "kin_count_by_third": [
+    292,
+    176,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3087,
+   "physics_steps": 1773,
+   "outcome": "prey_extinct",
+   "predator_births": 9,
+   "predator_births_per_family": [
+    2,
+    4,
+    3
+   ],
+   "predators_alive_per_family": [
+    3,
+    5,
+    5
+   ],
+   "prey_births": 103,
+   "predator_steps": 20847,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 200,
+   "samples_with_kin": 200,
+   "samples_near_kin": 34,
+   "samples_nearest_is_kin": 59,
+   "kin_sum": 1.7656399156399172,
+   "kin_count": 200,
+   "kin_sum_by_third": [
+    1.7656399156399172,
+    0.0,
+    0.0
+   ],
+   "kin_count_by_third": [
+    200,
+    0,
+    0
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3088,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    1,
+    13,
+    19
+   ],
+   "predators_alive_per_family": [
+    0,
+    6,
+    6
+   ],
+   "prey_births": 496,
+   "predator_steps": 93549,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 938,
+   "samples_with_kin": 922,
+   "samples_near_kin": 223,
+   "samples_nearest_is_kin": 405,
+   "kin_sum": 5.210517260517266,
+   "kin_count": 922,
+   "kin_sum_by_third": [
+    10.940442890442899,
+    -1.9157842157842153,
+    -3.814141414141418
+   ],
+   "kin_count_by_third": [
+    295,
+    334,
+    293
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3089,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    9,
+    5,
+    21
+   ],
+   "predators_alive_per_family": [
+    5,
+    0,
+    7
+   ],
+   "prey_births": 485,
+   "predator_steps": 93203,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 935,
+   "samples_with_kin": 924,
+   "samples_near_kin": 170,
+   "samples_nearest_is_kin": 345,
+   "kin_sum": 18.918919968919973,
+   "kin_count": 924,
+   "kin_sum_by_third": [
+    -1.8051670551670496,
+    12.848717948717946,
+    7.875369075369077
+   ],
+   "kin_count_by_third": [
+    287,
+    340,
+    297
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3090,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    12,
+    8,
+    15
+   ],
+   "predators_alive_per_family": [
+    3,
+    4,
+    6
+   ],
+   "prey_births": 470,
+   "predator_steps": 98788,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 988,
+   "samples_with_kin": 988,
+   "samples_near_kin": 186,
+   "samples_nearest_is_kin": 325,
+   "kin_sum": 12.125707625707623,
+   "kin_count": 988,
+   "kin_sum_by_third": [
+    10.003096903096901,
+    -7.521212121212123,
+    9.643822843822845
+   ],
+   "kin_count_by_third": [
+    306,
+    356,
+    326
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3091,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    15,
+    8,
+    10
+   ],
+   "predators_alive_per_family": [
+    3,
+    4,
+    5
+   ],
+   "prey_births": 441,
+   "predator_steps": 96811,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 972,
+   "samples_with_kin": 956,
+   "samples_near_kin": 183,
+   "samples_nearest_is_kin": 365,
+   "kin_sum": 37.86080586080583,
+   "kin_count": 956,
+   "kin_sum_by_third": [
+    24.022533022533008,
+    5.015151515151507,
+    8.823121323121322
+   ],
+   "kin_count_by_third": [
+    288,
+    340,
+    328
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3092,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 33,
+   "predator_births_per_family": [
+    28,
+    4,
+    1
+   ],
+   "predators_alive_per_family": [
+    11,
+    0,
+    0
+   ],
+   "prey_births": 462,
+   "predator_steps": 95184,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 952,
+   "samples_with_kin": 920,
+   "samples_near_kin": 253,
+   "samples_nearest_is_kin": 653,
+   "kin_sum": 33.641225441225444,
+   "kin_count": 579,
+   "kin_sum_by_third": [
+    21.49090909090909,
+    12.150316350316352,
+    0.0
+   ],
+   "kin_count_by_third": [
+    263,
+    316,
+    0
+   ],
+   "families_alive": 1
+  },
+  {
+   "seed": 3093,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 37,
+   "predator_births_per_family": [
+    14,
+    17,
+    6
+   ],
+   "predators_alive_per_family": [
+    6,
+    2,
+    3
+   ],
+   "prey_births": 443,
+   "predator_steps": 98448,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 985,
+   "samples_with_kin": 952,
+   "samples_near_kin": 238,
+   "samples_nearest_is_kin": 381,
+   "kin_sum": 42.834759684759675,
+   "kin_count": 952,
+   "kin_sum_by_third": [
+    22.175796425796428,
+    22.223310023310013,
+    -1.564346764346766
+   ],
+   "kin_count_by_third": [
+    331,
+    317,
+    304
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3094,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 35,
+   "predator_births_per_family": [
+    2,
+    16,
+    17
+   ],
+   "predators_alive_per_family": [
+    0,
+    1,
+    4
+   ],
+   "prey_births": 414,
+   "predator_steps": 93029,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 928,
+   "samples_with_kin": 918,
+   "samples_near_kin": 178,
+   "samples_nearest_is_kin": 386,
+   "kin_sum": 4.430364080364086,
+   "kin_count": 918,
+   "kin_sum_by_third": [
+    24.545493395493402,
+    -1.9317793317793326,
+    -18.183349983349984
+   ],
+   "kin_count_by_third": [
+    313,
+    313,
+    292
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3095,
+   "physics_steps": 6008,
+   "outcome": "prey_extinct",
+   "predator_births": 31,
+   "predator_births_per_family": [
+    2,
+    19,
+    10
+   ],
+   "predators_alive_per_family": [
+    0,
+    10,
+    5
+   ],
+   "prey_births": 331,
+   "predator_steps": 69646,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 694,
+   "samples_with_kin": 675,
+   "samples_near_kin": 165,
+   "samples_nearest_is_kin": 330,
+   "kin_sum": 57.28321123321124,
+   "kin_count": 675,
+   "kin_sum_by_third": [
+    56.2490897990898,
+    4.746275946275948,
+    -3.712154512154514
+   ],
+   "kin_count_by_third": [
+    313,
+    269,
+    93
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3096,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 32,
+   "predator_births_per_family": [
+    5,
+    14,
+    13
+   ],
+   "predators_alive_per_family": [
+    1,
+    10,
+    3
+   ],
+   "prey_births": 434,
+   "predator_steps": 94758,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 947,
+   "samples_with_kin": 934,
+   "samples_near_kin": 191,
+   "samples_nearest_is_kin": 360,
+   "kin_sum": 46.578554778554775,
+   "kin_count": 934,
+   "kin_sum_by_third": [
+    32.090109890109886,
+    9.696969696969699,
+    4.79147519147519
+   ],
+   "kin_count_by_third": [
+    315,
+    292,
+    327
+   ],
+   "families_alive": 3
+  },
+  {
+   "seed": 3097,
+   "physics_steps": 8002,
+   "outcome": "coexist",
+   "predator_births": 29,
+   "predator_births_per_family": [
+    17,
+    1,
+    11
+   ],
+   "predators_alive_per_family": [
+    7,
+    0,
+    4
+   ],
+   "prey_births": 452,
+   "predator_steps": 94235,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 941,
+   "samples_with_kin": 929,
+   "samples_near_kin": 212,
+   "samples_nearest_is_kin": 446,
+   "kin_sum": 27.508585858585853,
+   "kin_count": 929,
+   "kin_sum_by_third": [
+    12.546037296037294,
+    9.62883782883783,
+    5.333710733710733
+   ],
+   "kin_count_by_third": [
+    319,
+    317,
+    293
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3098,
+   "physics_steps": 5837,
+   "outcome": "prey_extinct",
+   "predator_births": 26,
+   "predator_births_per_family": [
+    11,
+    0,
+    15
+   ],
+   "predators_alive_per_family": [
+    3,
+    0,
+    11
+   ],
+   "prey_births": 306,
+   "predator_steps": 68661,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 685,
+   "samples_with_kin": 677,
+   "samples_near_kin": 157,
+   "samples_nearest_is_kin": 319,
+   "kin_sum": 24.12812187812189,
+   "kin_count": 677,
+   "kin_sum_by_third": [
+    7.459124209124214,
+    13.80606060606061,
+    2.8629370629370623
+   ],
+   "kin_count_by_third": [
+    295,
+    318,
+    64
+   ],
+   "families_alive": 2
+  },
+  {
+   "seed": 3099,
+   "physics_steps": 5632,
+   "outcome": "prey_extinct",
+   "predator_births": 19,
+   "predator_births_per_family": [
+    9,
+    4,
+    6
+   ],
+   "predators_alive_per_family": [
+    7,
+    1,
+    4
+   ],
+   "prey_births": 306,
+   "predator_steps": 65559,
+   "family_reward": 0.0,
+   "energy_given": 0.0,
+   "gifts": 0,
+   "samples": 654,
+   "samples_with_kin": 636,
+   "samples_near_kin": 140,
+   "samples_nearest_is_kin": 246,
+   "kin_sum": 38.5469696969697,
+   "kin_count": 636,
+   "kin_sum_by_third": [
+    15.80303030303031,
+    23.986363636363627,
+    -1.2424242424242433
+   ],
+   "kin_count_by_third": [
+    306,
+    295,
+    35
+   ],
+   "families_alive": 3
+  }
+ ]
+}
