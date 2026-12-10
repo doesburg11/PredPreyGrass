@@ -1,6 +1,10 @@
 # Pair bonding, step 5: does a staying male recover when the way back costs him less? (draft 2026-12-09)
 
-**Status: draft for the user, not agreed. Nothing is built or run.** Chosen by the user on 2026-12-09 after
+**Status: draft for the user, not agreed. Nothing is built or run.** Updated 2026-12-10 after sections 19 to
+21 (the user: "write the step 5 screen", after it was proposed as the last test of whether staying can pay
+the father); the design, the tests and the seeds are unchanged from the reviewed draft of 2026-12-09; added
+are the reason below, a stopping rule for the fathers line (a project decision, which changes what follows
+each verdict, not the verdicts), and two limits. Chosen by the user on 2026-12-09 after
 step 4 (section 18): gentler staying, with step 4's rule as an arm beside it, to see whether the rush back or
 the nearness itself is what costs a staying male. Revised twice after Codex reviews of the draft
 (gpt-6.1-sol, medium), which found that halving the speed saves no energy on the way back (below); a third
@@ -17,6 +21,17 @@ keeper's. Staying males had a lower mean age at death, ate less per step, and st
 about a third as much food. Two candidate reasons were named and not separated: **the way back** (the energy
 of running back to her) and **the nearness** (a male near her hunts where she hunts, and is steered instead
 of hunting while he returns).
+
+**Why now (2026-12-10).** Sections 16 and 21 paid fathers for the food they hand over: more food reached
+mothers both times, and the children coming of age were the same (section 16) or fewer (section 21, where a
+child costs twice as much). Section 19 found more children from more delivered food only under one fixed
+checkpoint, under an imposed change of the delivery rule. The added hand-over reward did not increase the
+children coming of age in either trained pair, and a reward added from outside says nothing about whether
+giving pays the giver. Toward the goal of the
+project (cooperation that emerges because it pays), the open question for fathers is whether a male who stays
+near the mother of his child gets more of his own children through to independence than one who leaves. This
+screen asks that, without training, for the cheapest change that step 4 left open: the way back. T3 is that
+question.
 
 ## What the earlier data and the rules suggest (an illustration, not a prediction)
 
@@ -124,6 +139,16 @@ only, no criterion).
 Staying as a fixed rule is closed after this step whatever the outcome. A next step would be of another kind
 (learned staying, courtship feeding or shared paternity) and needs a new decision by the user.
 
+**Stopping rule for the fathers line (a project decision, added 2026-12-10).** If T3 is "not met", "not
+answered" or "stopped early; not evaluated", the fathers line closes. Only "not met" evaluates T3 against its
+registered bar; the other outcomes leave it unanswered, and none of them excludes a smaller benefit, or a
+favourable reading in another arm. In each case the registered T3 criterion for half-speed staying was not
+established; giving under a fixed rule went with more children per male (sections 15 and 18), but the added
+hand-over reward did not increase the children coming of age (sections 16 and 21). The fathers line in this module then ends: no further fixed rules, rewards or settings for fathers' giving or
+staying are proposed, and the project's next step for cooperation is looked for elsewhere, with the user. If
+T3 is met, the only proposed follow-up is learned staying (staying left to the male's policy, with children
+that grew up as the only reward for it), registered separately and agreed by the user first.
+
 ## Limits known in advance
 
 - **Arm F is a diagnostic, not a behaviour.** It removes one cost by fiat. T1 met means only that removing
@@ -135,6 +160,13 @@ Staying as a fixed rule is closed after this step whatever the outcome. A next s
   staying males also changes what leaving males meet. Hence C/M per kind and arm is reported.
 - **Staying is still a hard-coded override.** Two speeds and one diagnostic only; a male that keeps hunting
   on the way back is not tested; no other distance, mix of kinds or bar is tried.
+- **Today's world, not the costly-children world.** Under one checkpoint, section 19's changed delivery rule
+  went with a larger proportional increase in children in W2 (a child costs twice as much) than in today's
+  world; whether staying would benefit there is untested. Today's world is kept so that arm R
+  can be read next to section 18; W2 is not tried here, and a fail here does not cover W2.
+- **Frozen policies.** Like section 19, this is a screen under fixed policies. Section 19's W2 gain under a
+  fixed checkpoint was not reproduced in section 21's separate reward-against-reference training comparison.
+  T3 met is a reason to try learning, not evidence that it will work.
 - Paternity is certain; kinds random and not inherited; policies trained without sexes, children, giving or
   staying; one batch; children still dependent at the end are left out.
 
