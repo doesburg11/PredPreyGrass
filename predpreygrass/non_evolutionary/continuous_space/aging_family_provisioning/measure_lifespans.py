@@ -128,6 +128,8 @@ def play(job):
     return {
         "male_energy": male_energy,
         "stay": env.stay_log,
+        # Per male of a staying kind: [staying steps, movement energy paid in them] (step 5).
+        "stay_cost": env.stay_cost_log,
         "conceptions": conceptions,
         "males": males,
         "females": females,
@@ -366,6 +368,7 @@ def main():
             "females": e["females"],
             "male_energy": e["male_energy"],
             "stay": e["stay"],
+            "stay_cost": e["stay_cost"],
             "fostered": e["fostered"],
             "elders": e["elders"],
             # [physics steps, of which satiated]

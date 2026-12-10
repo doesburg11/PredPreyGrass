@@ -239,6 +239,14 @@ DEFAULT_CONFIG = {
     # is overridden: he heads for her at top speed, still catching what he
     # touches.
     "predator_male_stay_range": None,
+    # With predator_male_stay_range (step 5, RESULTS.md): in a staying step
+    # (a male of a staying kind with a living dependent child, farther than
+    # the range from the carrier of his youngest one, moved by the staying
+    # override and not by a load) the override asks for this fraction of his
+    # top speed (1.0: section 18's rule). With predator_male_stay_free, he
+    # pays the resting cost in such a step but not the cost of movement.
+    "predator_male_stay_speed": 1.0,
+    "predator_male_stay_free": False,
     # Who the father of a child is (needs predator_sexes). "nearest": the
     # nearest fertile male. "last_giver": the male who most recently handed
     # the mother food of which she received more than 0, if he is alive and
@@ -501,6 +509,8 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         self.father_void = c["predator_father_provisioning_void"]
         self.male_kinds = c["predator_male_kinds"]
         self.stay_range = c["predator_male_stay_range"]
+        self.stay_speed = c["predator_male_stay_speed"]
+        self.stay_free = c["predator_male_stay_free"]
         self.father_choice = c["predator_father_choice"]
         self.father_choice_range = c["predator_father_choice_range"]
         self.female_kinds = c["predator_female_kinds"]
@@ -584,6 +594,11 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         # he moved with a living dependent child, of which farther than the
         # range from its carrier (for a staying kind: moved by the override)].
         self.stay_log = {}
+        # With predator_male_stay_range, per male of a staying kind: [staying
+        # steps, movement energy he paid in them]; and the ids of the males
+        # in a staying step of the current physics step.
+        self.stay_cost_log = {}
+        self.staying_now = set()
         # The same per female that could conceive by her age.
         self.female_log = {}
         # Physics steps of mature predators, by "<life stage>|with" or
@@ -728,6 +743,12 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             raise ValueError('predator_male_kinds needs predator_father_provisioning "father"')
         if self.stay_range is not None and (not plain(self.stay_range, 0) or self.stay_range == 0 or not self.male_kinds):
             raise ValueError("predator_male_stay_range must be None or positive, with predator_male_kinds")
+        if not plain(self.stay_speed, 0) or not 0 < self.stay_speed <= 1:
+            raise ValueError("predator_male_stay_speed must be in (0, 1]")
+        if not isinstance(self.stay_free, bool):
+            raise ValueError("predator_male_stay_free must be True or False")
+        if (self.stay_speed != 1 or self.stay_free) and self.stay_range is None:
+            raise ValueError("predator_male_stay_speed and predator_male_stay_free need predator_male_stay_range")
         if self.father_choice not in ("nearest", "last_giver"):
             raise ValueError('predator_father_choice must be "nearest" or "last_giver"')
         if self.father_choice != "nearest" and not self.sexes:
@@ -861,6 +882,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         # And one for the kinds of females (predator_female_kinds).
         self.female_kind_rng = random.Random(None if seed is None else seed + 5)
         self.conception_log, self.male_log, self.female_log, self.stay_log = [], {}, {}, {}
+        self.stay_cost_log, self.staying_now = {}, set()
         self.death_log, self.birth_log, self.meal_log, self.transfer_log = [], [], [], []
         self.dependent_log, self.kin_log, self.carry_exposure, self.subsidy_paid = [], [], {}, 0.0
         self.foster_log, self.elder_log = [], []
@@ -991,6 +1013,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         truncateds, infos, whether anyone was born)."""
         agents = list(self.active)
         catches = []  # (catching predator, prey energy at the catch)
+        self.staying_now = set()
         if self.fix["simultaneous_movement"]:
             # Every contact from the positions at the start of the step,
             # then every move.
@@ -1145,6 +1168,7 @@ class PredPreyGrassContinuous(MultiAgentEnv):
         """One animal's update (SPEC.md, 3.2 and 3.3), given its contacts."""
         desired = self._desired_velocity(action, animal)
         home = None
+        staying = False
         if animal.load > 0 and self.father_steer:
             # A father with a load heads for the mother, whatever his action.
             home = self._youngest_child_carrier(animal)
@@ -1156,12 +1180,17 @@ class PredPreyGrassContinuous(MultiAgentEnv):
                 if self.torus.distance(animal.position, carrier.position) > self.stay_range:
                     record[1] += 1
                     if animal.kind.startswith("staying"):
-                        # A staying male too far from her heads for her.
+                        # A staying male too far from her heads for her; a
+                        # staying step only without a load (a loaded
+                        # provider heads for her by section 13's rule).
                         home = carrier
+                        staying = animal.load == 0
         if home is not None:
             desired = Vector(*self.torus.offset(animal.position, home.position))
             desired.normalize()
-            desired.mult(animal.max_speed)
+            desired.mult(animal.max_speed * (self.stay_speed if staying else 1.0))
+            if staying:
+                self.staying_now.add(animal.id)
         if catcher is not None:
             animal.alive = False
             catches.append((catcher, animal.energy))
@@ -1222,9 +1251,14 @@ class PredPreyGrassContinuous(MultiAgentEnv):
             self._deliver()
         living = self.predators + self.prey
         for animal in living:
-            animal.energy = animal.energy - (
-                self.resting_cost[animal.species] + self.speed_cost[animal.species] * animal.velocity.mag()
-            )
+            movement = self.speed_cost[animal.species] * animal.velocity.mag()
+            if animal.id in self.staying_now:
+                record = self.stay_cost_log.setdefault(animal.id, [0, 0.0])
+                record[0] += 1
+                if self.stay_free:
+                    movement = 0.0
+                record[1] += movement
+            animal.energy = animal.energy - (self.resting_cost[animal.species] + movement)
         if self.dependent:
             self._feed_dependents()
         starved = [animal for animal in living if animal.energy <= 0]
