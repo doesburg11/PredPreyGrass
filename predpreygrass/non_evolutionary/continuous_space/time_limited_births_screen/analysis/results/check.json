@@ -1,0 +1,28 @@
+{
+ "model": {
+  "starved_share": 0.7411117360555101,
+  "births_per_newborn": 0.8881579663807068,
+  "energy_quartiles": [
+   3.6500000000000004,
+   5.550000000000001,
+   7.6000000000000005
+  ]
+ },
+ "observed": {
+  "starved_share": 0.7418944691671965,
+  "births_per_newborn": 0.7781309599491417,
+  "energy_quartiles": [
+   3.4067541944501745,
+   5.248835101391541,
+   7.327538117119862
+  ]
+ },
+ "blocked_share": 0.0,
+ "checks": {
+  "starved": true,
+  "births": true,
+  "quartiles": true,
+  "blocked": true
+ },
+ "passed": true
+}

@@ -173,3 +173,31 @@ donor costs were NaN in the gift summary (a pass or fail would have been
 meaningless), catch gains were rounded to the grid instead of split between
 neighbouring grid points as registered, and the bootstrap ignored the grid
 chosen by the numerical check. A targeted re-review found them fixed.
+
+### 1.2 Step 0 and model check (2026-12-11): passed
+
+Step 0 ran at commit d7fbcd87 (`step0.py --workers 16`, seeds 90000-90099,
+40 seconds): 78 episodes reached the time limit, 22 ended with the prey extinct.
+Raw traces: `data/step0/` (not in git, 72 MB); calibration:
+[analysis/results/calibration.json](analysis/results/calibration.json); check:
+[analysis/results/check.json](analysis/results/check.json).
+
+**Calibration.** 8.34 million living predator-steps; a catch in 0.48% of them
+(λ = 0.00481), 2.34 energy offered per catch step on average; cost m = 0.0108
+per step; 3,247 births, none blocked by the population cap or the ID pool;
+median interval between births of the same predator 560 steps (1,837
+intervals), so **T = 1,120**.
+
+**Model check (the registered kill rule): passed.** Newborns followed for 4,000
+steps: 1,573; excluded because their episode ended earlier: 1,674 (52%).
+
+| Reference | Model A | Observed | Bar | Met |
+|---|---|---|---|---|
+| Share starved within 4,000 steps | 0.741 | 0.742 | within a factor 1.5 | yes |
+| Births per newborn within 4,000 steps | 0.89 | 0.78 | within a factor 1.5 | yes |
+| Energy quartiles over living steps | 3.65 / 5.55 / 7.60 | 3.41 / 5.25 / 7.33 | within 2 each | yes |
+| Births blocked by cap or pool | | 0% | under 10% | yes |
+
+The fallback model is therefore not built. The excluded half of the newborns
+(born later than step 4,000 of their episode, or in episodes where the prey died
+out) is a limit of the reference, as registered.
