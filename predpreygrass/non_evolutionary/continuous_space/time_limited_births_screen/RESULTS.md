@@ -1,9 +1,9 @@
 # time_limited_births_screen: results
 
-**Status: draft pre-registration (2026-12-11), revised after a Codex review;
-not yet agreed by the user. Nothing built or run.**
+**Status: pre-registered 2026-12-11 (revised after a Codex review, agreed by
+the user the same day). Nothing built or run when agreed.**
 
-## 1. Theory screen: does a limit on how often a predator can give birth make giving surplus food pay? (draft 2026-12-11)
+## 1. Theory screen: does a limit on how often a predator can give birth make giving surplus food pay? (pre-registered 2026-12-11)
 
 **Goal** (PredPreyGrass/CLAUDE.md section 1): level 2, later level 1, in an
 insurance ecology. Three screens of food sharing did not pass
@@ -27,11 +27,11 @@ evidence that it would work here. Only after a pass is a second screen, with
 givers and non-givers arising by mutation and a mechanism-off control, worth
 proposing.
 
-**Chance** (rough, for the estimate record): passes about 25%. A cap of 24
+**Chance** (rough, for the estimate record; revised when agreed): passes about 25%. A cap of 24
 against catches of up to 8 energy means a fed predator often sits at the cap,
 where a gift is nearly free (fails P2), and below the cap a long wait may make
 the buffer valuable (fails P1); the model check can also fail (inconclusive,
-perhaps 25% of that). If it passes, level 2 later about 10%.
+perhaps 25% of that). If it passes, level 2 later about 15-20% (the next step, physical gifts in `eco_evolutionary_ir_sharing`, already held against defectors with local gifts when b/c = 3 was assumed).
 
 **Where:** this module
 (`predpreygrass/non_evolutionary/continuous_space/time_limited_births_screen`).
@@ -124,7 +124,13 @@ births.
 - **Reproduction check (reported, not a pass bar for sustainability):** births
   per newborn within H in world B, to see how much the limit costs.
 
-**Reported beside the verdict, not part of it:** b/c for unconditional gifts
+**Reported beside the verdict, not part of it:** whether b/c in B is at least
+1.5. Kin selection at the local relatedness measured in the indirect-reciprocity
+port (`eco_evolutionary_ir_sharing`, r about 0.88 between neighbours, where helping
+held against defectors only with local gifts and an assumed b/c of 3) may need
+less than 3 (Hamilton's rule alone: above about 1.14, raised in practice by
+competition among neighbours); a result between 1.5 and 3 is reported as such,
+not as a plain failure, though the verdict stays not passed. Also b/c for unconditional gifts
 (any giver above 2, any receiver), b/c in A with A's own weights, and P1-P4 at
 λ × 0.5 and × 2, T × 0.5 and × 2, H = 2,000 and 8,000.
 

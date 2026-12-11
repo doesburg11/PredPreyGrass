@@ -1,7 +1,6 @@
 # Time-limited births: theory screen
 
-**Status: draft pre-registration (2026-12-11), not yet agreed; nothing built or
-run.** See [RESULTS.md](RESULTS.md) section 1.
+**Status: pre-registered and agreed 2026-12-11; being built, nothing run.** See [RESULTS.md](RESULTS.md) section 1.
 
 Asks, without training, whether a minimum interval between a predator's births
 makes a gift of surplus energy worth at least 3 times more to a hungry receiver
