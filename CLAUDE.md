@@ -63,7 +63,9 @@ create the problem, for example:
 
 - **Commons**: regrowing grass rewards each gatherer for grazing now and the group for
   restraint (tragedy of the commons). Known to be hard: restraint was never learned in
-  the stag-hunt line.
+  the stag-hunt line (`stag_hunt_rule_prey`, `stag_hunt_continuous`, closed 2026-11-06,
+  archived): hunters overran their prey. That was restraint with prey; restraint in
+  grazing regrowing grass has not been tested.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
@@ -73,8 +75,19 @@ create the problem, for example:
   the receiver. Untested: a world where surplus energy is worth little to its holder
   (e.g. births limited by time, not store); reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
-  pair-bonding lines).
+  pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
+  most screens for food passed to children or grandchildren missed their bars, more food
+  handed over went with fewer surviving children, not more (section 21), and under
+  hard-coded rules a father who stayed had fewer surviving children than one who left
+  (section 22), so the fathers line closed
+  (2026-12-10). `family_reward_continuous` (a birth's reward shared in the family):
+  giving screens not passed, training stopped at halfway (2026-12-10).
 - **Joint harvest**: food only two can collect together (a stag hunt without prey).
+  Tested only with prey. `deer_stag_hunt` (closed positive 2026-11-10): pairs hunting
+  adult deer emerged and replicated 3/3, but as mutual benefit, without a dilemma.
+  `stag_hunt_rule_prey` (fat rabbits only two can catch): coexistence, no partnering
+  above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met. A
+  version without prey (grass only two can collect) has not been tested.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
