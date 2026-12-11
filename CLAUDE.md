@@ -115,6 +115,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
      goal, and what the estimate is based on.
    A fix that serves no goal is not proposed; pure housekeeping (bugs, tooling) is
    labelled as housekeeping.
+10. **Next steps**: end every substantive answer with 1-3 concrete next-step
+    suggestions as a numbered list, each with its goal, how, and chance as in rule 9.
 
 ## 4. Scientific standards
 
