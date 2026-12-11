@@ -115,7 +115,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   An intervention that changes two things at once isolates neither.
 - Be honest about open puzzles; do not fit a tidy story to the hoped-for conclusion.
 - Get a Codex second opinion before calling nontrivial code or pre-registrations done
-  (see ~/.claude/CLAUDE.md for the commands).
+  (see the global instructions, ~/.claude/CLAUDE.md or ~/.codex/AGENTS.md, for the
+  commands; operational rules such as branches, long runs and ETAs live there too).
 - In long check-ins, tie each tactical step back to the goal in section 1.
 
 ## 5. Documentation
@@ -126,20 +127,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 - Closed lines get a closing decision in RESULTS.md and, where relevant, a page on
   human-cooperation-site.
 
-## 6. Operations
-
-- Everything goes on `main`; no feature branches. Check the branch before committing,
-  because other sessions (Claude or Codex) share this checkout.
-- Check what other sessions are doing (git log, running processes) before editing; never
-  edit a script that a running job calls.
-- Long runs: launch with `systemd-run --user` using the absolute `.conda/bin/python`
-  path; save checkpoints and have an eval or visualisation path ready *before* launching.
-- Run independent CPU seeds in parallel; for RLlib, cap concurrent learners by GPU memory
-  (16 GB fits about 3).
-- Every ETA states the current time, the expected finish time and the duration.
-- Check pytest's exit code, not piped output.
-
-## 7. Current priorities
+## 6. Current priorities
 
 <!-- Keep short. Detailed status lives in each module's RESULTS.md. -->
 - **Core test**: predators reproduce more with cooperation than without it, *and*
