@@ -66,6 +66,12 @@ create the problem, for example:
   the stag-hunt line.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
+  Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
+  sharing needs stags 1.2-1.75x richer), DR ladder rung 9b (1:1 gifts give b/c about 1)
+  and IR ladder rung 18b (surplus above a cap gives b/c 1.2-1.33). The common reason:
+  with births at an energy threshold, energy is worth about as much to the giver as to
+  the receiver. Untested: a world where surplus energy is worth little to its holder
+  (e.g. births limited by time, not store); reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines).
 - **Joint harvest**: food only two can collect together (a stag hunt without prey).
