@@ -19,6 +19,7 @@ Let human behaviour emerge, above all **human cooperation**. In PredPreyGrass th
    (rho_C > 1/N), and more often than defectors take over (rho_C > rho_D).
 2. **Maintenance as an ESS** (fallback): once cooperation is common, it cannot be
    invaded. Rare defectors (and other listed invaders) are selected out.
+
 Persistence without defectors (cooperation lasts only because no defectors appear)
 is **not a target** (level 3 removed 2026-12-11: it is not the goal, contradicts the
 core test in section 6, and drew effort to lines that could not answer it). Report
