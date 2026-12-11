@@ -283,3 +283,127 @@ quirks cause this, and if so which, is not yet established; each quirk can
 be switched on separately, under otherwise identical training, to find
 out. Candidates are the sequential movement order and the prey's collision
 rule, which stopped prey from steering while they touched another prey.
+
+## 4. Faster training: minibatch 4096 instead of 1024 (pre-registered 2026-12-11)
+
+**Why (housekeeping).** This is tooling, not a cooperation experiment.
+Cheaper training means more runs and seeds per night in every module
+derived from this environment, including the repeated invasions that
+levels 1 and 2 of the project goal require. It started from the question
+whether a JAX port (fork: [doesburg11/JaxMARL](https://github.com/doesburg11/JaxMARL))
+could make training more than 25% faster.
+
+**Profile (2026-12-11, commit of this section).** Twenty iterations with
+the settings in `config/` (28 workers, the machine to itself), recorded with
+[`analysis/profile_training.py`](analysis/profile_training.py); medians of
+iterations 6–20, raw output in `analysis/results/profile_*.json`.
+
+| Start | Minibatch | Seconds per iteration | Sampling (s) | Learner update (s) | Agent steps per iteration |
+|---|---:|---:|---:|---:|---:|
+| from scratch | 1024 | 5.67 | 1.58 | 3.55 | 104,205 |
+| from scratch | 4096 | 3.12 (−45%) | 1.57 | 1.36 | 98,560 |
+| BE-03's final checkpoint | 1024 | 7.36 | 2.65 | 8.83 | 131,429 |
+| BE-03's final checkpoint | 4096 | 4.73 (−36%) | 2.71 | 2.97 | 133,169 |
+
+Sampling and learner times are RLlib's moving averages (the learner's
+still includes the slower first iterations); seconds per iteration is the
+raw median. The environment itself takes 4–5 ms per decision, about 0.65–0.9 s
+of an iteration (11–12%): even an infinitely fast environment would make
+training at most ~12% faster. Most of the time goes to the learner: an
+iteration of 4,800 decisions holds 100,000–135,000 agent steps, so ten
+epochs in minibatches of 1,024 are 1,000–1,300 small gradient steps, each
+dominated by fixed per-step overhead. A JAX port would pay only with the
+learner in JAX too; minibatch 4096 is the cheap alternative tested here.
+
+**Speed screen: passed.** Both starts are more than 25% faster per
+iteration with minibatch 4096 (table above).
+
+**Question.** Does minibatch 4096 learn as well as 1024? It makes four
+times fewer gradient steps per iteration at the same learning rate, so it
+may learn more slowly or settle less often.
+
+**Design.** Arm A: minibatch 1024 (the current default, same-batch
+reference at this code version). Arm B: minibatch 4096. All other settings
+as in `config/` except 14 simulation workers per run. Three pairs (MB-01/02,
+MB-03/04, MB-05/06; A first), each pair trained side by side from scratch
+for 3,000 iterations, as BE-01 and BE-02 were; training is unseeded (new
+training randomness per run, as for BE-01 to BE-05). Each final checkpoint
+gets the 50-episode final check (seeds 0–49). Scripts:
+[`analysis/minibatch_run.py`](analysis/minibatch_run.py),
+[`analysis/minibatch_queue.sh`](analysis/minibatch_queue.sh),
+[`analysis/minibatch_check.py`](analysis/minibatch_check.py) (its
+*settled* computation reproduces the BE-01 to BE-05 values in the table at
+the top).
+
+**Tests** (all four must hold for minibatch 4096 to become the default):
+
+- **T1 speed:** in every pair, B's elapsed time (process start to end,
+  including start-up and checkpoints; recorded by the queue in
+  `runs/time_<label>.txt`) is at most 0.75 × A's. (After B finishes, A has
+  the machine to itself and speeds up; this works against B.)
+- **T2 sustainable:** every B run completes 3,000 iterations and has at most
+  5 episodes per iteration over its last 100 iterations. (Such a run has
+  settled by the definition at the top of this file; the iteration at which
+  it settled is reported, not tested.)
+- **T3 coexistence:** every B run has at least 35 of 50 final-check
+  episodes with both species alive (the lowest of BE-01 to BE-05), and B's
+  pooled count is at least A's pooled count minus 15 (of 150).
+- **T4 return:** over the last 100 iterations, averaged over its three
+  runs, B's mean episode return is at least 0.8 × A's, and so are its
+  predator and its prey returns separately (prey returns dominate the
+  total, so the total alone could hide worse predators).
+
+Missing or failed data (a training log, elapsed time, final check, or
+returns) is an error that stops the queue, never a zero.
+
+**Scope.** Three training runs per arm make this an adoption screen for
+this environment and these settings, not a demonstration that both
+minibatch sizes learn equally well: a setting in which, say, 30% of
+training runs fail would still pass three per-run checks about a third of
+the time. A pass changes the default here; modules derived from this
+environment keep their own settings until checked.
+
+**Kill rule.** After each pair's final checks, the queue stops if that
+pair fails T1 or the B run fails T2 or its per-run T3 bar (any of these
+already fails the test; verdict NOT MET). It also stops, ending a
+still-running sibling, if any run or final check exits with an error.
+
+**Budget and hard stop.** These three pairs, about 27 hours (a pair takes
+about 9 hours, set by arm A, as for BE-01 and BE-02, plus the final checks).
+No further pairs, learning-rate or epoch changes without approval. If the
+test is not met, the default stays 1024 and the line closes.
+
+**Predictions.** T1 holds ~85% (the screen shows −36 to −45% per
+iteration); T2–T4 all hold ~55% (PPO is sensitive to minibatch size; four
+times fewer gradient steps per iteration).
+
+**Launch.**
+
+    systemd-run --user --unit=ppg-minibatch-test \
+        predpreygrass/non_evolutionary/continuous_space/base_environment_continuous/analysis/minibatch_queue.sh
+
+Logs: `runs/train_mb0*_*.log`, the queue's own output in
+`journalctl --user -u ppg-minibatch-test`; verdict in
+`runs/minibatch_verdict.json`.
+
+**Second opinion (Codex, before launch).** Found that failed or missing
+evaluations of arm A counted as zero and could give a false MET; that a run
+failing early did not stop its sibling; that T1 summed iteration times
+instead of elapsed time; that the kill rule ignored T1; that analysis
+errors could end the queue as a success; that reused labels could evaluate
+a stale checkpoint; that the settled bar in T2 was implied by the
+end-of-run bar; that the combined return could hide worse predators; and
+that three runs per arm justify only an adoption screen. All fixed above
+and in the scripts before launch; the queue's failure paths were tested
+with a fake interpreter (pass, T1 miss, T3 miss, either run failing, final
+check failing, earlier outputs present). A targeted re-review found that a
+run failing during the 20-second start gap, or one of two final checks
+failing, could still go unnoticed until the other process finished; both
+now go through one polling wait that stops the other process at the first
+failure (tested: a run failing in the gap, a run failing early, a final
+check failing while the other runs on, and a lower predator return in arm B
+giving NOT MET).
+
+**Status:** launched 2026-12-11 18:10 as systemd unit
+`ppg-minibatch-test`; expected to finish around 2026-12-12 22:00 (about
+28 hours) if no kill rule fires; pair 1's kill check around 2026-12-12 03:30.

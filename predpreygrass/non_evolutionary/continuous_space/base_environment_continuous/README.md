@@ -162,6 +162,12 @@ own training partner (flat: still evenly matched).*
 - [`analysis/final_check.py`](analysis/final_check.py): final check of a
   trained checkpoint (outcomes, catch risk, populations, speed choices,
   time and catches near grass).
+- [`analysis/profile_training.py`](analysis/profile_training.py): where an
+  iteration's wall time goes (sampling, learner, environment step).
+- [`analysis/minibatch_run.py`](analysis/minibatch_run.py),
+  [`analysis/minibatch_queue.sh`](analysis/minibatch_queue.sh) and
+  [`analysis/minibatch_check.py`](analysis/minibatch_check.py): the
+  minibatch test (RESULTS.md, section 4).
 - [`assets/`](assets/): the sprites.
 - [`tests/`](tests/): the regression test against `add_walls` and unit
   tests.
@@ -326,3 +332,15 @@ established.
 Details in [RESULTS.md](RESULTS.md), section 3.
 
 ![Arms race with and without the quirks: catch-risk matrices and improvement shares of five runs](../../../../assets/images/readme/arms_race_quirks_fixed.png)
+
+## Faster training: minibatch 4096 (running)
+
+A profile of training (2026-12-11) found that the environment takes only
+11–12% of each iteration and the learner about two thirds: 1,000–1,300
+small gradient steps per iteration, each dominated by fixed overhead. A
+faster environment alone (for example a JAX port) could therefore make
+training at most ~12% faster. Minibatch 4096 instead of 1024 makes
+iterations 36–45% shorter. Whether it learns as well is being tested in
+three pairs of runs side by side (pre-registered tests T1–T4, kill rule,
+about 28 hours). Status: launched 2026-12-11. Details in
+[RESULTS.md](RESULTS.md), section 4.
