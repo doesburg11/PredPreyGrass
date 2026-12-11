@@ -106,6 +106,15 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    meeting the registered tests is below ~20% and a miss would not change the next
    decision. I want results, not predictable nulls.
 8. New lines, new rungs past a hard stop, and reopening closed lines need my approval.
+9. **Every fix serves the goal.** Before proposing any fix (code change, parameter
+   tweak, new rung, new run), state in simple terms:
+   - **Goal**: which target in section 1 (level 1, 2 or 3) or which part of the core
+     test in section 6 it serves.
+   - **How**: the chain from this fix to that goal, in plain words.
+   - **Chance**: your expected chance (a rough percentage) that it moves us to that
+     goal, and what the estimate is based on.
+   A fix that serves no goal is not proposed; pure housekeeping (bugs, tooling) is
+   labelled as housekeeping.
 
 ## 4. Scientific standards
 
