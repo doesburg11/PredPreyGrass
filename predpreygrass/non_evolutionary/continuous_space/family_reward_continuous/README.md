@@ -1,6 +1,6 @@
 # A family reward in the continuous Predator-Prey-Grass environment
 
-**Status: built 2026-12-08, with a give action added the same day. A training
+**Status: CLOSED 2026-12-11, not met ([RESULTS.md](RESULTS.md) section 5: no registered criterion met, and the design tested no costly cooperative act and had no defectors or within-group dilemma, so even a pass would not have reached a target level). Built 2026-12-08, with a give action added the same day. A training
 run without giving (share 0 against share 1, [RESULTS.md](RESULTS.md) section 4)
 was stopped at its halfway check on 2026-12-10: not met. A second pair, run at the user's request outside the registration, finished on 2026-12-11 without reaching the registered threshold either (difference in kin effect +0.004, interval -0.003 to +0.012, bar 0.03; world held in both arms; section 4.5). Before it, a registered screen with frozen policies was not passed
 ([RESULTS.md](RESULTS.md), section 1): three fixed rules of giving food to family
@@ -9,7 +9,7 @@ asked. As registered, the training experiment (section 2) is not run. A second
 screen (section 3), in which one family gave and two did not, was not passed
 either: the giving family's share of the predators did not change (-1 to -2%,
 intervals about 10% either way). Giving food among adult relatives is closed in
-this world, for these frozen policies and fixed rules; the line stops until a new decision.**
+this world, for these frozen policies and fixed rules.**
 
 A copy of [base_environment_continuous](../base_environment_continuous/) in which
 predators belong to families and the reward for a birth can be shared within the

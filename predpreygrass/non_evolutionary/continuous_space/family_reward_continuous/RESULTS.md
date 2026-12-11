@@ -7,10 +7,11 @@ Section 3, a second screen with one giving family among two that do not give,
 was not passed either (2026-12-08): the giving family's share of the predators
 showed no gain. Giving food among adult relatives is closed in this world, for
 these frozen policies and fixed rules of giving.
-Section 4 (pre-registered 2026-12-09, nothing run yet) trains share 0 against
-share 1 without the give action and ask whether predators then behave
-differently towards relatives (whether they use kin information differently).
-It was stopped at the halfway check of pair 1 (2026-12-10): not met.
+Section 4 (pre-registered 2026-12-09) trained share 0 against share 1 without
+the give action and asked whether predators then use kin information
+differently. It was stopped at the halfway check of pair 1 (2026-12-10): not
+met; a second pair run outside the registration did not reach the threshold
+either (section 4.5). **The line was closed on 2026-12-11 (section 5).**
 
 ## 1. Screen: can giving raise predator births at all? (pre-registered 2026-12-08)
 
@@ -671,3 +672,48 @@ T1).
 
 **Hard stop** as registered: no change of share, inputs, world, measure or
 training length without the user.
+
+## 5. Closing decision (2026-12-11): line closed, not met
+
+The user closed this line on 2026-12-11. Nothing further is run here; reopening
+it needs the user's approval.
+
+**What was tested and found.**
+
+| Section | Question | Result |
+|---|---|---|
+| 1 (screen, frozen policies) | Can a fixed rule of giving food to family raise predator births? | Not passed: births 10 to 27% lower (bar: 10% higher) |
+| 2 (training with giving) | Do predators learn to give when the family is paid? | Not run, as registered, because section 1 was not passed |
+| 3 (screen, frozen policies) | Does one giving family grow at the expense of two that do not give? | Not passed: share of predators -1 to -2% (bar: 10% higher) |
+| 4 (training without giving) | Does a shared birth reward (share 1 against 0) change how predators use knowing who is family? | Not met: pair 1 stopped at halfway (-0.004); pair 2, outside the registration, +0.004 at the end (bar 0.03) |
+
+**Why the line closes.**
+
+1. *No registered criterion was met.* Both screens missed their bars, so the
+   giving training was not run; the training without giving failed its
+   registered halfway check in pair 1, and pair 2, run outside the
+   registration, also failed T1.
+2. *Even a pass would not have reached a target level.* The project's targets
+   (CLAUDE.md section 1, levels 1 and 2 since dfe21b3c) ask that cooperation
+   starts rare or is common and holds against defectors that arise. This design
+   had none of that: the measure in section 4 was whether the nearest predator
+   was a relative; it did not test a costly cooperative act or include
+   defectors or a within-group dilemma; and the share
+   was set by hand and written into every predator's reward, not selected.
+   Section 4 could at most have shown that a reward counting family births
+   changes how kin information is used.
+3. *It fits the wider pattern, though this line did not test that pattern.* In
+   this world a birth follows when stored energy crosses a threshold, so energy
+   may be worth about as much to the giver as to the receiver. That is one
+   plausible reason why giving among adults lowered births here, as in the
+   sharing screens of other lines.
+
+**What it does not exclude.** Shares between 0 and 1 in training (share 0.5 was
+built but not trained); measures other than the nearest predator (where
+predators hunt, which prey they take); training with the give action (never run);
+a share that evolves instead of being set; a world where surplus energy is worth
+little to its holder.
+
+**Prediction vs outcome.** The registrations gave no numeric chances (that rule
+came later). Section 4 expected "a real chance of no difference"; that is what
+both pairs showed.

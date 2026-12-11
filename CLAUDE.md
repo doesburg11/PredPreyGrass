@@ -82,7 +82,8 @@ create the problem, for example:
   hard-coded rules a father who stayed had fewer surviving children than one who left
   (section 22), so the fathers line closed
   (2026-12-10). `family_reward_continuous` (a birth's reward shared in the family):
-  giving screens not passed, training stopped at halfway (2026-12-10).
+  giving screens not passed, training without giving failed its halfway check (pair 2, outside the
+  registration, also missed its bar); line closed (2026-12-11).
 - **Joint harvest**: food only two can collect together (a stag hunt without prey).
   Tested only with prey. `deer_stag_hunt` (closed positive 2026-11-10): pairs hunting
   adult deer emerged and replicated 3/3, but as mutual benefit, without a dilemma.
