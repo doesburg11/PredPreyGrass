@@ -150,3 +150,26 @@ assumed to reach a hungry predator; whether a giver can find one is not
 modelled. The minimum interval between births is a rule set by hand; it stands
 for the long birth intervals of humans, not an emerging cost of pregnancy or
 care.
+
+### 1.1 Built (2026-12-11), nothing measured yet
+
+[step0.py](step0.py) records every predator's physics steps while BE-01 plays
+unchanged (a wrapper on the energy and birth steps; tested to leave the episode
+unchanged and to reproduce each next energy from the recorded catch, cap, cost
+and birth). [model.py](model.py) is the chain of the registration on an energy
+grid; values (backward) and the newborn's occupation measure (forward) use the
+same step, and agree on expected births exactly; a separate loop version of the
+chain on a coarse grid gives the same values. [screen.py](screen.py) computes
+the calibration, the model check and the verdict. 18 tests pass.
+
+Choices the registration left open, fixed here before any data: the main
+result uses the 0.025 grid when 0.05 and 0.025 agree (the finer of the two), and
+the 0.0125 grid if that was needed; the bootstrap (P5) uses the same grid. The
+model check uses the 0.05 grid. The Monte Carlo fallback is not built; it is
+built, as registered, only if model A fails the check.
+
+Codex reviewed the code before any run and found three defects, all fixed:
+donor costs were NaN in the gift summary (a pass or fail would have been
+meaningless), catch gains were rounded to the grid instead of split between
+neighbouring grid points as registered, and the bootstrap ignored the grid
+chosen by the numerical check. A targeted re-review found them fixed.
