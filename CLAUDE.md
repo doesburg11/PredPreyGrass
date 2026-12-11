@@ -106,17 +106,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    meeting the registered tests is below ~20% and a miss would not change the next
    decision. I want results, not predictable nulls.
 8. New lines, new rungs past a hard stop, and reopening closed lines need my approval.
-9. **Every fix serves the goal.** Before proposing any fix (code change, parameter
-   tweak, new rung, new run), state in simple terms:
-   - **Goal**: which target in section 1 (level 1, 2 or 3) or which part of the core
-     test in section 6 it serves.
-   - **How**: the chain from this fix to that goal, in plain words.
-   - **Chance**: your expected chance (a rough percentage) that it moves us to that
-     goal, and what the estimate is based on.
-   A fix that serves no goal is not proposed; pure housekeeping (bugs, tooling) is
-   labelled as housekeeping.
-10. **Next steps**: end every substantive answer with 1-3 concrete next-step
-    suggestions as a numbered list, each with its goal, how, and chance as in rule 9.
+9. **Every fix serves the goal; next steps likewise** (full rule, with the two chance
+   numbers and estimate tracking, in the global instructions). Here "goal" means a
+   target level in section 1 (1, 2 or 3) or a part of the core test in section 6.
 
 ## 4. Scientific standards
 
@@ -125,9 +117,10 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   explanation". Use "real", "established", "the cause" only when an intervention isolates it.
   An intervention that changes two things at once isolates neither.
 - Be honest about open puzzles; do not fit a tidy story to the hoped-for conclusion.
-- Get a Codex second opinion before calling nontrivial code or pre-registrations done
-  (see the global instructions, ~/.claude/CLAUDE.md or ~/.codex/AGENTS.md, for the
-  commands; operational rules such as branches, long runs and ETAs live there too).
+- Get a second opinion from the other assistant (Claude reviews Codex's work, Codex
+  reviews Claude's) before calling nontrivial code or pre-registrations done. Commands
+  and operational rules (branches, long runs, ETAs) are in the global instructions:
+  ~/.claude/CLAUDE.md for Claude, ~/.codex/AGENTS.md for Codex.
 - In long check-ins, tie each tactical step back to the goal in section 1.
 
 ## 5. Documentation
@@ -137,10 +130,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   and `tests/`. See CONTRIBUTING.md and EXPERIMENTS.md.
 - Closed lines get a closing decision in RESULTS.md and, where relevant, a page on
   human-cooperation-site.
-- For every experiment, without asking: add it to the module README, to the parent
-  README(s) where applicable (`EXPERIMENTS.md`, `predpreygrass/evolutionary/README.md`
-  etc.), its results to the module's RESULTS.md, and to the website at the appropriate
-  page; then commit and push automatically (details in the global instructions).
+- Every experiment is documented and pushed without asking (rule in the global
+  instructions). Parent READMEs here: `EXPERIMENTS.md`, and the family README
+  (`predpreygrass/evolutionary/README.md` or the `non_evolutionary` equivalent).
 
 ## 6. Current priorities
 
