@@ -623,3 +623,51 @@ recorded but **does not stop the runs**. After both runs finish it plays the
 final checkpoints (200 episodes, seeds 4000-4199, true and fake labels) and runs
 T1, T2 and the secondary test. Results go to analysis/results/kin_pair2/.
 Nothing in this subsection was run when it was written.
+
+### 4.5 Pair 2 result (2026-12-11): T1 not met, T2 met; outside the registration
+
+Run with [analysis/kin_pair2_run.sh](analysis/kin_pair2_run.sh) at commit
+53b1d3cf, started 2026-12-10 21:58, final plays done 2026-12-11 08:15. Runs:
+`runs/family_reward_continuous_2026-12-10_21-58-16_812379` (control, share 0) and
+`..._813400` (shared, share 1); both reached iteration 3,000. Raw output:
+[analysis/results/kin_pair2/](analysis/results/kin_pair2/) (`halfway.json`,
+`final.json` and the eight plays).
+
+**Halfway (iteration 1,500, seeds 3000-3099), recorded and not acted on:**
+difference -0.009 (95% interval -0.021 to +0.003). Under the registered rule
+this pair would have been stopped (difference below 0.015 in absolute value).
+Episodes in which both species lasted to the end: control 65, shared 87 of 100.
+
+**Final (iteration 3,000, seeds 4000-4199):**
+
+| Run | Kin index, true labels | Kin index, fake labels | Kin effect | Both species to the end (of 200) | Predator births per episode |
+|---|---|---|---|---|---|
+| Control (share 0) | 0.038 | 0.037 | +0.001 | 176 | 32.7 |
+| Shared (share 1) | 0.044 | 0.038 | +0.006 | 175 | 33.4 |
+
+| Test | Registered bar | Result | Met |
+|---|---|---|---|
+| T1 | difference at least 0.03 in absolute value, interval excluding 0 | +0.004 (95% interval -0.003 to +0.012) | no |
+| T2 | shared at least 100 of 200 and at most 20 fewer than control; control at least 100 | 175 and 176 | yes |
+| Secondary | births at least 10% higher, interval above 0 | +2.1% (95% interval -1.8% to +6.1%) | no |
+
+Every play had more than 160,000 eligible samples (the floor is 1,000).
+
+**Reading.** The verdict of section 4 stays **not met**, as already fixed in 4.4.
+In this pair, too, paying the whole family for every birth did not change how
+the trained predators' behaviour depends on knowing who is family, by the
+registered amount, as seen in which predator stands nearest. The pair-2 kin
+effects are near 0 in both arms, and the sign of the difference changed between
+halfway (-0.009) and the end (+0.004); both intervals contain 0. The world held in
+both arms at the end (T2), so the shared reward did not visibly reduce
+coexistence; births, a secondary test, were not detectably higher. This is one pair run outside the
+registration, one measure, and it does not exclude an effect smaller than about
+0.012 (the upper end of the interval).
+
+**Prediction vs outcome.** The registration expected "a real chance of no
+difference", with no number given; neither pair reached the registered threshold
+(pair 1 failed the halfway check and was not tested at the end; pair 2 failed
+T1).
+
+**Hard stop** as registered: no change of share, inputs, world, measure or
+training length without the user.
