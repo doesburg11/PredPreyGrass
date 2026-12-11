@@ -65,8 +65,12 @@ create the problem, for example:
 - **Commons**: regrowing grass rewards each gatherer for grazing now and the group for
   restraint (tragedy of the commons). Known to be hard: restraint was never learned in
   the stag-hunt line (`stag_hunt_rule_prey`, `stag_hunt_continuous`, closed 2026-11-06,
-  archived): hunters overran their prey. That was restraint with prey; restraint in
-  grazing regrowing grass has not been tested.
+  archived): hunters overran their prey. That was restraint with prey. Restraint in
+  grazing regrowing grass was tested once, outside PPG, with punishment and group
+  conflict (EvolvedCooperation `altruistic_punishment`, 2026-12-11): the Boyd et al.
+  (2003) model replicated; in the grass-commons step, punishment cut defectors from 0.70
+  to 0.23 (neutral drift 0.33), but level 2 was not met (9/20 seeds, 15 needed);
+  transmission there is cultural imitation, not births. Hard stop; more needs my approval.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
