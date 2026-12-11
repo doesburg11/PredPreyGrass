@@ -404,6 +404,53 @@ failure (tested: a run failing in the gap, a run failing early, a final
 check failing while the other runs on, and a lower predator return in arm B
 giving NOT MET).
 
-**Status:** launched 2026-12-11 18:10 as systemd unit
-`ppg-minibatch-test`; expected to finish around 2026-12-12 22:00 (about
-28 hours) if no kill rule fires; pair 1's kill check around 2026-12-12 03:30.
+**Outcome (2026-12-11): NOT MET, stopped for futility; line closed.**
+Pair 1 started 18:08 and was stopped at 21:11 by decision of the project
+owner, after about 3 hours, before its registered kill check (which
+would have come after pair 1's final checks, around 02:00–03:00). Pairs 2
+and 3 never ran; there are no final checks. Raw output:
+`runs/train_mb01_2026-12-11_18-07-58.log` and
+`runs/train_mb02_2026-12-11_18-07-58.log` (run folders
+`runs/base_environment_continuous_2026-12-11_18-0*`, periodic checkpoints
+only). Means over the 100-iteration window ending at the given iteration
+(inclusive):
+
+| Run | Iteration | Hours of training | Episodes per iteration | Episode return | Predator return |
+|---|---:|---:|---:|---:|---:|
+| MB-01 (1024) | 500 | 1.14 | 15.5 | 1,343 | 117 |
+| MB-01 (1024) | 1,000 | 2.53 | 6.2 | 3,097 | 237 |
+| MB-01 (1024) | 1,168 (stopped) | 3.05 | 5.1 | 3,752 | 273 |
+| MB-02 (4096) | 1,000 | 1.18 | 30.5 | 748 | 85 |
+| MB-02 (4096) | 2,000 | 2.62 | 19.8 | 1,115 | 110 |
+| MB-02 (4096) | 2,239 (stopped) | 3.04 | 17.1 | 1,276 | 117 |
+
+Minibatch 4096 ran about 1.9 times as many iterations in the same time
+(side by side), but reached much lower returns and had more extinctions,
+per iteration and also per hour, over the three hours observed: after about 3 hours the 1024 run was close to settled (5.1 episodes
+per iteration) with an episode return of 3,752, the 4096 run at 17.1
+episodes per iteration (frequent extinctions) with 1,276. One plausible
+explanation (a hypothesis) is the four times fewer gradient steps per
+iteration at the same learning rate; this was not isolated.
+
+**Against the tests.** T2 was heading for a miss: it needs at most 5
+episodes per iteration over the last 100 of 3,000 iterations, and MB-02
+was at 17.1 with 761 iterations left, falling by about 3 per 250
+iterations. T4 was not evaluable (it needs three runs per arm and the
+returns at the end), but MB-02's return was well below 0.8 times the
+reference's at the same time. T1 and T3 were not reached. Stopping did not follow
+the registered kill rule exactly, which would only have fired after pair
+1's final checks; it follows the project's futility rule (chance of
+meeting the tests well below 20%, and a miss leaves the decision
+unchanged).
+
+**Prediction vs outcome.** Predicted: T1 ~85%; all four tests ~55%.
+Outcome: not met (T2 unlikely to meet its bar; returns in the one pair
+well below the T4 threshold, though T4 was not evaluable; T1 not
+evaluated, though MB-02 ran about 1.9 times as many iterations side by
+side). The
+55% was too optimistic.
+
+**Decision.** The default stays minibatch 1024. No retry with a higher
+learning rate or more epochs without new approval. For faster training
+the remaining option is a full JAX pipeline (environment and learner),
+which keeps the PPO settings and only runs them faster; it is not started.

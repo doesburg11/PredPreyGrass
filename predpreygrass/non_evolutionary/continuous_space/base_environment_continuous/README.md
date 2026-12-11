@@ -333,14 +333,15 @@ Details in [RESULTS.md](RESULTS.md), section 3.
 
 ![Arms race with and without the quirks: catch-risk matrices and improvement shares of five runs](../../../../assets/images/readme/arms_race_quirks_fixed.png)
 
-## Faster training: minibatch 4096 (running)
+## Faster training: minibatch 4096 (closed, not met)
 
 A profile of training (2026-12-11) found that the environment takes only
 11–12% of each iteration and the learner about two thirds: 1,000–1,300
 small gradient steps per iteration, each dominated by fixed overhead. A
 faster environment alone (for example a JAX port) could therefore make
 training at most ~12% faster. Minibatch 4096 instead of 1024 makes
-iterations 36–45% shorter. Whether it learns as well is being tested in
-three pairs of runs side by side (pre-registered tests T1–T4, kill rule,
-about 28 hours). Status: launched 2026-12-11. Details in
-[RESULTS.md](RESULTS.md), section 4.
+iterations 36–45% shorter, but in the pre-registered test it reached
+much lower returns with more extinctions, also per hour: after 3 hours side by side the 4096 run
+still had frequent extinctions (17 episodes per iteration against 5) and
+about a third of the return. Stopped for futility after 3 hours (not met);
+the default stays 1024. Details in [RESULTS.md](RESULTS.md), section 4.
