@@ -19,13 +19,13 @@ Let human behaviour emerge, above all **human cooperation**. In PredPreyGrass th
    (rho_C > 1/N), and more often than defectors take over (rho_C > rho_D).
 2. **Maintenance as an ESS** (fallback): once cooperation is common, it cannot be
    invaded. Rare defectors (and other listed invaders) are selected out.
-3. **Persistence without invaders** (weakest, still better than no cooperation):
-   cooperation, once present, persists when no defectors appear. Report it as this
-   level explicitly; do not present it as stability against defectors. Requires a
-   mechanism-off control in which cooperation declines or fails to persist; otherwise
-   persistence may only mean nothing selects against it.
+Persistence without defectors (cooperation lasts only because no defectors appear)
+is **not a target** (level 3 removed 2026-12-11: it is not the goal, contradicts the
+core test in section 6, and drew effort to lines that could not answer it). Report
+such a result descriptively, never as progress toward the goal. A new line starts
+only if its design has a dilemma and defectors that arise.
 
-Requirements for any stability claim (levels 1 and 2):
+Requirements for both levels:
 
 - **Mechanism-off control**: with the mechanism removed or its information shuffled,
   the same invaders must take over. If invaders are also removed in the control, the
@@ -127,7 +127,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 8. New lines, new rungs past a hard stop, and reopening closed lines need my approval.
 9. **Every fix serves the goal; next steps likewise** (full rule, with the two chance
    numbers and estimate tracking, in the global instructions). Here "goal" means a
-   target level in section 1 (1, 2 or 3) or a part of the core test in section 6.
+   target level in section 1 (1 or 2) or a part of the core test in section 6.
 
 ## 4. Scientific standards
 
@@ -158,7 +158,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 <!-- Keep short. Detailed status lives in each module's RESULTS.md. -->
 - **Core test**: predators reproduce more with cooperation than without it, *and*
   cooperators are not out-reproduced by defectors living among them (section 1, levels
-  1-3). The first alone shows cooperation is useful; only both show it can last.
+  1-2). The first alone shows cooperation is useful; only both show it can last.
 - **Open choice**: which ecology gives cooperation a reason to pay with the least
   complexity (predator-grass gatherers vs keeping simple prey). Decide by theory screen
   before building.
