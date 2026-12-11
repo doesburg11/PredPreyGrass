@@ -137,6 +137,10 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   and `tests/`. See CONTRIBUTING.md and EXPERIMENTS.md.
 - Closed lines get a closing decision in RESULTS.md and, where relevant, a page on
   human-cooperation-site.
+- For every experiment, without asking: add it to the module README, to the parent
+  README(s) where applicable (`EXPERIMENTS.md`, `predpreygrass/evolutionary/README.md`
+  etc.), its results to the module's RESULTS.md, and to the website at the appropriate
+  page; then commit and push automatically (details in the global instructions).
 
 ## 6. Current priorities
 
