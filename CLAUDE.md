@@ -68,9 +68,11 @@ create the problem, for example:
   archived): hunters overran their prey. That was restraint with prey. Restraint in
   grazing regrowing grass was tested once, outside PPG, with punishment and group
   conflict (EvolvedCooperation `altruistic_punishment`, 2026-12-11): the Boyd et al.
-  (2003) model replicated; in the grass-commons step, punishment cut defectors from 0.70
-  to 0.23 (neutral drift 0.33), but level 2 was not met (9/20 seeds, 15 needed);
-  transmission there is cultural imitation, not births. Hard stop; more needs my approval.
+  (2003) model replicated; in a grass commons, punishment cut defectors from about 0.7
+  to about 0.2 (neutral drift 0.33), but level 2 was not met, with imitation (9/20
+  seeds, 15 needed) or with births at an energy threshold (12/20). With births, spread
+  from one cooperative group was met (16/20, control 0/20; not spread from rare
+  mutants). Fixed group size, no starvation. Hard stop; more needs my approval.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
