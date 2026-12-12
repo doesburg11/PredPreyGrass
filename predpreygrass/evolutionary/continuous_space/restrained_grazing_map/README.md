@@ -1,6 +1,8 @@
 # Restrained grazing over grass layouts
 
-**Status (2026-12-12): registered, map (stage A) running.** [PREREG.md](PREREG.md); results will go in RESULTS.md.
+**Status (2026-12-13): stage A done, one candidate layout of 32** (8 patches per cluster, spacing 270, children near the
+parent); its confirmation on fresh seeds (stage B) is running. No verdict on a level yet. [PREREG.md](PREREG.md),
+[RESULTS.md](RESULTS.md).
 
 ## Question
 
