@@ -110,8 +110,10 @@ create the problem, for example:
   Tested only with prey. `deer_stag_hunt` (closed positive 2026-11-10): pairs hunting
   adult deer emerged and replicated 3/3, but as mutual benefit, without a dilemma.
   `stag_hunt_rule_prey` (fat rabbits only two can catch): coexistence, no partnering
-  above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met. A
-  version without prey (grass only two can collect) has not been tested.
+  above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met.
+  Without prey: payoff screen only (EvolvedCooperation `joint_harvest_screen`, 2026-12-12), not
+  passed: at kinship 0.2 with half of competition local (assumed), 0 of 1,350 ecologies were robust (68 needed); where joint work held
+  (513), 481 had no dilemma. Closed; another mechanism on top needs my approval.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
