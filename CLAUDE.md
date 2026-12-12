@@ -83,7 +83,9 @@ create the problem, for example:
   but switching to over-grazing cost the forager 0.6-0.8 lifetime offspring (wide patches: it paid), so
   restraint pays the restrainer there: closer to the easy case. Step 4 (80 settings mapped, 2 confirmed): level 2
   WITH a dilemma met in one setting (patch 5, gap 6, offspring near the parent: over-grazing pays +0.64 lifetime
-  offspring, yet 0/6000 over-grazers fixed; narrow band, mechanism not isolated); level 1 with a dilemma not met
+  offspring, yet 0/6000 over-grazers fixed; narrow band), but step 5 limits it: only against the 99% harvester and
+  only with offspring in the parent's patch (kin); over-grazers taking 60-90% take over, evolved rate about 86%, so
+  restraint is not stable. Later tests need a range of invaders or an evolving trait; level 1 with a dilemma not met
   (restraint pays the rare restrainer). Rule-based. A PPG screen is running (approved).
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
