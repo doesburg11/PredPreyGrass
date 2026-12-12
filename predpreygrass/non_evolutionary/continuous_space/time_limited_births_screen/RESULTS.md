@@ -1,7 +1,8 @@
 # time_limited_births_screen: results
 
-**Status: pre-registered 2026-12-11 (revised after a Codex review, agreed by
-the user the same day). Nothing built or run when agreed.**
+**Status (2026-12-12): not passed** (section 1.3): b/c 1.67 against 3 needed,
+eligible givers 1.3% against 5%; the time limit raised b/c from 0.88 (P4 met).
+Pre-registered 2026-12-11, revised after a Codex review and agreed by the user.
 
 ## 1. Theory screen: does a limit on how often a predator can give birth make giving surplus food pay? (pre-registered 2026-12-11)
 
@@ -201,3 +202,69 @@ steps: 1,573; excluded because their episode ended earlier: 1,674 (52%).
 The fallback model is therefore not built. The excluded half of the newborns
 (born later than step 4,000 of their episode, or in episodes where the prey died
 out) is a limit of the reference, as registered.
+
+### 1.3 Verdict (2026-12-11/12): **not passed**
+
+Run at commit 0eb073af (code unchanged since d7fbcd87), `.conda/bin/python -m
+predpreygrass.non_evolutionary.continuous_space.time_limited_births_screen.screen verdict`,
+finished 2026-12-12 02:42. Result:
+[analysis/results/verdict.json](analysis/results/verdict.json) (log: `analysis/results/verdict.log`).
+Written up on 2026-12-12 by another session (the run's own session had left it uncommitted; no job or edit
+was pending).
+
+**Numerical check: passed.** b/c in B on the 0.05 and 0.025 grids: 1.682 and 1.673 (within 5%), mean c
+within 0.0005 (difference 0.00049); the 0.025
+grid is the main result, as fixed in 1.1.
+
+| Criterion (world B, 0.025 grid) | Value | Bar | Met |
+|---|---|---|---|
+| P1, large enough | b/c = 1.67 (mean b 0.287, mean c 0.171 births per gift) | ≥ 3 | **no** |
+| P2, costly | b/c 1.67 ≤ 20; mean c 0.171 | ≤ 20 and c ≥ 0.001 | yes |
+| P3, gifts possible | eligible givers 1.3% of living predator-steps; receivers 50%; mean b 0.287 | each ≥ 5%, b ≥ 0.01 | **no** (givers) |
+| P4, due to the time limit | B 1.67 against A 0.88 with B's weights (1.91 times) | ≥ 1.5 times | yes |
+| P5, robust to calibration | bootstrap b/c 1.62 to 1.77 (2.5% to 97.5%); mean c at the 2.5% point 0.160 | P1 and P2 at both ends | **no** (P1) |
+
+**Reported beside the verdict (not part of it):**
+
+- **b/c in B at least 1.5 (kin route): yes** (1.67). As registered, this is reported as a result between 1.5
+  and 3, not a plain failure; the verdict stays not passed, and P3 (givers 1.3%) applies to kin gifts too.
+- Unconditional gifts in B (any giver above 2, any receiver): b/c 1.02.
+- World A with its own weights: almost no state meets the giver rule (share about 0), so b/c is undefined on
+  the 0.025 grid (mean c NaN) and 1.06 on the 0.05 grid.
+- Reproduction check: births per newborn within H in world B 0.71 (model A in the check: 0.89); share
+  starved within H 0.69.
+- Sensitivity grid (P1-P4 each):
+
+| Setting | b/c in B | mean c | Givers | P1 | P2 | P3 | P4 |
+|---|---|---|---|---|---|---|---|
+| λ × 0.5 | 0.17 | 0.148 | 0.004% | no | yes | no | yes |
+| λ × 2 | 155 | 0.002 | 43% | yes | **no** | yes | yes |
+| T × 0.5 | 1.09 | 0.305 | 0.3% | no | yes | no | no |
+| T × 2 | 3.43 | 0.063 | 3.0% | yes | yes | no | yes |
+| H = 2,000 | 2.08 | 0.087 | 0.5% | no | yes | no | yes |
+| H = 8,000 | 1.67 | 0.242 | 2.0% | no | yes | no | yes |
+
+  No setting met P1-P3 together. The pattern is the one foreseen in the chance estimate: where food is
+  plentiful (λ × 2), givers are common but a gift costs less than the registered minimum (b/c above 20; mean c 0.002 births); where it is scarce, a predator
+  rarely holds surplus. A longer wait (T × 2) reached b/c 3.4 with a real cost, but givers were still too rare
+  (3%). These are single cells of a reported grid, not tests.
+
+**Reading.** In this one-predator payoff model calibrated on BE-01, limiting births by time raised the value
+of a gift relative to its cost (about 0.9 to about 1.7 with the same givers and receivers), which is
+consistent with the reason the three earlier sharing screens gave. It did not raise it to the registered 3,
+and predators held surplus energy above 18 in only about 1% of their living steps. As registered, this says
+that this time-limited design does not make surplus gifts pay; it does not say that insurance cannot pay in
+any world.
+
+### Prediction vs outcome
+
+| Prediction (section 1) | Outcome |
+| --- | --- |
+| Screen passes ~25% | Not passed (P1, P3, P5 missed) |
+| Model check fails ~25% of that (inconclusive) | Model check passed |
+
+### Decision
+
+Not passed; the hard stop applies: no new variant of this screen without the user. Nothing is trained, and no
+second screen (givers and non-givers by mutation) is proposed from this result. The T × 2 cell (b/c 3.4,
+givers 3%) is the closest to a pass and is recorded here only as a reported cell.

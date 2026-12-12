@@ -80,8 +80,10 @@ create the problem, for example:
   sharing needs stags 1.2-1.75x richer), DR ladder rung 9b (1:1 gifts give b/c about 1)
   and IR ladder rung 18b (surplus above a cap gives b/c 1.2-1.33). The common reason:
   with births at an energy threshold, energy is worth about as much to the giver as to
-  the receiver. Untested: a world where surplus energy is worth little to its holder
-  (e.g. births limited by time, not store); reopening this needs my approval.
+  the receiver. Births limited by time, not store, were screened once
+  (`time_limited_births_screen`, 2026-12-12, not passed): b/c rose from about 0.9 to
+  1.7 (3 needed) and surplus to give arose in about 1% of predator-steps (5% needed).
+  Reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
   most screens for food passed to children or grandchildren missed their bars, more food
