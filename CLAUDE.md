@@ -99,7 +99,10 @@ create the problem, for example:
   the receiver. Births limited by time, not store, were screened once
   (`time_limited_births_screen`, 2026-12-12, not passed): b/c rose from about 0.9 to
   1.7 (3 needed) and surplus to give arose in about 1% of predator-steps (5% needed).
-  Reopening this needs my approval.
+  Gifts to predators close to starving (`rescue_gift_screen`, 2026-12-13, not passed): worth
+  about their cost with births as today, and 4x but too rare with one birth per 1,120 steps;
+  with one per 2,240 steps many rules met the bars, but the registered candidate was not
+  stable (63/100 resamples, 95 needed). Reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
   most screens for food passed to children or grandchildren missed their bars, more food
