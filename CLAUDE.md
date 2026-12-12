@@ -79,9 +79,9 @@ create the problem, for example:
   patches restraint fixes, also with offspring placed at random; in most such cells over-grazers also die
   out alone. Step 2 (2026-12-12, one patch setting, over-grazers arising by mutation): level 2 and level 1
   met, also with random offspring placement (single over-grazers 0/2000 fixed per placement; wide-patch
-  control 98%). Post hoc: an over-grazer out-breeds its patch-mates most in its first few hundred steps,
-  by step 1,000 a small edge (next to parent) or a deficit (random placement); whether
-  restraint has a lasting individual cost (a real dilemma) is open. Rule-based, not in PPG; more needs my approval.
+  control 98%). Step 3 (registered dilemma test): within-patch selection favours over-grazers short-run,
+  but switching to over-grazing cost the forager 0.6-0.8 lifetime offspring (wide patches: it paid), so
+  restraint pays the restrainer there: closer to the easy case. Rule-based. A PPG screen is being built (approved).
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
