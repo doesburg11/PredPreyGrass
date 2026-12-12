@@ -113,7 +113,9 @@ create the problem, for example:
   above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met.
   Without prey: payoff screen only (EvolvedCooperation `joint_harvest_screen`, 2026-12-12), not
   passed: at kinship 0.2 with half of competition local (assumed), 0 of 1,350 ecologies were robust (68 needed); where joint work held
-  (513), 481 had no dilemma. Closed; another mechanism on top needs my approval.
+  (513), 481 had no dilemma. Closed. With the option to leave a slacker
+  (`joint_harvest_partner_choice`, 2026-12-12, deterministic, choosiness evolving): not passed, 0 of
+  1,296 robust (65 needed); 9 held in all eight variants but not at neighbouring costs too. Closed.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
