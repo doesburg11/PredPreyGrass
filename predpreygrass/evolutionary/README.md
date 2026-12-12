@@ -150,6 +150,10 @@ checkpoint loaders use.
   third, with deer learning alongside hunters, passed. The latest record documents
   interrupted/restarted main runs (2026-11-12). Innate-bias versus learned-strategy
   interpretations remain exploratory. See [RESULTS.md](continuous_space/eco_evolutionary_deer_stag_hunt/RESULTS.md).
+* **[restrained_grazing_screen](continuous_space/restrained_grazing_screen)** — pre-registered 2026-12-12, running.
+  A CPU-only screen with rule-based gatherers (no learning) on deer_stag_hunt's grazed grass: is a heritable
+  grazing restraint maintained against over-grazers, and is there a real dilemma? See
+  [PREREG.md](continuous_space/restrained_grazing_screen/PREREG.md).
 
 See **[RESULTS.md](RESULTS.md)** for the full cross-module trial log — the sequence of
 attempts, why each pivot happened, and the current state of the search.
