@@ -86,7 +86,10 @@ create the problem, for example:
   offspring, yet 0/6000 over-grazers fixed; narrow band), but step 5 limits it: only against the 99% harvester and
   only with offspring in the parent's patch (kin); over-grazers taking 60-90% take over, evolved rate about 86%, so
   restraint is not stable. Later tests need a range of invaders or an evolving trait; level 1 with a dilemma not met
-  (restraint pays the rare restrainer). Rule-based. A PPG screen is running (approved).
+  (restraint pays the rare restrainer). Rule-based. First PPG
+  screen (`restrained_grazing_screen`, 2026-12-12): not passed; level 1 and 2 tests invalid (neutral trials too
+  slow), and over-grazing cost the over-grazer births, so no dilemma. A map of 32 layouts with an evolving
+  trait is running (approved).
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted

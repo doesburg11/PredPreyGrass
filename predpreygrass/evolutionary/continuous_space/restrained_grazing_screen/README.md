@@ -1,6 +1,8 @@
 # Restrained grazing screen (PredPreyGrass grass, rule-based gatherers)
 
-**Status (2026-12-12): pre-registered ([PREREG.md](PREREG.md)); batch running.**
+**Status (2026-12-12): NOT PASSED** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md) section 1). Both cooperation verdicts
+are invalid (neutral trials too slow to resolve) and their maintenance bars were missed too; the dilemma test was valid and shows
+that over-grazing costs the over-grazer its own births (−0.34), so restraint is the easy case here.
 
 A CPU-only screen, before any training: do gatherers that leave grass standing (stop biting at biomass 0.6) hold
 against over-grazers (stop at 0.2) in PredPreyGrass's own grass, and does over-grazing pay the individual there (a

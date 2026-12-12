@@ -1,0 +1,244 @@
+{
+ "verdict": {
+  "level2": "INVALID",
+  "level1": "INVALID",
+  "dilemma": "NO_LASTING_COST",
+  "screen_passed": false,
+  "I2_p": 1.0,
+  "M2_keeps_down": 8,
+  "C_p": 1.0,
+  "C_takeover": 6,
+  "I1a_p": 9.999000099990002e-05,
+  "I1a_above_1_over_N": true,
+  "I1b_p": 9.999000099990002e-05,
+  "M1_keeps_down_rare": 2,
+  "rho": {
+   "D_P": 0.001,
+   "D_N": 0.0,
+   "D_W": 0.0,
+   "D_NW": 0.0,
+   "R_P": 0.94,
+   "R_N": 0.049
+  }
+ },
+ "validity": {
+  "V1": {
+   "D_P": true,
+   "D_N": false,
+   "D_W": false,
+   "D_NW": false,
+   "R_P": true,
+   "R_N": true
+  },
+  "V2": {
+   "D_N": false,
+   "D_NW": false,
+   "R_N": true
+  },
+  "V3_W_extinct_common": 0,
+  "V4_life": {
+   "L_D_P": true,
+   "L_D_W": true,
+   "L_R_P": true,
+   "L_D_N": true
+  },
+  "V5_neutral_every_pair_equal": true
+ },
+ "trials": {
+  "D_P": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 1,
+   "lost": 999,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.001,
+   "resident_N": 110.64,
+   "reached_half": 12,
+   "mean_steps_to_loss": 4188.105105105105,
+   "mean_steps_to_fix": 75518.0
+  },
+  "D_N": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 0,
+   "lost": 888,
+   "unresolved": 112,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 114.4,
+   "reached_half": 0,
+   "mean_steps_to_loss": 15287.89527027027,
+   "mean_steps_to_fix": null
+  },
+  "D_W": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 0,
+   "lost": 818,
+   "unresolved": 182,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 118.04,
+   "reached_half": 174,
+   "mean_steps_to_loss": 6183.385085574572,
+   "mean_steps_to_fix": null
+  },
+  "D_NW": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 0,
+   "lost": 855,
+   "unresolved": 145,
+   "extinct": 0,
+   "rho": 0.0,
+   "resident_N": 118.56,
+   "reached_half": 0,
+   "mean_steps_to_loss": 38379.43859649123,
+   "mean_steps_to_fix": null
+  },
+  "R_P": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 940,
+   "lost": 58,
+   "unresolved": 2,
+   "extinct": 0,
+   "rho": 0.94,
+   "resident_N": 22.44,
+   "reached_half": 966,
+   "mean_steps_to_loss": 33925.94827586207,
+   "mean_steps_to_fix": 67761.35106382979
+  },
+  "R_N": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "fixed": 49,
+   "lost": 951,
+   "unresolved": 0,
+   "extinct": 0,
+   "rho": 0.049,
+   "resident_N": 22.0,
+   "reached_half": 93,
+   "mean_steps_to_loss": 2875.458464773922,
+   "mean_steps_to_fix": 17051.714285714286
+  }
+ },
+ "maintenance": {
+  "M_N_common": {
+   "keeps_down": 5,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.25017574066729537,
+   "d_end_mean": 0.2887375637225807,
+   "pop_long_mean": 112.26230000000001,
+   "births_per_step": 0.058674000000000004
+  },
+  "M_P_common": {
+   "keeps_down": 8,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.22534240282539372,
+   "d_end_mean": 0.2602550725958501,
+   "pop_long_mean": 43.06830000000001,
+   "births_per_step": 0.023013000000000002
+  },
+  "M_P_rare": {
+   "keeps_down": 2,
+   "takeover": 0,
+   "extinct": 0,
+   "d_long_mean": 0.4381293112939839,
+   "d_end_mean": 0.3835693665123006,
+   "pop_long_mean": 29.413000000000004,
+   "births_per_step": 0.016182000000000005
+  },
+  "M_W_common": {
+   "keeps_down": 0,
+   "takeover": 6,
+   "extinct": 0,
+   "d_long_mean": 0.651831747225945,
+   "d_end_mean": 0.735905094006872,
+   "pop_long_mean": 70.4682,
+   "births_per_step": 0.023517000000000003
+  }
+ },
+ "lifetime": {
+  "L_D_P": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "self_diff": [
+    -0.34,
+    -0.58,
+    -0.091
+   ],
+   "trials_with_mates": 999,
+   "group_diff": [
+    0.07219838886505556,
+    -0.1287557777980289,
+    0.26745715332517406
+   ],
+   "all_pairs_equal": false,
+   "censored_share": 0.0,
+   "mates_censored_share": 0.0015869867089863122,
+   "switched_mean": 1.412,
+   "unswitched_mean": 1.752
+  },
+  "L_D_W": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "self_diff": [
+    -1.605,
+    -1.955,
+    -1.264
+   ],
+   "trials_with_mates": 0,
+   "group_diff": null,
+   "all_pairs_equal": false,
+   "censored_share": 0.037,
+   "mates_censored_share": null,
+   "switched_mean": 1.543,
+   "unswitched_mean": 3.148
+  },
+  "L_R_P": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "self_diff": [
+    3.341,
+    3.125975,
+    3.573
+   ],
+   "trials_with_mates": 895,
+   "group_diff": [
+    3.7478103340903477,
+    3.523060982388074,
+    3.985711782584309
+   ],
+   "all_pairs_equal": false,
+   "censored_share": 0.003,
+   "mates_censored_share": 0.0,
+   "switched_mean": 4.367,
+   "unswitched_mean": 1.026
+  },
+  "L_D_N": {
+   "burnins_alive": 25,
+   "trials": 1000,
+   "self_diff": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "trials_with_mates": 1000,
+   "group_diff": [
+    0.0720952380952381,
+    -0.08590815476190475,
+    0.25122232142857137
+   ],
+   "all_pairs_equal": true,
+   "censored_share": 0.001,
+   "mates_censored_share": 0.0011748580379870766,
+   "switched_mean": 1.686,
+   "unswitched_mean": 1.686
+  }
+ },
+ "minutes": 326.4035369475683
+}
