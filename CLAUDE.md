@@ -74,6 +74,10 @@ create the problem, for example:
   from one cooperative group was met (16/20, control 0/20; not spread from rare
   mutants). Fixed group size, no starvation. A starvation step was stopped at design for
   futility (2026-12-12: level 2 predicted ~8%); line closed, more needs my approval.
+  Restraint without punishment: Pepper & Smuts (2000), frequency patterns replicated
+  (EvolvedCooperation `restrained_grazing`, 2026-12-12): on small, well-separated grass
+  patches restraint fixes, also with offspring placed at random; in most such cells over-grazers also die
+  out alone. Step 2 (over-grazers arising by mutation) needs my approval.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
