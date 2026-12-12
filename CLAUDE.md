@@ -81,7 +81,10 @@ create the problem, for example:
   met, also with random offspring placement (single over-grazers 0/2000 fixed per placement; wide-patch
   control 98%). Step 3 (registered dilemma test): within-patch selection favours over-grazers short-run,
   but switching to over-grazing cost the forager 0.6-0.8 lifetime offspring (wide patches: it paid), so
-  restraint pays the restrainer there: closer to the easy case. Rule-based. A PPG screen is being built (approved).
+  restraint pays the restrainer there: closer to the easy case. Step 4 (80 settings mapped, 2 confirmed): level 2
+  WITH a dilemma met in one setting (patch 5, gap 6, offspring near the parent: over-grazing pays +0.64 lifetime
+  offspring, yet 0/6000 over-grazers fixed; narrow band, mechanism not isolated); level 1 with a dilemma not met
+  (restraint pays the rare restrainer). Rule-based. A PPG screen is running (approved).
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
