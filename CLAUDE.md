@@ -72,7 +72,8 @@ create the problem, for example:
   to about 0.2 (neutral drift 0.33), but level 2 was not met, with imitation (9/20
   seeds, 15 needed) or with births at an energy threshold (12/20). With births, spread
   from one cooperative group was met (16/20, control 0/20; not spread from rare
-  mutants). Fixed group size, no starvation. Hard stop; more needs my approval.
+  mutants). Fixed group size, no starvation. A starvation step was stopped at design for
+  futility (2026-12-12: level 2 predicted ~8%); line closed, more needs my approval.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
