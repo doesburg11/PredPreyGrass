@@ -126,6 +126,8 @@ create the problem, for example:
   adult deer emerged and replicated 3/3, but as mutual benefit, without a dilemma.
   `stag_hunt_rule_prey` (fat rabbits only two can catch): coexistence, no partnering
   above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met.
+  World of the README GIF (`stag_hunt_inherited_defectors`, 2026-12-13): inherited cheaters were selected out, but
+  refusing would have paid in only 0.09% of encounters, so consistent with mutual benefit, no dilemma found. Closed.
   Without prey: payoff screen only (EvolvedCooperation `joint_harvest_screen`, 2026-12-12), not
   passed: at kinship 0.2 with half of competition local (assumed), 0 of 1,350 ecologies were robust (68 needed); where joint work held
   (513), 481 had no dilemma. Closed. With the option to leave a slacker
