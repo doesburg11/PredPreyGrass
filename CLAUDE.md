@@ -129,7 +129,8 @@ create the problem, for example:
   (`joint_harvest_partner_choice`, 2026-12-12, deterministic, choosiness evolving): not passed, 0 of
   1,296 robust (65 needed); 9 held in all eight variants but not at neighbouring costs too. Closed. With work that
   depends on the partner's last act (`joint_harvest_reciprocity`, 2026-12-13, finite populations, all traits evolving):
-  not passed, 0 of 414 robust (83 needed), work kept in no run. Closed.
+  not passed, 0 of 414 robust (83 needed), work kept in no run. Closed. Diagnostic: work lasted in 63% of runs when
+  demand and forgiveness were both frozen, in at most 0.2% when either could evolve (241 selected settings).
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
