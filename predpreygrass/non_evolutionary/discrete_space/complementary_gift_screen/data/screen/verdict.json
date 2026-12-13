@@ -1,0 +1,849 @@
+{
+ "outcome": "NOT PASSED",
+ "stopped_at_halfway": false,
+ "episodes": {
+  "shared": {
+   "s42": 400,
+   "s43": 400
+  },
+  "unshared": {
+   "s42": 100
+  }
+ },
+ "cells": {
+  "meat_out": {
+   "pairs": 5529,
+   "benefit": 0.9482286297998792,
+   "cost": 0.004968194270325473,
+   "all_births": 0.249199052792868,
+   "benefit_plain": 0.962561041779707,
+   "cost_plain": 0.007777174896002894,
+   "all_births_plain": 0.24868873213962742,
+   "often": 0.060815622601980764,
+   "by_model": {
+    "s42": {
+     "pairs": 2737,
+     "benefit": 0.910278578290106,
+     "cost": 0.06051873198847263,
+     "all_births": 0.07857829010566757,
+     "benefit_plain": 0.9115820241139935,
+     "cost_plain": 0.06941907197661673,
+     "all_births_plain": 0.07343807088052612,
+     "often": 0.060344359220503845
+    },
+    "s43": {
+     "pairs": 2792,
+     "benefit": 0.9837332614361459,
+     "cost": -0.04700278601599716,
+     "all_births": 0.4088253797070188,
+     "benefit_plain": 1.0125358166189111,
+     "cost_plain": -0.05265042979942693,
+     "all_births_plain": 0.42048710601719197,
+     "often": 0.061270058479898956
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.897950843906324,
+     0.9985379175643863
+    ],
+    "cost": [
+     -0.03880230880230875,
+     0.05020097273083343
+    ],
+    "benefit_minus_3_cost": [
+     0.7773685461031347,
+     1.0740731518994633
+    ],
+    "all_births": [
+     0.0008038627236131547,
+     0.4922792420780718
+    ],
+    "often": [
+     0.06011060256076342,
+     0.06148595098673486
+    ]
+   },
+   "resamples_meeting_bars": 44,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": true,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "no cost shown"
+  },
+  "meat_short": {
+   "pairs": 9372,
+   "benefit": 0.7323427993236679,
+   "cost": -0.0777515943070922,
+   "all_births": 0.435262478198932,
+   "benefit_plain": 0.7638711054204012,
+   "cost_plain": -0.0903755868544601,
+   "all_births_plain": 0.38785744771660263,
+   "often": 0.20757761634904068,
+   "by_model": {
+    "s42": {
+     "pairs": 4677,
+     "benefit": 0.7370911057042446,
+     "cost": -0.07131657204649915,
+     "all_births": 0.3661259799945929,
+     "benefit_plain": 0.7703656189865298,
+     "cost_plain": -0.09364977549711354,
+     "all_births_plain": 0.3098139833226427,
+     "often": 0.20799531457505385
+    },
+    "s43": {
+     "pairs": 4695,
+     "benefit": 0.7277353689567431,
+     "cost": -0.08399569790928882,
+     "all_births": 0.5023477873088322,
+     "benefit_plain": 0.7574014909478168,
+     "cost_plain": -0.0871139510117146,
+     "all_births_plain": 0.4656017039403621,
+     "often": 0.20717483296398692
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.6973250794789478,
+     0.7693739136453421
+    ],
+    "cost": [
+     -0.10423026692616486,
+     -0.04868833693717141
+    ],
+    "benefit_minus_3_cost": [
+     0.8618940406442595,
+     1.061468749372117
+    ],
+    "all_births": [
+     0.2359807177631089,
+     0.6172831180673795
+    ],
+    "often": [
+     0.20636958165974711,
+     0.20886993458603273
+    ]
+   },
+   "resamples_meeting_bars": 0,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": true,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "no cost shown"
+  },
+  "fruit_out": {
+   "pairs": 1922,
+   "benefit": 0.5155574762316337,
+   "cost": 0.08628637280322672,
+   "all_births": -0.08282915586286373,
+   "benefit_plain": 0.5187304890738814,
+   "cost_plain": 0.08480749219562955,
+   "all_births_plain": -0.12695109261186263,
+   "often": 0.01782189347951012,
+   "by_model": {
+    "s42": {
+     "pairs": 907,
+     "benefit": 0.5525993883792051,
+     "cost": 0.07981651376146788,
+     "all_births": -0.0761467889908257,
+     "benefit_plain": 0.5479603087100331,
+     "cost_plain": 0.07938257993384785,
+     "all_births_plain": -0.16427783902976847,
+     "often": 0.01704884802288918
+    },
+    "s43": {
+     "pairs": 1015,
+     "benefit": 0.482570806100218,
+     "cost": 0.09204793028322439,
+     "all_births": -0.08877995642701524,
+     "benefit_plain": 0.49261083743842365,
+     "cost_plain": 0.0896551724137931,
+     "all_births_plain": -0.09359605911330049,
+     "often": 0.018567335634699957
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.4545543183608938,
+     0.5745997074042358
+    ],
+    "cost": [
+     0.025761334167016897,
+     0.1448081700089281
+    ],
+    "benefit_minus_3_cost": [
+     0.06289054846291019,
+     0.4515529064802687
+    ],
+    "all_births": [
+     -0.4220315396324198,
+     0.27343740458272203
+    ],
+    "often": [
+     0.017460766485960972,
+     0.018185483645846413
+    ]
+   },
+   "resamples_meeting_bars": 0,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": true,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "too seldom"
+  },
+  "fruit_short": {
+   "pairs": 7651,
+   "benefit": 0.284690220174091,
+   "cost": 0.04038914490527396,
+   "all_births": 0.02777265745007682,
+   "benefit_plain": 0.25709057639524246,
+   "cost_plain": 0.04117108874656908,
+   "all_births_plain": 0.018428963534178538,
+   "often": 0.1223498703197215,
+   "by_model": {
+    "s42": {
+     "pairs": 3762,
+     "benefit": 0.3044916656063111,
+     "cost": 0.08983331212622477,
+     "all_births": -0.16384612121983283,
+     "benefit_plain": 0.27963849016480596,
+     "cost_plain": 0.07363104731525784,
+     "all_births_plain": -0.09250398724082935,
+     "often": 0.11814609297312519
+    },
+    "s43": {
+     "pairs": 3889,
+     "benefit": 0.2661993029150823,
+     "cost": -0.005782636248415724,
+     "all_births": 0.2067094423320659,
+     "benefit_plain": 0.23527899202879918,
+     "cost_plain": 0.00977114939573155,
+     "all_births_plain": 0.12573926459244023,
+     "often": 0.1264035424787722
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.25334152762993495,
+     0.31643021655117787
+    ],
+    "cost": [
+     0.008948813434460344,
+     0.07281255940648353
+    ],
+    "benefit_minus_3_cost": [
+     0.062343528189360044,
+     0.2636711591323181
+    ],
+    "all_births": [
+     -0.18440101633202896,
+     0.24032141704341306
+    ],
+    "often": [
+     0.12071922296893792,
+     0.1241049731431488
+    ]
+   },
+   "resamples_meeting_bars": 92,
+   "meets_bars": true,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": true,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "could not tell"
+  }
+ },
+ "reported": {
+  "shared": {
+   "meat_out": {
+    "same_band": 0.21975040694519804,
+    "parent_child": 0.047567372038343284,
+    "receiver_alive_gift": 0.34997287032013025,
+    "receiver_alive_none": 0.10309278350515463,
+    "giver_alive_gift": 0.7896545487429915,
+    "giver_alive_none": 0.7932718393922952,
+    "giver_store": 13.077253440947851,
+    "receiver_store": 0.5758045001661073,
+    "by_sex": {
+     "male to male": {
+      "pairs": 887,
+      "benefit": 0.3348134991119006,
+      "cost": 0.1770278271166371
+     },
+     "male to female": {
+      "pairs": 4086,
+      "benefit": 1.0973623206566008,
+      "cost": -0.06948186203871944
+     },
+     "female to male": {
+      "pairs": 113,
+      "benefit": 0.293598233995585,
+      "cost": 0.0728476821192053
+     },
+     "female to female": {
+      "pairs": 443,
+      "benefit": 0.9415472779369628,
+      "cost": 0.33524355300859593
+     }
+    },
+    "often_reach_5": 0.1350910973786806,
+    "receiver_share_of_steps": 0.05856832258792193,
+    "receiver_has_giver": 0.6740349431244207
+   },
+   "meat_short": {
+    "same_band": 0.33568075117370894,
+    "parent_child": 0.10947503201024328,
+    "receiver_alive_gift": 0.5071489543320529,
+    "receiver_alive_none": 0.3732394366197183,
+    "giver_alive_gift": 0.7710200597524541,
+    "giver_alive_none": 0.77614169867691,
+    "giver_store": 12.607561043725925,
+    "receiver_store": 2.040394085822408,
+    "by_sex": {
+     "male to male": {
+      "pairs": 2750,
+      "benefit": 0.14302648976428228,
+      "cost": 0.03246249943008253
+     },
+     "male to female": {
+      "pairs": 5543,
+      "benefit": 1.0382076006806593,
+      "cost": -0.19854792966534324
+     },
+     "female to male": {
+      "pairs": 325,
+      "benefit": 0.21966374269005853,
+      "cost": 0.0720029239766082
+     },
+     "female to female": {
+      "pairs": 754,
+      "benefit": 0.8653997172922886,
+      "cost": 0.31443379927752463
+     }
+    },
+    "often_reach_5": 0.3629941028976877,
+    "receiver_share_of_steps": 0.23348376064073711,
+    "receiver_has_giver": 0.6952013566297597
+   },
+   "fruit_out": {
+    "same_band": 0.30385015608740895,
+    "parent_child": 0.0785639958376691,
+    "receiver_alive_gift": 0.2611862643080125,
+    "receiver_alive_none": 0.07908428720083246,
+    "giver_alive_gift": 0.6373569198751301,
+    "giver_alive_none": 0.6664932362122789,
+    "giver_store": 17.994879325773084,
+    "receiver_store": 0.622656657147935,
+    "by_sex": {
+     "male to male": {
+      "pairs": 275,
+      "benefit": 0.18078512396694219,
+      "cost": 0.0020661157024793536
+     },
+     "male to female": {
+      "pairs": 1134,
+      "benefit": 0.5599133782483157,
+      "cost": 0.017805582290664115
+     },
+     "female to male": {
+      "pairs": 89,
+      "benefit": 0.18791946308724827,
+      "cost": 0.19463087248322145
+     },
+     "female to female": {
+      "pairs": 424,
+      "benefit": 0.6717105263157893,
+      "cost": 0.30592105263157876
+     }
+    },
+    "often_reach_5": 0.04137973392651523,
+    "receiver_share_of_steps": 0.009987123537686637,
+    "receiver_has_giver": 0.8567949296622283
+   },
+   "fruit_short": {
+    "same_band": 0.39105999215788784,
+    "parent_child": 0.14337995033328976,
+    "receiver_alive_gift": 0.4215135276434453,
+    "receiver_alive_none": 0.3374722258528297,
+    "giver_alive_gift": 0.6413540713632205,
+    "giver_alive_none": 0.651679519017122,
+    "giver_store": 18.55994181109266,
+    "receiver_store": 2.228503993562329,
+    "by_sex": {
+     "male to male": {
+      "pairs": 1536,
+      "benefit": 0.16444488658973339,
+      "cost": -0.021687226422602464
+     },
+     "male to female": {
+      "pairs": 3755,
+      "benefit": 0.3573222113461289,
+      "cost": -0.0413244243946035
+     },
+     "female to male": {
+      "pairs": 731,
+      "benefit": 0.15238095238095234,
+      "cost": 0.0984126984126984
+     },
+     "female to female": {
+      "pairs": 1629,
+      "benefit": 0.2967491233058475,
+      "cost": 0.2555208037152876
+     }
+    },
+    "often_reach_5": 0.24882173936766813,
+    "receiver_share_of_steps": 0.0768404837252354,
+    "receiver_has_giver": 0.8632245424746335
+   }
+  },
+  "food_left_shared": {
+   "fruit": {
+    "deaths": 16129,
+    "meat_left_each": 4.98743186059708,
+    "fruit_left_each": 0.0,
+    "share_of_food_taken": 0.011222687374795794
+   },
+   "meat": {
+    "deaths": 18249,
+    "meat_left_each": 0.0,
+    "fruit_left_each": 15.140004356499881,
+    "share_of_food_taken": 0.03854584043338159
+   },
+   "hunt": {
+    "deaths": 16933,
+    "meat_left_each": 8.766102026557,
+    "fruit_left_each": 19.495170195378584,
+    "share_of_food_taken": 0.06676334145266023
+   },
+   "all": {
+    "share_of_food_taken": 0.11653186926083761,
+    "food_taken": 7167827.614999746,
+    "meat_taken": 955720.8149999948,
+    "episodes": 800,
+    "mean_length": 981.71,
+    "births_per_episode": 67.35875
+   }
+  },
+  "swap_shared": {
+   "pooled": {
+    "any": 0.020289702088943287,
+    "male_male": 0.0013316446457028858,
+    "male_female": 0.003351345604868319,
+    "female_male": 0.004751922664968463,
+    "mixed": 0.008103268269836782,
+    "female_female": 0.011901735434576143
+   },
+   "s42": {
+    "any": 0.017897186946771875,
+    "male_male": 0.0011307040725242257,
+    "male_female": 0.002505608085591075,
+    "female_male": 0.004751616234389091,
+    "mixed": 0.007257224319980165,
+    "female_female": 0.01042139746261627
+   },
+   "s43": {
+    "any": 0.022596787175117053,
+    "male_male": 0.0015254101903451442,
+    "male_female": 0.0041668841915003165,
+    "female_male": 0.004752218153764815,
+    "mixed": 0.008919102345265132,
+    "female_female": 0.01332921465817917
+   }
+  },
+  "food_left_unshared": {
+   "fruit": {
+    "deaths": 475,
+    "meat_left_each": 3.1076140350877175,
+    "fruit_left_each": 0.0,
+    "share_of_food_taken": 0.004612550857803921
+   },
+   "meat": {
+    "deaths": 1930,
+    "meat_left_each": 0.0,
+    "fruit_left_each": 29.557034335060415,
+    "share_of_food_taken": 0.17825373929384752
+   },
+   "hunt": {
+    "deaths": 547,
+    "meat_left_each": 5.948936624009875,
+    "fruit_left_each": 21.03004216940882,
+    "share_of_food_taken": 0.04611405539870113
+   },
+   "all": {
+    "share_of_food_taken": 0.22898034555035257,
+    "food_taken": 320021.7649999981,
+    "meat_taken": 28907.20499999987,
+    "episodes": 100,
+    "mean_length": 402.42,
+    "births_per_episode": 13.32
+   }
+  },
+  "swap_unshared": {
+   "pooled": {
+    "any": 0.002647311488630586,
+    "male_male": 0.00023375818884155286,
+    "male_female": 0.0005434877890566104,
+    "female_male": 0.0006253031551511539,
+    "mixed": 0.0011687909442077643,
+    "female_female": 0.0013616414500020454
+   },
+   "s42": {
+    "any": 0.002647311488630586,
+    "male_male": 0.00023375818884155286,
+    "male_female": 0.0005434877890566104,
+    "female_male": 0.0006253031551511539,
+    "mixed": 0.0011687909442077643,
+    "female_female": 0.0013616414500020454
+   }
+  }
+ },
+ "unshared": {
+  "meat_out": {
+   "pairs": 489,
+   "benefit": 0.5670874240299206,
+   "cost": 0.0378681626928471,
+   "all_births": 0.22674146797568936,
+   "benefit_plain": 0.5419222903885481,
+   "cost_plain": -0.016359918200409,
+   "all_births_plain": 0.0408997955010225,
+   "often": 0.06932683485568354,
+   "by_model": {
+    "s42": {
+     "pairs": 489,
+     "benefit": 0.5670874240299206,
+     "cost": 0.0378681626928471,
+     "all_births": 0.22674146797568936,
+     "benefit_plain": 0.5419222903885481,
+     "cost_plain": -0.016359918200409,
+     "all_births_plain": 0.0408997955010225,
+     "often": 0.06932683485568354
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.3753391184766322,
+     0.7706070899729931
+    ],
+    "cost": [
+     -0.10842017941096281,
+     0.1717777610214649
+    ],
+    "benefit_minus_3_cost": [
+     -0.04596638623573643,
+     0.98717599860457
+    ],
+    "all_births": [
+     -0.7783215650633856,
+     1.2134352074162995
+    ],
+    "often": [
+     0.06605865278556564,
+     0.07299777139259869
+    ]
+   },
+   "resamples_meeting_bars": 55,
+   "meets_bars": true,
+   "each_model": true,
+   "stable": false,
+   "enough_pairs": false,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "no cost shown",
+   "same_band": 0.25153374233128833,
+   "parent_child": 0.07770961145194274,
+   "receiver_alive_gift": 0.18609406952965235,
+   "receiver_alive_none": 0.05930470347648262,
+   "giver_alive_gift": 0.8486707566462167,
+   "giver_alive_none": 0.8936605316973415,
+   "giver_store": 11.56633503749154,
+   "receiver_store": 0.6530760054533271,
+   "by_sex": {
+    "male to male": {
+     "pairs": 107,
+     "benefit": 0.06369426751592355,
+     "cost": 0.20806794055201694
+    },
+    "male to female": {
+     "pairs": 365,
+     "benefit": 0.7330827067669176,
+     "cost": 0.00563909774436089
+    },
+    "female to male": {
+     "pairs": 3,
+     "benefit": 1.3333333333333333,
+     "cost": 1.6666666666666667
+    },
+    "female to female": {
+     "pairs": 14,
+     "benefit": 0.015873015873015987,
+     "cost": -0.6507936507936508
+    }
+   },
+   "often_reach_5": 0.1584218205477344,
+   "receiver_share_of_steps": 0.11142084071132617,
+   "receiver_has_giver": 0.48896814573936154
+  },
+  "meat_short": {
+   "pairs": 472,
+   "benefit": 0.7741761210156672,
+   "cost": -0.11993517017828201,
+   "all_births": 0.3544030253916802,
+   "benefit_plain": 0.7860169491525424,
+   "cost_plain": -0.1440677966101695,
+   "all_births_plain": 0.5063559322033898,
+   "often": 0.11671351570368033,
+   "by_model": {
+    "s42": {
+     "pairs": 472,
+     "benefit": 0.7741761210156672,
+     "cost": -0.11993517017828201,
+     "all_births": 0.3544030253916802,
+     "benefit_plain": 0.7860169491525424,
+     "cost_plain": -0.1440677966101695,
+     "all_births_plain": 0.5063559322033898,
+     "often": 0.11671351570368033
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.5602910905193821,
+     0.9954956150536921
+    ],
+    "cost": [
+     -0.3056693195183519,
+     0.07661074872672999
+    ],
+    "benefit_minus_3_cost": [
+     0.41994504768936186,
+     1.7960851212982225
+    ],
+    "all_births": [
+     -0.7738790845655485,
+     1.510292113207854
+    ],
+    "often": [
+     0.11132067635817687,
+     0.12217797337869374
+    ]
+   },
+   "resamples_meeting_bars": 18,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": false,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "no cost shown",
+   "same_band": 0.3622881355932203,
+   "parent_child": 0.18008474576271186,
+   "receiver_alive_gift": 0.4279661016949153,
+   "receiver_alive_none": 0.2902542372881356,
+   "giver_alive_gift": 0.8347457627118644,
+   "giver_alive_none": 0.8707627118644068,
+   "giver_store": 12.276598870056544,
+   "receiver_store": 1.9398252118644286,
+   "by_sex": {
+    "male to male": {
+     "pairs": 200,
+     "benefit": -0.07571801566579636,
+     "cost": 0.2637075718015666
+    },
+    "male to female": {
+     "pairs": 246,
+     "benefit": 1.3838280450358245,
+     "cost": -0.5609007164790177
+    },
+    "female to male": {
+     "pairs": 8,
+     "benefit": -0.25806451612903225,
+     "cost": 1.290322580645161
+    },
+    "female to female": {
+     "pairs": 18,
+     "benefit": 1.9090909090909096,
+     "cost": 1.090909090909091
+    }
+   },
+   "often_reach_5": 0.23598668357517566,
+   "receiver_share_of_steps": 0.21275891154395335,
+   "receiver_has_giver": 0.48597326496978577
+  },
+  "fruit_out": {
+   "pairs": 35,
+   "benefit": 0.21929824561403505,
+   "cost": 0.46491228070175433,
+   "all_births": -1.3771929824561402,
+   "benefit_plain": 0.2,
+   "cost_plain": 0.42857142857142855,
+   "all_births_plain": -1.2571428571428571,
+   "often": 0.004287514780335482,
+   "by_model": {
+    "s42": {
+     "pairs": 35,
+     "benefit": 0.21929824561403505,
+     "cost": 0.46491228070175433,
+     "all_births": -1.3771929824561402,
+     "benefit_plain": 0.2,
+     "cost_plain": 0.42857142857142855,
+     "all_births_plain": -1.2571428571428571,
+     "often": 0.004287514780335482
+    }
+   },
+   "intervals": {
+    "benefit": [
+     0.0,
+     0.4881349206349206
+    ],
+    "cost": [
+     -0.131422305764411,
+     1.0289855072463767
+    ],
+    "benefit_minus_3_cost": [
+     -2.833854166666667,
+     0.5981372549019608
+    ],
+    "all_births": [
+     -5.290443912812333,
+     2.529861111111109
+    ],
+    "often": [
+     0.003345740986739075,
+     0.0052978975362802695
+    ]
+   },
+   "resamples_meeting_bars": 0,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": false,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "too seldom",
+   "same_band": 0.4857142857142857,
+   "parent_child": 0.08571428571428572,
+   "receiver_alive_gift": 0.22857142857142856,
+   "receiver_alive_none": 0.05714285714285714,
+   "giver_alive_gift": 0.42857142857142855,
+   "giver_alive_none": 0.5142857142857142,
+   "giver_store": 17.632000000000044,
+   "receiver_store": 0.5661295238095276,
+   "by_sex": {
+    "male to male": {
+     "pairs": 9,
+     "benefit": 0.10344827586206898,
+     "cost": 0.5172413793103449
+    },
+    "male to female": {
+     "pairs": 11,
+     "benefit": 0.38888888888888884,
+     "cost": 0.8888888888888888
+    },
+    "female to male": {
+     "pairs": 6,
+     "benefit": 0.0,
+     "cost": -0.15789473684210528
+    },
+    "female to female": {
+     "pairs": 9,
+     "benefit": 0.26666666666666666,
+     "cost": 0.3
+    }
+   },
+   "often_reach_5": 0.009650317229342106,
+   "receiver_share_of_steps": 0.0029356132548685014,
+   "receiver_has_giver": 0.7996018579960186
+  },
+  "fruit_short": {
+   "pairs": 217,
+   "benefit": 0.20685579196217496,
+   "cost": 0.05673758865248227,
+   "all_births": -1.8782505910165488,
+   "benefit_plain": 0.24423963133640553,
+   "cost_plain": 0.08294930875576037,
+   "all_births_plain": -1.4884792626728112,
+   "often": 0.03282744165298207,
+   "by_model": {
+    "s42": {
+     "pairs": 217,
+     "benefit": 0.20685579196217496,
+     "cost": 0.05673758865248227,
+     "all_births": -1.8782505910165488,
+     "benefit_plain": 0.24423963133640553,
+     "cost_plain": 0.08294930875576037,
+     "all_births_plain": -1.4884792626728112,
+     "often": 0.03282744165298207
+    }
+   },
+   "intervals": {
+    "benefit": [
+     -0.14782328800193123,
+     0.5300593905008377
+    ],
+    "cost": [
+     -0.1433036450602012,
+     0.2618422228178326
+    ],
+    "benefit_minus_3_cost": [
+     -0.5822194539149694,
+     0.6368083692413226
+    ],
+    "all_births": [
+     -3.430732759319616,
+     -0.3550171515004189
+    ],
+    "often": [
+     0.02849255364976261,
+     0.03698031904081504
+    ]
+   },
+   "resamples_meeting_bars": 0,
+   "meets_bars": false,
+   "each_model": false,
+   "stable": false,
+   "enough_pairs": false,
+   "passes": false,
+   "all_but_pairs": false,
+   "reading": "too seldom",
+   "same_band": 0.4930875576036866,
+   "parent_child": 0.23963133640552994,
+   "receiver_alive_gift": 0.2903225806451613,
+   "receiver_alive_none": 0.2350230414746544,
+   "giver_alive_gift": 0.4838709677419355,
+   "giver_alive_none": 0.4700460829493088,
+   "giver_store": 20.08950107526882,
+   "receiver_store": 2.2114334869431724,
+   "by_sex": {
+    "male to male": {
+     "pairs": 53,
+     "benefit": -0.059113300492610835,
+     "cost": 0.07881773399014778
+    },
+    "male to female": {
+     "pairs": 73,
+     "benefit": 0.12014134275618374,
+     "cost": -0.017667844522968205
+    },
+    "female to male": {
+     "pairs": 31,
+     "benefit": -0.2796610169491526,
+     "cost": 0.6525423728813561
+    },
+    "female to female": {
+     "pairs": 60,
+     "benefit": 0.768595041322314,
+     "cost": -0.1652892561983471
+    }
+   },
+   "often_reach_5": 0.06816388786619682,
+   "receiver_share_of_steps": 0.026469218916491837,
+   "receiver_has_giver": 0.8107889314100677
+  }
+ }
+}

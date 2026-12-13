@@ -1,0 +1,79 @@
+{
+ "files": {
+  "engine.py": "0a24a871f138a5b1e8786eec8b9c81577a7c96cc00486f5b4e23eed6cb0e9aba",
+  "screen.py": "78ed05a95c5fdcd01cd092a3bbac11df2c76a6512add3153d0e2f39ac943bdff",
+  "predpreygrass_rllib_env.py": "f3baafe9240e6c2cbaaaba1a85f677370bd88a1aea817df1c1c2020629c70b9c"
+ },
+ "models": {
+  "shared s42": "63becf454c75b89932eee7e4f36af9da7242e575e0ff602d530f0bc3911588e3",
+  "shared s43": "2b4ddd7526d016606b65b47cfeab230dbd136d27f73877a571a39096e5edadf0",
+  "unshared s42": "d49bb5fad306df9ffb4b8fd0a375935a2af11306c3a7f920e2bb59f7e859bfe3"
+ },
+ "settings": {
+  "gift": 2.0,
+  "keep": 3.0,
+  "reach": 3,
+  "horizon": 300,
+  "pairs": 3,
+  "window": [
+   150,
+   900
+  ],
+  "cells": {
+   "meat_out": [
+    "meat",
+    0.0,
+    1.0
+   ],
+   "meat_short": [
+    "meat",
+    1.0,
+    3.0
+   ],
+   "fruit_out": [
+    "fruit",
+    0.0,
+    1.0
+   ],
+   "fruit_short": [
+    "fruit",
+    1.0,
+    3.0
+   ]
+  },
+  "worlds": {
+   "shared": {
+    "models": {
+     "s42": "PPO_PREDATOR_BANDS_CALIB_F008_MEAT060_SEED42",
+     "s43": "PPO_PREDATOR_BANDS_CALIB_F008_MEAT060_SEED43"
+    },
+    "episodes": 400,
+    "saves": [
+     150,
+     300,
+     450,
+     600
+    ],
+    "seed0": {
+     "s42": 1000000,
+     "s43": 2000000
+    }
+   },
+   "unshared": {
+    "models": {
+     "s42": "PPO_PREDATOR_BANDS_CALIB_F008_NOSHARE_SEED42"
+    },
+    "episodes": 100,
+    "saves": [
+     100,
+     200,
+     300
+    ],
+    "seed0": {
+     "s42": 3000000
+    }
+   }
+  },
+  "checkpoint": "checkpoint_000019"
+ }
+}
