@@ -54,3 +54,28 @@ wait assumed in B. A benefit of 4 times the cost is not by itself cooperation: n
 than defectors.
 
 **Decision (as registered):** no more screens of food gifts in this world without a new reason, and no change of bars or grids.
+
+## 2. Stability of the other rules in B2 (2026-12-13, not registered, run after the verdict)
+
+**Why this round:** section 1 tested the stability of one rule, which lies at the ratio bar. [explore.py](explore.py) repeats the same 100 resamples
+(same seeds, energy grid 0.05, food correction held fixed) and counts for every rule how often it meets the three bars. Raw
+output: `data/screen/explore_stability.json`. It does not change the verdict.
+
+**492 of 1,536 rules met the bars in at least 95 of 100 resamples.** Medians over the resamples, with the 2.5 to 97.5% range of
+the ratio:
+
+| Rule | Held | Benefit / cost | Cost (births) | Effect |
+| --- | --- | --- | --- | --- |
+| Registered candidate: give 4 below 5, keep 16 | 63 of 100 | 4.02 (3.91 to 4.25) | 0.111 | 34% |
+| Largest effect among the 492: give 4 below 5, keep 17 | 100 of 100 | 4.59 (4.48 to 4.83) | 0.098 | 28% |
+| Give 4 below 4, keep 17 | 100 of 100 | 5.00 (4.88 to 5.24) | 0.098 | 24% |
+| Highest ratio among the 492: give 2 below 2, keep 22 | 100 of 100 | 18.8 (18.2 to 19.3) | 0.017 | 2.2% |
+
+**Reading.** The instability in section 1 belongs to the rule at the bar; a rule that asks the giver to keep one more unit of
+energy was stable. So in this model, with at most one birth per 2,240 steps, gifts worth more than 4 times their cost are
+common enough and stable against the choice of recorded episodes. The resampling does not cover errors in the model itself, and
+the limits of section 1 all still hold.
+
+**What it is good for.** It may count as the "new reason" the registration asks for, which the user decides. It was found by
+looking at many rules after the verdict, so a follow-up needs its own registration and a test that does not share this model's
+assumptions: a simulation in which a saved predator competes for food and givers live among non-givers.
