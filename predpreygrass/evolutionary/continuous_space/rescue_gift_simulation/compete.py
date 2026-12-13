@@ -44,7 +44,7 @@ EMPTY = np.zeros(0, np.int64)
 
 @njit(cache=True)
 def _steps(before, food_state, x, y, h, e, tau, ident, label, n, fx, fy, fg, nf, next_id, wait, steps, food, gift, rescue, keep, error, family,
-           shuffled, mu, watch, chunks, empty):
+           shuffled, mu, watch, chunks, empty, restore):
     """label = type + 4 x (bad standing) + 8 x mark. Changes the arrays in place. Returns, per chunk of steps, predator-steps per
     type; then falls below `rescue`, gifts asked, made, and refused because of the standing seen."""
     people = np.zeros((chunks, 4))
@@ -83,7 +83,9 @@ def _steps(before, food_state, x, y, h, e, tau, ident, label, n, fx, fy, fg, nf,
                 e[b] -= gift
                 e[i] = min(w.CAP, e[i] + gift)
                 made += 1
-            if good:  # only what is done to somebody seen in good standing counts
+            if restore and gives:  # repaired rule (PILOT_REPAIR.md): any gift made earns good standing
+                label[b] = t + 8 * (label[b] // 8)
+            elif good:  # only what is done to somebody seen in good standing counts
                 label[b] = t + 4 * (not gives) + 8 * (label[b] // 8)
         c = (s - 1) * chunks // steps
         marks = 0
@@ -95,12 +97,12 @@ def _steps(before, food_state, x, y, h, e, tau, ident, label, n, fx, fy, fg, nf,
     return n, nf, next_id, s, people, np.array([falls, asked, made, refused])
 
 
-def run(st, steps, seed, family, shuffled, mu=0.0, watch=False, chunks=1, error=ERROR, rule=RULE, food=w.FOOD) -> dict:
+def run(st, steps, seed, family, shuffled, mu=0.0, watch=False, chunks=1, error=ERROR, rule=RULE, food=w.FOOD, restore=False) -> dict:
     """Runs `st` in place."""
     w.seed_stream(seed)
     n, nf, nid, s, people, g = _steps(
         st["before"], np.array([seed], np.uint64), st["x"], st["y"], st["h"], st["e"], st["tau"], st["ident"], st["label"], st["n"], st["fx"],
-        st["fy"], st["fg"], st["nf"], st["next_id"], WAIT, steps, food, *map(float, rule), error, family, shuffled, mu, watch, chunks, EMPTY)
+        st["fy"], st["fg"], st["nf"], st["next_id"], WAIT, steps, food, *map(float, rule), error, family, shuffled, mu, watch, chunks, EMPTY, restore)
     st["n"], st["nf"], st["next_id"] = n, nf, nid
     return {"steps": s, "people": people, **dict(zip(("falls", "asked", "made", "refused"), g.tolist(), strict=True))}
 
