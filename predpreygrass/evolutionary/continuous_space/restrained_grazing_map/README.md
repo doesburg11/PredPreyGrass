@@ -1,8 +1,9 @@
 # Restrained grazing over grass layouts
 
-**Status (2026-12-13): stage A done, one candidate layout of 32** (8 patches per cluster, spacing 270, children near the
-parent); its confirmation on fresh seeds (stage B) is running. No verdict on a level yet. [PREREG.md](PREREG.md),
-[RESULTS.md](RESULTS.md).
+**Status (2026-12-13): hard stop; level 2 not shown (verdict INVALID).** One of 32 layouts (8 patches per cluster, spacing 270, children
+near the parent) qualified. On fresh seeds restraint was kept in 18 of 20 evolving runs and lost in 20 of 20 in the control, but
+the neutral trials did not finish, and four of five over-grazers were not kept below a quarter of the population, which rules out a
+pass either way. [PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md) section 2.
 
 ## Question
 

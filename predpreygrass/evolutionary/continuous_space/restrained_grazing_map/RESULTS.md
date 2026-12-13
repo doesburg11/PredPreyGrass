@@ -81,4 +81,65 @@ children placed at random, restraint was kept in only 1 of 16 layouts, against 4
 | Kept with a dilemma in at least one | ~30% | yes (1) |
 | A candidate | ~20% (~15% after the first screen) | yes (1) |
 
-**Next (registered):** stage B on this layout, started 2026-12-13 00:13 with 27 workers.
+**Next (registered):** stage B on this layout, started 2026-12-13 00:13 with 27 workers (section 2).
+
+## 2. Stage B: confirmation (2026-12-13): INVALID, level 2 not shown
+
+**Why this round:** the candidate was the best of 32 layouts, so it was tested on fresh seeds and against five over-grazers. Run 00:13 to
+06:18, all 1,480 tasks, 27 workers. Raw output: `data/confirm/` (`verdict.json`; every task in `results.jsonl.gz`). During the run
+only task counts were looked at, no outcomes.
+
+| Registered verdict | Outcome |
+| --- | --- |
+| Level 2 (once restraint is common, rare over-grazers are selected out) | **INVALID** |
+| Level 2 with a dilemma (primary) | not met |
+| Level 1 with a dilemma (restraint spreads from rare while over-grazers keep arising) | not met, also invalid |
+
+**What made it invalid.** (1) The neutral trials did not finish: 611 of 6,000 (10%) in the layout and 438 (7%) in the control were
+unresolved after 2,000,000 steps (5% allowed), and none of them fixed, where about 1 in 138 was expected. Without a usable neutral
+reference, "fixes less often than neutral" cannot be tested. The same thing happened in `restrained_grazing_screen`. (2) Four censored lifetimes for
+the over-grazer at 0.1.
+
+**A valid neutral reference would not have given a pass.** RESISTED also needs the over-grazer kept down (share at most 0.25, with a
+population of at least 40) in at least 15 of 20 runs with recurrent mutation. That part does not use the neutral trials, no run died out,
+and four of the five over-grazers missed it by a wide margin:
+
+| Over-grazer stops at | Own births after switching | Cluster-mates' births | Dilemma | Single ones fixed (of 6,000): layout / control | Mean share under mutation | Kept down (15 needed) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.45 | +0.33 (+0.15 to +0.50) | −0.23 | yes | 0 / 26 | 0.26 | 5 of 20 |
+| 0.4 | +0.13 (−0.07 to +0.31) | −0.21 | not shown | 0 / 43 | 0.31 | 1 of 20 |
+| 0.3 | +0.09 (−0.09 to +0.27) | −0.27 | not shown | 0 / 87 | 0.32 | 1 of 20 |
+| 0.2 | −0.03 (−0.19 to +0.13) | −0.26 | not shown | 0 / 38 | 0.27 | 6 of 20 |
+| 0.1 | −0.64 (−0.82 to −0.47) | −0.21 | invalid (censored) | 0 / 0 | 0.02 | 20 of 20 |
+
+Over-grazers did not take over in any of these 100 runs (the registered bar for that is a share of 0.75). With the over-grazers at 0.45 to 0.2,
+the mixed populations averaged 42 to 49 gatherers, against 137 for restrainers alone and 28 to 30 for those over-grazers alone.
+
+**What did hold (registered arms, but no level verdict):**
+
+- **Evolution:** with the stop level free to evolve and over-grazers arising by mutation, the population stayed restrained in 18 of 20 runs
+  from 0.6 and became restrained in 18 of 20 from 0.2 (mean stop level 0.53 in both). With the same grass in four big clusters it was lost in
+  20 of 20 (0.39). These are mixtures: 28 to 29% of gatherers were below 0.5.
+- **Single over-grazers** disappeared in all 30,000 trials over the five types. All trials resolved; what is missing is the neutral comparison.
+- **Rare restraint pays:** a single restrainer among over-grazers at 0.2 fixed in 98% of trials (a neutral label in 3.6%), and had 3.4 more births
+  than it would have had as an over-grazer. So restraint cost the rare restrainer nothing here, which points to the easy case. This lifetime test is itself invalid for
+  level 1 as registered (one censored child), so this is a description, not a verdict.
+
+**Reading.** In this one layout restraint evolves and mostly lasts, but its populations keep a sizeable share of over-grazers. The cost of
+restraint was shown only against the mildest over-grazer (0.45), just below the limit; in the control that type fixed in 26 of 6,000 trials, no more
+than the roughly 41 expected of a neutral label by 1/N, so there the control does not show it spreading either. One lone
+over-grazer was always lost, while in the runs with recurrent mutation the over-grazers at 0.45 to 0.2 held a mean share of 0.26 to 0.32. Those
+runs also start with more over-grazers and measure something else, so the difference is not pinned on mutation.
+
+**Prediction against outcome**
+
+| Prediction | Chance | Outcome |
+| --- | --- | --- |
+| Level 2 with a dilemma confirmed, given a candidate | ~35% registered, ~25% before the run ended | no (invalid; a required part failed regardless) |
+| Level 1 with a dilemma | ~2% registered (overall), ~4% before the run ended | no |
+
+The registered chance did not count the risk that neutral trials fail to finish. The first screen showed that risk, but only after this
+design was registered; stage B was then run as registered.
+
+**Decision (as registered): hard stop.** No retuning and no rerun with a longer horizon. Recommendation: close the grazing restraint line in PredPreyGrass;
+the user decides.

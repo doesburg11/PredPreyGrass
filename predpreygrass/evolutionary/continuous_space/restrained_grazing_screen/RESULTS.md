@@ -80,4 +80,4 @@ among its descendants; which of these matters was not tested.
 | Screen passed | ~10% | no |
 
 **Decision (registered):** no rerun with changed settings and no learning version. Only one extreme over-grazer was tested;
-`restrained_grazing_map` (running) lets the stop level evolve over 32 layouts.
+`restrained_grazing_map` (finished 2026-12-13, level 2 not shown) lets the stop level evolve over 32 layouts.

@@ -154,9 +154,9 @@ checkpoint loaders use.
   A CPU-only screen with rule-based gatherers (no learning) on deer_stag_hunt's grazed grass: is a heritable
   grazing restraint maintained against over-grazers, and is there a real dilemma? See
   [PREREG.md](continuous_space/restrained_grazing_screen/PREREG.md).
-* **[restrained_grazing_map](continuous_space/restrained_grazing_map)** — 2026-12-13: map done, one candidate of 32; confirmation running.
+* **[restrained_grazing_map](continuous_space/restrained_grazing_map)** — 2026-12-13: one of 32 layouts qualified; its confirmation is invalid because neutral trials did not resolve, and level 2 is not shown: four of five over-grazers were not kept down; hard stop.
   The same world over 32 grass layouts with a freely evolving stop level: is costly restraint kept in any of them? See
-  [PREREG.md](continuous_space/restrained_grazing_map/PREREG.md).
+  [RESULTS.md](continuous_space/restrained_grazing_map/RESULTS.md).
 
 See **[RESULTS.md](RESULTS.md)** for the full cross-module trial log — the sequence of
 attempts, why each pivot happened, and the current state of the search.

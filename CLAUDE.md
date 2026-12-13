@@ -89,7 +89,10 @@ create the problem, for example:
   (restraint pays the rare restrainer). Rule-based. First PPG
   screen (`restrained_grazing_screen`, 2026-12-12): not passed; level 1 and 2 tests invalid (neutral trials too
   slow), and over-grazing cost the over-grazer births, so no dilemma. A map of 32 layouts with an evolving
-  trait is running (approved).
+  trait (`restrained_grazing_map`, 2026-12-13): one layout had restraint and a dilemma; there restraint was
+  kept in 18/20 runs (control 0/20), but the level 2 test was invalid (neutral trials too slow) and could not
+  have passed: four of five over-grazers were not kept down (share at most 0.25 in 1-6 of 20 runs, 15 needed).
+  Hard stop; more needs my approval.
 - **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
   foragers, large unpredictable windfalls are shared widely, reliable plant food less).
   Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
