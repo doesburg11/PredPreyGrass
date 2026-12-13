@@ -4,6 +4,9 @@
 more predators (2% needed). A gift was worth 2.3 to 3.1 times its cost where nobody else gave and 4.4 to 5.1 times where everybody did (4 needed in
 both). Gifts mostly moved births from some predators to others.
 
+**Second check, registered 2026-12-13 and running** ([PREREG_COMPETE.md](PREREG_COMPETE.md), `compete.py`): givers who help only predators in good standing, against
+non-givers, half-givers and always-givers; approved by the user after the hard stop.
+
 ## Question
 
 [rescue_gift_screen](../../non_evolutionary/continuous_space/rescue_gift_screen/) found, on paper and for one predator at a time, that food given
