@@ -81,3 +81,9 @@ among its descendants; which of these matters was not tested.
 
 **Decision (registered):** no rerun with changed settings and no learning version. Only one extreme over-grazer was tested;
 `restrained_grazing_map` (finished 2026-12-13, level 2 not shown) lets the stop level evolve over 32 layouts.
+
+## 2. Closed (2026-12-13)
+
+The user closed the grazing restraint line in PredPreyGrass on 2026-12-13, after `restrained_grazing_screen` (no dilemma) and
+`restrained_grazing_map` (level 2 not shown: in the one suitable layout of 32, four of five over-grazers were not kept down). What stays:
+in that layout restraint evolved and was kept in 18 of 20 runs against 0 of 20 in the control, as a mixture. Reopening needs the user.

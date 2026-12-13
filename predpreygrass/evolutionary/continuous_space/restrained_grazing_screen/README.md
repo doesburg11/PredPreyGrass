@@ -1,6 +1,6 @@
 # Restrained grazing screen (PredPreyGrass grass, rule-based gatherers)
 
-**Status (2026-12-12): NOT PASSED** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md) section 1). Both cooperation verdicts
+**Status: CLOSED 2026-12-13. NOT PASSED (2026-12-12)** ([PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md) section 1). Both cooperation verdicts
 are invalid (neutral trials too slow to resolve) and their maintenance bars were missed too; the dilemma test was valid and shows
 that over-grazing costs the over-grazer its own births (−0.34), so restraint is the easy case here.
 

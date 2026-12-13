@@ -143,3 +143,9 @@ design was registered; stage B was then run as registered.
 
 **Decision (as registered): hard stop.** No retuning and no rerun with a longer horizon. Recommendation: close the grazing restraint line in PredPreyGrass;
 the user decides.
+
+## 3. Closed (2026-12-13)
+
+The user closed the grazing restraint line in PredPreyGrass on 2026-12-13, after `restrained_grazing_screen` (no dilemma) and
+`restrained_grazing_map` (level 2 not shown: in the one suitable layout of 32, four of five over-grazers were not kept down). What stays:
+in that layout restraint evolved and was kept in 18 of 20 runs against 0 of 20 in the control, as a mixture. Reopening needs the user.
