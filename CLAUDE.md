@@ -222,5 +222,6 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   1-2). The first alone shows cooperation is useful; only both show it can last.
 - **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
-  `docs/evidence-so-far.md`. The goal in section 1 stands, but a new line needs my approval and the eight checks in
-  section 3.
+  `docs/evidence-so-far.md`. The goal in section 1 stands and work on it is **paused** (2026-12-13, my decision): do
+  not propose or start new cooperation lines until I reopen it. A new line then needs my approval and the eight checks
+  in section 3.
