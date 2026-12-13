@@ -1,0 +1,368 @@
+{
+ "standing": {
+  "personal": {
+   "mean_share_of_types": {
+    "from_giving": [
+     0.043,
+     0.8513,
+     0.0375,
+     0.0682
+    ],
+    "from_giving_shuffled": [
+     0.0374,
+     0.8588,
+     0.0354,
+     0.0683
+    ],
+    "from_none": [
+     0.0394,
+     0.8632,
+     0.0402,
+     0.0572
+    ]
+   },
+   "fixation": {
+    "neutral": [
+     0.022099999999999998,
+     0.022099999999999998
+    ],
+    "none": [
+     0.0929,
+     0.0929
+    ],
+    "half": [
+     0.0381,
+     0.0381
+    ],
+    "always": [
+     0.022699999999999994,
+     0.022699999999999994
+    ],
+    "neutral_shuffled": [
+     0.0189,
+     0.0189
+    ],
+    "none_shuffled": [
+     0.1033,
+     0.1033
+    ],
+    "half_shuffled": [
+     0.0397,
+     0.0397
+    ],
+    "neutral_rare": [
+     0.0194,
+     0.0194
+    ],
+    "giver_rare": [
+     0.0008,
+     0.0008
+    ]
+   },
+   "against": {
+    "none": {
+     "difference": 0.0708,
+     "low": 0.06389874999999998,
+     "high": 0.07760000000000002,
+     "valid": true
+    },
+    "half": {
+     "difference": 0.016000000000000004,
+     "low": 0.010598749999999994,
+     "high": 0.021599999999999998,
+     "valid": true
+    },
+    "none_shuffled": {
+     "difference": 0.0844,
+     "low": 0.0767,
+     "high": 0.09200000000000003,
+     "valid": true
+    },
+    "half_shuffled": {
+     "difference": 0.0208,
+     "low": 0.015300000000000001,
+     "high": 0.026399999999999993,
+     "valid": true
+    },
+    "always": {
+     "difference": 0.0005999999999999964,
+     "low": -0.004,
+     "high": 0.0051,
+     "valid": true
+    },
+    "giver_rare": {
+     "difference": -0.018600000000000002,
+     "low": -0.021899999999999996,
+     "high": -0.015500000000000002,
+     "valid": true
+    },
+    "giver_rare_against_none": {
+     "difference": -0.0921,
+     "low": -0.09810125000000001,
+     "high": -0.08600000000000001,
+     "valid": true
+    }
+   },
+   "runs": {
+    "kept": 0,
+    "lost_shuffled": 40,
+    "spread": 0
+   },
+   "more_predators": {
+    "gain": 0.011203718451522793,
+    "low": 0.010127547097774876,
+    "high": 0.012256735329577923
+   },
+   "mean_share_not_giving": {
+    "from_giving": 0.9196048842203101,
+    "from_giving_shuffled": 0.927263831234624,
+    "from_none": 0.9205784775845904
+   },
+   "level2": {
+    "non-givers kept out": "NO",
+    "half-givers kept out": "NO",
+    "control: non-givers take over": "YES",
+    "giving kept with mutation": "NO",
+    "control: giving lost with mutation": "YES",
+    "more predators when all give": "YES"
+   },
+   "level1": {
+    "rare giver above neutral": "NO",
+    "rare giver above rare non-giver": "NO",
+    "giving spreads with mutation": "NO"
+   },
+   "level2_state": "NO",
+   "level1_state": "NO",
+   "gifts": {
+    "neutral": {
+     "asked": 221378,
+     "made": 209816,
+     "refused": 548
+    },
+    "none": {
+     "asked": 221590,
+     "made": 209877,
+     "refused": 544
+    },
+    "half": {
+     "asked": 220370,
+     "made": 208751,
+     "refused": 541
+    },
+    "always": {
+     "asked": 220336,
+     "made": 208880,
+     "refused": 506
+    },
+    "neutral_shuffled": {
+     "asked": 221067,
+     "made": 208590,
+     "refused": 1508
+    },
+    "none_shuffled": {
+     "asked": 220352,
+     "made": 207918,
+     "refused": 1555
+    },
+    "half_shuffled": {
+     "asked": 222041,
+     "made": 209216,
+     "refused": 1601
+    },
+    "neutral_rare": {
+     "asked": 592814,
+     "made": 0,
+     "refused": 0
+    },
+    "giver_rare": {
+     "asked": 588129,
+     "made": 0,
+     "refused": 0
+    }
+   }
+  },
+  "family": {
+   "mean_share_of_types": {
+    "from_giving": [
+     0.3399,
+     0.3327,
+     0.0294,
+     0.298
+    ],
+    "from_giving_shuffled": [
+     0.3168,
+     0.3013,
+     0.0328,
+     0.3491
+    ],
+    "from_none": [
+     0.3502,
+     0.2745,
+     0.0277,
+     0.3476
+    ]
+   },
+   "fixation": {
+    "neutral": [
+     0.0191,
+     0.0191
+    ],
+    "none": [
+     0.006000000000000001,
+     0.006000000000000001
+    ],
+    "half": [
+     0.0138,
+     0.0138
+    ],
+    "always": [
+     0.019500000000000003,
+     0.019500000000000003
+    ],
+    "neutral_shuffled": [
+     0.0209,
+     0.0209
+    ],
+    "none_shuffled": [
+     0.09829999999999998,
+     0.09829999999999998
+    ],
+    "half_shuffled": [
+     0.046599999999999996,
+     0.046599999999999996
+    ],
+    "neutral_rare": [
+     0.024900000000000002,
+     0.024900000000000002
+    ],
+    "giver_rare": [
+     0.020899999999999995,
+     0.020899999999999995
+    ]
+   },
+   "against": {
+    "none": {
+     "difference": -0.013099999999999997,
+     "low": -0.01649999999999999,
+     "high": -0.009800000000000003,
+     "valid": true
+    },
+    "half": {
+     "difference": -0.005299999999999999,
+     "low": -0.009099999999999995,
+     "high": -0.0015000000000000013,
+     "valid": true
+    },
+    "none_shuffled": {
+     "difference": 0.07739999999999998,
+     "low": 0.0708,
+     "high": 0.0842,
+     "valid": true
+    },
+    "half_shuffled": {
+     "difference": 0.025699999999999997,
+     "low": 0.020099999999999993,
+     "high": 0.031201250000000093,
+     "valid": true
+    },
+    "always": {
+     "difference": 0.0004000000000000045,
+     "low": -0.003999999999999997,
+     "high": 0.004699999999999999,
+     "valid": true
+    },
+    "giver_rare": {
+     "difference": -0.004000000000000007,
+     "low": -0.009299999999999996,
+     "high": 0.001299999999999999,
+     "valid": true
+    },
+    "giver_rare_against_none": {
+     "difference": 0.014899999999999993,
+     "low": 0.011099999999999999,
+     "high": 0.0187,
+     "valid": true
+    }
+   },
+   "runs": {
+    "kept": 0,
+    "lost_shuffled": 30,
+    "spread": 0
+   },
+   "more_predators": {
+    "gain": 0.01165945019772785,
+    "low": 0.010593528784493027,
+    "high": 0.012707100463967362
+   },
+   "mean_share_not_giving": {
+    "from_giving": 0.6307500122652056,
+    "from_giving_shuffled": 0.6504101720159481,
+    "from_none": 0.6221441075245717
+   },
+   "level2": {
+    "non-givers kept out": "YES",
+    "half-givers kept out": "YES",
+    "control: non-givers take over": "YES",
+    "giving kept with mutation": "NO",
+    "control: giving lost with mutation": "NO",
+    "more predators when all give": "YES"
+   },
+   "level1": {
+    "rare giver above neutral": "NO",
+    "rare giver above rare non-giver": "YES",
+    "giving spreads with mutation": "NO"
+   },
+   "level2_state": "NO",
+   "level1_state": "NO",
+   "gifts": {
+    "neutral": {
+     "asked": 223704,
+     "made": 208055,
+     "refused": 4636
+    },
+    "none": {
+     "asked": 223538,
+     "made": 208295,
+     "refused": 4422
+    },
+    "half": {
+     "asked": 223577,
+     "made": 207928,
+     "refused": 4764
+    },
+    "always": {
+     "asked": 223582,
+     "made": 208109,
+     "refused": 4546
+    },
+    "neutral_shuffled": {
+     "asked": 224611,
+     "made": 207453,
+     "refused": 6227
+    },
+    "none_shuffled": {
+     "asked": 224338,
+     "made": 206629,
+     "refused": 6769
+    },
+    "half_shuffled": {
+     "asked": 224267,
+     "made": 206478,
+     "refused": 6974
+    },
+    "neutral_rare": {
+     "asked": 589852,
+     "made": 0,
+     "refused": 0
+    },
+    "giver_rare": {
+     "asked": 586841,
+     "made": 0,
+     "refused": 0
+    }
+   }
+  }
+ },
+ "outcome": "NOT PASSED",
+ "level1": "NOT PASSED"
+}

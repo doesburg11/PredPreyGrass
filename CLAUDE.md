@@ -108,7 +108,10 @@ create the problem, for example:
   stable (63/100 resamples, 95 needed); 492 other rules were (unregistered check). With shared, fixed food (`rescue_gift_simulation`,
   2026-12-13, not passed) gifts let the same food support only about 1% more predators: in PPG's energy rules births
   and deaths waste almost no energy, so saving a life frees almost none. A gift was worth 2.3-3.1x its cost when giving is
-  rare, 4.4-5.1x when common. Reopening this needs my approval.
+  rare, 4.4-5.1x when common. Giving only to those in good standing (second check, 2026-12-13, not passed): with standing
+  inherited from the parent, single non-givers were kept out (0.6% took over, neutral 1.9%, shuffled control 9.8%), but giving
+  lasted in 0/40 runs once non-givers kept arising; a design flaw (standing cannot recover once nobody is in good
+  standing) is probably part of it. With personal standing non-givers took over. Closed; reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
   most screens for food passed to children or grandchildren missed their bars, more food

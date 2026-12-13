@@ -75,3 +75,59 @@ It does not show that givers would lose: a gift worth over 4 times its cost when
 outcompete non-givers, even if the population gains almost nothing. That was not tested and was not approved.
 
 **Decision (as registered):** hard stop; rescue gifts are not taken further. Reopening needs the user.
+
+## 2. The second check: givers against non-givers (2026-12-13): NOT PASSED
+
+**Why this round:** the first check left open whether givers who help only predators in good standing could outcompete non-givers. Approved by the user after the hard stop ("Do both"); registered in
+[PREREG_COMPETE.md](PREREG_COMPETE.md) (commit 26591e7b). Run 15:48 to 16:16, all 2,440 tasks, no interim look. Raw output: `data/compete/` (`verdict.json`, `results.jsonl.gz`).
+
+**Level 2** (once giving is common, rare non-givers are selected out) is not met in either variant, nor is **level 1** (giving starting rare spreads and persists while non-givers keep arising).
+
+| Criterion | Personal standing (newborns start good) | Family standing (newborns inherit it) |
+| --- | --- | --- |
+| 1. A single non-giver takes over less often than a neutral mutant | **no**: 9.3% against 2.2% | yes: 0.6% against 1.9% |
+| 2. So does a half-giver | **no**: 3.8% against 2.2% | yes: 1.4% against 1.9% |
+| 3. Control (shuffled standing): a non-giver takes over more often | yes: 10.3% against 1.9% | yes: 9.8% against 2.1% |
+| 4. With mutation, giving lasts (32 of 40 runs needed) | **no**: 0 | **no**: 0 |
+| 5. Control: giving is lost with mutation (32 of 40 needed) | yes: 40 | **no**: 30 |
+| 6. More predators when all give | yes: +1.1% (1.0 to 1.2) | yes: +1.2% (1.1 to 1.3) |
+| 7. A single giver among non-givers beats a neutral mutant | **no**: 0.1% against 1.9% | **no**: 2.1% against 2.5% |
+| 8. And takes over more often than a non-giver among givers | **no** | yes: 2.1% against 0.6% |
+| 9. With mutation, giving spreads from none (32 of 40 needed) | **no**: 0 | **no**: 0 |
+
+10,000 invasions per arm, all decided. Every yes and no in 1 to 3 and 6 to 8 rests on an interval at 1 − 0.05/2; the differences in 1 and 2 under family standing are −1.3 (−1.6 to −1.0) and −0.5
+(−0.9 to −0.2) percentage points. Non-givers plus half-givers held on average 92% (personal) and 63% (family) in the judged half; shuffled 93% and 65%.
+
+- **Personal standing hardly protects.** Non-givers take over about as often as with shuffled standing. Givers among givers refused help in only 0.2% of requests: a predator is rarely asked, so few non-givers are
+  known as such before they reproduce.
+- **Family standing stops single invaders, and only when it is the receiver's own:** the same non-giver took over 16 times as often when standing was shuffled. Refusing pays there (a dilemma), and the mechanism reverses
+  it. This is the part of level 2 that was met.
+- **It does not hold when non-givers keep arising.** With one newborn in 100 of another type, giving lasted in none of the 40 runs under family standing; in 30
+  of 40 it was lost by the registered measure, as in the control.
+- **Always-givers** could not be told apart from a neutral mutant (2.3% against 2.2%, and 2.0% against 1.9%), so there is no sign that conditional givers keep them out.
+
+### Why family standing failed with mutation (after the verdict, not registered)
+
+`explore_compete.py`: 28 fresh runs per variant and control, counted every 100,000 steps.
+
+- **A flaw in the rules:** good standing can only be earned by helping somebody seen in good standing. With family standing, once nobody is in good standing nobody ever can be again. That happened in 28
+  of 28 runs, at a median of 900,000 steps (600,000 when shuffled), and never reversed. After that only always-givers still give, about 1% of requests are met, and conditional giving cannot restart,
+  so the second half of the registered runs says little about whether standing protects givers. It may also be why control 5 failed; that was not tested.
+- **But giving was already losing before that point:** at the count before, non-givers were 56% of the predators and 37% were in good standing. So the flaw is not shown to be the whole reason.
+
+The flaw was in the registered rules and was not seen beforehand, by Claude or by Codex. It does not change the verdict: no retuning was registered.
+
+### Prediction and outcome
+
+| Prediction | Chance | Outcome |
+| --- | --- | --- |
+| Level 2 | ~20% (12% when proposed) | no; with family standing 4 of 6 criteria |
+| Level 1 | ~5% | no |
+| Family standing does better than personal | expected | yes, against single invaders |
+
+### What it says and does not say
+
+In this world a predator is asked for help too rarely for its own record to protect givers; a record shared by the family did stop single non-givers. Standing was seen by all without error, family standing
+was assumed, and all else in PREREG_COMPETE.md under "What it cannot show" applies. The gain for the population stays about 1%.
+
+**Decision (as registered):** rescue gifts are closed, no retuning. Reopening, also with a repaired standing rule, needs the user.

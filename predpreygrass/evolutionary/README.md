@@ -159,6 +159,7 @@ checkpoint loaders use.
   [RESULTS.md](continuous_space/restrained_grazing_map/RESULTS.md).
 * **[rescue_gift_simulation](continuous_space/rescue_gift_simulation)** — 2026-12-13: not passed. Rule-based predators sharing
   a fixed food supply: do rescue gifts keep their value, and does the same food support more predators? Nothing evolves. Result: with all giving the same food supported 0.7 to 1.2% more predators (2% needed); a gift was worth 2.3 to 3.1 times its cost when giving is rare and 4.4 to 5.1 times when common (4 needed in both).
+  Second check, givers against non-givers: not passed; single non-givers were kept out when standing is inherited, but giving did not last once non-givers kept arising.
   See [RESULTS.md](continuous_space/rescue_gift_simulation/RESULTS.md).
 
 See **[RESULTS.md](RESULTS.md)** for the full cross-module trial log — the sequence of
