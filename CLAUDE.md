@@ -222,6 +222,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   1-2). The first alone shows cooperation is useful; only both show it can last.
 - **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
-  `docs/evidence-so-far.md`. The goal in section 1 stands and work on it is **paused** (2026-12-13, my decision): do
-  not propose or start new cooperation lines until I reopen it. A new line then needs my approval and the eight checks
-  in section 3.
+  `docs/evidence-so-far.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
+  (2026-12-13, my decision: go on searching, with a changed environment). Approved: three first screens, each with a
+  hard stop after that screen (more needs my approval): `complementary_gift_screen` (gifts in the world with two foods
+  that cannot replace each other), EvolvedCooperation `food_calls` (calls to short-lived food, after Torney et al.
+  2011) and `stag_hunt_bystander_share` (a larger share for those who do not help in the hunt of the README GIF). Any
+  other new line needs my approval and the eight checks in section 3.
