@@ -1,3 +1,5 @@
+import json
+
 import numpy as np
 import pytest
 
@@ -144,6 +146,7 @@ def results(b, c, gain):
 
 
 def test_verdicts():
+    json.dumps(s.judge(results(0.5, 0.1, 0.05)))  # can be saved
     assert s.judge(results(0.5, 0.1, 0.05))["outcome"] == "PASSED"
     v = s.judge(results(0.5, 0.1, 0.0))
     assert v["outcome"] == "NOT PASSED" and v["rules"]["4_5_17"]["single_state"] == "YES"

@@ -157,9 +157,9 @@ checkpoint loaders use.
 * **[restrained_grazing_map](continuous_space/restrained_grazing_map)** — closed 2026-12-13: one of 32 layouts qualified; its confirmation is invalid because neutral trials did not resolve, and level 2 is not shown: four of five over-grazers were not kept down; hard stop.
   The same world over 32 grass layouts with a freely evolving stop level: is costly restraint kept in any of them? See
   [RESULTS.md](continuous_space/restrained_grazing_map/RESULTS.md).
-* **[rescue_gift_simulation](continuous_space/rescue_gift_simulation)** — pre-registered 2026-12-13, running. Rule-based predators sharing
-  a fixed food supply: do rescue gifts keep their value, and does the same food support more predators? Nothing evolves yet. See
-  [PREREG.md](continuous_space/rescue_gift_simulation/PREREG.md).
+* **[rescue_gift_simulation](continuous_space/rescue_gift_simulation)** — 2026-12-13: not passed. Rule-based predators sharing
+  a fixed food supply: do rescue gifts keep their value, and does the same food support more predators? Nothing evolves. Result: with all giving the same food supported 0.7 to 1.2% more predators (2% needed); a gift was worth 2.3 to 3.1 times its cost when giving is rare and 4.4 to 5.1 times when common (4 needed in both).
+  See [RESULTS.md](continuous_space/rescue_gift_simulation/RESULTS.md).
 
 See **[RESULTS.md](RESULTS.md)** for the full cross-module trial log — the sequence of
 attempts, why each pivot happened, and the current state of the search.

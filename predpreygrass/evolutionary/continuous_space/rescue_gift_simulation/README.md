@@ -1,6 +1,8 @@
 # Rescue gifts when a saved predator competes for food
 
-**Status: pre-registered 2026-12-13 ([PREREG.md](PREREG.md)), not run yet.**
+**Status: NOT PASSED, hard stop (2026-12-13; [PREREG.md](PREREG.md), [RESULTS.md](RESULTS.md)).** With all giving, the same food supported only 0.7 to 1.2%
+more predators (2% needed). A gift was worth 2.3 to 3.1 times its cost where nobody else gave and 4.4 to 5.1 times where everybody did (4 needed in
+both). Gifts mostly moved births from some predators to others.
 
 ## Question
 

@@ -105,8 +105,10 @@ create the problem, for example:
   Gifts to predators close to starving (`rescue_gift_screen`, 2026-12-13, not passed): worth
   about their cost with births as today, and 4x but too rare with one birth per 1,120 steps;
   with one per 2,240 steps many rules met the bars, but the registered candidate was not
-  stable (63/100 resamples, 95 needed); 492 other rules were (unregistered check). A first simulation with shared food (`rescue_gift_simulation`, approved
-  2026-12-13) is running. Reopening this needs my approval.
+  stable (63/100 resamples, 95 needed); 492 other rules were (unregistered check). With shared, fixed food (`rescue_gift_simulation`,
+  2026-12-13, not passed) gifts let the same food support only about 1% more predators: in PPG's energy rules births
+  and deaths waste almost no energy, so saving a life frees almost none. A gift was worth 2.3-3.1x its cost when giving is
+  rare, 4.4-5.1x when common. Reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
   most screens for food passed to children or grandchildren missed their bars, more food

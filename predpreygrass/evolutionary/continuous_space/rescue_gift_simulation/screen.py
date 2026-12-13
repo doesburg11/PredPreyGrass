@@ -143,7 +143,7 @@ def gift_summary(rows, mark=0) -> dict:
     # ratio >= RATIO is judged as benefit - RATIO x cost >= 0, which stays defined when the cost is near 0
     margin = (m[0] + RATIO * m[1], bm[:, 0] + RATIO * bm[:, 1])
     return {
-        "populations": len(rows), "events": int(n.sum()), "valid": len(rows) >= 0.75 * POPS and n.sum() >= 0.75 * POPS * EVENTS,
+        "populations": len(rows), "events": int(n.sum()), "valid": bool(len(rows) >= 0.75 * POPS and n.sum() >= 0.75 * POPS * EVENTS),
         "benefit": interval(benefit), "cost": interval(cost), "others": interval(others),
         "everybody": interval((m.sum(), bm.sum(1))), "ratio": float(m[0] / -m[1]) if m[1] < 0 else None,
         "margin": interval(margin),
