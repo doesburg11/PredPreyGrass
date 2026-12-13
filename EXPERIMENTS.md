@@ -27,6 +27,8 @@ These environments layer a genuine evolutionary algorithm — founder genome, mu
 
 * **["Stag hunt" nature + nurture](predpreygrass/evolutionary/discrete_space/stag_hunt_forward_view_nature_nurture)**: a hybrid case — predators carry a heritable cooperation trait (nature) alongside the learned voluntary `join_hunt` action (nurture); team-capture success depends on both.
 
+* **[Stag hunt with inherited cheaters](predpreygrass/evolutionary/discrete_space/stag_hunt_inherited_defectors)** *(closed 2026-12-13 — no temptation to cheat found)*: the world and trained model of the front-page GIF, with 10% of predators cheating by birth. Both kinds of cheater were selected out, but refusing would have paid joiners more in only 0.09% of encounters: consistent with mutual benefit, not with withstanding a temptation.
+
 * **[Eco-evolutionary metabolic code](https://github.com/doesburg11/PredPreyGrass-archive/tree/main/eco_evolutionary_metabolic_code)** *(archived — null, reversed on the headline metric)*: replaces the earlier single continuous-scalar traits with a combinatorial, needle-in-haystack metabolic code, testing whether selection can find a rare high-fitness combination that smooth-scalar traits couldn't drift toward.
 
 * **[Eco-evolutionary metabolic rate — positive control](predpreygrass/evolutionary/discrete_space/eco_evolutionary_metabolic_rate_positive_control)**: a deliberate positive control — clones `eco_evolutionary_metabolic_rate` with a sharpened, super-linear fitness gradient, to check whether the pipeline can detect selection-driven drift at all when the advantage is overwhelming.

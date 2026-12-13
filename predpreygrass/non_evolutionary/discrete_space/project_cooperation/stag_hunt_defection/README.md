@@ -9,6 +9,10 @@ defection. The ecology stays intact; only the cooperative hunting decision
 is made voluntary at capture time. Predators can now free-ride on others who join
 and pay a cost.
 
+All predators share one learned policy, so refusing is a choice per step, not an inherited type. A later check
+(2026-12-13) with inherited cheaters in this world found no temptation to cheat, and the cheaters were selected out:
+[stag_hunt_inherited_defectors](../../../../evolutionary/discrete_space/stag_hunt_inherited_defectors/RESULTS.md).
+
 ## What changed (high level)
 
 - Predators have a second action component `join_hunt` that controls whether they

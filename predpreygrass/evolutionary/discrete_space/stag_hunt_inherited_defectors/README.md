@@ -1,6 +1,8 @@
 # Stag hunt with inherited cheaters
 
-**Status: registered and running, 2026-12-13.**
+**Status: closed 2026-12-13. No temptation found:** refusing would have paid joiners more in 0.09% of encounters. Rare
+inherited cheaters were selected out (offspring 0.01 and 0.71 times those of the same predators when not cheating).
+Consistent with mutual benefit, not with cooperation that withstands a temptation to cheat. See [RESULTS.md](RESULTS.md).
 
 The front-page GIF comes from
 [stag_hunt_defection](../../../non_evolutionary/discrete_space/project_cooperation/stag_hunt_defection/README.md), where

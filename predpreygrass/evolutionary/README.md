@@ -45,7 +45,8 @@ evolutionary/
 │   ├── eco_evolutionary_erl_baldwin/
 │   ├── eco_evolutionary_erl_coevolution/
 │   ├── eco_evolutionary_metabolic_rate_positive_control/
-│   └── stag_hunt_forward_view_nature_nurture/
+│   ├── stag_hunt_forward_view_nature_nurture/
+│   └── stag_hunt_inherited_defectors/
 ├── continuous_space/
 │   ├── eco_evolutionary_continuous_traits/
 │   ├── eco_evolutionary_continuous_fov/
