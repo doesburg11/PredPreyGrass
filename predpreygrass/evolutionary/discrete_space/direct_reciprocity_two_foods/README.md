@@ -1,0 +1,25 @@
+# Direct reciprocity with two necessary foods
+
+A predator needs both meat and fruit, and neither replaces the other. Does that make a gift worth much more to a hungry partner than it costs the giver, and can giving
+that depends on the partner's last act then hold out against cheaters?
+
+**Status: registered 2026-12-13 ([PREREG.md](PREREG.md)); run pending.**
+
+## Method in short
+
+- **World:** a simplified [predator_bands](../../../non_evolutionary/discrete_space/predator_bands/): one parent per birth, no sexes, no bands, no sharing by rule, no learning. A grid of 100 x 100 cells with
+  about 200 predators, prey that graze and flee, and fruit plants.
+- **Two stores:** upkeep takes the same from both; death when either is empty; a birth needs enough of both.
+- **Partners:** two unattached neighbours become partners and stay near each other. Who is short of a food can ask its partner; the partner's inherited traits decide.
+- **Control:** givers see what another pair's partner did, not their own.
+- **Three stages,** each ending the line if it fails: (1) does the population last without giving, (2) is a gift worth at least 3 times its cost and returned often enough,
+  (3) does giving last, and spread, while cheaters keep arising.
+
+## Files
+
+| File | What |
+| --- | --- |
+| [PREREG.md](PREREG.md) | Registered design, bars and verdict rules |
+| [world.py](world.py) | The world, compiled with numba |
+| [screen.py](screen.py) | The three stages and their verdicts |
+| `tests/` | Tests of the world, the arithmetic and the verdict |
