@@ -1,6 +1,13 @@
 # Stag hunt with a larger share for those who do not help
 
-**Status: registered 2026-12-13, run pending.** See [PREREG.md](PREREG.md).
+**Status: closed 2026-12-14 after its one registered screen. From a share of 0.30 refusing would have gained a joiner
+energy at once, and cheaters are not kept out:** from a share of 0.50 predators that step back whenever they are not
+needed had 1.4 to 1.75 times the offspring of the same predators when only labelled, and spread. At 0.30 they were
+neither selected out nor shown to spread; at the trained share of 0.10 the earlier result recurred (always-refusers and
+opportunists selected out, refusing gains nothing). No share was found at which refusing gains energy and all cheaters
+are selected out, so this is not level 2 with a dilemma (once cooperation is common, rare cheaters are selected out
+although cheating pays). One trained model whose joiners did not adapt to the new share, so the screen could not show
+level 2 either way. More needs the user's approval. See [RESULTS.md](RESULTS.md).
 
 In the hunt of the front-page GIF
 ([stag_hunt_defection](../../../non_evolutionary/discrete_space/project_cooperation/stag_hunt_defection/README.md))
@@ -16,6 +23,7 @@ always refuse, step back whenever they are not needed, step back only where that
 (the neutral reference).
 
 - [PREREG.md](PREREG.md): question, set-up, measures, readings, predictions and limits, fixed before the run
+- [RESULTS.md](RESULTS.md): the verdict against each registered reading, prediction against outcome
 - `world.py`: the copied worlds, the share dial and the third cheater; world and payoffs are imported from
   `stag_hunt_inherited_defectors`, which is not changed
 - `run.py`: the registered run, its interim check and its verdict; output in `data/`
