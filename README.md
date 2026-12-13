@@ -11,7 +11,7 @@
 <p align="center">
     <img align="center" src="./assets/images/gifs/stag_hunt_defect.gif" width="600" height="500" />
 </p>
-<p align="center"><sub>Fixed-trait game-theoretic hunting: coevolution, cooperation, defection and free-riding emerging under a fixed reward design.</sub></p>
+<p align="center"><sub>Predators learn to hunt large prey together, although they may refuse to help and still get a small share. Refusing is a learned choice here, not an inherited trait, and it almost never pays: this fits mutual benefit, not cooperation that withstands a temptation to cheat (<a href="predpreygrass/evolutionary/discrete_space/stag_hunt_inherited_defectors/RESULTS.md">test</a>).</sub></p>
 
 - **Darwinian evolution** of inherited traits (speed, cooperation rate, metabolic rate, and more) via reproduction and mutation
 - **Baldwinian interaction** between evolution and learning tested directly — do genetic selection and learned behavior actually shape each other, or just coexist?
@@ -55,13 +55,18 @@ or continuing novelty.
 | [Learning steers body evolution](predpreygrass/evolutionary/continuous_space/eco_evolutionary_continuous_traits/RESULTS.md) | Predator learning increases the change in predator-speed genes by +0.18 and +0.19 at two branch points (exact p = 0.005 each). | Both branch points come from CT-05, one training trajectory; shared species learning, no body arms race, mechanism partly unresolved. |
 | [Visual-field evolution](predpreygrass/evolutionary/continuous_space/eco_evolutionary_continuous_fov/RESULTS.md#7-follow-up-to-test-2-freezing-at-a-late-adapted-pool-2026-10-30-to-2026-10-31) | Species' visual fields diverge, but late-adapted frozen prey coexist in 200/200 checks at each of two branches. | No evidence of body coevolution in these tests; the mirror follow-up was not completed. |
 | [Cooperative deer hunting](predpreygrass/non_evolutionary/continuous_space/deer_stag_hunt/RESULTS.md#closed-2026-11-10) | Coexistence and above-chance adult approaches with a partner replicate; a payoff control is consistent with more partnering where it pays. | Partner proximity is not proof of partner seeking; modest effects, ecological confounds and unexplained late declines. |
+| [Hunting with inherited cheaters](predpreygrass/evolutionary/discrete_space/stag_hunt_inherited_defectors/RESULTS.md) | In the world of the animation above, predators that cheat by birth are selected out. | Refusing would have paid in only 0.09% of encounters, so no real temptation was found; one trained model. |
 | [Reward shaping](predpreygrass/non_evolutionary/discrete_space/project_reward_shaping/README.md#8-conclusion) | Sparse reproduction-only rewards outperform the four tested shaping variants on reproduction rates. | One training run per condition; proposed mechanisms remain hypotheses. |
 | [Discrete Red Queen](predpreygrass/non_evolutionary/discrete_space/red_queen/README.md) | A multi-seed, multi-checkpoint evaluation harness is implemented. | The original single-seed result was retracted; no replacement result is recorded. |
 
 The [evolutionary deer-hunting extension](predpreygrass/evolutionary/continuous_space/eco_evolutionary_deer_stag_hunt/RESULTS.md)
-has no final comparative verdict recorded: two pilot designs failed, a third passed,
-and the latest record documents interrupted/restarted main runs. Its proposed division
-between innate attraction and learned hunting remains exploratory.
+was stopped on 2026-11-14 without meeting its main test: hunters with learning plus an evolving
+innate bias did not catch more adult deer than hunters with learning alone.
+
+**Costly cooperation has not been shown in this repository.** Where hunting together emerged, cheating did not pay;
+where cheating did pay, cooperation did not last or the test could not tell. The search was closed on 2026-12-13; the
+[conclusion](https://humanbehaviorpatterns.org/evidence-so-far#costly-cooperation-in-predpreygrass-conclusion)
+says what was shown, what was not, and why.
 
 ## Quick start: run a demo in under five minutes
 

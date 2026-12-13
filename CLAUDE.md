@@ -220,6 +220,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 - **Core test**: predators reproduce more with cooperation than without it, *and*
   cooperators are not out-reproduced by defectors living among them (section 1, levels
   1-2). The first alone shows cooperation is useful; only both show it can last.
-- **Open choice**: which ecology gives cooperation a reason to pay with the least
-  complexity (predator-grass gatherers vs keeping simple prey). Decide by theory screen
-  before building.
+- **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
+  pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
+  `docs/evidence-so-far.md`. The goal in section 1 stands, but a new line needs my approval and the eight checks in
+  section 3.
