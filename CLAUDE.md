@@ -127,7 +127,9 @@ create the problem, for example:
   passed: at kinship 0.2 with half of competition local (assumed), 0 of 1,350 ecologies were robust (68 needed); where joint work held
   (513), 481 had no dilemma. Closed. With the option to leave a slacker
   (`joint_harvest_partner_choice`, 2026-12-12, deterministic, choosiness evolving): not passed, 0 of
-  1,296 robust (65 needed); 9 held in all eight variants but not at neighbouring costs too. Closed.
+  1,296 robust (65 needed); 9 held in all eight variants but not at neighbouring costs too. Closed. With work that
+  depends on the partner's last act (`joint_harvest_reciprocity`, 2026-12-13, finite populations, all traits evolving):
+  not passed, 0 of 414 robust (83 needed), work kept in no run. Closed.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
