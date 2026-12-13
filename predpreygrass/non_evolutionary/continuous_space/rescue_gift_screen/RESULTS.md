@@ -62,7 +62,7 @@ than defectors.
 output: `data/screen/explore_stability.json`. It does not change the verdict.
 
 **492 of 1,536 rules met the bars in at least 95 of 100 resamples.** Medians over the resamples, with the 2.5 to 97.5% range of
-the ratio:
+the ratio; all four rules ask no waiting time of the giver (wait 0):
 
 | Rule | Held | Benefit / cost | Cost (births) | Effect |
 | --- | --- | --- | --- | --- |
@@ -73,7 +73,7 @@ the ratio:
 
 **Reading.** The instability in section 1 belongs to the rule at the bar; a rule that asks the giver to keep one more unit of
 energy was stable. So in this model, with at most one birth per 2,240 steps, gifts worth more than 4 times their cost are
-common enough and stable against the choice of recorded episodes. The resampling does not cover errors in the model itself, and
+common enough, and 492 rules met the bars across resamples of the recorded episodes. The resampling does not cover errors in the model itself, and
 the limits of section 1 all still hold.
 
 **What it is good for.** It may count as the "new reason" the registration asks for, which the user decides. It was found by
