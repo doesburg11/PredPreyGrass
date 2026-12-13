@@ -8,6 +8,9 @@ both). Gifts mostly moved births from some predators to others.
 non-givers, half-givers and always-givers. When newborns inherit their parent's standing, a single non-giver took over in 0.6% of trials (neutral 1.9%; 9.8% with shuffled standing). But giving lasted in
 none of the 40 runs in which non-givers kept arising by mutation; one likely part of the reason is that the registered rules do not let standing recover once nobody is in good standing.
 
+**Pilot of a repaired standing rule: STOP, closed for good (2026-12-13;** [PILOT_REPAIR.md](PILOT_REPAIR.md), RESULTS.md section 3**).** With standing that can be regained, giving lasted in 1 of 28 runs
+(14 needed), although non-giving was clearly lower than with shuffled standing (58% against 83%).
+
 ## Question
 
 [rescue_gift_screen](../../non_evolutionary/continuous_space/rescue_gift_screen/) found, on paper and for one predator at a time, that food given

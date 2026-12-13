@@ -131,3 +131,29 @@ In this world a predator is asked for help too rarely for its own record to prot
 was assumed, and all else in PREREG_COMPETE.md under "What it cannot show" applies. The gain for the population stays about 1%.
 
 **Decision (as registered):** rescue gifts are closed, no retuning. Reopening, also with a repaired standing rule, needs the user.
+
+## 3. Pilot of a repaired standing rule (2026-12-13): STOP
+
+**Why this round:** in section 2 good standing could not be regained once nobody had it. Approved by the user ("go ahead with 1"); rule and bar fixed beforehand in
+[PILOT_REPAIR.md](PILOT_REPAIR.md). The only change: a gift to anybody earns good standing. Inherited standing, all givers at the start, mutation 0.01, 10,000,000 steps. Run 17:17 to 17:19;
+`data/pilot_repair.json`.
+
+| | True standing | Shuffled standing |
+| --- | --- | --- |
+| Runs in which giving lasted (14 of 28 needed to go on) | **1 of 28** | 0 of 28 |
+| Runs in which giving was lost (non-givers plus half-givers at least half on average) | 19 of 28 | 28 of 28 |
+| Mean share of non-givers plus half-givers | 58% | 83% |
+| Givers, non-givers, always-givers, half-givers | 31%, 34%, 11%, 24% | 12%, 59%, 5%, 24% |
+| Requests that were met | 28% | 10% |
+| In good standing at the end | 60% | 10% |
+
+- **The repair worked as a repair:** good standing could recover (nobody had it at the end in 3 of 28 runs, 21 when shuffled), and true standing now went with clearly less non-giving than shuffled standing (in section 2 the two hardly differed: 63% and 65%).
+- **It was not enough:** non-givers and half-givers still made up more than half on average, slightly more than mutation alone would give (50%). Removing the flaw did not
+  restore giving enough to meet the bar.
+
+**Decision (as fixed beforehand):** stop for good; no full test and no further repair of this rule. Level 2 (once giving is common, rare non-givers are selected out) with continuing mutation is not met.
+A pilot: no intervals, and one mutation rate. Lower rates might show more giving; that was not tested.
+
+| Prediction | Chance | Outcome |
+| --- | --- | --- |
+| Pilot goes on | ~25% | no, 1 of 28 |

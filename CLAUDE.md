@@ -111,7 +111,7 @@ create the problem, for example:
   rare, 4.4-5.1x when common. Giving only to those in good standing (second check, 2026-12-13, not passed): with standing
   inherited from the parent, single non-givers were kept out (0.6% took over, neutral 1.9%, shuffled control 9.8%), but giving
   lasted in 0/40 runs once non-givers kept arising; a design flaw (standing cannot recover once nobody is in good
-  standing) is probably part of it. With personal standing non-givers took over. Closed; reopening this needs my approval.
+  standing) was repaired in a pilot: 1/28 runs (14 needed), stopped for good. With personal standing non-givers took over. Closed; reopening this needs my approval.
 - **Dependent children**: provisioning and pair bonding (family-provisioning and
   pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
   most screens for food passed to children or grandchildren missed their bars, more food
