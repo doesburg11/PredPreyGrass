@@ -1,6 +1,7 @@
 # Gifts in the two-food world: pre-registration
 
-**Status: registered 2026-12-13; no gift has been simulated.** Approved by the user on 2026-12-13 ("proceed with your
+**Status: registered 2026-12-13; amended once on 2026-12-13 before the run (one reported count added, see
+[Amendment 1](#amendment-1-before-the-run-2026-12-13)); no gift has been simulated.** Approved by the user on 2026-12-13 ("proceed with your
 suggestions"); CLAUDE.md section 6 lists this screen (commit 021d4664). Budget: this one screen. Hard stop after it, whatever the
 verdict; anything further needs the user.
 
@@ -136,6 +137,7 @@ a share that far below 5% is not expected to reach it. Benefits and costs are no
 - B and C by sex of giver and receiver; the share of pairs in the same band and between parent and child; how often with a
   reach of 5 cells; the share of receivers alive at the end of the 300 steps with and without the gift; how often a predator
   of each cell has a giver within reach.
+- Added by Amendment 1: how often two predators could swap meat for fruit.
 
 ## What it cannot show
 
@@ -157,3 +159,29 @@ a share that far below 5% is not expected to reach it. Benefits and costs are no
 ```
 
 Expected about 3 hours on 10 cores; run through `systemd-run` with `RuntimeMaxSec=28800`: killed at 8 hours, then no verdict.
+
+## Amendment 1, before the run (2026-12-13)
+
+Asked by the user through the main session: is trading possible in the two-food world? One count is added under "Reported, not
+judged". Nothing else changes: the cells, bars, verdict rules, readings, seeds and the halfway rule are as registered above, and
+this count has no bar and cannot change the verdict or a reading.
+
+**When.** Before any registered episode was played. Since the registration the following was run: the tests (a toy world with
+predators that move at random, made-up episodes, and one trained model for the check that a restored state continues exactly),
+and one episode per world at index 10,000, outside the registered episodes, for timing only (76 s with sharing, 9 s without);
+its results were not opened. No stores, births or gifts of the trained predators have been looked at.
+
+**The count.** Two predators could swap when one holds at least 5 meat and less than 3 fruit, the other holds at least 5 fruit
+and less than 3 meat, and they are at most 3 cells apart; both alive with both stores above zero. These are the levels of the
+gift: enough to give 2 and keep 3 of one food, and short (below 3) of the other. Counted in the episodes without gifts, in the
+same steps as "how often" (150 to 899), in both worlds.
+
+**Reported.** The share of predator-steps in which a predator is part of at least one such pair, on either side: in total, and
+by the sex of the two (male with meat and male with fruit; male with meat and female with fruit; female with meat and male with
+fruit; these two mixed kinds together; two females). Pooled and for each model, as plain shares without an interval. A predator
+that is part of pairs of two kinds counts once in each kind and once in the total, so the kinds can add up to more than the
+total.
+
+**What it does not show.** No swap is simulated and no cell is added: the count says how often a swap would be possible by
+these levels, not whether it would pay either side, nor whether a predator would agree to it. No prediction is made: the
+stores of these predators have not been looked at.
