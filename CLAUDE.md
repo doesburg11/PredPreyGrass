@@ -156,6 +156,19 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    PredPreyGrass-archive for an existing implementation first.
 2. **Theory screen first**: a cheap CPU-only payoff or toy screen (no RL training) must
    show that cooperation can pay under the planned settings. If it fails, no training.
+   Before building any new line, check the design against these eight points (added 2026-12-13, from the comparison
+   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`). Say in the proposal which are met,
+   unknown or missing. They are screening priorities, not proven conditions; a missing one needs a reason to go on.
+   1. Cheating pays at the level of cooperation the population really reaches, not only at the best level.
+   2. The ecology produces the benefit, clearly above the cost, both when cooperators are rare and when common.
+   3. Cooperation brings in more food instead of moving it.
+   4. The protection can act many times per life, if possible before a cheater has reproduced.
+   5. Strict cooperators do at least as well as lenient ones, with errors included.
+   6. The first screen already has evolving traits (cooperation by degrees and every part of the protection), half-hearted
+      cheaters and continuing mutation.
+   7. Protection that has run down can recover.
+   8. The control loses cooperation, also when newborns start next to their parent, and the tests can finish (neutral
+      trials resolve in time).
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
    result is clearly positive.
