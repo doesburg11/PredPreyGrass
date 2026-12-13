@@ -46,6 +46,7 @@ evolutionary/
 │   ├── eco_evolutionary_erl_baldwin/
 │   ├── eco_evolutionary_erl_coevolution/
 │   ├── eco_evolutionary_metabolic_rate_positive_control/
+│   ├── stag_hunt_bystander_share/
 │   ├── stag_hunt_forward_view_nature_nurture/
 │   └── stag_hunt_inherited_defectors/
 ├── continuous_space/
@@ -159,6 +160,9 @@ checkpoint loaders use.
 * **[restrained_grazing_map](continuous_space/restrained_grazing_map)** — closed 2026-12-13: one of 32 layouts qualified; its confirmation is invalid because neutral trials did not resolve, and level 2 is not shown: four of five over-grazers were not kept down; hard stop.
   The same world over 32 grass layouts with a freely evolving stop level: is costly restraint kept in any of them? See
   [RESULTS.md](continuous_space/restrained_grazing_map/RESULTS.md).
+* **[stag_hunt_bystander_share](discrete_space/stag_hunt_bystander_share)** — 2026-12-14, closed: with a larger share for
+  non-helpers in the hunt of the README GIF, refusing pays from 30% and cheaters that step back when not needed spread from 50%;
+  no protection was tested. See [RESULTS.md](discrete_space/stag_hunt_bystander_share/RESULTS.md).
 * **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — 2026-12-14: not passed at stage 1 (without giving, numbers swing too low when newborns land on a random cell); giving never tested. Predators that
   need both meat and fruit can give either to a lasting partner: is a gift worth three times its cost, and does giving that answers the
   partner's last act hold out against cheaters? See [RESULTS.md](discrete_space/direct_reciprocity_two_foods/RESULTS.md).

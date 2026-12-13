@@ -223,10 +223,12 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 - **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
   `docs/evidence-so-far.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
-  (2026-12-13, my decision: go on searching, with a changed environment). Approved: three first screens, each with a
-  hard stop after that screen (more needs my approval): `complementary_gift_screen` (gifts in the world with two foods
-  that cannot replace each other), EvolvedCooperation `food_calls` (calls to short-lived food, after Torney et al.
-  2011) and `stag_hunt_bystander_share` (a larger share for those who do not help in the hunt of the README GIF). Also
-  approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
+  (2026-12-13, my decision: go on searching, with a changed environment). Three approved first screens are done and
+  closed (2026-12-14; more needs my approval): `complementary_gift_screen` (gifts in the world with two foods that cannot
+  replace each other: not passed; receivers gained 0.3 to 0.9 births, but meat showed no cost to the giver and fruit gifts
+  were too seldom or not stable), EvolvedCooperation `food_calls` (calls to short-lived food: not passed; calling lasted
+  only as a minority of about 6%, never-callers spread when all called) and `stag_hunt_bystander_share` (a larger share
+  for non-helpers in the hunt of the README GIF: refusing pays from a share of 30%, cheaters that step back when not
+  needed spread from 50%; a temptation and a control, no protection). Also approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
   2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
   other new line needs my approval and the eight checks in section 3.

@@ -27,6 +27,7 @@ non_evolutionary/
 │   ├── predator_sexual_reproduction/
 │   ├── predator_complementary_diet/
 │   ├── predator_bands/
+│   ├── complementary_gift_screen/
 │   ├── red_queen/
 │   ├── walls_occlusion/
 │   ├── project_cooperation/
@@ -81,6 +82,9 @@ This is the project's main line for the human-cooperation research angle (predat
    free-rider reputation mechanic. This is the active module: see its README's status table and
    [`RESULTS.md`](discrete_space/predator_bands/RESULTS.md) for the running list of what has and hasn't produced learned cohesion.
    Design doc: [`BANDS_DESIGN.md`](discrete_space/predator_complementary_diet/BANDS_DESIGN.md).
+
+[`complementary_gift_screen`](discrete_space/complementary_gift_screen/) measures, on trained `predator_bands` models, what a gift
+of meat or fruit is worth in births against its cost (not passed, 2026-12-14; [`RESULTS.md`](discrete_space/complementary_gift_screen/RESULTS.md)).
 
 ### Other discrete modules
 
