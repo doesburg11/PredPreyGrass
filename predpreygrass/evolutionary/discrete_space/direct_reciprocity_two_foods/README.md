@@ -3,7 +3,8 @@
 A predator needs both meat and fruit, and neither replaces the other. Does that make a gift worth much more to a hungry partner than it costs the giver, and can giving
 that depends on the partner's last act then hold out against cheaters?
 
-**Status: registered 2026-12-13 ([PREREG.md](PREREG.md)); run pending.**
+**Status: not passed, 2026-12-14, at stage 1 ([RESULTS.md](RESULTS.md)); giving was never tested.** Without giving, populations with newborns on a random cell kept swinging
+below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with newborns next to the parent); none died out. Hard stop. Registered 2026-12-13 ([PREREG.md](PREREG.md)).
 
 ## Method in short
 
@@ -20,6 +21,8 @@ that depends on the partner's last act then hold out against cheaters?
 | File | What |
 | --- | --- |
 | [PREREG.md](PREREG.md) | Registered design, bars and verdict rules |
+| [RESULTS.md](RESULTS.md) | Outcome, per bar and setting |
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The three stages and their verdicts |
+| [analysis/dips.py](analysis/dips.py) | Check after the verdict: when the dips in numbers come |
 | `tests/` | Tests of the world, the arithmetic and the verdict |

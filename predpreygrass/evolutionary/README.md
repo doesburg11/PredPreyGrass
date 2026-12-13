@@ -159,9 +159,9 @@ checkpoint loaders use.
 * **[restrained_grazing_map](continuous_space/restrained_grazing_map)** — closed 2026-12-13: one of 32 layouts qualified; its confirmation is invalid because neutral trials did not resolve, and level 2 is not shown: four of five over-grazers were not kept down; hard stop.
   The same world over 32 grass layouts with a freely evolving stop level: is costly restraint kept in any of them? See
   [RESULTS.md](continuous_space/restrained_grazing_map/RESULTS.md).
-* **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — registered 2026-12-13, run pending. Predators that
+* **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — 2026-12-14: not passed at stage 1 (without giving, numbers swing too low when newborns land on a random cell); giving never tested. Predators that
   need both meat and fruit can give either to a lasting partner: is a gift worth three times its cost, and does giving that answers the
-  partner's last act hold out against cheaters? See [PREREG.md](discrete_space/direct_reciprocity_two_foods/PREREG.md).
+  partner's last act hold out against cheaters? See [RESULTS.md](discrete_space/direct_reciprocity_two_foods/RESULTS.md).
 * **[rescue_gift_simulation](continuous_space/rescue_gift_simulation)** — 2026-12-13: not passed. Rule-based predators sharing
   a fixed food supply: do rescue gifts keep their value, and does the same food support more predators? Nothing evolves. Result: with all giving the same food supported 0.7 to 1.2% more predators (2% needed); a gift was worth 2.3 to 3.1 times its cost when giving is rare and 4.4 to 5.1 times when common (4 needed in both).
   Second check, givers against non-givers: not passed; single non-givers were kept out when standing is inherited, but giving did not last once non-givers kept arising, nor in a pilot with a repaired standing rule (1 of 28 runs).

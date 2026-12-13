@@ -227,5 +227,6 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   hard stop after that screen (more needs my approval): `complementary_gift_screen` (gifts in the world with two foods
   that cannot replace each other), EvolvedCooperation `food_calls` (calls to short-lived food, after Torney et al.
   2011) and `stag_hunt_bystander_share` (a larger share for those who do not help in the hunt of the README GIF). Also
-  approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it). Any
+  approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
+  2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
   other new line needs my approval and the eight checks in section 3.
