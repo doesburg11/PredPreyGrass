@@ -1,5 +1,9 @@
 # A larger share for those who do not help: does refusing start to pay, and what happens to cheaters? (registered 2026-12-13, before the run)
 
+*Amended once before the run, after the code review (second commit): the wording of the reading "no share passes the
+temptation bar", what "energy received" means in measure 4, and how a restarted run treats the interim check. No bar,
+arm, seed or reading was changed.*
+
 **Question (approved by the user, 2026-12-13).** In the hunt of the README GIF all nearby refusers together get 10% of
 the prey. With that rule refusing would have paid a joiner in 0.09% of encounters, so the earlier check
 ([stag_hunt_inherited_defectors](../stag_hunt_inherited_defectors/RESULTS.md)) could not test cheating. At which share
@@ -63,8 +67,9 @@ a share at which cheaters spread (a control).
    predators in the label arm of the same share, (b) against the unmarked predators alive at step 300 in the same world.
 3. **Share of marked predators at the end**, cheater arm minus label arm of the same share, over seeds in which
    predators are alive at the end in both. Extinction of all predators is reported apart and never counted as selection.
-4. Reported only: joining rate of unmarked predators after step 300; catches (solo, joint, with riders); energy taken
-   in per marked predator per step, as joiner and as refuser (can the always-refuser feed itself from shares?).
+4. Reported only: joining rate of unmarked predators after step 300; catches (solo, joint, with riders); energy
+   received from catches per marked predator per step, as joiner (before the joining cost of 0.2 per catch, which is
+   reported next to it) and as refuser (can the always-refuser feed itself from shares?).
 
 ## Readings
 
@@ -97,8 +102,9 @@ reported without a reading.
 
 **Reading of the screen** otherwise:
 
-- **No share passes the temptation bar**: all usable shares are below it. Refusals that pay at once are then rare at
-  these payout rules, for predators that behave as trained; smaller temptations are not excluded. The line stops.
+- **No share passes the temptation bar**: all usable shares are below it, so at each of them refusing would have paid
+  in fewer than 10% of the joiners' encounters, or a joiner who was not needed would on average have lost by refusing.
+  This holds for predators that behave as trained; smaller temptations are not excluded. The line stops.
 - **Unclear**: no usable share passes and at least one is unclear. Also a stop.
 - Otherwise let *f\** be the lowest usable share that passes the bar (not necessarily the lowest share at which
   refusing pays at all; an unusable share below it is named).
@@ -168,7 +174,8 @@ One run: 400 seeds, about 3 hours on 10 cores.
 batch, same code). The run is **stopped** if a birth was blocked, marked founders differ between the copies of a seed,
 fewer than 30 seeds are usable, or at share 0.10 refusing would have paid in more than 1% of the joiners' encounters.
 The noisier offspring ratios are not part of this check. Nothing about the other shares is computed or looked at before
-the end, only the count of finished seeds; a crashed worker stops the run.
+the end, only the count of finished seeds; a crashed worker stops the run. A run that is restarted keeps the finished
+seeds, redoes a seed whose rows are incomplete, and makes the interim check before going on if it was not made yet.
 
 **Hard stop after this run, whatever the reading:** no other shares, seeds, cheaters or payout rules, and no
 protection, without the user's approval. Unregistered checks only if small, and labelled so.
