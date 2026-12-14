@@ -252,7 +252,10 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
 - **Kin selection: stop kept, with a condition for reopening** (2026-12-14, my decision). Not given up: costly help between
   relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
-  little. It may be proposed again only if a calculation on paper, before any run, shows a benefit of at least 3 times the cost between
-  close relatives, coming from the ecology and not set by hand. Meeting the condition allows a proposal, not a start: that still
+  little. It may be proposed again only if a calculation on paper, before any run, shows that Hamilton's rule holds with room to spare:
+  **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra offspring of the receiver;
+  c: offspring the helper loses). All three are estimated from the ecology, not set by hand, and b and c are counted after
+  competition between relatives for food and space. The helpers are **predators** (they stand for humans), not prey. This replaces the
+  earlier "at least 3 times the cost", which ignored r. Meeting the condition allows a proposal, not a start: that still
   needs my approval and the eight checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
   its world of about 21 prey is too small: chance often beats even a large advantage.
