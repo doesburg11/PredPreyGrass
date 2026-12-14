@@ -43,6 +43,7 @@ Modules are grouped by the kind of world they run in, as in
 evolutionary/
 ├── discrete_space/
 │   ├── direct_reciprocity_two_foods/
+│   ├── seasonal_exchange/
 │   ├── specialist_exchange/
 │   ├── eco_evolutionary_erl_baldwin/
 │   ├── eco_evolutionary_erl_coevolution/
@@ -164,6 +165,7 @@ checkpoint loaders use.
 * **[stag_hunt_bystander_share](discrete_space/stag_hunt_bystander_share)** — 2026-12-14, closed: with a larger share for
   non-helpers in the hunt of the README GIF, refusing pays from 30% and cheaters that step back when not needed spread from 50%;
   no protection was tested. See [RESULTS.md](discrete_space/stag_hunt_bystander_share/RESULTS.md).
+* **[seasonal_exchange](discrete_space/seasonal_exchange)** — registered 2026-12-14, queued: specialist_exchange with seasons and a store of fruit for hard times; is a gift worth enough to repay its cost?
 * **[specialist_exchange](discrete_space/specialist_exchange)** — 2026-12-14: not passed, stopped halfway: a gift was worth 2.2 to 2.4 times its cost where everybody gives, better than between equal predators (1.3 to 1.5), but not shown to be repaid often enough; second screen, with a wait between births, running. The two-food world with born hunters and gatherers; is a gift between the two kinds worth enough to repay its cost?
 * **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — 2026-12-14: not passed at stage 1 (without giving, numbers swing too low when newborns land on a random cell); second run on a four times larger grid: the world lasts, but a gift was worth only 1.3 to 1.6 times its cost where everybody gives and 2.1 to 2.6 where nobody does (3 needed), and favours were not shown to come back often enough; not passed at stage 2; third run with a call for help heard from afar: more calls were followed by one the other way, but not shown to repay the cost of giving; not passed, hard stop. Predators that
   need both meat and fruit can give either to a lasting partner: is a gift worth three times its cost, and does giving that answers the
