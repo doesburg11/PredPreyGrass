@@ -7,6 +7,7 @@ the cost (estimates just above zero, limits on both sides of it). Specialists di
 Registered in [PREREG.md](PREREG.md).
 
 **Second screen, with 200 steps of waiting after each birth ([PREREG2.md](PREREG2.md)): registered 2026-12-14, running.** Hard stop after it.
+A comparison group of equal predators with the same wait ([PREREG3.md](PREREG3.md)) is queued behind it.
 
 ## Method in short
 
@@ -24,4 +25,5 @@ Registered in [PREREG.md](PREREG.md).
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The steps and the verdict |
 | [PREREG2.md](PREREG2.md), [wait.py](wait.py) | Second registration and its screen: a wait between births |
+| [PREREG3.md](PREREG3.md), [equal_wait.py](equal_wait.py) | Third registration: equal predators with the same wait, for comparison |
 | `tests/` | Tests of the world, the arithmetic and the verdict |
