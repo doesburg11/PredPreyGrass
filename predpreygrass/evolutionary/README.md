@@ -163,7 +163,7 @@ checkpoint loaders use.
 * **[stag_hunt_bystander_share](discrete_space/stag_hunt_bystander_share)** — 2026-12-14, closed: with a larger share for
   non-helpers in the hunt of the README GIF, refusing pays from 30% and cheaters that step back when not needed spread from 50%;
   no protection was tested. See [RESULTS.md](discrete_space/stag_hunt_bystander_share/RESULTS.md).
-* **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — 2026-12-14: not passed at stage 1 (without giving, numbers swing too low when newborns land on a random cell); giving never tested. Predators that
+* **[direct_reciprocity_two_foods](discrete_space/direct_reciprocity_two_foods)** — 2026-12-14: not passed at stage 1 (without giving, numbers swing too low when newborns land on a random cell); giving never tested; second run on a larger grid registered 2026-12-14, pending. Predators that
   need both meat and fruit can give either to a lasting partner: is a gift worth three times its cost, and does giving that answers the
   partner's last act hold out against cheaters? See [RESULTS.md](discrete_space/direct_reciprocity_two_foods/RESULTS.md).
 * **[rescue_gift_simulation](continuous_space/rescue_gift_simulation)** — 2026-12-13: not passed. Rule-based predators sharing

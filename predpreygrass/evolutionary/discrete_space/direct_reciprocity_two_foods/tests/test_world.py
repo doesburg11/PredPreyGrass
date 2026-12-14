@@ -142,7 +142,7 @@ def test_birth_needs_both_foods(store, n):
     assert st["n"] == n and o["born"][0] == n - 1
     if n == 2:
         assert np.allclose(st["pf"][:2], [[7 - 0.045 - 2.5] * 2, [2.5] * 2]) and st["gene"][1].tolist() == list(w.RECIP)
-        assert max(w._near(st["pi"][0, 2], st["pi"][1, 2]), w._near(st["pi"][0, 3], st["pi"][1, 3])) == 1
+        assert max(w._near(st["pi"][0, 2], st["pi"][1, 2], w.SIZE), w._near(st["pi"][0, 3], st["pi"][1, 3], w.SIZE)) == 1
 
 
 def test_partners_form_stay_near_and_are_lost():
@@ -153,7 +153,7 @@ def test_partners_form_stay_near_and_are_lost():
     for s in range(60):
         w.run(st, 1, s, QUIET)
         assert st["pi"][:2, 8].tolist() == [1, 0]
-        far = max(far, w._near(st["pi"][0, 2], st["pi"][1, 2]), w._near(st["pi"][0, 3], st["pi"][1, 3]))
+        far = max(far, w._near(st["pi"][0, 2], st["pi"][1, 2], w.SIZE), w._near(st["pi"][0, 3], st["pi"][1, 3], w.SIZE))
     assert far <= QUIET.reach + 2
     st["pi"][0, 2] = (st["pi"][1, 2] + 40) % w.SIZE
     w.run(st, 1, 99, QUIET)

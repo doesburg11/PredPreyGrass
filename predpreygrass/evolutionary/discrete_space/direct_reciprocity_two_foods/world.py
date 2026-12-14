@@ -14,8 +14,8 @@ from typing import NamedTuple
 import numpy as np
 from numba import njit
 
-SIZE = 100
-NMAX, PMAX = 2000, 6000
+SIZE = 100  # side of the default grid
+NMAX, PMAX = 2000, 6000  # room for predators and prey per 100 x 100 cells
 P0, PC, PD, KEEP, BIAS = range(5)
 GAVE, REFUSED, UNKNOWN = 1, 0, -1
 
@@ -49,6 +49,7 @@ class Par(NamedTuple):
     gift: float = 2.0
     wait: int = 5  # steps between two requests of one predator
     error: float = 0.05  # an intended gift fails and counts as refused
+    size: int = SIZE  # side of the grid; fruits, grasses and arrive are totals, not densities
     local: bool = True  # newborn next to its parent, or on a random cell
     shuffled: bool = False  # control: the record read is that of another pair
     mu: float = 0.0  # chance per trait and birth
@@ -61,16 +62,16 @@ def _seed(s):
 
 
 @njit(cache=True)
-def _near(a, b):
+def _near(a, b, size):
     d = abs(a - b)
-    return min(d, SIZE - d)
+    return min(d, size - d)
 
 
 @njit(cache=True)
-def _step_to(a, b):
+def _step_to(a, b, size):
     """One cell from a towards b, the short way round."""
-    d = (b - a) % SIZE
-    return a if d == 0 else (a + 1) % SIZE if d <= SIZE // 2 else (a - 1) % SIZE
+    d = (b - a) % size
+    return a if d == 0 else (a + 1) % size if d <= size // 2 else (a - 1) % size
 
 
 @njit(cache=True)
@@ -112,13 +113,14 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
     Block columns: predators, gifts asked, made, meat gifts, births, deaths, prey, sum of five traits (7-11), minimum of predators (12),
     predators that could swap by their own stores (13), short of meat (14), short of fruit (15), caught (16), picked (17), label 1 (18),
     starved of meat (19), starved of fruit (20), refused (21)."""
+    size = grass.shape[0]
     out = np.zeros((blocks, 22))
     out[:, 12] = 1e9
     born = np.zeros(2)
     lives = np.zeros(3)  # deaths, summed age at death, births
     nlog = 0
-    pgrid = np.zeros((SIZE, SIZE), np.int32)  # prey index + 1
-    hunters = np.zeros((SIZE, SIZE), np.int32)
+    pgrid = np.zeros((size, size), np.int32)  # prey index + 1
+    hunters = np.zeros((size, size), np.int32)
     for j in range(q):
         pgrid[prey[j, 0], prey[j, 1]] = j + 1
     for i in range(n):
@@ -129,8 +131,8 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
         now += 1
         c = s * blocks // steps
         # ---- plants
-        for x in range(SIZE):
-            for y in range(SIZE):
+        for x in range(size):
+            for y in range(size):
                 if grass[x, y] >= 0:
                     grass[x, y] = min(p.grass_cap, grass[x, y] + p.grass_grow)
                 if fruit[x, y] > 0:
@@ -144,19 +146,19 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if np.random.random() < p.alert:
                 for dx in range(-p.flee, p.flee + 1):
                     for dy in range(-p.flee, p.flee + 1):
-                        if hunters[(x + dx) % SIZE, (y + dy) % SIZE] > 0:
+                        if hunters[(x + dx) % size, (y + dy) % size] > 0:
                             near = min(near, max(abs(dx), abs(dy)))
             bx, by, best, ties = x, y, -1e9, 0
             if near < 99:
                 for mx in range(-1, 2):
                     for my in range(-1, 2):
-                        tx, ty = (x + mx) % SIZE, (y + my) % SIZE
+                        tx, ty = (x + mx) % size, (y + my) % size
                         if (mx != 0 or my != 0) and pgrid[tx, ty] > 0:
                             continue
                         d = 99
                         for dx in range(-p.flee, p.flee + 1):
                             for dy in range(-p.flee, p.flee + 1):
-                                if hunters[(x + dx) % SIZE, (y + dy) % SIZE] > 0:
+                                if hunters[(x + dx) % size, (y + dy) % size] > 0:
                                     d = min(d, max(abs(dx - mx), abs(dy - my)))
                         if d > best:
                             best, ties, bx, by = d, 1, tx, ty
@@ -169,7 +171,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 gd = 99
                 for dx in range(-p.prey_view, p.prey_view + 1):
                     for dy in range(-p.prey_view, p.prey_view + 1):
-                        if grass[(x + dx) % SIZE, (y + dy) % SIZE] > 0.5:
+                        if grass[(x + dx) % size, (y + dy) % size] > 0.5:
                             d = max(abs(dx), abs(dy))
                             if d < gd:
                                 gd, ties, gx, gy = d, 1, dx, dy
@@ -179,8 +181,8 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                                     gx, gy = dx, dy
                 if gd == 99:
                     gx, gy = np.random.randint(-1, 2), np.random.randint(-1, 2)
-                tx = (x + (gx > 0) - (gx < 0)) % SIZE
-                ty = (y + (gy > 0) - (gy < 0)) % SIZE
+                tx = (x + (gx > 0) - (gx < 0)) % size
+                ty = (y + (gy > 0) - (gy < 0)) % size
                 if pgrid[tx, ty] == 0:
                     bx, by = tx, ty
             pgrid[x, y] = 0
@@ -200,7 +202,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             tm = tf = 0
             for dx in range(-p.sight, p.sight + 1):
                 for dy in range(-p.sight, p.sight + 1):
-                    u, v = (x + dx) % SIZE, (y + dy) % SIZE
+                    u, v = (x + dx) % size, (y + dy) % size
                     d = max(abs(dx), abs(dy))
                     if pgrid[u, v] > 0:
                         tm = 1 if d < dm else tm + (d == dm)
@@ -218,17 +220,17 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             meat = pf[i, 0] < pf[i, 1] + gene[i, BIAS]
             if dm == 99 and df == 99:
                 b = _find(pi, n, pi[i, 8]) if pi[i, 8] >= 0 else -1
-                if b >= 0 and max(_near(x, pi[b, 2]), _near(y, pi[b, 3])) > p.reach:  # back to the partner
-                    tx, ty = _step_to(x, pi[b, 2]), _step_to(y, pi[b, 3])
+                if b >= 0 and max(_near(x, pi[b, 2], size), _near(y, pi[b, 3], size)) > p.reach:  # back to the partner
+                    tx, ty = _step_to(x, pi[b, 2], size), _step_to(y, pi[b, 3], size)
                 else:
                     if np.random.random() < 0.1:
                         pi[i, 4] = np.random.randint(0, 8)
                     h = pi[i, 4] + (pi[i, 4] >= 4)
-                    tx, ty = (x + h // 3 - 1) % SIZE, (y + h % 3 - 1) % SIZE
+                    tx, ty = (x + h // 3 - 1) % size, (y + h % 3 - 1) % size
             elif dm < 99 and (meat or df == 99):
-                tx, ty = _step_to(x, mx), _step_to(y, my)
+                tx, ty = _step_to(x, mx, size), _step_to(y, my, size)
             else:
-                tx, ty = _step_to(x, fx), _step_to(y, fy)
+                tx, ty = _step_to(x, fx, size), _step_to(y, fy, size)
             hunters[x, y] -= 1
             hunters[tx, ty] += 1
             pi[i, 2], pi[i, 3] = tx, ty
@@ -250,7 +252,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
         for i in range(n):
             if pi[i, 8] >= 0:
                 b = _find(pi, n, pi[i, 8])
-                if b < 0 or max(_near(pi[i, 2], pi[b, 2]), _near(pi[i, 3], pi[b, 3])) > p.lose:
+                if b < 0 or max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size)) > p.lose:
                     pi[i, 8], pi[i, 9] = -1, UNKNOWN
                     if b >= 0:
                         pi[b, 8], pi[b, 9] = -1, UNKNOWN
@@ -262,7 +264,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             for j in range(n):
                 if j == i or pi[j, 8] >= 0:
                     continue
-                d = max(_near(pi[i, 2], pi[j, 2]), _near(pi[i, 3], pi[j, 3]))
+                d = max(_near(pi[i, 2], pi[j, 2], size), _near(pi[i, 3], pi[j, 3], size))
                 if d < best:
                     b, best, ties = j, d, 1
                 elif d == best and d <= p.reach:
@@ -279,7 +281,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 continue
             k = 0 if pf[i, 0] <= pf[i, 1] else 1
             b = _find(pi, n, pi[i, 8])
-            if pf[i, k] >= p.short or pf[b, k] < p.spare or max(_near(pi[i, 2], pi[b, 2]), _near(pi[i, 3], pi[b, 3])) > p.reach:
+            if pf[i, k] >= p.short or pf[b, k] < p.spare or max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size)) > p.reach:
                 continue
             pi[i, 6] = now + p.wait
             r = _seen(pi, n, b, p.shuffled)
@@ -334,7 +336,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 j += 1
         # ---- births
         for i in range(n):
-            if n == NMAX or pf[i, 0] < p.birth or pf[i, 1] < p.birth:
+            if n == len(pi) or pf[i, 0] < p.birth or pf[i, 1] < p.birth:
                 continue
             k = n
             n += 1
@@ -355,9 +357,9 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if p.local:
                 h = np.random.randint(0, 8)
                 h += h >= 4
-                pi[k, 2], pi[k, 3] = (pi[i, 2] + h // 3 - 1) % SIZE, (pi[i, 3] + h % 3 - 1) % SIZE
+                pi[k, 2], pi[k, 3] = (pi[i, 2] + h // 3 - 1) % size, (pi[i, 3] + h % 3 - 1) % size
             else:
-                pi[k, 2], pi[k, 3] = np.random.randint(0, SIZE), np.random.randint(0, SIZE)
+                pi[k, 2], pi[k, 3] = np.random.randint(0, size), np.random.randint(0, size)
             hunters[pi[k, 2], pi[k, 3]] += 1
             pi[k, 8], pi[k, 9] = -1, UNKNOWN
             out[c, 4] += 1
@@ -365,13 +367,13 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             for w in range(2):
                 born[w] += pi[i, 0] == watch[w]
         for j in range(q):
-            if q == PMAX or pe[j] < p.prey_birth:
+            if q == len(prey) or pe[j] < p.prey_birth:
                 continue
             h0 = np.random.randint(0, 8)
             for hh in range(8):
                 h = (h0 + hh) % 8
                 h += h >= 4
-                tx, ty = (prey[j, 0] + h // 3 - 1) % SIZE, (prey[j, 1] + h % 3 - 1) % SIZE
+                tx, ty = (prey[j, 0] + h // 3 - 1) % size, (prey[j, 1] + h % 3 - 1) % size
                 if pgrid[tx, ty] == 0:
                     pe[j] -= p.prey_child
                     prey[q, 0], prey[q, 1] = tx, ty
@@ -382,8 +384,8 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
         # ---- prey from outside
         k = int(p.arrive) + (np.random.random() < p.arrive - int(p.arrive))
         for _ in range(k):
-            tx, ty = np.random.randint(0, SIZE), np.random.randint(0, SIZE)
-            if q < PMAX and pgrid[tx, ty] == 0:
+            tx, ty = np.random.randint(0, size), np.random.randint(0, size)
+            if q < len(prey) and pgrid[tx, ty] == 0:
                 prey[q, 0], prey[q, 1] = tx, ty
                 pe[q] = p.prey_child
                 q += 1
@@ -416,27 +418,28 @@ NO_LOG = np.zeros((0, 6), np.int64)
 
 
 def new(seed: int, p: Par, gene=NEVER, n: int = 150, q: int = 1000) -> dict:
-    r = np.random.default_rng(seed)
-    pi = np.zeros((NMAX, 10), np.int64)
+    r, size = np.random.default_rng(seed), p.size
+    nmax, pmax = (round(x * (size / SIZE) ** 2) for x in (NMAX, PMAX))
+    pi = np.zeros((nmax, 10), np.int64)
     pi[:n, 0], pi[:n, 1] = np.arange(n), -1
-    pi[:n, 2:4] = r.integers(0, SIZE, (n, 2))
+    pi[:n, 2:4] = r.integers(0, size, (n, 2))
     pi[:n, 4] = r.integers(0, 8, n)
     pi[:, 8:] = -1
-    pf = np.zeros((NMAX, 2))
+    pf = np.zeros((nmax, 2))
     pf[:n] = r.uniform(p.child, p.birth, (n, 2))
-    g = np.zeros((NMAX, 5))
+    g = np.zeros((nmax, 5))
     g[:n] = gene
-    cells = r.permutation(SIZE * SIZE)
-    prey = np.zeros((PMAX, 2), np.int64)
-    prey[:q, 0], prey[:q, 1] = cells[:q] // SIZE, cells[:q] % SIZE
-    pe = np.zeros(PMAX)
+    cells = r.permutation(size * size)
+    prey = np.zeros((pmax, 2), np.int64)
+    prey[:q, 0], prey[:q, 1] = cells[:q] // size, cells[:q] % size
+    pe = np.zeros(pmax)
     pe[:q] = p.prey_child
-    grass = np.full(SIZE * SIZE, -1.0)
-    grass[r.permutation(SIZE * SIZE)[: p.grasses]] = p.grass_cap
-    fruit = np.full(SIZE * SIZE, -1, np.int64)
-    fruit[r.permutation(SIZE * SIZE)[: p.fruits]] = r.integers(0, p.ripen + 1, p.fruits)
+    grass = np.full(size * size, -1.0)
+    grass[r.permutation(size * size)[: p.grasses]] = p.grass_cap
+    fruit = np.full(size * size, -1, np.int64)
+    fruit[r.permutation(size * size)[: p.fruits]] = r.integers(0, p.ripen + 1, p.fruits)
     return {"pi": pi, "pf": pf, "gene": g,
-            "prey": prey, "pe": pe, "grass": grass.reshape(SIZE, SIZE), "fruit": fruit.reshape(SIZE, SIZE), "n": n, "q": q, "next_id": n,
+            "prey": prey, "pe": pe, "grass": grass.reshape(size, size), "fruit": fruit.reshape(size, size), "n": n, "q": q, "next_id": n,
             "now": 0}
 
 

@@ -6,6 +6,8 @@ that depends on the partner's last act then hold out against cheaters?
 **Status: not passed, 2026-12-14, at stage 1 ([RESULTS.md](RESULTS.md)); giving was never tested.** Without giving, populations with newborns on a random cell kept swinging
 below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with newborns next to the parent); none died out. Hard stop. Registered 2026-12-13 ([PREREG.md](PREREG.md)).
 
+**Second run registered 2026-12-14 ([PREREG2.md](PREREG2.md)), run pending:** the same three stages on a grid four times as large, at the same density.
+
 ## Method in short
 
 - **World:** a simplified [predator_bands](../../../non_evolutionary/discrete_space/predator_bands/): one parent per birth, no sexes, no bands, no sharing by rule, no learning. A grid of 100 x 100 cells with
@@ -21,6 +23,7 @@ below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with new
 | File | What |
 | --- | --- |
 | [PREREG.md](PREREG.md) | Registered design, bars and verdict rules |
+| [PREREG2.md](PREREG2.md) | Second registration: the same on a grid of 200 x 200 |
 | [RESULTS.md](RESULTS.md) | Outcome, per bar and setting |
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The three stages and their verdicts |

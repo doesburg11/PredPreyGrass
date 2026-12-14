@@ -1,4 +1,4 @@
-"""The registered screen (PREREG.md): 1 does the world last without giving, 2 is a gift worth it, 3 does giving last and spread.
+"""The registered screen, second registration (PREREG2.md: grid of 200 x 200; the first, PREREG.md, ran at commit 425236e6): 1 does the world last without giving, 2 is a gift worth it, 3 does giving last and spread.
 
     .conda/bin/python -m predpreygrass.evolutionary.discrete_space.direct_reciprocity_two_foods.screen --out <dir> [--workers 28]
 """
@@ -17,14 +17,17 @@ import numpy as np
 from predpreygrass.evolutionary.discrete_space.direct_reciprocity_two_foods import world as w
 
 # ---- registered settings (PREREG.md) ----
-SEED = 20_261_213
+SEED = 20_261_214
+SIDE = 200
+AREA = (SIDE // w.SIZE) ** 2  # times the area of the first registration; food, prey and founders grow with it
 PLACES = ("near", "random")
 # stage 1
-GRID = tuple(itertools.product((0.9, 0.95), (1.0, 2.0, 4.0), (800, 1200)))  # alert, arrive, fruits
+GRID = tuple(itertools.product((0.9, 0.95), (1.0, 2.0, 4.0), (800, 1200)))  # alert; arrive and fruits per 100 x 100 cells
 S1_RUNS, S1_STEPS, S1_BLOCKS, S1_FROM = 20, 20_000, 10, 2
 MIN_N, MEAN_N, MIN_FOOD = 50, 150, 0.2
 # stage 2
 BURNIN, LOG_STEPS, LOG_TAIL = 4_000, 6_000, 1_000
+LOG_ROOM = AREA * 400_000  # requests
 S2_POPS, GIFTS, GAP, FOLLOW = 100, 400, 20, 1_500
 RATIO = 3.0
 COMPLETE = 0.95  # populations that must yield all their requests
@@ -51,13 +54,17 @@ def draw(r) -> int:
 
 
 def par(setting, place, **k) -> w.Par:
-    return w.Par(alert=setting[0], arrive=setting[1], fruits=setting[2], local=place == "near", **k)
+    return w.Par(alert=setting[0], arrive=AREA * setting[1], fruits=AREA * setting[2], grasses=AREA * 1600, size=SIDE, local=place == "near", **k)
+
+
+def new(seed, p, gene=w.NEVER) -> dict:
+    return w.new(seed, p, gene, n=AREA * 150, q=AREA * 1000)
 
 
 # ---- tasks: each returns plain numbers
 def viable(setting, place, r) -> dict:
     p = par(setting, place)
-    st = w.new(draw(r), p)
+    st = new(draw(r), p)
     o = w.run(st, S1_STEPS, draw(r), p, blocks=S1_BLOCKS)["out"][S1_FROM:]
     n = S1_STEPS / S1_BLOCKS
     return {"min": float(o[:, 12].min()) if st["n"] else 0.0, "mean": float(o[:, 0].mean() / n), "prey": float(o[:, 6].mean() / n),
@@ -76,9 +83,11 @@ def returns(log, end) -> dict:
 def gifts(setting, place, kind, r) -> dict:
     """In a world where nobody / everybody gives: the same request granted and refused, births of both counted until both are dead."""
     p = par(setting, place)
-    st = w.new(draw(r), p, {"never": w.NEVER, "always": w.ALWAYS}[kind])
+    st = new(draw(r), p, {"never": w.NEVER, "always": w.ALWAYS}[kind])
     w.run(st, BURNIN, draw(r), p)
-    o = w.run(st, LOG_STEPS, draw(r), p, log=400_000)
+    o = w.run(st, LOG_STEPS, draw(r), p, log=LOG_ROOM)
+    if len(o["log"]) == LOG_ROOM:
+        raise RuntimeError("request log full")
     out = {**returns(o["log"], st["now"]), "asked": float(o["out"][0, 1]), "deaths": float(o["out"][0, 5]), "kin": int(o["log"][:, 5].sum()),
            "n": float(o["out"][0, 0] / LOG_STEPS), "pairs": 0, "b": 0.0, "c": 0.0, "meat": 0, "unfinished": 0}
     for _ in range(GIFTS):
@@ -111,7 +120,7 @@ def invade(setting, place, arm, r) -> dict:
     """A tenth of a settled population is marked and gets the invader's traits; change of its share after INV_STEPS."""
     _, resident, invader, control = arm
     p = par(setting, place, shuffled=control)
-    st = w.new(draw(r), p, resident)
+    st = new(draw(r), p, resident)
     w.run(st, BURNIN, draw(r), p)
     if st["n"] < 10:
         return {"alive": 0, "change": 0.0}
@@ -127,7 +136,7 @@ def evolve(setting, place, arm, r) -> dict:
     """All traits of giving mutate at every birth."""
     _, start, control, taste = arm
     p = par(setting, place, shuffled=control, mu=MU, mu_bias=MU if taste else 0.0)
-    st = w.new(draw(r), p, start)
+    st = new(draw(r), p, start)
     o = w.run(st, RUN_STEPS, draw(r), p, blocks=CHUNKS)["out"]
     n, ids = st["n"], {int(i): k for k, i in enumerate(st["pi"][: st["n"], 0])}
     bias = st["gene"][:n, w.BIAS]
@@ -138,7 +147,7 @@ def evolve(setting, place, arm, r) -> dict:
 
 def group(setting, place, arm, r) -> dict:
     p = par(setting, place)
-    st = w.new(draw(r), p, arm[1])
+    st = new(draw(r), p, arm[1])
     w.run(st, BURNIN, draw(r), p)
     o = w.run(st, GROUP_STEPS, draw(r), p)
     return {"alive": st["n"], "n": float(o["out"][0, 0] / GROUP_STEPS), "life": float(o["lives"][1] / max(o["lives"][0], 1))}

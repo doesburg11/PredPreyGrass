@@ -233,4 +233,5 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
   other new line needs my approval and the eight checks in section 3.
   **Stopped here** (2026-12-14, my decision): no follow-up to these screens; do not propose or start new cooperation lines
-  until I reopen it.
+  until I reopen it. One exception, approved later that day: `direct_reciprocity_two_foods`, one second run of the same three stages on a grid
+  four times as large (`PREREG2.md`), hard stop after it.

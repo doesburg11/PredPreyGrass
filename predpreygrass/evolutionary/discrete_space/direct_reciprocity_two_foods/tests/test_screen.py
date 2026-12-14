@@ -2,6 +2,7 @@ import numpy as np
 import pytest
 
 from predpreygrass.evolutionary.discrete_space.direct_reciprocity_two_foods import screen as s
+from predpreygrass.evolutionary.discrete_space.direct_reciprocity_two_foods import world as w
 
 G = s.GRID[0]
 
@@ -88,3 +89,72 @@ def test_tasks_run_and_repeat(monkeypatch):
         a = s.one(t)
         assert a == s.one(t)
     assert len(s.tasks(1)) == len(s.GRID) * 2 * s.S1_RUNS and len(set(s.tasks(3, G))) == len(s.tasks(3, G))
+
+
+def test_the_grid_is_four_times_as_large_at_the_same_density():
+    p = s.par(G, "near")
+    st = s.new(0, p)
+    old = w.Par(alert=G[0], arrive=G[1], fruits=G[2])
+    first = w.new(0, old)
+    assert s.AREA == 4 and st["grass"].shape == (200, 200) and p.arrive == 4 * old.arrive
+    assert st["n"] == 4 * first["n"] and st["q"] == 4 * first["q"]
+    for k in ("grass", "fruit"):
+        assert (st[k] >= 0).sum() == 4 * (first[k] >= 0).sum()
+    assert len(st["pi"]) == 4 * len(first["pi"]) and len(st["prey"]) == 4 * len(first["prey"])
+    assert {k: v for k, v in p._asdict().items() if k not in ("arrive", "fruits", "grasses", "size")} == \
+        {k: v for k, v in old._asdict().items() if k not in ("arrive", "fruits", "grasses", "size")}
+
+
+def test_animals_use_and_cross_the_whole_larger_grid():
+    p = s.par(G, "random")
+    st = s.new(1, p)
+    w.run(st, 300, 1, p)
+    pos = st["pi"][: st["n"], 2:4]
+    prey = st["prey"][: st["q"]]
+    assert pos.min() >= 0 and prey.min() >= 0 and 150 < pos.max() < 200 and 150 < prey.max() < 200
+    assert w._near(1, 198, 200) == 3 and w._step_to(1, 198, 200) == 0 and w._step_to(199, 2, 200) == 0
+    assert w._near(1, 98, 100) == 3 and w._step_to(1, 98, 100) == 0
+
+
+BIG = w.Par(arrive=0.0, fruits=0, grasses=0, error=0.0, size=200)
+
+
+def test_gifts_and_births_cross_the_edge_of_the_larger_grid():
+    st = w.new(0, BIG, w.ALWAYS, n=2, q=0)
+    st["pi"][:2, 2:4] = [[199, 50], [0, 50]]
+    st["pi"][:2, 8] = 1, 0
+    st["pf"][:2] = [[1, 5], [8, 5]]
+    assert w.run(st, 1, 1, BIG)["out"][0, 2] == 1
+    seen = set()
+    for seed in range(40):
+        st = w.new(0, BIG, n=1, q=0)
+        st["pi"][0, 2:4] = 199
+        st["pf"][0] = 7
+        w.run(st, 1, seed, BIG)
+        a, b = st["pi"][:2, 2:4]
+        assert st["n"] == 2 and max(w._near(a[0], b[0], 200), w._near(a[1], b[1], 200)) == 1
+        seen.add(int(b[0]))
+    assert 0 in seen and 199 in seen
+
+
+def test_predators_and_prey_move_across_the_edge_of_the_larger_grid():
+    st = w.new(0, BIG, n=1, q=0)
+    st["pi"][0, 2:4] = 199, 50
+    st["pf"][0] = 5
+    st["fruit"][1, 50] = 0
+    w.run(st, 1, 1, BIG)
+    assert st["pi"][0, 2:4].tolist() == [0, 50]
+    w.run(st, 1, 1, BIG)
+    assert st["pi"][0, 2:4].tolist() == [1, 50] and st["fruit"][1, 50] > 0
+    p = BIG._replace(alert=1.0)
+    st = w.new(0, p, n=1, q=1)
+    st["pi"][0, 2:4], st["pf"][0], st["prey"][0] = (198, 50), (11, 5), (199, 50)  # too full to hunt
+    w.run(st, 1, 1, p)
+    assert st["prey"][0, 0] == 0
+
+
+def test_a_full_request_log_stops_the_screen(monkeypatch):
+    for k, v in {"BURNIN": 600, "LOG_STEPS": 600, "GIFTS": 1, "LOG_ROOM": 3}.items():
+        monkeypatch.setattr(s, k, v)
+    with pytest.raises(RuntimeError, match="log full"):
+        s.one(("gifts", G, "near", "always", 0))
