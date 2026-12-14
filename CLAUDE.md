@@ -189,10 +189,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 9. **Every fix serves the goal; next steps likewise** (full rule, with the two chance
    numbers and estimate tracking, in the global instructions). Here "goal" means a
    target level in section 1 (1 or 2) or a part of the core test in section 6.
-10. **Wait a week before lifting a stop** (added 2026-12-14). A stopped or closed line, or the general stop, is not reopened within
-    7 days of the latest stop decision, also not for "one more test". If I ask for it sooner, remind me of this rule and give the
-    first possible date; do not start. Runs approved before the stop may finish. Do not propose exceptions during the wait.
-11. **Designs from elsewhere pass the same entry checks** (added 2026-12-14). A design or branch from another chat or assistant is
+10. **Designs from elsewhere pass the same entry checks** (added 2026-12-14). A design or branch from another chat or assistant is
     treated as a new line: before running it, search for earlier work (point 1), do the theory screen and the eight checks (point 2),
     and say which result would matter for the goal and whether the design can give it. If it cannot, say so first and let me decide.
 
@@ -250,9 +247,10 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   wait of 200 steps between births (`PREREG2.md`), with equal predators that also wait as a further comparison (`PREREG3.md`), hard stop after it. A screen of
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
-- **Kin selection: stop kept, with a condition for reopening** (2026-12-14, my decision). Not given up: costly help between
+- **Kin selection: REOPENED, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
+  waiting periods). First step: the calculation below. History: costly help between
   relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
-  little. It may be proposed again only if a calculation on paper, before any run, shows that Hamilton's rule holds with room to spare:
+  little. Before a world is built or run, a calculation on paper must show that Hamilton's rule holds with room to spare:
   **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra offspring of the receiver;
   c: offspring the helper loses). All three are estimated from the ecology, not set by hand, and b and c are counted after
   competition between relatives for food and space. The helpers are **predators** (they stand for humans), not prey. This replaces the
