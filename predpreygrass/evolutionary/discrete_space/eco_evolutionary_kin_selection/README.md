@@ -17,7 +17,12 @@ parent. No animal does anything for another in any arm.
 
 **Main limit: the predators died out in all 60 different runs, between steps 34 and 321.** The engine then ends the
 episode, so no run reached 1,000 steps under the original rules. The step-1,000 figures come from stepping the same world
-on without predators, which is outside the original episode. See [RESULTS.md](RESULTS.md).
+on without predators, which is outside the original episode.
+
+**Control runs with trained policies (same day):** with the base environment's trained policies instead of the heuristic,
+both species lasted 1,000 steps in 98 of 100 runs (5 policies, 20 seeds each). But only about 21 prey are alive at a
+time, and by step 1,000 chance alone had removed one of the two neutral alleles in 87 of the 98. KS-01 and KS-02 were not
+repeated with these policies. See [RESULTS.md](RESULTS.md).
 
 ## Set-up
 
@@ -35,7 +40,8 @@ on without predators, which is outside the original episode. See [RESULTS.md](RE
 
 | deviation | where |
 | --- | --- |
-| A fixed heuristic chooses the actions, not trained policies | all runs |
+| A fixed heuristic chooses the actions, not trained policies | KS-01, KS-02 |
+| Frozen trained policies choose the actions | control runs with trained policies |
 | Halved energy loss for allele 1 | KS-01 treatment only |
 | Random birth place for prey (predators keep the engine's rule) | KS-02 treatment only |
 | Stepping on after the predators are gone | after the recorded episode end, reported apart |
@@ -51,6 +57,7 @@ Configuration, energy rules, movement, catching, grass and births are the engine
 | [RESULTS.md](RESULTS.md) | results, checks after the fact, limits, corrections to the first version |
 | [simulation.py](simulation.py) | world, heuristic, measures, runs |
 | [analysis.py](analysis.py) | registered analysis |
+| [PREREG_TRAINED.md](PREREG_TRAINED.md), [trained_policies.py](trained_policies.py) | protocol and code of the control runs with trained policies; output in [data/trained/](data/trained/) |
 | [posthoc.py](posthoc.py) | checks chosen after seeing the results |
 | [data/](data/) | every run (`ks01.jsonl.gz`, `ks02.jsonl.gz`: all steps and all lives), `summary.json`, `posthoc.txt` |
 

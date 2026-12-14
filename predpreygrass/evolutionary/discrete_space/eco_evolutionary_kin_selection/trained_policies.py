@@ -97,7 +97,7 @@ def analyse(runs, steps):
             step_single_lineage=describe([first_step(r, lambda x: x["lineages"] == 1) for r, ok in zip(mine, full) if ok]),
             step_allele_lost_or_fixed=describe(
                 [first_step(r, lambda x: x["allele_frequency"] in (0, 1)) for r, ok in zip(mine, full) if ok]),
-            relatedness_at_step_100=describe([r["rows"][100]["local_relatedness"] if len(r["rows"]) > 100 else None
+            relatedness_at_step_100=describe([r["rows"][100]["local_relatedness"] if r["episode_end"] >= 100 else None
                                               for r in mine]),
             **{m: describe([e[m] for e in alive]) for m in
                ("births", "caught", "starved", "lineages", "local_relatedness", "allele_frequency")})

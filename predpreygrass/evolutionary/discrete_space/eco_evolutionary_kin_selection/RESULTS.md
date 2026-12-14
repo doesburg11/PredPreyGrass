@@ -1,4 +1,7 @@
-# Results: KS-00, KS-01, KS-02 (2026-12-14)
+# Results: KS-00, KS-01, KS-02, and control runs with trained policies (2026-12-14)
+
+The control runs with trained policies are in the [last section](#control-runs-with-trained-policies). All sections before
+it are about the runs with the fixed heuristic.
 
 Protocol: [PREREG.md](PREREG.md), committed with the code in `6b568577` before seeds 0-19 were run. Ran 10:35 to 10:38
 on 2026-12-14, 20 seed pairs per experiment, up to 1,000 steps, with
@@ -141,3 +144,63 @@ The pilot did what it was registered for: the apparatus detects direct selection
 relatedness on and off. It brings neither target level closer by itself (level 1: rare cooperation spreads and persists
 while defectors keep arising; level 2: common cooperation keeps rare defectors out). Before any test of costly help in
 this world, the predators must be able to survive. Follow-up work needs the user's approval.
+
+## Control runs with trained policies
+
+Registered in [PREREG_TRAINED.md](PREREG_TRAINED.md), committed with the code in `92af4c4f` before the run. Ran 20:23 to
+20:28 on 2026-12-14 with
+
+`python -m predpreygrass.evolutionary.discrete_space.eco_evolutionary_kin_selection.trained_policies --runs-dir <base_environment_discrete/runs> --workers 4 --output data/trained`
+
+Raw output in [data/trained/](data/trained/). The checkpoints are not in git; their SHA-256 sums are in
+`trained_summary.json`.
+
+**Question.** Can predators last for 1,000 steps in the KS world if both species act on trained policies instead of the
+heuristic? Nothing else was changed, and there is no treatment arm.
+
+**Verdict: met** (predicted chance 95%; needed: 16 of 20 runs in 4 of 5 policies). The interim check after seeds 0-9 did not
+stop the run (49 of 50 survived).
+
+| policy (training seed) | both species alive at step 1,000 | predators | prey | prey births | one lineage left | one allele left | r at step 100 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 43 | 20/20 | 19.2 | 20.1 | 599 | 18/20 | 18/20 | 0.29 |
+| 44 | 20/20 | 18.9 | 20.9 | 594 | 18/20 | 18/20 | 0.26 |
+| 45 | 18/20 | 18.8 | 22.5 | 583 | 13/18 | 14/18 | 0.25 |
+| 46 | 20/20 | 19.1 | 20.8 | 576 | 18/20 | 19/20 | 0.36 |
+| 47 | 20/20 | 18.8 | 20.7 | 577 | 16/20 | 18/20 | 0.21 |
+
+Predators and prey: mean over the second half of surviving runs. Lineages, alleles and births: surviving runs at step 1,000.
+r: the 99 runs whose episode reached step 100
+(19 for policy 45). The two lost runs are both of policy 45: prey gone at step 317, predators gone at step 51.
+
+- **Lasting predation.** Over all surviving runs together 99.6% of prey deaths were catches. With the heuristic, predators were
+  gone after about 100 steps.
+- **Prey are few and turn over fast**: about 21 alive at a time and nearly 600 births in 1,000 steps. In some surviving runs a
+  species was down to one or two animals for a moment.
+- **Chance alone removes the variation.** The alleles do nothing here, yet in 87 of 98 surviving runs only one of the two was left
+  by step 1,000 (allele 1 in 50, allele 0 in 37). In 83 of 98 all prey descended from one founder. Where that happened it
+  took a median of about 500 steps.
+- **Relatedness to the founders soon has nothing to compare.** It was defined in all 99 episodes that reached step 100 and in only 15 of 98
+  surviving runs at step 1,000. Values at step 1,000 are not interpreted.
+
+### What this means for a later test
+
+With the trained policies the predators last. The next obstacle is drift. In this world a frequency at step 1,000 is
+mostly 0 or 1 (87 of 98 runs), also for an allele without any effect. A test of selection would have to compare how often an allele takes
+over with how often a neutral one does, over many more runs, or use a larger world with more prey. Founder identity
+would have to be replaced by a measure that looks back a fixed, short time.
+
+### Correction after the run
+
+Codex recomputed all numbers and confirmed the verdict. It found that the mean r at step 100 for policy 45 included a run
+that had lost its predators at step 51. The code now leaves it out; the mean went from 0.250 to 0.254. `trained_summary.json` was
+recomputed from the stored runs; nothing was rerun.
+
+### Limits
+
+1. The policies are frozen and shared by all animals of a species. Behaviour does not evolve and does not depend on the allele.
+2. Predator and prey behaviour changed together, so the comparison with the heuristic does not say which of the two keeps the
+   predators alive.
+3. Five trained policies; the 20 runs of one policy share that policy.
+4. Survival was largely known from earlier work on the same policies.
+5. No helping, so nothing here bears on kin selection or altruism.
