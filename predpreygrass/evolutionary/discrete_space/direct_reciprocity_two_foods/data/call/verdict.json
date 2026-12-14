@@ -1,0 +1,140 @@
+{
+ "worlds": [
+  "always"
+ ],
+ "cells": {
+  "today/near/always": {
+   "B": 0.09785,
+   "C": 0.109825,
+   "ratio": 0.8909628955155929,
+   "returned": 0.529653128790464,
+   "per_life": 1.9332253784613076,
+   "kin": 0.2684315874266656,
+   "meat": 0.635225,
+   "n": 885.1751633333333,
+   "from_afar": 0.3632076008600565,
+   "arrived": 0.8105849642420316,
+   "withdrawn": 0.13961504895159346,
+   "unfinished": 0.0002625,
+   "pairs": 40000.0,
+   "C_limits": [
+    0.08659937499999999,
+    0.133500625
+   ],
+   "B_minus_3C": [
+    -0.307404375,
+    -0.155375
+   ],
+   "wB_minus_C": [
+    -0.08550232702537122,
+    -0.02990216872932214
+   ],
+   "bars": {
+    "costly": true,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  },
+  "today/random/always": {
+   "B": 0.1829,
+   "C": 0.12025,
+   "ratio": 1.520997920997921,
+   "returned": 0.5513595617346807,
+   "per_life": 1.9952625029616533,
+   "kin": 0.003147477960268534,
+   "meat": 0.60165,
+   "n": 866.7725433333331,
+   "from_afar": 0.3592176482831982,
+   "arrived": 0.8215100685475077,
+   "withdrawn": 0.12775432159550001,
+   "unfinished": 0.0011,
+   "pairs": 40000.0,
+   "C_limits": [
+    0.091,
+    0.148900625
+   ],
+   "B_minus_3C": [
+    -0.27435125,
+    -0.08044875000000001
+   ],
+   "wB_minus_C": [
+    -0.055133760225921556,
+    0.016385758714302312
+   ],
+   "bars": {
+    "costly": true,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  },
+  "surplus/near/always": {
+   "B": 0.2145,
+   "C": 0.1815,
+   "ratio": 1.1818181818181819,
+   "returned": 0.3877187197329363,
+   "per_life": 1.0772999345176204,
+   "kin": 0.24238877359071867,
+   "meat": 0.739425,
+   "n": 859.0803500000001,
+   "from_afar": 0.40386460093244875,
+   "arrived": 0.8085849983415949,
+   "withdrawn": 0.14751530255548645,
+   "unfinished": 1.25e-05,
+   "pairs": 40000.0,
+   "C_limits": [
+    0.1541,
+    0.208750625
+   ],
+   "B_minus_3C": [
+    -0.420025,
+    -0.236324375
+   ],
+   "wB_minus_C": [
+    -0.12916404063842485,
+    -0.06641677893297833
+   ],
+   "bars": {
+    "costly": true,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  },
+  "surplus/random/always": {
+   "B": 0.2417,
+   "C": 0.16825,
+   "ratio": 1.436552748885587,
+   "returned": 0.39589331463297445,
+   "per_life": 1.0961072079634702,
+   "kin": 0.0031402312968786547,
+   "meat": 0.749825,
+   "n": 829.859035,
+   "from_afar": 0.3809297302530902,
+   "arrived": 0.8183802641105342,
+   "withdrawn": 0.13422884032285534,
+   "unfinished": 2.5e-05,
+   "pairs": 40000.0,
+   "C_limits": [
+    0.13907312500000002,
+    0.19852749999999997
+   ],
+   "B_minus_3C": [
+    -0.3603025,
+    -0.16957000000000008
+   ],
+   "wB_minus_C": [
+    -0.10569471574342824,
+    -0.04063945598692299
+   ],
+   "bars": {
+    "costly": true,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  }
+ },
+ "limits_passed": {
+  "today": false,
+  "surplus": false
+ },
+ "passed": false
+}

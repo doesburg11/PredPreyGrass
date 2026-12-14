@@ -236,4 +236,5 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   until I reopen it. One exception, approved later that day: `direct_reciprocity_two_foods`, one second run of the same three stages on a grid
   four times as large (`PREREG2.md`), hard stop after it. Done 2026-12-14, not passed at stage 2: a gift was worth 1.3-1.6x its cost where all give,
   2.1-2.6x where nobody does (3 needed), and was not shown to be returned often enough. Reopened by me the same day
-  for one more test only: a call for help heard from afar (`PREREG3.md`), hard stop after it. The stop holds for everything else.
+  for one more test only: a call for help heard from afar (`PREREG3.md`), hard stop after it. Done, not passed: more calls
+  were followed by one the other way (53-55%), but not shown to repay the cost of giving. The stop holds again for everything.

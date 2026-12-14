@@ -126,3 +126,56 @@ Hard stop, as registered. The general stop on cooperation lines (CLAUDE.md, 2026
 ## Second opinion on this section
 
 Codex checked numbers, wording and the use of the addendum against the stored output. Corrected because of it: 8 settings, not 9, met the mark on the rarer shortage in stage 1.
+
+# Third run: a call for help (2026-12-14)
+
+**Verdict: NOT PASSED, stopped at the halfway check.** With a call heard within 15 cells and today's limits, more calls were later followed by one the other way than in the second run (53 to 55%, against 46 to 49%); with the surplus limits fewer were (39 to
+40%). Neither set of limits was shown to repay the cost of giving, in either placement. The worlds where nobody gives were therefore not run. Nothing evolved; whether giving lasts against cheaters is still untested.
+
+Registered in [PREREG3.md](PREREG3.md), commit bbfe73f5, which also holds the code that ran. 2026-12-14, 12:40 to 13:13 on 28 workers. Output: [data/call](data/call/). Only counts of finished populations were looked at during the run.
+
+## Against the marks
+
+Worlds where everybody gives; 40,000 calls per column. In brackets one-sided 97.5% limits. The second run (asking only within 3 cells) is repeated for comparison; it had other seeds and was judged at 95%.
+
+| | Second run, near | Second run, random | Call, today's limits, near | Same, random | Call, surplus, near | Same, random |
+| --- | --- | --- | --- | --- | --- | --- |
+| Asks below / gives from | 3 / 5 | 3 / 5 | 3 / 5 | 3 / 5 | 6 / 8 | 6 / 8 |
+| Extra births of the receiver (B) | 0.163 | 0.197 | 0.098 | 0.183 | 0.215 | 0.242 |
+| Births the giver loses (C) | 0.127 | 0.126 | 0.110 | 0.120 | 0.182 | 0.168 |
+| Mark 1: C > 0 | | | met | met | met | met |
+| B / C | 1.28 | 1.56 | 0.89 | 1.52 | 1.18 | 1.44 |
+| Calls followed by one the other way (w) | 46% | 49% | 53% | 55% | 39% | 40% |
+| w × B / C (more than 1 needed) | 0.59 | 0.76 | 0.47 | 0.84 | 0.46 | 0.57 |
+| Mark 2: w × B − C > 0 | | | **missed** (−0.086 to −0.030) | **missed** (−0.055 to +0.016) | **missed** (−0.129 to −0.066) | **missed** (−0.106 to −0.041) |
+| Mark 3: populations complete | | | met | met | met | met |
+| Calls per life | 1.6 | 1.7 | 1.9 | 2.0 | 1.1 | 1.1 |
+
+Mark 2 is ruled out at these limits in three of the four new columns. In the fourth (today's limits, random placement) the data leave both open.
+
+Also reported: 36 to 40% of calls came from beyond 3 cells. Of the helpers that set out 81 to 82% arrived, for 13 to 15% the call was withdrawn, and the rest gave up, or lost the partner. B − 3C was below zero at the limits in all four columns.
+
+## What stands out (descriptive)
+
+- **The call itself** (today's limits against the second run): somewhat more calls per life, and more of them followed by a call the other way. B / C was not higher (0.89 and 1.52, against 1.28 and 1.56); the ranges overlap widely.
+- **With the surplus limits the measured cost of giving was higher, not lower:** 0.17 to 0.18 births per accepted call, against 0.11 to 0.12 with today's limits, and there were fewer calls. Both limits differ between the sets (ask below 6, give from 8), so this does not
+  show what the larger store alone does. One possible reading: a predator with a large store is close to
+  its next birth, so 2 units less delay it. Not tested.
+- **More calls the other way would probably not be enough.** At the measured B / C (0.89 to 1.52), w would have to be above roughly 0.66 to 0.85 in three columns, and in the fourth even a certain return would not be enough by this rough guide. This takes B and C as fixed, which they
+  need not be in another version.
+
+## Prediction and outcome
+
+| Set | Predicted to pass | Outcome |
+| --- | --- | --- |
+| Today's limits | ~12% | **Missed** |
+| Surplus | ~18% | **Missed** |
+| At least one | ~25% | **Missed** |
+
+## Second opinion on this section
+
+Codex found the numbers and the verdict in agreement with the stored output. Changed because of it: w is described as later calls the other way, not favours returned, and the cost under the surplus limits is not ascribed to the surplus alone.
+
+## Decision
+
+Hard stop, as registered. The general stop on cooperation lines (CLAUDE.md, 2026-12-14) applies again. Versions with several partners or without any limit on distance were not run; they need the user to reopen the line.
