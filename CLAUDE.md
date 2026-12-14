@@ -232,3 +232,5 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   needed spread from 50%; a temptation and a control, no protection). Also approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
   2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
   other new line needs my approval and the eight checks in section 3.
+  **Stopped here** (2026-12-14, my decision): no follow-up to these screens; do not propose or start new cooperation lines
+  until I reopen it.
