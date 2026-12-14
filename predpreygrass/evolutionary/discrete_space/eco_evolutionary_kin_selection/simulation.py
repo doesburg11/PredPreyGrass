@@ -166,7 +166,12 @@ def metrics(env):
                 caught_by_allele=[counts["caught", 0], counts["caught", 1]])
 
 
-def run(seed, steps, dispersal="local", selection=False, mutation=0.0, continue_after_end=True):
+def heuristic_actions(env, obs, agents, rng):
+    return {a: policy(env, a, obs[a], rng) for a in agents}
+
+
+def run(seed, steps, dispersal="local", selection=False, mutation=0.0, continue_after_end=True,
+        choose_actions=heuristic_actions):
     """One simulation. Row t of `rows` is the world after t steps.
 
     The engine ends an episode when either species is gone. `episode_end` is that step (or `steps`). With
@@ -180,7 +185,7 @@ def run(seed, steps, dispersal="local", selection=False, mutation=0.0, continue_
     rows = [metrics(env)]
     episode_end, end_reason = None, None
     for _ in range(steps):
-        actions = {a: policy(env, a, obs[a], rng) for a in env.agents if a in env.agent_positions}
+        actions = choose_actions(env, obs, [a for a in env.agents if a in env.agent_positions], rng)
         obs, _, done, _, _ = env.step(actions)
         rows.append(metrics(env))
         if done["__all__"] and episode_end is None:
