@@ -47,3 +47,9 @@ against about 0 with random birth places; evolved networks 0.47 against the trai
 So the design was chosen knowing these effects; the runs check them with new seeds and all five policies.
 
 Met: KS-01a 10% 98%, KS-01a 2% 90%, KS-01b 92%, KS-02 98%. Evolved networks clearly better than the trained one: 10%. If all are met, chance that KS-04 reaches level 1: about 12%.
+
+## Note during the run (2026-12-15)
+
+The first start (commit `867596cb`) finished and saved the 160 short runs, then crashed in the first long runs: out of graphics memory, because room was reserved for
+20,000 genomes. No KS-01b result had been saved or seen. The reserve is now about twice the number of predators and the program can resume; nothing in the design, seeds or tests changed.
+The short results had been seen when the long runs were restarted.

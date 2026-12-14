@@ -120,6 +120,10 @@ def test_stop_rule_still_judges_the_other_tests(monkeypatch, tmp_path):
     monkeypatch.setattr(q, "run_jobs", lambda fn, jobs, workers: [asked.append(j) or rows[j] for _, j in jobs])
     monkeypatch.setattr("sys.argv", ["x", "--runs-dir", "r", "--out", str(tmp_path / "o")])
     q.main()
+    with pytest.raises(FileExistsError):
+        q.main()
+    (tmp_path / "o" / "verdict.json").unlink()
+    q.main()  # resumes: nothing is run again
     v = json.loads((tmp_path / "o" / "verdict.json").read_text())
     assert len(asked) == 160 + 20 and v["KS-01b"]["stopped_halfway"] and v["KS-01b"]["verdict"] == "not met"
     assert [v[k]["verdict"] for k in q.TESTS] == ["met"] * 3 and v["KS-02"]["p_holm"] >= 2 * v["KS-02"]["p"]

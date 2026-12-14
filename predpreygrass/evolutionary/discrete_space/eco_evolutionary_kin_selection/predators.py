@@ -74,7 +74,7 @@ def run(runs_dir, policy, seed, steps, scale, every=50, device="cuda", order="ra
     net = {s: load_weights(runs_dir, policy, n, device) for s, n in ((f.PRED, "predator"), (f.PREY, "prey"))}
     bank = None
     if founders is not None:
-        bank = Genomes(net[f.PRED], founders(w.get("allele"), net[f.PRED], gene_gen), sigma, 5 * 25 * 25 * scale * scale // 10, gene_gen)
+        bank = Genomes(net[f.PRED], founders(w.get("allele"), net[f.PRED], gene_gen), sigma, 60 + 45 * scale * scale, gene_gen)  # about twice the predators at a time
         w.a[7, : w.counts()[0]] = np.arange(w.counts()[0])
     rows, end = [], "step limit"
     for t in range(steps + 1):

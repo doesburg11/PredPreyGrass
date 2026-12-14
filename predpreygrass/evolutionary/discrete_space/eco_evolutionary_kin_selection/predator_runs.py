@@ -122,17 +122,23 @@ def futile(rows):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs-dir", required=True)
-    ap.add_argument("--out", type=Path, required=True, help="new folder")
+    ap.add_argument("--out", type=Path, required=True, help="new folder, or one to resume")
     ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args()
-    a.out.mkdir(parents=True)
+    a.out.mkdir(parents=True, exist_ok=True)
+    saved = a.out / "runs.jsonl.gz"
+    if (a.out / "verdict.json").exists():
+        raise FileExistsError(a.out / "verdict.json")
+    old = [json.loads(x) for x in gzip.open(saved, "rt")] if saved.exists() else []
     long, rows, stopped = jobs("long"), [], False
     half = len(long) // 2
     for batch in (jobs("short"), long[:half], long[half:]):
-        new = run_jobs(one, [(a.runs_dir, j) for j in batch], a.workers)
+        new = [r for r in old if (r["kind"], r["policy"], r["i"], r["arm"]) in batch]
+        if not new:  # a batch is saved as a whole
+            new = run_jobs(one, [(a.runs_dir, j) for j in batch], a.workers)
+            with gzip.open(saved, "at") as f:
+                f.writelines(json.dumps(r) + "\n" for r in new)
         rows += new
-        with gzip.open(a.out / "runs.jsonl.gz", "at") as f:
-            f.writelines(json.dumps(r) + "\n" for r in new)
         print(len(rows), "runs done", flush=True)
         if batch == long[:half] and futile(new):
             print("KS-01b stopped halfway")
