@@ -61,3 +61,68 @@ Codex checked this text against the registration and the stored output. Correcte
 ## Decision
 
 Hard stop, as registered: a failed stage ends the screen, and no other setting is tried under this registration. Anything further needs the user and a new pre-registration.
+
+# Second run: a world four times as large (2026-12-14)
+
+**Verdict: NOT PASSED, at stage 2 (is a gift worth it?).** The larger world lasts without giving (stage 1 passed). A gift costs the giver births and is worth more to the receiver than it costs, but not three times
+as much, and where everybody gives, favours were not shown to come back often enough to repay the cost. Stage 3 (does giving last against cheaters?) did not run, so nothing was learned about evolution, cheaters or
+specialization.
+
+The [addendum](PREREG2_ADDENDUM.md) (run stage 3 anyway if **only** the three-times mark is missed) does not apply: "returned often enough" was missed too, in both placements. A milder mark than three times would not have changed the verdict.
+
+Registered in [PREREG2.md](PREREG2.md), commit 746d7281, which also holds the code that ran; addendum in commit c4b5a7be, before any outcome was seen. 2026-12-14, 11:07 to 11:41 on 28 workers. Output:
+[data/screen_200](data/screen_200/).
+
+## Stage 1: does the world last? PASSED
+
+All 12 settings kept at least 50 predators in all 40 runs (lowest 74) and means above 150; 8 of 12 also had at least 20% of deaths from the rarer shortage. Chosen, as the one with the most equal shortages (47%): prey notice with chance 0.95, 4 prey
+arriving per step, 3,200 fruit plants.
+
+As registered, the bar of 50 was easier here. Lowest number as a share of the mean, median of the runs: newborns next to the parent 0.42 in the first run, 0.76 now; on a random cell 0.14 and 0.18. So with random placement the
+swings are still almost as deep in proportion; they only stay further from zero.
+
+## Stage 2: is a gift worth it? NOT PASSED
+
+40,000 requests per column (400 in each of 100 populations), each once granted and once refused. Births per request; in brackets one-sided 95% limits (5% and 95%).
+
+| | Newborns near, nobody gives | Near, everybody gives | Random, nobody gives | Random, everybody gives |
+| --- | --- | --- | --- | --- |
+| Extra births of the receiver (B) | 0.418 | 0.163 | 0.804 | 0.197 |
+| Births the giver loses (C) | 0.204 | 0.127 | 0.307 | 0.126 |
+| Mark 1: giving costs (C > 0) | met | met | met | met |
+| B / C | 2.05 (1.84 to 2.29) | 1.28 (1.01 to 1.64) | 2.62 (2.40 to 2.87) | 1.56 (1.22 to 2.06) |
+| Mark 2: B − 3C > 0 | **missed** (−0.258 to −0.131) | **missed** (−0.290 to −0.146) | **missed** (−0.198 to −0.035) | **missed** (−0.266 to −0.095) |
+| Requests followed by one the other way (w) | 27% | 46% | 29% | 49% |
+| B / C needed at that w (1 / w) | 3.7 | 2.2 | 3.4 | 2.1 |
+| Mark 3: w × B − C > 0 | not judged | **missed** (−0.078 to −0.027) | not judged | **missed** (−0.060 to +0.001) |
+| Populations with all 400 requests | 100 of 100 | 100 of 100 | 100 of 100 | 100 of 100 |
+| Requests per life | 2.9 | 1.6 | 2.9 | 1.7 |
+
+- **Three times is ruled out** at these limits in all four columns: the upper limit of B − 3C is below zero.
+- **Returned often enough** is ruled out at these limits with newborns near; with random placement it is a close miss for "no": the upper limit is just above zero, the estimate below it.
+- A gift was worth less where everybody gives than where nobody does (1.3 to 1.6 against 2.1 to 2.6 times its cost). One possible reading: a predator that will get help again anyway gains less from one more gift. Not tested.
+- Reported: populations of givers had 2.3% (near) and 3.5% (random) more predators than populations of never-givers over 6,000 steps. This was not a judged comparison at this stage; it suggests that giving is slightly useful to
+  the population, and says nothing about whether it lasts.
+
+## Prediction and outcome
+
+| Step | Predicted | Outcome |
+| --- | --- | --- |
+| Stage 1 | ~85% | **Passed** |
+| Stage 2, if 1 passes | ~35% | **Missed** |
+| Only the three-times mark missed (addendum) | ~15% | No: returned often enough was missed too |
+| Stage 3, if 2 passes | ~15% | not run |
+
+## What it does and does not show
+
+- In this world two foods that cannot replace each other did make a gift worth more than its cost, up to 2.6 times where nobody gives. The requirement for reciprocity, as a rough guide, was not shown to be met.
+- w counts later requests the other way, not gifts returned, and the condition w × B > C is a rough guide, not a proof that giving could not last.
+- One setting, one size of gift (2), fixed limits (ask below 3, give from 5, so a giver may be left with 3), one partner within 3 cells, rules of movement by hand. Giving only from a larger surplus, or over a larger distance, was not tested.
+
+## Decision
+
+Hard stop, as registered. The general stop on cooperation lines (CLAUDE.md, 2026-12-14) applies again; any follow-up needs the user to reopen it.
+
+## Second opinion on this section
+
+Codex checked numbers, wording and the use of the addendum against the stored output. Corrected because of it: 8 settings, not 9, met the mark on the rarer shortage in stage 1.

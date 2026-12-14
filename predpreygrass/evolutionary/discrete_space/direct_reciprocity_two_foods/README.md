@@ -3,10 +3,11 @@
 A predator needs both meat and fruit, and neither replaces the other. Does that make a gift worth much more to a hungry partner than it costs the giver, and can giving
 that depends on the partner's last act then hold out against cheaters?
 
-**Status: not passed, 2026-12-14, at stage 1 ([RESULTS.md](RESULTS.md)); giving was never tested.** Without giving, populations with newborns on a random cell kept swinging
+**First run: not passed, 2026-12-14, at stage 1 ([RESULTS.md](RESULTS.md)); giving was never tested.** Without giving, populations with newborns on a random cell kept swinging
 below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with newborns next to the parent); none died out. Hard stop. Registered 2026-12-13 ([PREREG.md](PREREG.md)).
 
-**Second run registered 2026-12-14 ([PREREG2.md](PREREG2.md)), run pending** (with an [addendum](PREREG2_ADDENDUM.md) on what happens if only one mark of stage 2 is missed): the same three stages on a grid four times as large, at the same density.
+**Second run, on a grid four times as large ([PREREG2.md](PREREG2.md), [addendum](PREREG2_ADDENDUM.md)): not passed, 2026-12-14, at stage 2 ([RESULTS.md](RESULTS.md)).** The world lasts. A gift was worth 1.3 to 1.6 times
+its cost in births where everybody gives and 2.1 to 2.6 times where nobody does (3 needed), and favours were not shown to come back often enough to repay the cost. Whether giving lasts against cheaters was not tested. Hard stop.
 
 ## Method in short
 

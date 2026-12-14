@@ -234,4 +234,5 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   other new line needs my approval and the eight checks in section 3.
   **Stopped here** (2026-12-14, my decision): no follow-up to these screens; do not propose or start new cooperation lines
   until I reopen it. One exception, approved later that day: `direct_reciprocity_two_foods`, one second run of the same three stages on a grid
-  four times as large (`PREREG2.md`), hard stop after it.
+  four times as large (`PREREG2.md`), hard stop after it. Done 2026-12-14, not passed at stage 2: a gift was worth 1.3-1.6x its cost where all give,
+  2.1-2.6x where nobody does (3 needed), and was not shown to be returned often enough. The stop holds again for everything.

@@ -1,0 +1,107 @@
+{
+ "cells": {
+  "near/never": {
+   "B": 0.418075,
+   "C": 0.2041,
+   "pairs": 40000,
+   "returned": 0.2674936499252137,
+   "per_life": 2.8891991164619615,
+   "kin": 0.28279563174500505,
+   "meat": 0.7744,
+   "unfinished": 0.0,
+   "n": 853.409115,
+   "C_low": 0.18489875,
+   "B_minus_3C": [
+    -0.2578,
+    -0.1311437500000001
+   ],
+   "wB_minus_C": [
+    -0.11304498498985842,
+    -0.07180217153722618
+   ],
+   "bars": {
+    "costly": true,
+    "worth three times its cost": false,
+    "enough populations complete": true
+   }
+  },
+  "near/always": {
+   "B": 0.162825,
+   "C": 0.12695,
+   "pairs": 40000,
+   "returned": 0.4566595089844119,
+   "per_life": 1.5972449223637417,
+   "kin": 0.2696878631619614,
+   "meat": 0.658225,
+   "unfinished": 0.0002125,
+   "n": 872.8744499999999,
+   "C_low": 0.1047,
+   "B_minus_3C": [
+    -0.29010250000000004,
+    -0.145875
+   ],
+   "wB_minus_C": [
+    -0.07819656583623584,
+    -0.02702000085135404
+   ],
+   "bars": {
+    "costly": true,
+    "worth three times its cost": false,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  },
+  "random/never": {
+   "B": 0.8044,
+   "C": 0.306825,
+   "pairs": 40000,
+   "returned": 0.29383018538622074,
+   "per_life": 2.9373868695490115,
+   "kin": 0.003381712766977448,
+   "meat": 0.74225,
+   "unfinished": 0.0,
+   "n": 824.7362233333333,
+   "C_low": 0.28037375,
+   "B_minus_3C": [
+    -0.1975525,
+    -0.0353
+   ],
+   "wB_minus_C": [
+    -0.09741427133012562,
+    -0.043640689074000316
+   ],
+   "bars": {
+    "costly": true,
+    "worth three times its cost": false,
+    "enough populations complete": true
+   }
+  },
+  "random/always": {
+   "B": 0.1971,
+   "C": 0.12615,
+   "pairs": 40000,
+   "returned": 0.4865015902503708,
+   "per_life": 1.6674986540455277,
+   "kin": 0.003266943149664668,
+   "meat": 0.62405,
+   "unfinished": 0.0008875,
+   "n": 853.6028966666667,
+   "C_low": 0.09944875,
+   "B_minus_3C": [
+    -0.26647625,
+    -0.09454750000000003
+   ],
+   "wB_minus_C": [
+    -0.06008182444848025,
+    0.0007465804021469104
+   ],
+   "bars": {
+    "costly": true,
+    "worth three times its cost": false,
+    "enough populations complete": true,
+    "returned often enough": false
+   }
+  }
+ },
+ "passed": false
+}
