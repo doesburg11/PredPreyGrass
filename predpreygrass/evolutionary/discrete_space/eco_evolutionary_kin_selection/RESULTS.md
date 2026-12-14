@@ -116,6 +116,10 @@ The replay for check 3 reproduced all 40 KS-01 runs exactly.
 8. Offspring per founder is cut off at the readout: founders still alive could have had more.
 9. One setting, one strength of advantage, no mutation in the runs, no test of how small an advantage can be seen.
 10. The predictions were made after looking at throwaway seeds 1000-1011.
+11. Animals act one after the other, in the order of their ID as text (`prey_10` before `prey_2`). The engine does this, and it was kept
+    for KS-00. It may favour some animals or lineages. The founders' alleles were assigned at random, so it should not favour one
+    allele on average, but its effect was not tested. This also holds for the runs with trained policies below. (Added after the
+    runs; the original plan had named it.)
 
 ## What was corrected before the run
 
