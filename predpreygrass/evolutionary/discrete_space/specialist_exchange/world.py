@@ -63,6 +63,7 @@ class Par(NamedTuple):
     kinds: bool = False  # hunters (kind 0) and gatherers (kind 1)
     skill: float = 0.5  # mean chance that an attempt succeeds
     gap: float = 0.0  # added for the own food, subtracted for the other
+    rest: int = 0  # steps after a birth before the parent can breed again
 
 
 @njit(cache=True)
@@ -116,7 +117,8 @@ def _seen(pi, n, b, shuffled):
 @njit(cache=True)
 def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, force, watch, blocks, marks_end, log):
     """pi: id, parent, x, y, heading, born, next request, label, partner id (-1: none), last act of the partner when asked,
-    food it is bringing to its partner + 1 (0: none), step at which it gives that up, kind. pf: meat, fruit. Changes everything in place.
+    food it is bringing to its partner + 1 (0: none), step at which it gives that up, kind,
+    step from which it can breed again. pf: meat, fruit. Changes everything in place.
 
     force: (donor id, receiver id, 1 or 0): in the first step this request is granted or refused whatever the donor wants; donor < 0: none. watch: two ids whose births are counted.
     Returns n, q, next_id, now, per-block sums, births of the watched, log length, sums of lives.
@@ -383,7 +385,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 j += 1
         # ---- births
         for i in range(n):
-            if n == len(pi) or pf[i, 0] < p.birth or pf[i, 1] < p.birth:
+            if n == len(pi) or pf[i, 0] < p.birth or pf[i, 1] < p.birth or pi[i, 13] > now:
                 continue
             k = n
             n += 1
@@ -409,6 +411,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 pi[k, 2], pi[k, 3] = np.random.randint(0, size), np.random.randint(0, size)
             hunters[pi[k, 2], pi[k, 3]] += 1
             pi[k, 8], pi[k, 9], pi[k, 10] = -1, UNKNOWN, 0
+            pi[i, 13], pi[k, 13] = now + p.rest, 0
             if p.kinds:
                 pi[k, 12] = np.random.randint(0, 2)
             out[c, 4] += 1
@@ -472,7 +475,7 @@ NO_LOG = np.zeros((0, 6), np.int64)
 def new(seed: int, p: Par, gene=NEVER, n: int = 150, q: int = 1000) -> dict:
     r, size = np.random.default_rng(seed), p.size
     nmax, pmax = (round(x * (size / SIZE) ** 2) for x in (NMAX, PMAX))
-    pi = np.zeros((nmax, 13), np.int64)
+    pi = np.zeros((nmax, 14), np.int64)
     pi[:n, 0], pi[:n, 1] = np.arange(n), -1
     pi[:n, 2:4] = r.integers(0, size, (n, 2))
     pi[:n, 4] = r.integers(0, 8, n)

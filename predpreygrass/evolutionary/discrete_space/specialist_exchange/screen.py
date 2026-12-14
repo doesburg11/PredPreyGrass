@@ -36,9 +36,9 @@ def new(seed, p, gene=w.NEVER) -> dict:
     return w.new(seed, p, gene, n=AREA * 150, q=AREA * 1000)
 
 
-def lasts(skills, place, _, r) -> dict:
+def lasts(skills, place, _, r, **k) -> dict:
     """Without giving."""
-    p = par(skills, place)
+    p = par(skills, place, **k)
     st = new(draw(r), p)
     o = w.run(st, LAST_STEPS, draw(r), p, blocks=LAST_BLOCKS)["out"][LAST_FROM:]
     here = max(o[:, 0].sum(), 1)
@@ -47,9 +47,9 @@ def lasts(skills, place, _, r) -> dict:
             "other_spare": float(o[:, 27].sum() / here)}
 
 
-def gifts(skills, place, world, r) -> dict:
+def gifts(skills, place, world, r, follow=None, **k) -> dict:
     """The same request granted and refused; births of both counted until both are dead."""
-    p = par(skills, place)
+    p = par(skills, place, **k)
     st = new(draw(r), p, {"never": w.NEVER, "always": w.ALWAYS}[world])
     w.run(st, BURNIN, draw(r), p)
     o = w.run(st, LOG_STEPS, draw(r), p, log=LOG_ROOM)
@@ -76,9 +76,9 @@ def gifts(skills, place, world, r) -> dict:
         born = []
         for grant in (1, 0):
             c = w.copy(st)
-            o = w.run(c, FOLLOW, seed, p, force=(t[1], t[2], grant), watch=(t[1], t[2]))
+            o = w.run(c, follow or FOLLOW, seed, p, force=(t[1], t[2], grant), watch=(t[1], t[2]))
             born.append(o["born"])
-            out["unfinished"] += o["steps"] == FOLLOW
+            out["unfinished"] += o["steps"] == (follow or FOLLOW)
         out["pairs"] += 1
         out["c"] += float(born[1][0] - born[0][0])
         out["b"] += float(born[0][1] - born[1][1])

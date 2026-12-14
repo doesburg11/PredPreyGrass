@@ -6,6 +6,8 @@ A predator needs both meat and fruit. If some are good at hunting and others at 
 the cost (estimates just above zero, limits on both sides of it). Specialists did do better than equally able predators (1.3 to 1.5 times, 37 to 38%). Hard stop. Nothing evolves here: whether cheaters are kept out was not tested.
 Registered in [PREREG.md](PREREG.md).
 
+**Second screen, with 200 steps of waiting after each birth ([PREREG2.md](PREREG2.md)): registered 2026-12-14, running.** Hard stop after it.
+
 ## Method in short
 
 - **World:** that of [direct_reciprocity_two_foods](../direct_reciprocity_two_foods/README.md): two food stores, death when either is empty, births that need both, partners that can ask each other for food.
@@ -21,4 +23,5 @@ Registered in [PREREG.md](PREREG.md).
 | [RESULTS.md](RESULTS.md) | Outcome, per mark |
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The steps and the verdict |
+| [PREREG2.md](PREREG2.md), [wait.py](wait.py) | Second registration and its screen: a wait between births |
 | `tests/` | Tests of the world, the arithmetic and the verdict |
