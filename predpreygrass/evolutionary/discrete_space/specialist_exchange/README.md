@@ -6,8 +6,9 @@ A predator needs both meat and fruit. If some are good at hunting and others at 
 the cost (estimates just above zero, limits on both sides of it). Specialists did do better than equally able predators (1.3 to 1.5 times, 37 to 38%). Hard stop. Nothing evolves here: whether cheaters are kept out was not tested.
 Registered in [PREREG.md](PREREG.md).
 
-**Second screen, with 200 steps of waiting after each birth ([PREREG2.md](PREREG2.md)): registered 2026-12-14, running.** Hard stop after it.
-A comparison group of equal predators with the same wait ([PREREG3.md](PREREG3.md)) is queued behind it.
+**Second screen, with 200 steps of waiting after each birth ([PREREG2.md](PREREG2.md)): not passed, 2026-12-15, stopped halfway ([RESULTS.md](RESULTS.md#second-screen-a-wait-of-200-steps-between-births-2026-12-15)).** Gifts were now repaid by
+the rough guide, but giving was no longer shown to cost anything, so no dilemma is shown. The wait lowered both the cost and the benefit of a gift; that it helps on balance was not shown. Hard stop.
+A comparison group of equal predators with the same wait ([PREREG3.md](PREREG3.md)) is running.
 
 ## Method in short
 

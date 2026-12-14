@@ -244,7 +244,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   with one more exception approved that day: `specialist_exchange` (is a gift worth more between a hunter and a gatherer?), one screen, hard stop after it.
   Done, not passed: a gift was worth 2.2-2.4x its cost where all give, better than between equal predators (1.3-1.5x), but not
   shown to be repaid often enough (undecided, just above zero). Reopened by me the same day for one more test only: the same with a
-  wait of 200 steps between births (`PREREG2.md`), with equal predators that also wait as a further comparison (`PREREG3.md`), hard stop after it. A screen of
+  wait of 200 steps between births (`PREREG2.md`), with equal predators that also wait as a further comparison (`PREREG3.md`), hard stop after it. The wait: done 2026-12-15, not passed:
+  gifts were repaid by the rough guide, but giving was not shown to cost anything (no dilemma shown); the comparison is running. A screen of
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
 - **Kin selection: REOPENED, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
