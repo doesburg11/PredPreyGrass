@@ -1,7 +1,7 @@
-# Results: KS-00, KS-01, KS-02, and control runs with trained policies (2026-12-14)
+# Results: KS-00, KS-01, KS-02, and runs with trained policies (2026-12-14)
 
-The control runs with trained policies are in the [last section](#control-runs-with-trained-policies). All sections before
-it are about the runs with the fixed heuristic.
+The runs with trained policies are in the last two sections: [control runs](#control-runs-with-trained-policies) and
+[KS-01](#ks-01-with-trained-policies). All sections before them are about the runs with the fixed heuristic.
 
 Protocol: [PREREG.md](PREREG.md), committed with the code in `6b568577` before seeds 0-19 were run. Ran 10:35 to 10:38
 on 2026-12-14, 20 seed pairs per experiment, up to 1,000 steps, with
@@ -204,3 +204,74 @@ recomputed from the stored runs; nothing was rerun.
 3. Five trained policies; the 20 runs of one policy share that policy.
 4. Survival was largely known from earlier work on the same policies.
 5. No helping, so nothing here bears on kin selection or altruism.
+
+## KS-01 with trained policies
+
+Registered in [PREREG_TRAINED_KS01.md](PREREG_TRAINED_KS01.md), committed with the code in `c55bb046` before the run. Ran
+20:50 to 21:16 on 2026-12-14 with
+
+`python -m predpreygrass.evolutionary.discrete_space.eco_evolutionary_kin_selection.trained_ks01 --runs-dir <base_environment_discrete/runs> --workers 4 --output data/trained_ks01`
+
+Output in [data/trained_ks01/](data/trained_ks01/): the measures of every run at its end and the numbers at every tenth step.
+
+**Question.** Does an allele that halves its bearer's energy loss take over more often than the same allele without an
+effect, in a world where predators last and chance alone removes most variation?
+
+**Verdict: met.** Final frequency of allele 1, treatment minus control: **+0.161 [0.069, 0.252]**, p = 0.0006 (200 seed pairs),
+above 0 in 5 of 5 policies (4 needed).
+
+| | control (no effect) | treatment (half the energy loss) | difference |
+| --- | --- | --- | --- |
+| final frequency of allele 1 | 0.546 [0.479, 0.613] | 0.707 [0.645, 0.768] | +0.161 [0.069, 0.252] |
+| last state while prey were alive: only allele 1 / only allele 0 / both | 101 / 86 / 13 | 135 / 56 / 9 | |
+| births per 100 prey-steps, allele 1 minus allele 0 | 0.067 | 0.639 | +0.572 [0.446, 0.697] |
+| deaths per 100 prey-steps, allele 1 minus allele 0 | 0.055 | 0.540 | +0.485 [0.382, 0.587] |
+| offspring per founder, allele 1 minus allele 0 | -0.165 | 0.374 | +0.539 [0.306, 0.766] |
+| prey at the episode end | 21.2 | 19.8 | -1.4 [-2.6, -0.2] |
+| predators at the episode end | 19.0 | 21.4 | +2.5 [1.8, 3.1] |
+| runs that ended early (prey extinct) | 1 of 200 | 4 of 200 | |
+
+| policy | 43 | 44 | 45 | 46 | 47 |
+| --- | --- | --- | --- | --- | --- |
+| difference in final frequency | +0.045 | +0.172 | +0.222 | +0.213 | +0.154 |
+| 95% interval | -0.150, 0.239 | -0.040, 0.381 | 0.027, 0.414 | 0.016, 0.411 | -0.059, 0.363 |
+
+**Prediction and outcome.** Predicted chance 80% (35% in the proposal): met. Predicted difference about +0.3: the estimate is
+about half of that, and +0.3 lies outside the interval. The calculation behind it was too optimistic. At the interim check
+the difference was +0.099 and the calculated chance of success 48%, so the run went on.
+
+As registered, a run in which the prey died out counts with the last frequency before that. Of the 4 such treatment runs 3 had
+only allele 1 and 1 only allele 0; the one in the control had only allele 0.
+
+### Reading
+
+- Direct selection can be seen above drift in this world with lasting predators, with 200 seed pairs.
+- **Even this large advantage often loses to chance**: the allele that costs its bearer nothing and halves its energy loss
+  lost to the other allele in 56 of 200 runs. A single run, or a few, says nothing about selection here.
+- Carriers had more births per prey-step, and also more deaths, nearly all of them catches. There were also more predators and no
+  more prey. That is consistent with predators taking most of the extra prey, but this was not tested. The rates are averages
+  over each run, which mix times with many and with few carriers.
+- Here almost no prey starve. With the heuristic, in the extension without predators, no catches were possible and carriers
+  died less often; at the episode end there the lower death rate of carriers was split about equally between starvation and
+  catches, with an interval that included zero. This is consistent with the advantage working along different paths in the two
+  versions. Behaviour, length and predation all differ between them, so the comparison isolates no cause.
+- **This is an advantage to the bearer, not help to others.** It is not evidence of cooperation, altruism or kin selection.
+
+### What this means for a later test
+
+An inherited trait that helps others at a cost would probably have a smaller net effect than this one. In this world, with about 21
+prey and seven-tenths against one-half as the result of a halved energy loss, such an effect would need many more than 200 pairs, or a
+larger population. That is a judgement, not a result.
+
+### Limits
+
+1. Five frozen policies, trained without the treatment; the p-value is about these five. For policy 43 the difference was small, and
+   for three of the five the interval includes 0.
+2. The sign-flip test assumes differences symmetric about 0 without an effect.
+3. One strength of advantage, starting at one half of 8 founders. Spread from a rare mutant was not tested.
+4. Only the final frequency was tested; the other rows are descriptive, not corrected for their number.
+5. The policies see the energy of nearby animals, so changed behaviour can be part of the effect.
+6. Only measures per run were kept, not every life. The rates can be checked only by running the code again (same seeds).
+
+After the run Codex recomputed all averages, intervals, the p-value and the verdict and confirmed them. Two descriptions were
+corrected: how extinct runs are counted, and the comparison with the heuristic.

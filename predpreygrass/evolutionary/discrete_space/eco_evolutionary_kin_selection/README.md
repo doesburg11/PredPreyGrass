@@ -21,15 +21,18 @@ on without predators, which is outside the original episode.
 
 **Control runs with trained policies (same day):** with the base environment's trained policies instead of the heuristic,
 both species lasted 1,000 steps in 98 of 100 runs (5 policies, 20 seeds each). But only about 21 prey are alive at a
-time, and by step 1,000 chance alone had removed one of the two neutral alleles in 87 of the 98. KS-01 and KS-02 were not
-repeated with these policies. See [RESULTS.md](RESULTS.md).
+time, and by step 1,000 chance alone had removed one of the two neutral alleles in 87 of the 98.
+
+**KS-01 with trained policies (same day):** over 200 seed pairs the energy-saving allele ended at a mean frequency of 0.707
+against 0.546 without an effect (+0.161 [0.069, 0.252], p = 0.0006, 5 of 5 policies; registered test met). It still
+lost to the other allele in 56 of 200 runs. KS-02 was not repeated with these policies. See [RESULTS.md](RESULTS.md).
 
 ## Set-up
 
 - The engine, [base_environment_discrete](../../../non_evolutionary/discrete_space/base_environment_discrete), is
   imported and not changed; `KinEnvironment` in [simulation.py](simulation.py) is a subclass.
 - 8 founder prey, each its own lineage, 4 with each allele. Offspring are clones (mutation exists as an option, 0 here).
-- Both species follow a fixed rule based on what they see: predators go towards prey, prey towards grass and away from
+- In the first runs of KS-01 and KS-02 both species follow a fixed rule based on what they see: predators go towards prey, prey towards grass and away from
   predators.
 - **KS-01:** allele 1 pays 0.025 instead of 0.05 energy per step. Control: the allele does nothing.
 - **KS-02:** newborn prey appear on a random free cell. Control: the engine's rule, next to the parent.
@@ -41,8 +44,8 @@ repeated with these policies. See [RESULTS.md](RESULTS.md).
 | deviation | where |
 | --- | --- |
 | A fixed heuristic chooses the actions, not trained policies | KS-01, KS-02 |
-| Frozen trained policies choose the actions | control runs with trained policies |
-| Halved energy loss for allele 1 | KS-01 treatment only |
+| Frozen trained policies choose the actions | the runs with trained policies |
+| Halved energy loss for allele 1 | KS-01 treatments only |
 | Random birth place for prey (predators keep the engine's rule) | KS-02 treatment only |
 | Stepping on after the predators are gone | after the recorded episode end, reported apart |
 | A second `reset()` starts clean (the engine keeps old entries in its per-species position tables) | not used in the runs |
@@ -58,6 +61,7 @@ Configuration, energy rules, movement, catching, grass and births are the engine
 | [simulation.py](simulation.py) | world, heuristic, measures, runs |
 | [analysis.py](analysis.py) | registered analysis |
 | [PREREG_TRAINED.md](PREREG_TRAINED.md), [trained_policies.py](trained_policies.py) | protocol and code of the control runs with trained policies; output in [data/trained/](data/trained/) |
+| [PREREG_TRAINED_KS01.md](PREREG_TRAINED_KS01.md), [trained_ks01.py](trained_ks01.py) | protocol and code of KS-01 with trained policies; output in [data/trained_ks01/](data/trained_ks01/) |
 | [posthoc.py](posthoc.py) | checks chosen after seeing the results |
 | [data/](data/) | every run (`ks01.jsonl.gz`, `ks02.jsonl.gz`: all steps and all lives), `summary.json`, `posthoc.txt` |
 
