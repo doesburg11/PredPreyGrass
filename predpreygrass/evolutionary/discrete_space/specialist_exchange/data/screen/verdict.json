@@ -1,0 +1,183 @@
+{
+ "lasts": {
+  "cells": {
+   "specialists/near": {
+    "min": 621.0,
+    "mean": 731.1212843750001,
+    "own_spare": 0.27001379267203424,
+    "other_spare": 0.02986773060997846,
+    "starved_of_meat": 0.5309783316302846,
+    "lasts": true
+   },
+   "specialists/random": {
+    "min": 685.0,
+    "mean": 792.2209937499999,
+    "own_spare": 0.25530430393824227,
+    "other_spare": 0.0427779765592124,
+    "starved_of_meat": 0.49255844809868304,
+    "lasts": true
+   },
+   "equal/near": {
+    "min": 690.0,
+    "mean": 912.404559375,
+    "own_spare": 0.18362410709007074,
+    "other_spare": 0.18451780753008581,
+    "starved_of_meat": 0.3177924025183753,
+    "lasts": true
+   },
+   "equal/random": {
+    "min": 263.0,
+    "mean": 879.708084375,
+    "own_spare": 0.1881598642831852,
+    "other_spare": 0.18805925949638558,
+    "starved_of_meat": 0.3434779279711489,
+    "lasts": true
+   }
+  },
+  "passed": true
+ },
+ "passed": false,
+ "gifts": {
+  "worlds": [
+   "always"
+  ],
+  "cells": {
+   "specialists/near/always": {
+    "B": 0.16365,
+    "C": 0.06755,
+    "ratio": 2.4226498889711325,
+    "w": 0.49747676977929495,
+    "per_life": 2.2175011782660414,
+    "kin": 0.20714478406178843,
+    "own": 0.915525,
+    "n": 946.4702316666667,
+    "caught": 97915.84,
+    "picked": 89484.0,
+    "births": 24511.46,
+    "unfinished": 0.0,
+    "pairs": 40000,
+    "C_limits": [
+     0.04064875,
+     0.09490124999999998
+    ],
+    "wB_minus_C": [
+     -0.016224163538681047,
+     0.04316594613474511
+    ],
+    "marks": {
+     "costly": true,
+     "enough populations complete": true,
+     "repaid": false
+    }
+   },
+   "equal/near/always": {
+    "B": 0.160425,
+    "C": 0.110125,
+    "ratio": 1.4567536889897843,
+    "w": 0.3664111367714251,
+    "per_life": 1.287496407608716,
+    "kin": 0.2102671612210369,
+    "own": 0.50305,
+    "n": 969.8488266666667,
+    "caught": 94891.57,
+    "picked": 92767.44,
+    "births": 31868.55,
+    "unfinished": 0.0,
+    "pairs": 40000,
+    "C_limits": [
+     0.08712375,
+     0.1323
+    ],
+    "wB_minus_C": [
+     -0.07618675202401219,
+     -0.025661359927518734
+    ],
+    "marks": {
+     "costly": true,
+     "enough populations complete": true,
+     "repaid": false
+    }
+   },
+   "specialists/random/always": {
+    "B": 0.158425,
+    "C": 0.072125,
+    "ratio": 2.1965337954939343,
+    "w": 0.4905609658653968,
+    "per_life": 2.0636656408219993,
+    "kin": 0.002837116347555219,
+    "own": 0.927875,
+    "n": 957.6120916666666,
+    "caught": 99579.37,
+    "picked": 90175.14,
+    "births": 25185.08,
+    "unfinished": 0.0,
+    "pairs": 40000,
+    "C_limits": [
+     0.0388225,
+     0.10630374999999995
+    ],
+    "wB_minus_C": [
+     -0.03127967621981672,
+     0.04210389736045103
+    ],
+    "marks": {
+     "costly": true,
+     "enough populations complete": true,
+     "repaid": false
+    }
+   },
+   "equal/random/always": {
+    "B": 0.209075,
+    "C": 0.1561,
+    "ratio": 1.3393657911595132,
+    "w": 0.3847659652500802,
+    "per_life": 1.2890815301883758,
+    "kin": 0.002717914479428173,
+    "own": 0.497425,
+    "n": 962.7713633333333,
+    "caught": 95120.18,
+    "picked": 92968.82,
+    "births": 30603.88,
+    "unfinished": 0.0,
+    "pairs": 40000,
+    "C_limits": [
+     0.125875,
+     0.18580124999999997
+    ],
+    "wB_minus_C": [
+     -0.10794888555417038,
+     -0.043078800573478175
+    ],
+    "marks": {
+     "costly": true,
+     "enough populations complete": true,
+     "repaid": false
+    }
+   }
+  },
+  "specialists_minus_equal": {
+   "near/always": {
+    "B - C": [
+     -0.0033499999999999992,
+     0.09482624999999999
+    ],
+    "wB - C": [
+     0.025885794407441088,
+     0.10349956577545644
+    ]
+   },
+   "random/always": {
+    "B - C": [
+     -0.0267025,
+     0.092625
+    ],
+    "wB - C": [
+     0.032125843658651204,
+     0.12934212466794087
+    ]
+   }
+  },
+  "passed": false,
+  "better_than_equal": true
+ }
+}

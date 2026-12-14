@@ -2,7 +2,9 @@
 
 A predator needs both meat and fruit. If some are good at hunting and others at gathering, is food given to a partner of the other kind worth enough to repay what it costs the giver?
 
-**Registered 2026-12-14 ([PREREG.md](PREREG.md)), running.** One screen, hard stop after it. Nothing evolves here: whether cheaters are kept out is not tested.
+**Not passed, 2026-12-14, stopped halfway ([RESULTS.md](RESULTS.md)).** Where everybody gives, a gift was worth 2.2 to 2.4 times its cost in births and half of the requests were later followed by one the other way. That was not shown to repay
+the cost (estimates just above zero, limits on both sides of it). Specialists did do better than equally able predators (1.3 to 1.5 times, 37 to 38%). Hard stop. Nothing evolves here: whether cheaters are kept out was not tested.
+Registered in [PREREG.md](PREREG.md).
 
 ## Method in short
 
@@ -16,6 +18,7 @@ A predator needs both meat and fruit. If some are good at hunting and others at 
 | File | What |
 | --- | --- |
 | [PREREG.md](PREREG.md) | Registered design, marks and reading of outcomes |
+| [RESULTS.md](RESULTS.md) | Outcome, per mark |
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The steps and the verdict |
 | `tests/` | Tests of the world, the arithmetic and the verdict |
