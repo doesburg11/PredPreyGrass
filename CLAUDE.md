@@ -248,7 +248,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
 - **Kin selection: REOPENED, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
-  waiting periods). First step: the calculation below. History: costly help between
+  waiting periods). **Plan (2026-12-15, my decision): Codex's KS-00 to KS-05 with the roles swapped**: predators inherit their policy (starting from the trained one), prey keep a
+  fixed trained policy, original discrete rules in a scaled-up world, no built-in preference for relatives; on branch `research/kin-selection-ks00-02`. Also still asked: the calculation below. History: costly help between
   relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
   little. Before a world is built or run, a calculation on paper must show that Hamilton's rule holds with room to spare:
   **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra offspring of the receiver;
