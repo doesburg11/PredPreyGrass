@@ -80,16 +80,17 @@ def returns(log, end) -> dict:
     return {"turns": len(early), "returned": sum(last.get((a, d), -1) > t for t, d, a in early)}
 
 
-def gifts(setting, place, kind, r) -> dict:
+def gifts(setting, place, kind, r, **k) -> dict:
     """In a world where nobody / everybody gives: the same request granted and refused, births of both counted until both are dead."""
-    p = par(setting, place)
+    p = par(setting, place, **k)
     st = new(draw(r), p, {"never": w.NEVER, "always": w.ALWAYS}[kind])
     w.run(st, BURNIN, draw(r), p)
     o = w.run(st, LOG_STEPS, draw(r), p, log=LOG_ROOM)
     if len(o["log"]) == LOG_ROOM:
         raise RuntimeError("request log full")
     out = {**returns(o["log"], st["now"]), "asked": float(o["out"][0, 1]), "deaths": float(o["out"][0, 5]), "kin": int(o["log"][:, 5].sum()),
-           "n": float(o["out"][0, 0] / LOG_STEPS), "pairs": 0, "b": 0.0, "c": 0.0, "meat": 0, "unfinished": 0}
+           "n": float(o["out"][0, 0] / LOG_STEPS), "set_out": float(o["out"][0, 22]), "arrived": float(o["out"][0, 23]),
+           "withdrawn": float(o["out"][0, 24]), "afar": float(o["out"][0, 25]), "pairs": 0, "b": 0.0, "c": 0.0, "meat": 0, "unfinished": 0}
     for _ in range(GIFTS):
         w.run(st, GAP, draw(r), p)
         for _ in range(200):
@@ -194,12 +195,12 @@ def judge1(rows) -> dict:
     return {"cells": cells, "passed": bool(good), "setting": max(good, key=lambda c: c["even"])["setting"] if good else None}
 
 
-def boot(*cols, f, seed=0):
-    """One-sided 95% limits (5th and 95th percentile) of f(sums of the columns) over resampled populations."""
+def boot(*cols, f, seed=0, q=0.05):
+    """One-sided limits (95% by default: 5th and 95th percentile) of f(sums of the columns) over resampled populations."""
     a = np.array(cols, float)
     pick = np.random.default_rng(seed).integers(0, a.shape[1], (N_BOOT, a.shape[1]))
     v = f(*a[:, pick].sum(2))
-    return float(np.quantile(v, 0.05)), float(np.quantile(v, 0.95))
+    return float(np.quantile(v, q)), float(np.quantile(v, 1 - q))
 
 
 def judge2(rows) -> dict:

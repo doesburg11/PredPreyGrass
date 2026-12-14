@@ -50,6 +50,8 @@ class Par(NamedTuple):
     wait: int = 5  # steps between two requests of one predator
     error: float = 0.05  # an intended gift fails and counts as refused
     size: int = SIZE  # side of the grid; fruits, grasses and arrive are totals, not densities
+    hear: int = 0  # a call for help carries this far; the partner then walks over. 0: only within reach
+    trip: int = 30  # steps after which a helper that has not arrived gives up
     local: bool = True  # newborn next to its parent, or on a random cell
     shuffled: bool = False  # control: the record read is that of another pair
     mu: float = 0.0  # chance per trait and birth
@@ -106,15 +108,17 @@ def _seen(pi, n, b, shuffled):
 
 @njit(cache=True)
 def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, force, watch, blocks, marks_end, log):
-    """pi: id, parent, x, y, heading, born, next request, label, partner id (-1: none), last act of the partner when asked. pf: meat, fruit. Changes everything in place.
+    """pi: id, parent, x, y, heading, born, next request, label, partner id (-1: none), last act of the partner when asked,
+    food it is bringing to its partner + 1 (0: none), step at which it gives that up. pf: meat, fruit. Changes everything in place.
 
     force: (donor id, receiver id, 1 or 0): in the first step this request is granted or refused whatever the donor wants; donor < 0: none. watch: two ids whose births are counted.
     Returns n, q, next_id, now, per-block sums, births of the watched, log length, sums of lives.
     Block columns: predators, gifts asked, made, meat gifts, births, deaths, prey, sum of five traits (7-11), minimum of predators (12),
     predators that could swap by their own stores (13), short of meat (14), short of fruit (15), caught (16), picked (17), label 1 (18),
-    starved of meat (19), starved of fruit (20), refused (21)."""
+    starved of meat (19), starved of fruit (20), refused (21), helpers setting out (22), arrived (23), no longer needed (24),
+    asked from beyond reach (25)."""
     size = grass.shape[0]
-    out = np.zeros((blocks, 22))
+    out = np.zeros((blocks, 26))
     out[:, 12] = 1e9
     born = np.zeros(2)
     lives = np.zeros(3)  # deaths, summed age at death, births
@@ -218,7 +222,14 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if pf[i, 1] + p.fruit_gain > p.cap:
                 df = 99
             meat = pf[i, 0] < pf[i, 1] + gene[i, BIAS]
-            if dm == 99 and df == 99:
+            helped = -1
+            if pi[i, 10] > 0:
+                b = _find(pi, n, pi[i, 8])
+                if b >= 0 and max(_near(x, pi[b, 2], size), _near(y, pi[b, 3], size)) > p.reach:
+                    helped = b
+            if helped >= 0:  # on its way to a partner that called: no search for food
+                tx, ty = _step_to(x, pi[helped, 2], size), _step_to(y, pi[helped, 3], size)
+            elif dm == 99 and df == 99:
                 b = _find(pi, n, pi[i, 8]) if pi[i, 8] >= 0 else -1
                 if b >= 0 and max(_near(x, pi[b, 2], size), _near(y, pi[b, 3], size)) > p.reach:  # back to the partner
                     tx, ty = _step_to(x, pi[b, 2], size), _step_to(y, pi[b, 3], size)
@@ -253,9 +264,9 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if pi[i, 8] >= 0:
                 b = _find(pi, n, pi[i, 8])
                 if b < 0 or max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size)) > p.lose:
-                    pi[i, 8], pi[i, 9] = -1, UNKNOWN
+                    pi[i, 8], pi[i, 9], pi[i, 10] = -1, UNKNOWN, 0
                     if b >= 0:
-                        pi[b, 8], pi[b, 9] = -1, UNKNOWN
+                        pi[b, 8], pi[b, 9], pi[b, 10] = -1, UNKNOWN, 0
         for ii in range(n):
             i = (ii + first) % n
             if pi[i, 8] >= 0:
@@ -274,6 +285,26 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if b >= 0:
                 pi[i, 8], pi[b, 8] = pi[b, 0], pi[i, 0]
                 pi[i, 9] = pi[b, 9] = UNKNOWN
+        # ---- helpers that were called: give on arrival; the caller only sees whether help came
+        for ii in range(n):
+            b = (ii + first) % n
+            if pi[b, 10] == 0:
+                continue
+            i, k = _find(pi, n, pi[b, 8]), pi[b, 10] - 1
+            if pf[i, k] >= p.short:  # found food in the meantime: the call is withdrawn, no record
+                out[c, 24] += 1
+            elif max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size)) <= p.reach and pf[b, k] > p.gift + p.cost:
+                pf[b, k] -= p.gift
+                pf[i, k] += p.gift
+                pi[i, 9] = GAVE
+                out[c, 2] += 1
+                out[c, 3] += k == 0
+                out[c, 23] += 1
+            elif now >= pi[b, 11]:
+                pi[i, 9] = REFUSED
+            else:
+                continue
+            pi[b, 10] = 0
         # ---- gifts: a predator short of a food asks its partner, if that one has spare and is within reach
         for ii in range(n):
             i = (ii + first) % n
@@ -281,7 +312,8 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
                 continue
             k = 0 if pf[i, 0] <= pf[i, 1] else 1
             b = _find(pi, n, pi[i, 8])
-            if pf[i, k] >= p.short or pf[b, k] < p.spare or max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size)) > p.reach:
+            away = max(_near(pi[i, 2], pi[b, 2], size), _near(pi[i, 3], pi[b, 3], size))
+            if pf[i, k] >= p.short or pf[b, k] < p.spare or away > max(p.reach, p.hear) or pi[b, 10] > 0:
                 continue
             pi[i, 6] = now + p.wait
             r = _seen(pi, n, b, p.shuffled)
@@ -292,14 +324,19 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             if s == 0 and pi[b, 0] == force[0] and pi[i, 0] == force[1]:
                 gives = force[2] == 1
             out[c, 1] += 1
-            if gives:
+            out[c, 25] += away > p.reach
+            if gives and away > p.reach:
+                pi[b, 10], pi[b, 11] = k + 1, now + p.trip
+                out[c, 22] += 1
+            elif gives:
                 pf[b, k] -= p.gift
                 pf[i, k] += p.gift
                 out[c, 2] += 1
                 out[c, 3] += k == 0
             else:
                 out[c, 21] += 1
-            pi[i, 9] = GAVE if gives else REFUSED
+            if not gives or away <= p.reach:
+                pi[i, 9] = GAVE if gives else REFUSED
             if nlog < len(log):
                 kin = pi[i, 1] == pi[b, 0] or pi[b, 1] == pi[i, 0] or (pi[i, 1] == pi[b, 1] and pi[i, 1] >= 0)
                 log[nlog, 0], log[nlog, 1], log[nlog, 2] = now, pi[b, 0], pi[i, 0]
@@ -361,7 +398,7 @@ def _run(pi, pf, gene, prey, pe, grass, fruit, n, q, next_id, now, steps, p, for
             else:
                 pi[k, 2], pi[k, 3] = np.random.randint(0, size), np.random.randint(0, size)
             hunters[pi[k, 2], pi[k, 3]] += 1
-            pi[k, 8], pi[k, 9] = -1, UNKNOWN
+            pi[k, 8], pi[k, 9], pi[k, 10] = -1, UNKNOWN, 0
             out[c, 4] += 1
             lives[2] += 1
             for w in range(2):
@@ -420,11 +457,11 @@ NO_LOG = np.zeros((0, 6), np.int64)
 def new(seed: int, p: Par, gene=NEVER, n: int = 150, q: int = 1000) -> dict:
     r, size = np.random.default_rng(seed), p.size
     nmax, pmax = (round(x * (size / SIZE) ** 2) for x in (NMAX, PMAX))
-    pi = np.zeros((nmax, 10), np.int64)
+    pi = np.zeros((nmax, 12), np.int64)
     pi[:n, 0], pi[:n, 1] = np.arange(n), -1
     pi[:n, 2:4] = r.integers(0, size, (n, 2))
     pi[:n, 4] = r.integers(0, 8, n)
-    pi[:, 8:] = -1
+    pi[:, 8:10] = -1
     pf = np.zeros((nmax, 2))
     pf[:n] = r.uniform(p.child, p.birth, (n, 2))
     g = np.zeros((nmax, 5))

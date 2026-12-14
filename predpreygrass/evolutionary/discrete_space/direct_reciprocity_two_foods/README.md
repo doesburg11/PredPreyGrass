@@ -9,6 +9,8 @@ below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with new
 **Second run, on a grid four times as large ([PREREG2.md](PREREG2.md), [addendum](PREREG2_ADDENDUM.md)): not passed, 2026-12-14, at stage 2 ([RESULTS.md](RESULTS.md)).** The world lasts. A gift was worth 1.3 to 1.6 times
 its cost in births where everybody gives and 2.1 to 2.6 times where nobody does (3 needed), and favours were not shown to come back often enough to repay the cost. Whether giving lasts against cheaters was not tested. Hard stop.
 
+**Third run, a call for help heard within 15 cells ([PREREG3.md](PREREG3.md)): registered 2026-12-14, run pending.** It asks only what answering a call is worth and how often favours can come back.
+
 ## Method in short
 
 - **World:** a simplified [predator_bands](../../../non_evolutionary/discrete_space/predator_bands/): one parent per birth, no sexes, no bands, no sharing by rule, no learning. A grid of 100 x 100 cells with
@@ -25,6 +27,7 @@ its cost in births where everybody gives and 2.1 to 2.6 times where nobody does 
 | --- | --- |
 | [PREREG.md](PREREG.md) | Registered design, bars and verdict rules |
 | [PREREG2.md](PREREG2.md) | Second registration: the same on a grid of 200 x 200 |
+| [PREREG3.md](PREREG3.md), [call.py](call.py) | Third registration and its screen: a call for help |
 | [RESULTS.md](RESULTS.md) | Outcome, per bar and setting |
 | [world.py](world.py) | The world, compiled with numba |
 | [screen.py](screen.py) | The three stages and their verdicts |
