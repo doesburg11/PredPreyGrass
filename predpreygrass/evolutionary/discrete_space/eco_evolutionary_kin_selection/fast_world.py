@@ -1,0 +1,217 @@
+"""Compiled copy of `base_environment_discrete` for large worlds, with predators that have ancestry and genes.
+
+Same rules, same order of events, same floating-point numbers as the engine when order="engine" (test_fast_world.py replays
+the engine's runs). Options that are NOT the engine's: order="random" (within a species the animals act in a new random
+order every step, instead of the alphabetical order of their names), random birth places for predators, and an allele that
+halves its bearer's energy loss. IDs never run out.
+"""
+import numpy as np
+from numba import njit
+
+from predpreygrass.non_evolutionary.discrete_space.base_environment_discrete.config_env import config_env as C
+
+PRED, PREY = 0, 1
+LOSS = np.array([C["energy_loss_per_step_predator"], C["energy_loss_per_step_prey"]])
+THRESHOLD = np.array([C["predator_creation_energy_threshold"], C["prey_creation_energy_threshold"]])
+START = np.array([C["initial_energy_predator"], C["initial_energy_prey"]])
+GRASS_MAX, GRASS_GAIN = C["initial_energy_grass"], C["energy_gain_per_step_grass"]
+RANGE = (C["predator_obs_range"], C["prey_obs_range"])
+BASE_GRID = C["grid_size"]
+INT = ("species", "num", "x", "y", "allele", "lineage", "mother", "genome", "born")
+EVENTS = ("births", "caught", "starved", "steps_lived")
+
+
+@njit(cache=True)
+def _name_key(species, k):
+    """Sorts numbers as the engine sorts names: predators first, then "10" before "2"."""
+    d, p = 1, 10
+    while p <= k:
+        d, p = d + 1, p * 10
+    return species * 10**15 + k * 10 ** (12 - d) * 100 + d
+
+
+@njit(cache=True)
+def _order(a, n, random, numeric, rng):
+    key = np.empty(n)
+    for i in range(n):
+        s, k = a[0, i], a[1, i]
+        key[i] = s + rng.random() / 2 if random else s * 1e15 + k if numeric else _name_key(s, k)
+    return np.argsort(key)
+
+
+@njit(cache=True)
+def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_factor, scatter, mutation, rng, forced, events):
+    """a: whole numbers per animal (rows INT); e: energy; g: the engine's grid channels 1-3. Animals are kept in order of
+    birth. events[species, allele, kind]. Returns the number of animals and of forced birth places used."""
+    G = g.shape[1]
+    old_n = n
+    order = _order(a, n, random, numeric, rng)
+    dead = np.zeros(n, np.bool_)
+    for i in order:  # costs; the engine writes the grid in the same order
+        s = a[0, i]
+        e[i] += LOSS[s] * loss_factor if s == PRED and a[4, i] == 1 and loss_factor > 0 else 0.0
+        e[i] -= LOSS[s]
+        g[s, a[2, i], a[3, i]] = e[i]
+        events[s, a[4, i], 3] += 1
+    for x in range(G):
+        for y in range(G):
+            if has_grass[x, y]:
+                g[2, x, y] = min(g[2, x, y] + GRASS_GAIN, GRASS_MAX)
+    for i in order:
+        s, x0, y0 = a[0, i], a[2, i], a[3, i]
+        x = min(max(x0 + action[i] // 3 - 1, 0), G - 1)
+        y = min(max(y0 + action[i] % 3 - 1, 0), G - 1)
+        if g[s, x, y] > 0:
+            x, y = x0, y0
+        a[2, i], a[3, i] = x, y
+        g[s, x0, y0] = 0
+        g[s, x, y] = e[i]
+        occ[x0, y0] -= 1
+        occ[x, y] += 1
+    first, later = np.full((G, G), -1, np.int64), np.full(n, -1, np.int64)  # prey per cell, oldest first
+    for i in range(n - 1, -1, -1):
+        if a[0, i] == PREY:
+            later[i] = first[a[2, i], a[3, i]]
+            first[a[2, i], a[3, i]] = i
+    for i in order:
+        if dead[i]:
+            continue
+        s, x, y = a[0, i], a[2, i], a[3, i]
+        if e[i] <= 0:
+            dead[i] = True
+            events[s, a[4, i], 2] += 1
+            g[s, x, y] = 0
+            occ[x, y] -= 1
+        elif s == PRED:
+            j = first[x, y]
+            if j >= 0:
+                first[x, y] = later[j]
+                e[i] += e[j]
+                g[PRED, x, y] = e[i]
+                dead[j] = True
+                events[PREY, a[4, j], 1] += 1
+                g[PREY, x, y] = 0
+                occ[x, y] -= 1
+        elif has_grass[x, y]:
+            e[i] += g[2, x, y]
+            g[PREY, x, y] = e[i]
+            g[2, x, y] = 0
+    used = 0
+    for i in order:
+        s = a[0, i]
+        if dead[i] or e[i] < THRESHOLD[s]:
+            continue
+        if n >= a.shape[1]:
+            raise ValueError("too many animals")
+        x, y = -1, -1
+        if not (scatter and s == PRED):
+            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                u, v = a[2, i] + dx, a[3, i] + dy
+                if 0 <= u < G and 0 <= v < G and occ[u, v] == 0:
+                    x, y = u, v
+                    break
+        if x < 0 and used < forced.shape[0]:
+            x, y = forced[used, 0], forced[used, 1]
+            used += 1
+        if x < 0:
+            free = 0
+            for u in range(G):
+                for v in range(G):
+                    free += occ[u, v] == 0
+            if free == 0:
+                continue
+            while True:
+                x, y = rng.integers(0, G), rng.integers(0, G)
+                if occ[x, y] == 0:
+                    break
+        e[n], e[i] = START[s], e[i] - START[s]
+        a[:, n] = a[:, i]
+        a[1, n], a[2, n], a[3, n], a[6, n], a[8, n] = nxt[s], x, y, a[1, i], now
+        if s == PRED and mutation > 0 and rng.random() < mutation:
+            a[4, n] = 1 - a[4, n]
+        nxt[s] += 1
+        occ[x, y] += 1
+        g[s, x, y] = START[s]
+        g[s, a[2, i], a[3, i]] = e[i]
+        events[s, a[4, i], 0] += 1
+        n += 1
+    m = 0
+    for i in range(n):
+        if i >= old_n or not dead[i]:
+            if m != i:
+                a[:, m], e[m] = a[:, i], e[i]
+            m += 1
+    return m, used
+
+
+@njit(cache=True)
+def _observe(a, n, g, species, size):
+    k = 0
+    for i in range(n):
+        k += a[0, i] == species
+    G, h = g.shape[1], size // 2
+    out, who = np.zeros((k, 4, size, size), np.float32), np.empty(k, np.int64)
+    k = 0
+    for i in range(n):
+        if a[0, i] != species:
+            continue
+        for u in range(size):
+            for v in range(size):
+                x, y = a[2, i] + u - h, a[3, i] + v - h
+                if 0 <= x < G and 0 <= y < G:
+                    for c in range(3):
+                        out[k, c + 1, u, v] = g[c, x, y]
+                else:
+                    out[k, 0, u, v] = 1
+        who[k] = i
+        k += 1
+    return out, who
+
+
+class FastWorld:
+    """`scale` multiplies the side of the world; numbers of founders and grass grow with its area."""
+
+    def __init__(self, seed, scale=1, order="random", loss_factor=0.0, scatter=False, mutation=0.0):
+        if order not in ("random", "engine"):
+            raise ValueError(order)
+        self.rng = np.random.default_rng([seed, 11])
+        self.random, self.loss_factor, self.scatter, self.mutation = order == "random", loss_factor, scatter, mutation
+        G, area = BASE_GRID * scale, scale * scale
+        n0, n1, ng = (area * C[k] for k in ("n_initial_active_predator", "n_initial_active_prey", "initial_num_grass"))
+        cells = np.stack(np.unravel_index(self.rng.permutation(G * G)[: n0 + n1 + ng], (G, G)), 1)
+        self._place(G, cells[:n0], cells[n0 : n0 + n1], cells[n0 + n1 :])
+        self.a[4, :n0] = self.rng.permutation(np.arange(n0) % 2)
+
+    def _place(self, G, predators, prey, grass):
+        n0, n1 = len(predators), len(prey)
+        self.a, self.e, self.n = np.zeros((len(INT), 2 * G * G), np.int64), np.zeros(2 * G * G), n0 + n1
+        self.a[0, n0 : self.n] = PREY
+        self.a[1, : self.n] = np.r_[np.arange(n0), np.arange(n1)]
+        self.a[2:4, : self.n] = np.r_[predators, prey].T
+        self.a[5, : self.n], self.a[6, : self.n] = self.a[1, : self.n], -1
+        self.e[: self.n] = START[self.a[0, : self.n]]
+        self.g, self.has_grass, self.occ = np.zeros((3, G, G)), np.zeros((G, G), np.bool_), np.zeros((G, G), np.int64)
+        self.g[self.a[0, : self.n], self.a[2, : self.n], self.a[3, : self.n]] = self.e[: self.n]
+        self.occ[self.a[2, : self.n], self.a[3, : self.n]] = 1
+        self.has_grass[tuple(np.asarray(grass).T)] = True
+        self.g[2][self.has_grass] = GRASS_MAX
+        self.next, self.t = np.array([n0, n1]), 0
+        self.events = np.zeros((2, 2, len(EVENTS)), np.int64)  # cumulative: species, allele, kind
+
+    def observe(self, species):
+        """Observations (as the engine's) and the animals' places in the arrays."""
+        return _observe(self.a, self.n, self.g, species, RANGE[species])
+
+    def step(self, action, forced=np.zeros((0, 2), np.int64)):
+        self.t += 1
+        self.n, used = _step(self.a, self.e, self.n, self.g, self.has_grass, self.occ, self.next, action, self.t, self.random, self.t == 1,
+                             self.loss_factor, self.scatter, self.mutation, self.rng, forced, self.events)
+        return used
+
+    def get(self, name, species=PRED):
+        a = self.a[:, : self.n]
+        return a[INT.index(name), a[0] == species]
+
+    def counts(self):
+        k = int((self.a[0, : self.n] == PRED).sum())
+        return k, self.n - k
