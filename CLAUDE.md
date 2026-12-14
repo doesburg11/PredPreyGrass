@@ -244,3 +244,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   wait of 200 steps between births (`PREREG2.md`), with equal predators that also wait as a further comparison (`PREREG3.md`), hard stop after it. A screen of
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
+- **Kin selection: stop kept, with a condition for reopening** (2026-12-14, my decision). Not given up: costly help between
+  relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
+  little. It may be proposed again only if a calculation on paper, before any run, shows a benefit of at least 3 times the cost between
+  close relatives, coming from the ecology and not set by hand. Meeting the condition allows a proposal, not a start: that still
+  needs my approval and the eight checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
+  its world of about 21 prey is too small: chance often beats even a large advantage.
