@@ -189,6 +189,12 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 9. **Every fix serves the goal; next steps likewise** (full rule, with the two chance
    numbers and estimate tracking, in the global instructions). Here "goal" means a
    target level in section 1 (1 or 2) or a part of the core test in section 6.
+10. **Wait a week before lifting a stop** (added 2026-12-14). A stopped or closed line, or the general stop, is not reopened within
+    7 days of the latest stop decision, also not for "one more test". If I ask for it sooner, remind me of this rule and give the
+    first possible date; do not start. Runs approved before the stop may finish. Do not propose exceptions during the wait.
+11. **Designs from elsewhere pass the same entry checks** (added 2026-12-14). A design or branch from another chat or assistant is
+    treated as a new line: before running it, search for earlier work (point 1), do the theory screen and the eight checks (point 2),
+    and say which result would matter for the goal and whether the design can give it. If it cannot, say so first and let me decide.
 
 ## 4. Scientific standards
 
