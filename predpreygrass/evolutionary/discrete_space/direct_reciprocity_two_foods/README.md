@@ -6,7 +6,7 @@ that depends on the partner's last act then hold out against cheaters?
 **Status: not passed, 2026-12-14, at stage 1 ([RESULTS.md](RESULTS.md)); giving was never tested.** Without giving, populations with newborns on a random cell kept swinging
 below the registered minimum of 50 predators (229 of 240 runs; 0 of 240 with newborns next to the parent); none died out. Hard stop. Registered 2026-12-13 ([PREREG.md](PREREG.md)).
 
-**Second run registered 2026-12-14 ([PREREG2.md](PREREG2.md)), run pending:** the same three stages on a grid four times as large, at the same density.
+**Second run registered 2026-12-14 ([PREREG2.md](PREREG2.md)), run pending** (with an [addendum](PREREG2_ADDENDUM.md) on what happens if only one mark of stage 2 is missed): the same three stages on a grid four times as large, at the same density.
 
 ## Method in short
 
