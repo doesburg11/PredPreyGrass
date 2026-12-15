@@ -326,3 +326,66 @@ and in four crowded worlds. The start (where founders and grass are placed) is d
 5. KS-01b shows that selection acts on inherited networks by removing worse ones. It does not show that it can build new behaviour.
 
 **Predictions:** KS-01a 10% met (98%), 2% met (90%), KS-01b met (92%), KS-02 met (98%); "evolved clearly better than the trained network" (10%): not so.
+
+## KS-03 with predators: how relatedness affects competition for prey (2026-12-15; [PREREG_KS03.md](PREREG_KS03.md))
+
+Codex's KS-03 with the roles swapped: does a predator's competition fall on its relatives? Removal experiments in the keyed world (each animal its own random
+numbers; networks in batches of fixed size): at 20 forks per run, three copies of the world each lose about 14 predators far apart, and the extra prey energy
+eaten by every predator within 20 cells of a removed one is counted over 100 steps, minus the background (the gain 16-20 cells away). Kin: same ancestor born
+at least 500 steps before the fork. 5 policies x 5 seeds x 2 arms (newborns next to the mother, or on a random free cell). Registered and reviewed by Codex in
+commit `29e3ccce`; run 03:59-06:14 (2 h 15, a little over the 1-2 h stated in the registration; same design). The halfway rule was checked automatically after
+30 runs and did not stop the run; no other partial result was looked at. Raw output: [data/ks03/runs.jsonl.gz](data/ks03/runs.jsonl.gz), verdict:
+[data/ks03/verdict.json](data/ks03/verdict.json).
+
+```sh
+python -m predpreygrass.evolutionary.discrete_space.eco_evolutionary_kin_selection.ks03_runs --runs-dir <base_environment_discrete/runs> --out <new folder> --workers 4
+```
+
+| test | local births | random birth places | difference [95% interval] | policies in the right direction | verdict |
+| --- | --- | --- | --- | --- | --- |
+| H3a: extra prey energy per predator 1-5 cells from a removed one, minus background | +0.35 | (not tested) | +0.35 [0.26, 0.44] against 0 | 5 of 5 | **met** |
+| H3b: extra prey energy to the removed predator's kin 1-5 cells away, beyond their share by chance, per removed predator | 0.28 | 0.02 | +0.26 [0.16, 0.37] | 5 of 5 | **met** |
+
+25 pairs each, p (Holm) below 0.0001; no species died out in any of the 50 runs; about 20,700 removed predators per arm.
+
+**Described (registered, no pass bar), local births, kin at depth 500:**
+
+| quantity | value [95% interval over runs] |
+| --- | --- |
+| extra prey energy per predator, by distance (minus background) | 1 cell: 0.74 [0.45, 1.04]; 2-3: 0.45; 4-5: 0.23; 6-10: 0.12; 11-15: 0.08 |
+| per kin and per non-kin predator 1-5 cells away | 0.32 and 0.36 |
+| relatedness of next-door neighbours, r1 (counts) | 0.33 |
+| relatedness of all predators 1-5 cells away (counts) | 0.24 |
+| r_c, relatedness of the local extra competition (1-5 cells) | 0.21 [0.14, 0.31] |
+| r_c within 1-10 and 1-15 cells | 0.20 and 0.17 |
+| r1 - r_c (1-5 cells) | 0.12 [0.02, 0.20] |
+| r_c with children instead of prey eaten | 0.16 [-0.02, 0.33] |
+| a removed predator would have eaten, in 100 steps | 10.4 prey energy |
+
+At the other depths the same pattern: r1 - r_c was 0.12 [0.02, 0.21] (250 steps), 0.10 [-0.01, 0.19] (1,000) and 0.06 [-0.04, 0.15] (founder). With random
+birth places all relatedness measures were close to 0.
+
+### Reading
+
+- **Competition is local but spreads further than families.** The extra prey per predator was greatest among next-door neighbours and fell with distance,
+  still measurable 11-15 cells away. Because there are many more predators further away, next-door neighbours received only about 7% of the total gain
+  within 1-15 cells. Relatives cluster more tightly (r1 0.33, 0.24 over 1-5 cells).
+- **Pooled over 1-5 cells, relatives gained about as much per head as non-relatives** (0.32 and 0.36; not adjusted for distance, no interval for the
+  difference). r_c (0.21) was close to the relatedness of all predators 1-5 cells away (0.24), consistent with the kin share of competition following from
+  how many relatives live nearby.
+- **So a predator's local competition falls on relatives less than help to a next-door neighbour would** (r1 - r_c about 0.12, interval above 0 but not
+  clearly above 0.1). This is consistent with partial, not complete, cancellation of help to next-door neighbours by competition between relatives. It does not
+  establish it: what was measured is competition in prey eaten over 100 steps after thinning out about 1% of predators, near the removed ones; not Hamilton's
+  b and c, which are regressions of relative fitness on a help gene (`KS04_HAMILTON.md`), and not the effect of help itself.
+- Nobody helps anybody in these runs; nothing here is evidence of kin selection.
+
+### Limits
+
+1. About 14 predators were removed together in each copy; a predator's gain is a response to that thinning, attributed to the nearest removed one; the
+   background correction assumes the far part is even and the same for kin and non-kin (registered limitation, not tested).
+2. Prey energy eaten over 100 steps; children (a closer measure of fitness) were too noisy (r_c 0.16, interval -0.02 to 0.33).
+3. Kin from the family tree (shared ancestor), a proxy for relatedness at a gene.
+4. One world size, one mutation size, burn-in of 1,000 steps.
+
+**Predictions** (registered): H3a met 85%, H3b met 70%: both met. r_c about 0.3: it was 0.21. r1 - r_c about 0.05, with 20% that its interval lies wholly
+above 0.1: it was 0.12 [0.02, 0.20], not wholly above 0.1.

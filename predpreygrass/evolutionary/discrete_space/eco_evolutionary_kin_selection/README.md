@@ -7,6 +7,15 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## KS-03 with predators (2026-12-15): competition is local; relatives bear part of it, both tests met
+
+Removing predators from copies of the world: the extra prey per predator was greatest among next-door neighbours and fell with distance (most of the total
+went to the many predators further away), and more of it went to the removed predator's relatives when newborns stay next to the mother than when they are
+placed at random (both registered tests met, 5 of 5 policies). Pooled over 1-5 cells, relatives gained about as much per head as non-relatives. The relatedness of the local competition (0.21) was below that of next-door neighbours (0.33): consistent with partial,
+not complete, cancellation of help to neighbours. Measured in prey eaten, not Hamilton's b and c. Still no helping. See [PREREG_KS03.md](PREREG_KS03.md),
+RESULTS.md (KS-03 section), and the notes [KS04_HAMILTON.md](KS04_HAMILTON.md) and [PORT_KIN_MODELS.md](PORT_KIN_MODELS.md) on the next step (help by
+predators whose fertility fades, the user's choice).
+
 ## Predators that inherit, in a larger world (2026-12-15): all four tests met
 
 The user's plan: Codex's steps with the roles swapped. Predators inherit their network (starting from the trained one) and an allele; prey keep a frozen trained policy; 200 x 200
