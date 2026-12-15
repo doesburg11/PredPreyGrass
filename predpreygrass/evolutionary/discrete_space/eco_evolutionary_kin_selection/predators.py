@@ -1,4 +1,6 @@
 """Runs of the fast world in which predators inherit (PREREG_PREDATORS.md). Prey keep one frozen trained policy."""
+import copy
+
 import numpy as np
 import torch
 
@@ -10,9 +12,10 @@ class Genomes:
     """One network per predator. A child gets its mother's weights plus noise: sigma times the spread of that layer's trained
     weights. Nothing learned in life exists, so nothing learned is inherited."""
 
-    def __init__(self, ancestor, founders, sigma, capacity, generator):
-        """founders: list of weight tensors with one row per founder."""
-        self.sigma, self.gen = sigma, generator
+    def __init__(self, ancestor, founders, sigma, capacity, generator, keyed=False):
+        """founders: list of weight tensors with one row per founder. keyed: each child's noise comes from its own key
+        (fast_world, order="keyed"), not from the shared generator."""
+        self.sigma, self.gen, self.keyed = sigma, generator, keyed
         self.scale = [p.std() if p.numel() > 1 else p.abs() for p in ancestor]
         self.w = [torch.empty((capacity, *p.shape), device=p.device) for p in ancestor]
         k = len(founders[0])
@@ -30,16 +33,27 @@ class Genomes:
             mums = torch.as_tensor(a[7, new], device=self.w[0].device)
             rows = [self.free.pop() for _ in new]
             idx = torch.as_tensor(rows, device=self.w[0].device)
-            for w, s in zip(self.w, self.scale, strict=True):
-                x = w[mums]
-                if self.sigma > 0:
-                    x = x + self.sigma * s * torch.randn(x.shape, generator=self.gen, device=x.device)
-                w[idx] = x
+            if self.keyed and self.sigma > 0:
+                for j, child in enumerate(new):
+                    g = torch.Generator(self.w[0].device).manual_seed(int(a[f.KEY, child]))
+                    for w, s in zip(self.w, self.scale, strict=True):
+                        w[rows[j]] = w[mums[j]] + self.sigma * s * torch.randn(w.shape[1:], generator=g, device=w.device)
+            else:
+                for w, s in zip(self.w, self.scale, strict=True):
+                    x = w[mums]
+                    if self.sigma > 0:
+                        x = x + self.sigma * s * torch.randn(x.shape, generator=self.gen, device=x.device)
+                    w[idx] = x
             a[7, new] = rows
         living = set(a[7, pred].tolist())
         for r in set(self.owner) - living:
             self.free.append(r)
         self.owner = dict.fromkeys(living)
+
+    def copy(self):
+        new = copy.copy(self)
+        new.w, new.free, new.owner = [w.clone() for w in self.w], list(self.free), dict(self.owner)
+        return new
 
 
 def relatedness(world, radius=2):
