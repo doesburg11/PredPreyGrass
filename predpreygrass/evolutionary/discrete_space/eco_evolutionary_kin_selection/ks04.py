@@ -32,6 +32,8 @@ VIEW = 3  # half-width of the 7 x 7 view
 MISS, FALSE_ALARM = 0.10, 0.05
 POOL = 500  # recent labels the random cue draws from
 ARMS = ("kin", "random", "sham", "scatter")
+LOG = ("encounters", "encounters true kin", "applied mark", "applied mark true kin", "gifts kin", "gifts other", "energy given")
+WINDOW, SPACING, FORKS, FOCALS = 200, 45, 3, 5  # withhold experiments at the end of a run
 
 
 class KinSim(c.Sim):
@@ -42,11 +44,14 @@ class KinSim(c.Sim):
         self.arm = arm
         self.traits = {n: np.array(start, float) for n in self.tree}
         self.labels = deque(maxlen=POOL)
-        self.log = {"gifts kin": 0, "gifts other": 0, "energy given": 0.0, "true kin": 0, "marked": 0, "marked true kin": 0}
+        self.log = dict.fromkeys(LOG, 0)
+        self.skip = set()  # predators (numbers) that do not help in this copy (withhold experiments)
+        self.gave = {}  # predator number -> energy given in the last step
 
     def fork(self):
         new = super().fork()
-        new.traits, new.labels, new.log = dict(self.traits), deque(self.labels, maxlen=POOL), dict(self.log)
+        new.traits = {n: v.copy() for n, v in self.traits.items()}
+        new.labels, new.log, new.skip, new.gave = deque(self.labels, maxlen=POOL), dict(self.log), set(self.skip), dict(self.gave)
         return new
 
     def inherit(self):
@@ -79,7 +84,7 @@ class KinSim(c.Sim):
         able = pred[(years >= onset) & (w.e[pred] > RESERVE)]
         order = able[np.argsort([f._uniform(a[f.KEY, i], now, 3000) for i in able])]
         G = w.g.shape[1]
-        gifts = 0
+        gifts, self.gave = 0, {}
         for i in order:
             x, y, num = int(a[2, i]), int(a[3, i]), int(a[1, i])
             near = [j for u in range(x - VIEW, x + VIEW + 1) for v in range(y - VIEW, y + VIEW + 1)
@@ -88,20 +93,28 @@ class KinSim(c.Sim):
                 continue
             j = near[int(f._uniform(a[f.KEY, i], now, 3001) * len(near))]
             true = self.kin(num, int(a[1, j]))
-            mark = f._uniform(a[f.KEY, i], now, 3002) < (1 - MISS if true else FALSE_ALARM)
-            self.labels.append(mark)
-            if self.arm == "random":
-                mark = self.labels[int(f._uniform(a[f.KEY, i], now, 3003) * len(self.labels))]
+            cue = bool(f._uniform(a[f.KEY, i], now, 3002) < (1 - MISS if true else FALSE_ALARM))
+            if self.arm == "random":  # a label of an earlier encounter in this world: same frequency, no information on this pair
+                if self.labels:
+                    mark = self.labels[int(f._uniform(a[f.KEY, i], now, 3003) * len(self.labels))]
+                else:  # first encounter of the run
+                    mark = bool(f._uniform(a[f.KEY, i], now, 3004) < FALSE_ALARM)
+            else:
+                mark = cue
+            self.labels.append(cue)  # after drawing, so the current pair's label is never its own source
+            L = self.log
+            L["encounters"] += 1
+            L["encounters true kin"] += true
+            L["applied mark"] += mark
+            L["applied mark true kin"] += mark and true
             g_kin, g_other = self.traits[num][1:]
             amount = min(g_kin if mark else g_other, w.e[i] - RESERVE)
-            if amount <= 0:
+            if amount <= 0 or num in self.skip:
                 continue
             gifts += 1
-            self.log["gifts kin" if mark else "gifts other"] += 1
-            self.log["energy given"] += amount
-            self.log["true kin"] += true
-            self.log["marked"] += mark
-            self.log["marked true kin"] += mark and true
+            self.gave[num] = amount
+            L["gifts kin" if mark else "gifts other"] += 1
+            L["energy given"] += amount
             if self.arm != "sham":
                 w.e[i] -= amount
                 w.e[j] += amount
@@ -119,7 +132,56 @@ class KinSim(c.Sim):
         return np.array([self.traits[int(n)] for n in nums]) if len(nums) else np.zeros((0, 3))
 
 
-def run(runs_dir, policy, seed, arm, steps=20000, every=250, scale=8, device="cuda", start=START):
+def withhold(sim, rng, window=WINDOW, spacing=SPACING, focals=FOCALS):
+    """Help versus withhold: up to `focals` predators that gave in the last step (far apart) each stop helping in their own copy for
+    `window` steps; the base world runs on unchanged. Per focal, copy minus base: own children born in the window and alive at its
+    end (positive: helping cost surviving children), own children born, and all descendants born.
+    Returns (results, status), status "done", "no givers" or "extinct"."""
+    w = sim.w
+    givers = np.array([n for n in map(int, w.get("num")) if n in sim.gave])
+    if not len(givers):
+        return [], "no givers"
+    idx = {int(n): q for q, n in enumerate(w.get("num"))}
+    x, y = w.get("x"), w.get("y")
+    pos = np.array([idx[n] for n in givers])
+    chosen = givers[c.spaced(x[pos], y[pos], spacing, rng)][:focals]
+    t0, alts = w.t, []
+    for n in map(int, chosen):
+        alt = sim.fork()
+        alt.skip = {n}
+        alts.append(alt)
+    for _ in range(window):
+        for s in (sim, *alts):
+            s.step()
+            if 0 in s.w.counts():
+                return [], "extinct"
+    out = []
+    for n, alt in zip(map(int, chosen), alts):
+        own, alive = [], []
+        for s in (sim, alt):
+            kids = [m for m, (mo, b) in s.tree.items() if mo == n and b > t0]
+            living = set(map(int, s.w.get("num")))
+            own.append(len(kids))
+            alive.append(sum(k in living for k in kids))
+        desc = [_descendants(s, n, t0) for s in (sim, alt)]
+        out.append({"num": n, "traits": sim.traits[n].tolist(), "age": (t0 - sim.tree[n][1]) / f.STEPS_PER_YEAR,
+                    "surviving children lost": alive[1] - alive[0], "own children lost": own[1] - own[0],
+                    "descendants lost": desc[1] - desc[0]})
+    return out, "done"
+
+
+def _descendants(sim, n, t0):
+    """Descendants of n born after t0 (each counted once)."""
+    count = 0
+    for m, b in sim.tree.values():
+        if b > t0:
+            while m >= 0 and m != n:
+                m = sim.tree[m][0]
+            count += m == n
+    return count
+
+
+def run(runs_dir, policy, seed, arm, steps=20000, every=250, scale=8, device="cuda", start=START, forks=FORKS):
     sim = KinSim(runs_dir, policy, seed, arm, scale=scale, device=device, start=start)
     rows = []
     for t in range(1, steps + 1):
@@ -136,7 +198,14 @@ def run(runs_dir, policy, seed, arm, steps=20000, every=250, scale=8, device="cu
             sim.log = dict.fromkeys(sim.log, 0)
             keep = set(map(int, sim.w.get("num"))) | _mothers(sim)
             sim.traits = {n: v for n, v in sim.traits.items() if n in keep}
-    return {"policy": policy, "seed": seed, "arm": arm, "end": "step limit", "rows": rows}
+    rng, tests, status = np.random.default_rng([seed, 41]), [], []
+    for _ in range(forks if arm != "sham" else 0):  # sham gifts move nothing, so withholding them changes nothing
+        res, st = withhold(sim, rng)
+        tests += res
+        status.append(st)
+        if st == "extinct":
+            break
+    return {"policy": policy, "seed": seed, "arm": arm, "end": "step limit", "rows": rows, "withhold": tests, "withhold status": status}
 
 
 def _mothers(sim):

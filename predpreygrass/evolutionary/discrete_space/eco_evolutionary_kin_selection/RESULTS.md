@@ -512,3 +512,22 @@ Described (means over 40 runs, 95% intervals over runs; descendants per 2.5 ener
 - `old` was chosen after seeing the first screen's data (new seeds). Up to about 10% chance that one of two screens passes by luck
   if neither effect is real; both passed with small p-values.
 - These are effects of moving energy, not Hamilton's regression b and c.
+
+## KS-04 pilot: help traits evolving (2026-12-15, exploration seed 41, policy 43; not a test)
+
+Approved by the user ("do as you suggested"). Code `ks04.py` at commit `ed122b7d` (before Codex's fixes). One run per arm, 20,000
+steps, CPU. Raw output: `data/ks04_pilot/`.
+
+| Start | Arm | onset (years) | g_kin | g_other | share helping |
+|---|---|---|---|---|---|
+| nobody helps (60, 0, 0) | kin cue | 43 | 0.99 | 0.49 | 32% |
+| | random cue | 50 | 0.19 | 1.66 | 22% |
+| | sham (no energy moves) | 56 | 0.19 | 0.65 | 17% |
+| | random birth places | 52 | 0.95 | 0.29 | 23% |
+| help at 40 (40, 1, 1) | kin cue | 35 | 0.99 | 1.35 | 39% |
+| | random cue | 51 | 2.59 | 1.22 | 23% |
+
+Reading: help rose in the sham arm too (the traits drift away from their bounds), and g_kin − g_other swung between −1.5 and +0.7 in
+arms where the cue carries no information; one run per arm cannot separate selection from drift. So the registered run
+(PREREG_KS04.md) uses 20 seed pairs per arm. The random arm here had a defect (the current label could be drawn as its own source),
+fixed before registration.

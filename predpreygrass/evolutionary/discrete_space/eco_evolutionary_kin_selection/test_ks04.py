@@ -81,12 +81,50 @@ def test_kin_cue_reads_children_and_grandchildren():
 
 
 @needs
-def test_random_cue_carries_no_kinship_but_keeps_frequency():
-    """In the random arm the applied label is drawn from the pool, so gifts marked kin are no more often true kin than others."""
-    sim = k.KinSim(RUNS, 43, 7, "random", scale=4, device=DEV, start=np.array([15.0, 1.0, 0.5]))
-    for _ in range(150):
+def test_random_cue_carries_no_kinship_the_kin_cue_does():
+    """P(applied mark | true kin) - P(applied mark | not kin): large with the kin cue, about 0 with the random cue; same mark frequency."""
+    out = {}
+    for arm in ("kin", "random"):
+        sim = k.KinSim(RUNS, 43, 7, arm, scale=4, device=DEV, start=np.array([15.0, 1.0, 0.5]))
+        for _ in range(200):
+            sim.step()
+        L = sim.log
+        n, nk = L["encounters"], L["encounters true kin"]
+        assert nk > 30 and n - nk > 30
+        out[arm] = (L["applied mark true kin"] / nk - (L["applied mark"] - L["applied mark true kin"]) / (n - nk), L["applied mark"] / n)
+    assert out["kin"][0] > 0.7 and abs(out["random"][0]) < 0.15
+    assert abs(out["kin"][1] - out["random"][1]) < 0.1
+
+
+@needs
+def test_forks_do_not_share_traits():
+    sim = k.KinSim(RUNS, 43, 5, "kin", scale=2, device=DEV)
+    alt = sim.fork()
+    n = next(iter(alt.traits))
+    alt.traits[n][1:] = 3.0
+    assert sim.traits[n][1] == 0.0
+
+
+@needs
+def test_withhold_measures_focals_and_leaves_the_base_world_its_own():
+    sim = k.KinSim(RUNS, 43, 5, "kin", scale=4, device=DEV, start=np.array([30.0, 1.0, 1.0]))
+    for _ in range(200):
         sim.step()
-    L = sim.log
-    assert L["gifts kin"] + L["gifts other"] > 50
-    marked_share = L["gifts kin"] / (L["gifts kin"] + L["gifts other"])
-    assert abs(marked_share - L["marked"] / (L["gifts kin"] + L["gifts other"])) < 0.15
+        if len(sim.gave) >= 3:
+            break
+    assert len(sim.gave) >= 3
+    ref = sim.fork()
+    out, status = k.withhold(sim, np.random.default_rng(0), window=40, spacing=20, focals=2)
+    assert status == "done" and 1 <= len(out) <= 2
+    assert all(set(r) >= {"surviving children lost", "own children lost", "descendants lost", "age", "traits"} for r in out)
+    for _ in range(40):
+        ref.step()
+    for x, y in zip(state(ref), state(sim)):  # the base world ran on as if nothing was done
+        assert np.array_equal(x, y)
+
+
+def test_descendants_counted_once():
+    class S:
+        tree = {1: (-1, 0), 2: (1, 5), 3: (2, 9), 4: (3, 12), 5: (-1, 0), 6: (5, 20)}
+
+    assert k._descendants(S, 1, 6) == 2 and k._descendants(S, 2, 0) == 2 and k._descendants(S, 5, 0) == 1
