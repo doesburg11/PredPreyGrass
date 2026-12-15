@@ -7,6 +7,12 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## Cost of help at 40-50 with fertility to 50, isolated screen (2026-12-15): not met, cost small but above 0
+
+Only 40-50-year-olds lose energy: losing 2.5 energy went with 0.073 [0.027, 0.120] fewer descendants per treated predator, against 0.68 gained by a young mother. The
+registered margin (b − 6c) was +0.24, interval including 0 (not met); the registered reading of the cost is "undecided" (neither clearly
+below 0.10 nor clearly above 0.05). Consistent with help at 40-50 being mildly costly there. See [PREREG_AGEING3.md](PREREG_AGEING3.md).
+
 ## Help by older predators, two follow-up screens (2026-12-15): both met, mainly because giving cost them little
 
 With only the giving group treated, 2.5 energy added about 0.7 descendants to a young mother and cost a predator of 50+ about 0

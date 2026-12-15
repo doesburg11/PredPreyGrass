@@ -531,3 +531,39 @@ Reading: help rose in the sham arm too (the traits drift away from their bounds)
 arms where the cue carries no information; one run per arm cannot separate selection from drift. So the registered run
 (PREREG_KS04.md) uses 20 seed pairs per arm. The random arm here had a defect (the current label could be drawn as its own source),
 fixed before registration.
+
+## Isolated screen: cost of help at 40-50 with fertility to 50, giving group treated alone (2026-12-15; [PREREG_AGEING3.md](PREREG_AGEING3.md)): S3 not met, cost undecided
+
+Approved by the user ("do as you suggested"). The first screen's world (fertility ends at 50); 40-50-year-olds give; in the cost copy only
+they lose energy, in the gift copy only young mothers get it. 40 runs, no halfway stop.
+
+- Code: commit `5222fb09`. Run: unit `ageing-screen3`, 13:29-15:14, 4 workers on the graphics card. Raw output: `data/ageing_isolated/`.
+
+| Test | Bar | Result | Verdict | Predicted |
+|---|---|---|---|---|
+| S1 viable | ≥ 36 of 40 | 40 of 40 | met | ~95% |
+| S2 storage | ≥ 50% of 40+ hold two gifts | 86% | met | ~90% |
+| S3 margin b − 6c > 0 | p < 0.05, ≥ 4 of 5 policies | +0.24 [−0.05, 0.53], p = 0.11, 5 of 5 | **not met** | ~55% |
+
+Main description (registered reading by the interval of c):
+
+| | descendants per 2.5 energy |
+|---|---|
+| gain of a helped young mother (b) | 0.68 [0.63, 0.73] |
+| loss of a treated 40-50-year-old (c), 30 forks | 0.073 [0.027, 0.120] |
+| the same, first 15 forks only (the first screen's period) | 0.108 [0.043, 0.173] |
+
+- Reading as registered: the upper bound (0.120) is not below 0.10, the lower bound (0.027) is not above 0.05: **undecided** (predicted
+  cheap ~45%, costly ~20%, undecided ~35%; c predicted about 0.05).
+- Beside the earlier screens (different seeds, no test between them): first screen, all groups treated, 0.15 [0.03, 0.27]; `early`
+  (fertility ends at 45), 0.018 [−0.04, 0.07]; here 0.073 [0.027, 0.120]. The interval here lies above 0: taking energy from 40-50-year-olds was followed
+  by fewer descendants per treated predator when fertility runs to 50 (spillovers among treated relatives possible), at a point ratio b/c of about 9 (not a registered quantity). This is consistent with
+  help at 40-50 being mildly costly in this world, between the nearly free help of predators past fertility and the costlier help of
+  younger ones; it does not separate why the first screen's estimate was higher.
+- For KS-04 (running): help given at 40-50 in that world likely carries a small direct cost, so the withhold test (T3) there can detect
+  a cost only if evolved helpers give at those ages or younger.
+
+### Limits
+
+As PREREG_AGEING2.md: energy moved by hand; half of the group treated at once (spillovers among treated relatives possible); effects of
+moving energy, not Hamilton's regression b and c.
