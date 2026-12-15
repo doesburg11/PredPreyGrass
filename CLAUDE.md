@@ -263,4 +263,5 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   **Restart (2026-12-15 evening, my decision)**: KS-04 (help by old predators) was not demonstrated and help past fertility showed no cost,
   so the goals were set afresh in `GOALS_KIN.md` on the branch: **costly help by fertile adults, given by place only (no recognition),
   in a smaller PPG world** so that the tests can finish. Milestones M0 (small world, tests finish), M1 (r x b > c measured there), M2
-  (level 2), M3 (level 1); each needs my approval; if M1 fails the line stops.
+  (level 2), M3 (level 1); each needs my approval; if M1 fails the line stops. For this line, levels 1 and 2 are tested by the growth of a rare
+  lineage over about 5 generations against neutral markers, not by full takeover (2026-12-15, my decision: takeovers take too long).
