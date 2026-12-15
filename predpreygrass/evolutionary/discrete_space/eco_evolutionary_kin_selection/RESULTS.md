@@ -625,3 +625,12 @@ ecology (fertility to 50, view 7 x 7, young 20-30). Selection over about 275 gen
 Stage 1 not demonstrated; no stage 2. The line is at its hard stop for KS-04. Possible next rung (needs the user's approval): gifts only to
 young marked as kin (recognition assumed, shuffled-cue control), to raise relatedness; it would likely still show no cost to helpers
 past fertility.
+
+## Paper screen: gifts only to young marked as kin (2026-12-15; [PAPER_KIN_ONLY.md](PAPER_KIN_ONLY.md)): not decisive, no run
+
+Asked by the user after KS-04. From earlier measurements, r x b came to at least about 3.7 times c at the upper limits of c (bar 2; cost of 50+ indistinguishable from 0), but only with two inputs assumed
+rather than measured (relatedness of marked receivers, a crude correction for competition). The same inputs imply that g_kin should
+have risen above sham in KS-04, which showed no sign of it (+0.09 [−0.17, 0.36], 10 pairs, not excluded). A kin-only rule also does not
+by itself make kin gifts more frequent (about one per helper lifetime). Judged not decisive, not a basis for a run. Predicted pass ~55%;
+met the bar conditionally, not accepted as a pass. Codex review: the competition correction and the 0.87 were unmeasured, and KS-04 does
+not exclude a response; wording fixed accordingly.

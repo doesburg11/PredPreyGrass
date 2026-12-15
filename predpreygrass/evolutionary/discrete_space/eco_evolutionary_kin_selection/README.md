@@ -7,6 +7,11 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## Paper screen, gifts only to kin (2026-12-15): not decisive, no run
+
+r x b came to at least about 3.7 times c (at the upper limits of c) only with two assumed inputs; the same inputs imply a rise of the kin gift that KS-04 did not show.
+See [PAPER_KIN_ONLY.md](PAPER_KIN_ONLY.md).
+
 ## KS-04 stage 1, help gene with kin recognition (2026-12-15): stopped at halfway for futility, not demonstrated
 
 Inherited help (onset age, gift to young marked as kin, gift to others; nobody helps at first) in four arms. At halfway (10 pairs):
