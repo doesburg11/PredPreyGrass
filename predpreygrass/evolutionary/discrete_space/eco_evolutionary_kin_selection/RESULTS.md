@@ -567,3 +567,14 @@ Main description (registered reading by the interval of c):
 
 As PREREG_AGEING2.md: energy moved by hand; half of the group treated at once (spillovers among treated relatives possible); effects of
 moving energy, not Hamilton's regression b and c.
+
+## KS-04 stage 1, registered run ([PREREG_KS04.md](PREREG_KS04.md)): running
+
+Started 2026-12-15 14:31 (unit `ks04`, 7 CPU workers, output `data/ks04/`). The halfway check passed at 19:01 (40 of 80 runs, all
+reached the step limit; the registered futility rule did not stop it).
+
+**Partial results looked at** (2026-12-15 20:20, at the user's status request; used only to update the predictions, no test, bar or
+setting changed). Halfway, 10 pairs each: T1 kin minus sham, gift size +0.09 [-0.13, 0.35], 3/5 policies; T2 kin minus random,
+g_kin - g_other +0.21 [-0.24, 0.71], 2/5 policies (within the kin arm +0.15 [-0.05, 0.38]; the sham arm shows +0.15 too); T3
+surviving own children lost by helping 0 in all 10 runs (129 focals, 22% younger than 50). Predictions after this look: T1 45% ->
+~12%, T2 30% -> ~8%, T3 25% -> ~1%, all three ~10% -> <1%.
