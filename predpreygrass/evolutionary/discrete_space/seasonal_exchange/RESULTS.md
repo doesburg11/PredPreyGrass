@@ -10,6 +10,9 @@ Since registering, the results of [specialist_exchange](../specialist_exchange/R
 **Chance of passing, now:** ~8% (registered ~12%). Basis: with a wait of 200 steps giving was not shown to cost anything (mark 1 missed), and a store of fruit may make giving cheaper still; the wait here is shorter (100 steps), which may leave
 some cost.
 
+**Looked at during the run (2026-12-15 04:20, at the user's request for a status):** step 1 (passed in all six cells), and B, C and w of the first 59 of 800 populations with gifts, of which 29 of the 400 of the main group. Nothing was
+changed because of it. Main group, where everybody gives: C 0.003 near the parent and -0.008 on a random cell, with w x B - C +0.08 and +0.04. Chance of passing lowered to ~5%.
+
 ## Cancelled before the run (2026-12-14)
 
 **No registered run was made, so there is no verdict.** The user cancelled it on 2026-12-14 at about 22:25, while it was queued (unit `seasonal-exchange`, stopped while waiting). The question in [PREREG.md](PREREG.md) is unanswered, not answered "no".
