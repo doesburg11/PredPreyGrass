@@ -389,3 +389,64 @@ birth places all relatedness measures were close to 0.
 
 **Predictions** (registered): H3a met 85%, H3b met 70%: both met. r_c about 0.3: it was 0.21. r1 - r_c about 0.05, with 20% that its interval lies wholly
 above 0.1: it was 0.12 [0.02, 0.20], not wholly above 0.1.
+
+## First screen of help by predators whose fertility fades (2026-12-15; [PREREG_AGEING.md](PREREG_AGEING.md)): stopped halfway, not met
+
+Question: with humanlike ageing (fertility fading gradually and at random from about 35 to 50 years, a wait of about 3 years
+after each birth, old-age deaths peaking at 72), is energy worth clearly more to a young mother (20-30 years) than to a predator
+of 40-50? Bar: gain of a helped mother more than 6 times the loss of a 40-50-year-old (r·b ≥ 2c at r = 1/3). No help gene:
+energy is moved by hand in copies of the world, and the effect is counted in all descendants born in the next 200 steps (80 years).
+
+- Code: commit `af2ca0e9` (Codex review before the run: three defects fixed, see the registration). Run: unit `ageing-screen`,
+  06:41-06:55, 4 workers on the graphics card; command in PREREG_AGEING.md.
+- Raw output: `data/ageing/runs.jsonl.gz`, verdict `data/ageing/verdict.json`.
+- **Halfway kill rule applied**: after 10 runs (policies 43-47, seeds i = 0, 1) the mean S3 margin was −0.20, not above 0. Stopped;
+  the registered verdict of S3 and S3b is "not met". The other 10 runs were not run.
+
+| Test | Bar | Result | Verdict | Predicted |
+|---|---|---|---|---|
+| S1 viable | 18 of 20 registered; the judge scaled it to 9 of 10 at the halfway stop (not stated in the registration) | 10 of 10 | met at the interim only; the full test was not reached | met, ~95% |
+| S2 storage | ≥ 50% of 40+ hold more than two gifts | 86% | met | met, ~90% |
+| S3 mothers | margin b − 6c > 0 | −0.20 (runs −2.36 to +1.91) | not met (stopped) | ~45% |
+| S3b newborns | margin > 0 | −0.67 | not met (stopped) | ~5% |
+
+Described (10 runs, 15 forks each; means over runs with 95% intervals over runs):
+
+| | descendants per 2.5 energy |
+|---|---|
+| gain of a helped mother (20-30 years) | 0.70 [0.63, 0.78] |
+| gain of a helped newborn | 0.23 [0.02, 0.42] |
+| loss, predators 20-30 | 0.54 [0.42, 0.66] |
+| loss, 30-40 | 0.23 [0.04, 0.41] |
+| loss, 40-50 | 0.15 [0.03, 0.27] |
+| loss, 50+ | 0.07 [−0.03, 0.16] |
+
+- Ratio of the pooled gain of mothers to the pooled loss at 40-50: 4.7 (no bootstrap interval: in some resamples the pooled loss
+  was not above 0). The loss at 40-50 varied strongly between runs (−0.19 to +0.49), and the factor 6 multiplies that noise.
+- About 490 predators and 2,930 prey. Median energy: 8.8 (20-30), 8.3 (30-40), 8.8 (40-50), 12.2 (50+).
+- Opportunity and cue: a 40-50-year-old has on average 0.28 newborns (up to 35 steps old) and 0.10 young mothers within its
+  7 × 7 view; 46% of those newborns and 19% of those mothers are its own descendants.
+
+### Reading
+
+- A gift to a young mother adds about 0.7 descendants; taking the same energy from a 40-50-year-old costs it about 0.15
+  (including grandchildren through living children, since the fix to the descendant count). So energy is worth about 4-5 times
+  more to the young mother, less than the registered 6 times. By the bare rule (r·b > c) at r = 1/3, 0.23 against 0.15 would be
+  positive, but without the registered room to spare and with a wide interval on c. One plausible reading: in this world fading
+  fertility still leaves 40-50-year-olds some births (relative fertility 0.36-0.05 there), so their energy is not yet free.
+- Predators of 50+ hold the most energy and lose least by giving (0.07, interval including 0). This was not a registered test
+  and was seen after the result; it suggests, but does not show, that the oldest predators are the better candidate helpers.
+- Help can only reach young that are near. At a fork a 40-50-year-old had on average 0.10 young mothers in view, and only one in five of
+  those was its own descendant, so help given without recognition would mostly reach non-descendants. The relatedness of such
+  receivers was not measured here; if it is below the 1/3 of next-door neighbours in KS-03, b/c of 4.7 leaves less room. A cue
+  that lets the helper recognise its descendants (the user's design for KS-04) could raise it, if help came to be restricted to
+  them; not tested.
+- Newborns gain little (0.23, interval from 0.02), as in the pilot.
+- The partial results were looked at only through the registered halfway rule; nothing in the registration was changed.
+
+### Limits
+
+- Energy is moved by hand and only once per fork; a help gene would give repeatedly and to chosen receivers.
+- Gift and cost are measured in different copies; interactions are not measured.
+- Only half the registered runs; the stop was by the registered rule.
+- These are effects of moving energy, not Hamilton's regression b and c.

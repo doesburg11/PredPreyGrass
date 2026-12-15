@@ -7,6 +7,14 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## Help by predators whose fertility fades: first screen (2026-12-15), stopped halfway, not met
+
+With humanlike ageing (fertility fading gradually and at random, a wait after each birth, old-age deaths), energy moved by hand in
+copies of the world: 2.5 energy added about 0.7 descendants to a young mother (20-30 years) and cost a predator of 40-50 about 0.15,
+about 4.7 times; the registered bar was 6 times (room for Hamilton's rule at r = 1/3), and the halfway kill rule stopped the run. A
+40-50-year-old seldom has a young mother in view (0.10 on average at a fork), and one in five of those is its own descendant. Predators of 50+
+lost least (0.07; not a registered test). No help gene yet. See [PREREG_AGEING.md](PREREG_AGEING.md) and RESULTS.md, last section.
+
 ## KS-03 with predators (2026-12-15): competition is local; relatives bear part of it, both tests met
 
 Removing predators from copies of the world: the extra prey per predator was greatest among next-door neighbours and fell with distance (most of the total

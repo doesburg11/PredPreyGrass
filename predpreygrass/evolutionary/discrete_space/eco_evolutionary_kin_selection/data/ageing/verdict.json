@@ -1,0 +1,80 @@
+{
+ "S1 viable": {
+  "runs complete": 10,
+  "needed": 9,
+  "verdict": "met"
+ },
+ "S2 storage": {
+  "share of 40+ with more than two gifts": 0.8640784368227601,
+  "needed": 0.5,
+  "verdict": "met"
+ },
+ "S3 mothers": {
+  "valid": false,
+  "runs": 10,
+  "p": 1.0,
+  "stopped_halfway": true,
+  "p_holm": 1.0,
+  "verdict": "not met"
+ },
+ "S3b newborns": {
+  "valid": false,
+  "runs": 10,
+  "p": 1.0,
+  "stopped_halfway": true,
+  "p_holm": 1.0,
+  "verdict": "not met"
+ },
+ "described": {
+  "runs": 10,
+  "predators": 491.88,
+  "prey": 2927.7933333333335,
+  "gain per helped mother": [
+   0.6975381751418479,
+   0.6253876569321004,
+   0.7751387236234525
+  ],
+  "gain per helped newborn": [
+   0.22761990674311666,
+   0.016776789131546902,
+   0.42079001984950465
+  ],
+  "loss per treated predator, by age": {
+   "20-30": [
+    0.5374535663387154,
+    0.419090831390078,
+    0.6604720098627311
+   ],
+   "30-40": [
+    0.22930538648506174,
+    0.03862237715482239,
+    0.40762802632085315
+   ],
+   "40-50": [
+    0.14949833542461577,
+    0.027069665970800495,
+    0.269245274505592
+   ],
+   "50+": [
+    0.06707253408968118,
+    -0.02867754494596912,
+    0.161341867001245
+   ]
+  },
+  "b mothers / c 40-50": [
+   4.665859142582762,
+   null,
+   null
+  ],
+  "newborns within view per predator of 40-50": 0.28083554376657827,
+  "share of those that are its own descendants (newborns)": 0.45808736717827625,
+  "mothers within view per predator of 40-50": 0.10278514588859416,
+  "share of those that are its own descendants (mothers)": 0.19462365591397848,
+  "median energy by age": {
+   "20-30": 8.769433333333387,
+   "30-40": 8.295700000000068,
+   "40-50": 8.769633333333418,
+   "50+": 12.184433333333464
+  }
+ }
+}
