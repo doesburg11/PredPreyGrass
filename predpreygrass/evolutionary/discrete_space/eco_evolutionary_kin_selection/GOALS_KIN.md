@@ -58,7 +58,7 @@ earlier); help in catching prey (raises the food brought in, not only moved; ent
 
 ## Budget and hard stop
 
-Proposed, to be agreed: M0 and M1 at most 3 attempts each; if M1 fails, the line stops (no tuning downward). M2 and M3 one registered
+Agreed by the user (2026-12-15): M0 and M1 at most 3 attempts each; if M1 fails, the line stops (no tuning downward). M2 and M3 one registered
 attempt each. Compute: about one night per milestone.
 
 ## Eight entry checks (CLAUDE.md section 3), status now
