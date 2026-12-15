@@ -260,3 +260,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   earlier "at least 3 times the cost", which ignored r. Meeting the condition allows a proposal, not a start: that still
   needs my approval and the eight checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
   its world of about 21 prey is too small: chance often beats even a large advantage.
+  **Restart (2026-12-15 evening, my decision)**: KS-04 (help by old predators) was not demonstrated and help past fertility showed no cost,
+  so the goals were set afresh in `GOALS_KIN.md` on the branch: **costly help by fertile adults, given by place only (no recognition),
+  in a smaller PPG world** so that the tests can finish. Milestones M0 (small world, tests finish), M1 (r x b > c measured there), M2
+  (level 2), M3 (level 1); each needs my approval; if M1 fails the line stops.
