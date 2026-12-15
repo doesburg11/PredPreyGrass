@@ -7,6 +7,13 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## Predators that inherit, in a larger world (2026-12-15): all four tests met
+
+The user's plan: Codex's steps with the roles swapped. Predators inherit their network (starting from the trained one) and an allele; prey keep a frozen trained policy; 200 x 200
+cells, about 1,250 predators. A 2% energy saving spread (0.66 against 0.50), random birth places removed relatedness of neighbours (0.35 to 0.00), and selection slowed the decay of the
+inherited networks (0.43 against the trained network, below the trained one; drifted ones 0.10); it did not improve them. Still no helping in any run.
+See [PREREG_PREDATORS.md](PREREG_PREDATORS.md) and RESULTS.md, last section. A video of predator families: `python -m ...visualize` ([visualize.py](visualize.py)).
+
 ## Status (2026-12-14): run; both predictions met, in a world that loses its predators
 
 | | question | result (20 seed pairs) |

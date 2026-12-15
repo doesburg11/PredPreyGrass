@@ -279,3 +279,50 @@ larger population. That is a judgement, not a result.
 
 After the run Codex recomputed all averages, intervals, the p-value and the verdict and confirmed them. Two descriptions were
 corrected: how extinct runs are counted, and the comparison with the heuristic.
+
+## Predators that inherit, in a world 8 times wider (2026-12-15; [PREREG_PREDATORS.md](PREREG_PREDATORS.md))
+
+The user's plan: Codex's KS-00 to KS-05 with the roles swapped. Predators inherit (their policy network and an allele), prey keep one frozen trained policy, and the world is
+200 x 200 cells instead of 25 x 25, with about 1,250 predators and 1,250 prey. Code: `fast_world.py` (the engine's rules, compiled), `predators.py`, `predator_runs.py`.
+Registered in commit `867596cb`; after a crash for lack of graphics memory in the long runs, resumed in `9a548735` with the saved short runs (note in the registration).
+Raw output: [data/predators/runs.jsonl.gz](data/predators/runs.jsonl.gz), verdict: [data/predators/verdict.json](data/predators/verdict.json).
+
+```sh
+python -m predpreygrass.evolutionary.discrete_space.eco_evolutionary_kin_selection.predator_runs --runs-dir <base_environment_discrete/runs> --out <new folder> --workers 3
+```
+
+**KS-00 (tests):** replaying the engine's actions in the compiled world gives the engine's positions, energies, grid and observations exactly, with three trained policies over 600 steps
+and in four crowded worlds. The start (where founders and grass are placed) is drawn differently, so this checks the rules, not the start.
+
+| test | treatment | control | difference [95% interval] | policies in the right direction | verdict |
+| --- | --- | --- | --- | --- | --- |
+| KS-01a: allele that saves 10% energy, share at step 2,000 | 0.979 | 0.496 | +0.484 [0.453, 0.515] | 5 of 5 | **met** |
+| KS-01a: allele that saves 2% | 0.664 | 0.496 | +0.168 [0.134, 0.203] | 5 of 5 | **met** |
+| KS-01b: evolved (against drifted) networks, share in a contest with the trained one | 0.427 | 0.096 | +0.331 [0.291, 0.374] | 5 of 5 | **met** |
+| KS-02: relatedness of neighbours, birth on a random cell (against next to the mother) | -0.001 | 0.349 | -0.350 [-0.361, -0.339] | 5 of 5 | **met** |
+
+40 seed pairs each (20 for KS-01b); all p (Holm, four tests) below 0.0001. No species died out in any of the 200 runs or the 40 contests.
+
+### Reading
+
+- **Selection is visible at this size.** In the original world (about 21 prey) an allele that halved its bearer's energy loss still lost to chance in 56 of 200 runs. Here an
+  advantage of 2% moved the share from about one half to two thirds in 2,000 steps. This shows that a small direct advantage is measured; whether costly help, whose effects fall
+  on others and may depend on how common it is, can be measured as well is not tested.
+- **Selection slowed the decay of inherited networks; it did not improve them.** Without selection, mutations made the networks much worse (0.10 against the trained one). With selection, the evolved networks
+  held 0.43 [0.38, 0.47] against the trained one: below one half, so after 10,000 steps they were somewhat worse than where they started, not better. Selection removes bad
+  mutations; there is no sign that it finds better behaviour in this time. Behaviour new to the trained policy, such as help, would have to arise against that.
+- **Predators live near relatives** (0.35 more often the same founder than random pairs, on a scale from 0 to 1) because they are born next to their mother. This is clustering of ancestry that could
+  support kin selection; it says nothing yet about relatedness at a helping allele or about Hamilton's rule. Nobody
+  was given a preference for relatives. As before, clustering alone is not kin selection: nobody helps anybody in any of these runs.
+- In the long runs only about 6 (evolving) or 7 (drifting) of the 384 founder lineages were left after 10,000 steps. Relatedness counted by founder then says little; later steps (KS-03 onwards) need
+  relatedness from the family tree.
+
+### Limits
+
+1. One world size, one mutation size (0.03 of each layer's spread), 10,000 steps. The mutation size was chosen in exploration, with seeds below 1,000.
+2. The effects were known from that exploration before registering (stated there); these runs check them on new seeds and all five policies.
+3. Children are copies of one parent. Every predator acts by its own network; prey share one, frozen, trained without the changes made here.
+4. Animals act in a new random order every step, not in the engine's alphabetical order; population sizes were close under both orders in exploration.
+5. KS-01b shows that selection acts on inherited networks by removing worse ones. It does not show that it can build new behaviour.
+
+**Predictions:** KS-01a 10% met (98%), 2% met (90%), KS-01b met (92%), KS-02 met (98%); "evolved clearly better than the trained network" (10%): not so.
