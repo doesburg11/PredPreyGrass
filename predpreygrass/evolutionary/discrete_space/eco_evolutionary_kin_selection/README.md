@@ -7,6 +7,16 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## KS-04 stage 1, help gene with kin recognition (2026-12-15): stopped at halfway for futility, not demonstrated
+
+Inherited help (onset age, gift to young marked as kin, gift to others; nobody helps at first) in four arms. At halfway (10 pairs):
+no detectable excess of help over a sham arm where gifts move no energy (+0.09 [−0.13, 0.35]); kin got no detectably more than with a
+random cue (+0.21 [−0.24, 0.71]; the within-arm kin gap, +0.15, was the same in the sham arm); no surviving-child cost to helpers was
+observed (0 in all runs; mean age 58), so costly help was not demonstrated. Help went with about 75 more predators, with the kin and
+with the random cue (abundance, not a shown reproductive benefit). Stopped by the user on my advice for futility; registered tests
+incomplete, stage 1 not demonstrated. See [PREREG_KS04.md](PREREG_KS04.md)
+and RESULTS.md, last section.
+
 ## Cost of help at 40-50 with fertility to 50, isolated screen (2026-12-15): not met, cost small but above 0
 
 Only 40-50-year-olds lose energy: losing 2.5 energy went with 0.073 [0.027, 0.120] fewer descendants per treated predator, against 0.68 gained by a young mother. The
@@ -20,8 +30,7 @@ With only the giving group treated, 2.5 energy added about 0.7 descendants to a 
 5 of 5 policies). Consistent with energy of predators that can hardly reproduce being worth little to their own descendants here: help
 by them would be cheap, with at most a weak dilemma (close to the easy case), not yet costly help and not yet kin selection. Each screen changed two things
 against the first (group or world, and isolated treatment), so the reason for the low cost is not isolated. See
-[PREREG_AGEING2.md](PREREG_AGEING2.md) and RESULTS.md, last section. Next, proposed and awaiting the user's approval: KS-04, a help gene whose
-starting age evolves, with kin recognition ([PROPOSAL_KS04.md](PROPOSAL_KS04.md)).
+[PREREG_AGEING2.md](PREREG_AGEING2.md) and RESULTS.md, last section. Next: KS-04 (see the section above).
 
 ## Help by predators whose fertility fades: first screen (2026-12-15), stopped halfway, not met
 

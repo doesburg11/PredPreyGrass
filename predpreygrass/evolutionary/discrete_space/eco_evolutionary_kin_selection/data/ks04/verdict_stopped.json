@@ -1,0 +1,246 @@
+{
+ "stopped": "by the user at halfway, 2026-12-15 20:25, for futility (registered kill rule did not fire)",
+ "verdict (judge, stopped=True)": {
+  "runs complete per arm": {
+   "kin": 10,
+   "random": 10,
+   "sham": 10,
+   "scatter": 10
+  },
+  "T1 help above drift": {
+   "valid": true,
+   "pairs": 10,
+   "mean": 0.09088833107607036,
+   "interval": [
+    -0.13123183840325178,
+    0.34536442016003627
+   ],
+   "p": 1.0,
+   "by_policy": {
+    "43": -0.005289760087344886,
+    "44": 0.19758732633093978,
+    "45": -0.06137487740497111,
+    "46": 0.07716598734966978,
+    "47": 0.24635297919205823
+   },
+   "policies": 3,
+   "right_way": true,
+   "stopped_halfway": true,
+   "p_holm": 1.0,
+   "verdict": "not met"
+  },
+  "T2 recognition used": {
+   "valid": true,
+   "pairs": 10,
+   "mean": 0.2076281254050732,
+   "interval": [
+    -0.2414763198959329,
+    0.7072259823861147
+   ],
+   "p": 1.0,
+   "by_policy": {
+    "43": 0.8804544061518598,
+    "44": -0.3200931635952072,
+    "45": -0.11965694378940492,
+    "46": -0.08881662501057211,
+    "47": 0.6862529532686903
+   },
+   "policies": 2,
+   "right_way": false,
+   "kin arm g_kin - g_other": {
+    "mean": 0.14825571913897675,
+    "interval": [
+     -0.05359112567043602,
+     0.38388687773954133
+    ]
+   },
+   "random cue leak": 0.01067376047404514,
+   "stopped_halfway": true,
+   "p_holm": 1.0,
+   "verdict": "not met"
+  },
+  "T3 help costs the helper": {
+   "valid": true,
+   "runs": 10,
+   "focals": 129,
+   "mean": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "right_way": false,
+   "policies": null,
+   "share of focals younger than 50": 0.21705426356589147,
+   "stopped_halfway": true,
+   "p_holm": 1.0,
+   "verdict": "not met"
+  },
+  "described": {
+   "kin": {
+    "mean onset": 48.822535153589925,
+    "mean g_kin": 0.7024835747768365,
+    "mean g_other": 0.5542278556378598,
+    "share helping": 0.24112289356114788,
+    "kin minus other": 0.14825571913897675,
+    "predators": 473.76875,
+    "prey": 3124.26875
+   },
+   "random": {
+    "mean onset": 48.91687885261486,
+    "mean g_kin": 0.6693234522789854,
+    "mean g_other": 0.7286958585450817,
+    "share helping": 0.242000194508511,
+    "kin minus other": -0.05937240626609641,
+    "predators": 478.1,
+    "prey": 3125.16875
+   },
+   "sham": {
+    "mean onset": 50.85211436559686,
+    "mean g_kin": 0.6100720146701177,
+    "mean g_other": 0.464862753592438,
+    "share helping": 0.21935900828324528,
+    "kin minus other": 0.14520926107767973,
+    "predators": 398.95625,
+    "prey": 3339.73125
+   },
+   "scatter": {
+    "mean onset": 53.167887159479505,
+    "mean g_kin": 0.6200364527348037,
+    "mean g_other": 0.495542207482986,
+    "share helping": 0.18697776821367668,
+    "kin minus other": 0.12449424525181765,
+    "predators": 634.7875,
+    "prey": 2453.69375
+   },
+   "onset, kin minus sham (paired)": {
+    "valid": true,
+    "pairs": 10,
+    "mean": -2.0295792120069356,
+    "interval": [
+     -6.473517483260103,
+     2.1947481443498584
+    ],
+    "p": 0.4068879655601722,
+    "by_policy": {
+     "43": -2.9696696857569194,
+     "44": 6.7157328542754655,
+     "45": -8.663419683515414,
+     "46": -3.630258715632614,
+     "47": -1.6002808294051967
+    },
+    "policies": 1,
+    "right_way": false
+   },
+   "onset, kin minus random (paired)": {
+    "valid": true,
+    "pairs": 10,
+    "mean": -0.09434369902493955,
+    "interval": [
+     -3.8848786488713336,
+     3.8108075436592332
+    ],
+    "p": 0.9645301773491133,
+    "by_policy": {
+     "43": -7.611841745071114,
+     "44": -0.9782038896957879,
+     "45": -0.45973935817972844,
+     "46": 2.8318417841578984,
+     "47": 5.746224713664034
+    },
+    "policies": 2,
+    "right_way": false
+   },
+   "kin minus other, kin minus scatter (paired)": {
+    "valid": true,
+    "pairs": 10,
+    "mean": 0.023761473887159067,
+    "interval": [
+     -0.23432159807992037,
+     0.2650069536471021
+    ],
+    "p": 0.8477807610961945,
+    "by_policy": {
+     "43": 0.3867170306625541,
+     "44": -0.0706929533545566,
+     "45": 0.015820312491595608,
+     "46": 0.14216985470096982,
+     "47": -0.35520687506476756
+    },
+    "policies": 3,
+    "right_way": true
+   },
+   "kin arm withhold: own children lost per focal": -0.023255813953488372,
+   "kin arm withhold: descendants lost per focal": 0.3023255813953488,
+   "kin arm withhold, focals younger than 50": {
+    "valid": true,
+    "runs": 9,
+    "focals": 129,
+    "mean": 0.0,
+    "interval": [
+     0.0,
+     0.0
+    ],
+    "p": 1.0,
+    "right_way": false,
+    "policies": null,
+    "share of focals younger than 50": 0.21705426356589147
+   },
+   "withhold copies died out (runs)": 0
+  }
+ },
+ "halfway tests unadjusted": {
+  "T1": {
+   "valid": true,
+   "pairs": 10,
+   "mean": 0.09088833107607036,
+   "interval": [
+    -0.13123183840325178,
+    0.34536442016003627
+   ],
+   "p": 0.5208123959380203,
+   "by_policy": {
+    "43": -0.005289760087344886,
+    "44": 0.19758732633093978,
+    "45": -0.06137487740497111,
+    "46": 0.07716598734966978,
+    "47": 0.24635297919205823
+   },
+   "policies": 3,
+   "right_way": true
+  },
+  "T2": {
+   "valid": true,
+   "pairs": 10,
+   "mean": 0.2076281254050732,
+   "interval": [
+    -0.2414763198959329,
+    0.7072259823861147
+   ],
+   "p": 0.4490627546862266,
+   "by_policy": {
+    "43": 0.8804544061518598,
+    "44": -0.3200931635952072,
+    "45": -0.11965694378940492,
+    "46": -0.08881662501057211,
+    "47": 0.6862529532686903
+   },
+   "policies": 2,
+   "right_way": true
+  },
+  "T3": {
+   "valid": true,
+   "runs": 10,
+   "focals": 129,
+   "mean": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "right_way": false,
+   "policies": null,
+   "share of focals younger than 50": 0.21705426356589147
+  }
+ }
+}

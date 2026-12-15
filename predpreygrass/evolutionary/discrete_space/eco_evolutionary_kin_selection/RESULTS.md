@@ -568,13 +568,60 @@ Main description (registered reading by the interval of c):
 As PREREG_AGEING2.md: energy moved by hand; half of the group treated at once (spillovers among treated relatives possible); effects of
 moving energy, not Hamilton's regression b and c.
 
-## KS-04 stage 1, registered run ([PREREG_KS04.md](PREREG_KS04.md)): running
+## KS-04 stage 1, registered run ([PREREG_KS04.md](PREREG_KS04.md)): stopped at halfway by the user for futility; registered tests incomplete, stage 1 not demonstrated
 
-Started 2026-12-15 14:31 (unit `ks04`, 7 CPU workers, output `data/ks04/`). The halfway check passed at 19:01 (40 of 80 runs, all
-reached the step limit; the registered futility rule did not stop it).
+**What was tested.** Predators carry three inherited help traits (onset age, gift to young marked as own child or grandchild, gift to
+other young; founders: nobody helps). After each step, predators past their onset with energy above 5 give one gift to a random young
+predator (20-30 years) in view. Four arms on the same seeds: kin cue, random cue, sham (no energy moves), scatter (newborns on a random
+cell). T1: gift size kin minus sham; T2: g_kin − g_other, kin minus random (plus the within-arm interval above 0); T3: surviving own
+children a helper loses by helping (withhold copies).
 
-**Partial results looked at** (2026-12-15 20:20, at the user's status request; used only to update the predictions, no test, bar or
-setting changed). Halfway, 10 pairs each: T1 kin minus sham, gift size +0.09 [-0.13, 0.35], 3/5 policies; T2 kin minus random,
-g_kin - g_other +0.21 [-0.24, 0.71], 2/5 policies (within the kin arm +0.15 [-0.05, 0.38]; the sham arm shows +0.15 too); T3
-surviving own children lost by helping 0 in all 10 runs (129 focals, 22% younger than 50). Predictions after this look: T1 45% ->
-~12%, T2 30% -> ~8%, T3 25% -> ~1%, all three ~10% -> <1%.
+**Run.** Started 2026-12-15 14:31 (unit `ks04`, 7 CPU workers, branch `research/kin-selection-ks00-02`, code at `7e75521d`, command in
+PREREG_KS04.md), output `data/ks04/runs.jsonl.gz` (40 runs) and `data/ks04/verdict_stopped.json`. Halfway (40 of 80 runs, all reached
+20,000 steps, no withhold copy died out) at 19:01; the registered futility rule did not stop it (T1 and T2 both pointed the right way).
+At 20:20 the partial results were looked at for a status request (only the predictions were updated; nothing registered was changed).
+At 20:25 **the user stopped the run** on my advice for futility (chance of meeting all tests below 1%, T3 decided at a cost of
+0 in all runs, and a miss would not change the next decision). The registered halfway rule did not fire, and the registered tests need
+18 pairs; so this is not a completed registered negative result: **registered tests incomplete; stage 1 not demonstrated**. The
+software applies "not met" to a stopped run (column below), as an administrative outcome.
+
+**Results at halfway** (10 pairs per test, 5 policies x 2 seeds; unadjusted):
+
+| Test | Result | Policies right way | Verdict (software, stopped run) | Predicted chance | Outcome |
+|---|---|---|---|---|---|
+| T1 help above drift (gift kin − sham) | +0.09 [−0.13, 0.35], p 0.52 | 3/5 | not met | ~45% | not demonstrated |
+| T2 recognition used (g_kin − g_other, kin − random) | +0.21 [−0.24, 0.71], p 0.45 | 2/5 | not met | ~30% | not demonstrated |
+| T2 within the kin arm | +0.15 [−0.05, 0.38] (sham arm +0.15 too) | | | | |
+| T3 surviving own children lost by helping | 0 in all 10 runs (129 helpers, mean age 58, 22% under 50) | | not met | ~25% | not demonstrated |
+| All three | | | | ~10% | not demonstrated |
+
+Random-cue leak 0.011 (below 0.10, T2 would have been valid).
+
+**Described.** Mean gift size: kin 0.63, random 0.70, sham 0.54, scatter 0.56; share of predators helping 0.19-0.24 in all arms; onset
+kin − sham −2.0 years [−6.5, 2.2]. Own children lost per helper −0.02 [−0.06, 0]; all descendants born in the 200-step window +0.32
+[−0.20, 0.90] (copy without helping minus base; interval includes 0). Predators: kin 474, random 478, sham 399, scatter 635; kin minus
+sham +75 [29, 135], 5/5 policies, and random minus sham about the same (+79).
+
+### Reading
+
+- Gift size showed no detectable excess over the sham arm, where gifts move no energy but mutation from the bounds is the same; this
+  is consistent with drift. Ten pairs cannot rule out weak selection for the help gene.
+- Kin got slightly more than others within the kin arm (+0.15), but the sham arm shows the same gap (+0.15), so the gap is consistent
+  with drift; use of the cue was not shown.
+- No surviving-child cost was observed over the next 200 steps (0 in all runs; most helpers were past fertility, mean age 58). Costly
+  help, and so a dilemma, was not demonstrated; this does not show that help costs nothing (all descendants: +0.32, interval
+  including 0).
+- Moving energy to young predators went with more predators in the world (about +75 against sham, with the kin and with the random
+  cue): higher predator abundance, not a demonstrated reproductive benefit, and no detectable advantage for the help gene.
+- Relatedness was low: only about 1 in 6 gifts reached true kin in the pilot (gifts go to a random young predator in view).
+
+### Limits
+
+Half the registered runs (10 pairs instead of 20); the stop was the user's decision on my advice, not a registered rule. Single
+ecology (fertility to 50, view 7 x 7, young 20-30). Selection over about 275 generations; a weaker effect could need longer.
+
+### Decision
+
+Stage 1 not demonstrated; no stage 2. The line is at its hard stop for KS-04. Possible next rung (needs the user's approval): gifts only to
+young marked as kin (recognition assumed, shuffled-cue control), to raise relatedness; it would likely still show no cost to helpers
+past fertility.
