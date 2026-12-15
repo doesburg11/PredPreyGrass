@@ -104,9 +104,9 @@ def test_describe_copes_with_untreated_groups():
 
 
 def test_screens_have_their_own_seeds_and_halfway():
-    assert a.interim("first") == 2 and a.interim("old") == a.interim("early") == 4
+    assert a.interim("first") == 2 and a.interim("old") == a.interim("early") == a.interim("isolated") == 4
     seeds = {a.seed_of(k, i, s) for s in a.SCREENS for k, i in a.jobs(s)}
-    assert len(seeds) == sum(len(a.jobs(s)) for s in a.SCREENS) == 100
+    assert len(seeds) == sum(len(a.jobs(s)) for s in a.SCREENS) == 140
 
 
 def test_first_screen_verdict_reproduces():

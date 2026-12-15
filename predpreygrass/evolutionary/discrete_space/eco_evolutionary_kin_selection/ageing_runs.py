@@ -1,4 +1,4 @@
-"""Registered runs and tests of the ageing screens (no help gene): `first` (PREREG_AGEING.md), `old` and `early` (PREREG_AGEING2.md)."""
+"""Registered runs and tests of the ageing screens (no help gene): `first` (PREREG_AGEING.md), `old` and `early` (PREREG_AGEING2.md), `isolated` (PREREG_AGEING3.md)."""
 import argparse
 import gzip
 import json
@@ -14,7 +14,8 @@ POLICIES = (43, 44, 45, 46, 47)
 # In `old` and `early` only the giving group loses energy and only mothers get gifts (no newborn test), so effects do not mix in a copy.
 SCREENS = {"first": {"seed": 4000, "seeds": 4, "forks": 15, "giver": "40-50", "ageing": True, "only": False},
            "old": {"seed": 5000, "seeds": 8, "forks": 30, "giver": "50+", "ageing": True, "only": True},
-           "early": {"seed": 6000, "seeds": 8, "forks": 30, "giver": "40-50", "ageing": 45.0, "only": True}}
+           "early": {"seed": 6000, "seeds": 8, "forks": 30, "giver": "40-50", "ageing": 45.0, "only": True},
+           "isolated": {"seed": 7000, "seeds": 8, "forks": 30, "giver": "40-50", "ageing": True, "only": True, "halfway": False}}  # PREREG_AGEING3.md
 SETTINGS = {"scale": 8, "sigma": 0.03, "burn": 1500, "window": 200}
 FACTOR = 6  # r x b at least twice c, with r about 1/3: b at least 6 c
 ALPHA, MIN_POLICIES, MIN_RUNS, MIN_STORE = 0.05, 4, 18, 0.5
@@ -167,7 +168,7 @@ def main():
                 f.writelines(json.dumps(r) + "\n" for r in new)
         rows += new
         print(len(rows), "runs done", flush=True)
-        if batch == first and futile(new, a.screen):
+        if batch == first and SCREENS[a.screen].get("halfway", True) and futile(new, a.screen):
             print("stopped halfway")
             stopped = True
             break
