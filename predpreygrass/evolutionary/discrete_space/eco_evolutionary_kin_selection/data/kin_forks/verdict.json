@@ -1,0 +1,73 @@
+{
+ "worlds complete": 20,
+ "focals": 640,
+ "F1 kin-only giving raises family": {
+  "valid": true,
+  "worlds": 20,
+  "mean": 0.940625,
+  "interval": [
+   0.6077734375,
+   1.3141015624999994
+  ],
+  "p": 2.9999850000749997e-05,
+  "by_policy": {
+   "43": 1.078125,
+   "44": 1.0546875,
+   "45": 0.8125,
+   "46": 0.9609375,
+   "47": 0.796875
+  },
+  "policies": 5,
+  "right_way": true,
+  "p_holm": 5.9999700001499995e-05,
+  "verdict": "met"
+ },
+ "F2 kin-only beats giving to anyone": {
+  "valid": true,
+  "worlds": 20,
+  "mean": 0.6296875,
+  "interval": [
+   0.2796875,
+   0.9703125
+  ],
+  "p": 0.002994985025074875,
+  "by_policy": {
+   "43": 0.71875,
+   "44": 1.0,
+   "45": 0.9296875,
+   "46": 0.21875,
+   "47": 0.28125
+  },
+  "policies": 5,
+  "right_way": true,
+  "p_holm": 0.002994985025074875,
+  "verdict": "met"
+ },
+ "described": {
+  "kin minus none, family, 50": 0.465625,
+  "any minus none, family, 50": 0.3328125,
+  "kin minus none, family, 100": 0.778125,
+  "any minus none, family, 100": 0.3953125,
+  "kin minus none, family, 200": 0.940625,
+  "any minus none, family, 200": 0.3109375,
+  "kin minus none, own, 50": 0.2421875,
+  "any minus none, own, 50": 0.15625,
+  "kin minus none, own, 100": 0.309375,
+  "any minus none, own, 100": 0.128125,
+  "kin minus none, own, 200": 0.165625,
+  "any minus none, own, 200": -0.015625,
+  "kin gifts per focal": 3.0609375,
+  "kin gifts to family per focal": 3.0609375,
+  "kin gifts to own descendants per focal": 1.6546875,
+  "kin energy given per focal": 6.373171875000094,
+  "any gifts per focal": 3.1640625,
+  "any gifts to family per focal": 1.9671875,
+  "any gifts to own descendants per focal": 1.009375,
+  "any energy given per focal": 6.635609375000092,
+  "share of focals giving at least once, kin": 0.571875,
+  "focal age": 61.677499999999995,
+  "base family": 7.6296875,
+  "kin minus none, family, focals that gave": 1.644808743169399,
+  "rounds not done": 0
+ }
+}

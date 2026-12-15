@@ -635,8 +635,40 @@ by itself make kin gifts more frequent (about one per helper lifetime). Judged n
 met the bar conditionally, not accepted as a pass. Codex review: the competition correction and the 0.87 were unmeasured, and KS-04 does
 not exclude a response; wording fixed accordingly.
 
-## Kin-only forks, best case ([PREREG_KIN_FORKS.md](PREREG_KIN_FORKS.md)): running
+## Kin-only forks, best case ([PREREG_KIN_FORKS.md](PREREG_KIN_FORKS.md)): F1 and F2 met
 
-Started 2026-12-15 21:04 (unit `kin-forks`, code `d244f559`). Halfway (10 worlds) at 22:01, not stopped. **Partial results looked at**
-(22:52, at the user's status request; only predictions updated, nothing registered changed): F1 kin − none +0.93 family members
-[0.53, 1.34], 5/5 policies; F2 kin − any +0.68 [0.26, 1.12], 5/5. Predictions: F1 ~40% -> ~85%, F2 ~30% -> ~70%, both ~25% -> ~65%.
+**What was tested.** In KS-04's world with nobody else helping, single predators aged 50+ (past fertility) were followed in matched
+copies for 200 steps: giving 2.5 energy per step only to family (descendants of their grandmother; full recognition; receivers under 30;
+reach 21 x 21), giving the same to anyone within reach on the same condition, or giving nothing. Outcome: living family members at
+step 200, copy minus base.
+
+**Run.** 2026-12-15 21:04-23:04, unit `kin-forks`, code `d244f559`, 20 worlds (5 policies x 4 seeds), 640 focals, all worlds complete,
+no round skipped. Halfway at 22:01, not stopped; partial results looked at 22:52 for a status request (predictions only). Output
+`data/kin_forks/runs.jsonl.gz`, `verdict.json`. Command in PREREG_KIN_FORKS.md.
+
+| Test | Result (per world, 20 worlds) | Policies | Holm p | Verdict | Predicted | Outcome |
+|---|---|---|---|---|---|---|
+| F1 kin-only giving raises the family | +0.94 [0.61, 1.31] family members | 5/5 | 6e-5 | met | ~40% | met |
+| F2 kin-only beats giving to anyone | +0.63 [0.28, 0.97] | 5/5 | 0.003 | met | ~30% | met |
+| Both | | | | | ~25% | met |
+
+**Described.** Gifts per focal: kin copy 3.1 (all to family, 1.7 to own descendants), 6.4 energy; any copy 3.2 (2.0 to family), 6.6
+energy. 57% of focals gave at least once; among them F1 was +1.64. Time course, family: kin − none +0.47 / +0.78 / +0.94 at 50 / 100 /
+200 steps; any − none +0.33 / +0.40 / +0.31. Own descendants: kin − none +0.24 / +0.31 / +0.17; any − none +0.16 / +0.13 / −0.02.
+Mean focal age 62; mean living family in the base 7.6.
+
+### Reading
+
+- In this best case, an old predator's gifts to family went with more living family members 200 steps later (about 0.9 per helper; the ratio
+  of mean family gain to mean energy given, about 0.37 per 2.5 energy, is descriptive only, not an estimated effect per gift), and aiming at family did better than giving to anyone nearby. This is a demographic benefit to the
+  family, measured in the real world with competition.
+- It is not selection on a help gene: family members need not carry a rare helper's gene (a new mutation is carried only by the helper's
+  own descendants, where the gain was smaller, +0.17 at 200 steps, not tested), helping is not inherited here, and the helpers were past
+  fertility, so no cost and no dilemma were shown.
+- Departures from KS-04 that could explain the difference with KS-04's null: full recognition, a wider family, younger receivers, a
+  reach three times the view, gifts of 2.5 (larger than KS-04's evolved ~0.6). Several changed at once, so none is isolated.
+
+### Decision
+
+Background for the new line (GOALS_KIN.md): the benefit side of help to kin can be detected in PPG's ecology when help reaches kin. The
+old line (help by old predators) ends here; no further step on it.

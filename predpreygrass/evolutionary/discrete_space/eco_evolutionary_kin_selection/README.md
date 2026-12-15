@@ -7,6 +7,14 @@ related neighbours are? Prey only; predators have no genes. No learning, no kin 
 **Nothing here is evidence of kin selection or altruism.** Clusters of one lineage follow from being born next to the
 parent. No animal does anything for another in any arm.
 
+## Kin-only forks, best case (2026-12-15): F1 and F2 met
+
+Old predators giving only to family (full recognition, family = grandmother's descendants, reach 21 x 21) left about 0.9 more living
+family members after 200 steps than when giving nothing (+0.94 [0.61, 1.31], 5/5 policies), and more than when giving to anyone nearby
+(+0.63 [0.28, 0.97]). A demographic benefit to the family in the best case, not selection on a help gene; no cost was demonstrated (the
+helpers were past fertility). See [PREREG_KIN_FORKS.md](PREREG_KIN_FORKS.md) and RESULTS.md. The kin line then restarted:
+[GOALS_KIN.md](GOALS_KIN.md), module [kin_selection_small_world](../kin_selection_small_world).
+
 ## Paper screen, gifts only to kin (2026-12-15): not decisive, no run
 
 r x b came to at least about 3.7 times c (at the upper limits of c) only with two assumed inputs; the same inputs imply a rise of the kin gift that KS-04 did not show.
