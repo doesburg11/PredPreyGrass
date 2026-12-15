@@ -39,7 +39,8 @@ def shift(sim, idx, amount):
     w.g[f.PRED, w.a[2, where], w.a[3, where]] = w.e[where]
 
 
-def one_fork(sim, window, rng):
+def one_fork(sim, window, rng, givers=None, newborns=True):
+    """`givers`: age groups that lose energy in the cost copy (None: all, as in the first screen); `newborns`: newborns get gifts too."""
     w = sim.w
     t0 = w.t
     nums, born, x, y = w.get("num"), w.get("born"), w.get("x"), w.get("y")
@@ -64,7 +65,11 @@ def one_fork(sim, window, rng):
                 own += sim.ancestor(int(nums[j]), int(born[i])) == nums[i]
         seen[name] = (near, int(own))
     gift, cost = sim.fork(), sim.fork()
+    if not newborns:
+        given = given[:0]
     shift(gift, np.concatenate([given, helped]), GIFT)
+    if givers is not None:
+        taken = {k: v if k in givers else (v[0], v[1][:0]) for k, v in taken.items()}
     shift(cost, np.concatenate([v[1] for v in taken.values()]), -GIFT)
     for _ in range(window):
         for s in (sim, gift, cost):
@@ -74,14 +79,15 @@ def one_fork(sim, window, rng):
     base, plus, minus = credit(sim, nums, t0), credit(gift, nums, t0), credit(cost, nums, t0)
     out = {"step": t0, "predators": w.counts()[0], "prey": w.counts()[1], "newborns": len(newborn), "given": len(given),
            "gain per newborn": float((plus - base)[given].mean()) if len(given) else None,
-           "spill per untreated newborn": float((plus - base)[np.setdiff1d(newborn, given)].mean()) if len(newborn) > len(given) else None,
+           "spill per untreated newborn": float((plus - base)[np.setdiff1d(newborn, given)].mean()) if newborns and len(newborn) > len(given) else None,
            "gain per helped mother": float((plus - base)[helped].mean()) if len(helped) else None, "mothers": len(mothers), "helped": len(helped),
            "near 40-50 (newborns up to 35 steps)": seen["newborns"], "near 40-50 (mothers 20-30)": seen["mothers"],
-           "predators 40-50": len(taken["40-50"][0]), "predators 40+": int((years >= 40).sum()), "groups": {}}
+           "predators 40-50": len(taken["40-50"][0]), "predators 40+": int((years >= 40).sum()), "predators 50+": int((years >= 50).sum()), "groups": {}}
     old = years >= 40
     out["energy by age"] = {k: float(np.median(energy[(years >= lo) & (years < hi)])) if ((years >= lo) & (years < hi)).any() else None
                             for k, (lo, hi) in GROUPS.items()}
     out["share of 40+ with energy above 2 gifts"] = float((energy[old] > 2 * GIFT).mean()) if old.any() else None
+    out["share of 50+ with energy above 2 gifts"] = float((energy[years >= 50] > 2 * GIFT).mean()) if (years >= 50).any() else None
     for name, (group, treated) in taken.items():
         rest = np.setdiff1d(group, treated)
         out["groups"][name] = {"size": len(group), "treated": len(treated),
@@ -91,8 +97,9 @@ def one_fork(sim, window, rng):
     return out
 
 
-def run(runs_dir, policy, seed, scale=8, sigma=0.03, burn=1500, forks=15, window=200, device="cuda"):
-    sim = c.Sim(runs_dir, policy, seed, scale, sigma, device, ageing=True)
+def run(runs_dir, policy, seed, scale=8, sigma=0.03, burn=1500, forks=15, window=200, device="cuda", ageing=True, givers=None, newborns=True):
+    """`ageing`: True (fertility ends at 50) or the age at which it ends (fast_world.fertility)."""
+    sim = c.Sim(runs_dir, policy, seed, scale, sigma, device, ageing=ageing)
     for _ in range(burn):
         sim.step()
         if 0 in sim.w.counts():
@@ -100,7 +107,7 @@ def run(runs_dir, policy, seed, scale=8, sigma=0.03, burn=1500, forks=15, window
     rng = np.random.default_rng([seed, 31])
     out = []
     for _ in range(forks):
-        r = one_fork(sim, window, rng)
+        r = one_fork(sim, window, rng, givers, newborns)
         if r is None:
             return {"policy": policy, "seed": seed, "end": "extinct", "forks": out}
         out.append(r)

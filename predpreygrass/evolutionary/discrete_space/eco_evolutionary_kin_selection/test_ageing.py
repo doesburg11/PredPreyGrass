@@ -2,6 +2,7 @@
 import copy
 
 import numpy as np
+import pytest
 
 from . import fast_world as f
 from .test_competition import keyed_actions, state
@@ -70,3 +71,12 @@ def test_credit_counts_grandchildren_through_living_children():
     tree = {0: (-1, -100), 1: (0, -50), 2: (1, 0), 5: (1, 2), 3: (2, 20), 4: (5, 30), 6: (-1, 0), 7: (6, 40)}
     sim = SimpleNamespace(tree=tree)
     assert credit(sim, np.array([1, 2, 6]), 10).tolist() == [2, 1, 1]
+
+
+def test_fertility_end_moves_only_the_decline():
+    assert f.fertility(25.0, 45.0) == f.fertility(25.0) and f.fertility(32.5, 45.0) == f.fertility(32.5)
+    assert f.fertility(44.9, 45.0) > 0 and f.fertility(45.0, 45.0) == 0 and f.fertility(49.0) > 0
+    assert f.fertility(40.0, 45.0) < f.fertility(40.0)
+    assert f.FastWorld(3, scale=1, order="keyed", ageing=True).ageing == 50.0
+    with pytest.raises(ValueError):
+        f.FastWorld(3, scale=1, order="keyed", ageing=60)

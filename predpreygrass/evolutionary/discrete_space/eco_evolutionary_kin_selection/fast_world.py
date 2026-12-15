@@ -34,17 +34,22 @@ EVENTS = ("births", "caught", "starved", "steps_lived", "old_age")
 # failed attempt the predator waits a random time (exponential, mean RETRY steps) and keeps its energy. Death of old age: Gompertz
 # hazard a * exp(b * years), doubling every 8 years and with its mode at 72 years (Gurven & Kaplan 2007, foragers). After every
 # birth a random wait (exponential, mean POSTPARTUM steps) before the next attempt.
+# Option `ageing` = True (fertility ends at 50) or the age in years at which fertility ends: an end below 50 makes the decline
+# after DECLINE years steeper (ages above DECLINE are stretched onto the standard), the curve before DECLINE is unchanged.
 STEPS_PER_YEAR = 2.5
 FERTILITY_AGE = np.array([15.0, 17.5, 22.5, 27.5, 32.5, 37.5, 42.5, 47.5, 50.0])
 FERTILITY = np.array([0.0, 0.5, 1.0, 0.937, 0.859, 0.700, 0.363, 0.052, 0.0])
 RETRY = 30.0
 POSTPARTUM = 3.0 * STEPS_PER_YEAR  # mean wait after a birth (exponential), as no new pregnancy while nursing; about 2-3 years in foragers
+DECLINE, END = 32.5, 50.0
 GOMPERTZ_B = np.log(2) / 8
 GOMPERTZ_A = GOMPERTZ_B * np.exp(-GOMPERTZ_B * 72)  # hazard per year; the mode of deaths is where the hazard equals b
 
 
 @njit(cache=True)
-def fertility(years):
+def fertility(years, end=END):
+    if end != END and years > DECLINE:
+        years = DECLINE + (years - DECLINE) * (END - DECLINE) / (end - DECLINE)
     if years < FERTILITY_AGE[0] or years >= FERTILITY_AGE[-1]:
         return 0.0
     return np.interp(years, FERTILITY_AGE, FERTILITY)
@@ -173,7 +178,7 @@ def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_fa
         if ageing and s == PRED:
             if now < a[READY, i]:
                 continue
-            if (_uniform(a[KEY, i], now, 2000) if keyed else rng.random()) >= fertility((now - a[8, i]) / STEPS_PER_YEAR):
+            if (_uniform(a[KEY, i], now, 2000) if keyed else rng.random()) >= fertility((now - a[8, i]) / STEPS_PER_YEAR, ageing):
                 u = _uniform(a[KEY, i], now, 2001) if keyed else rng.random()
                 a[READY, i] = now + 1 + np.int64(-np.log(u) * RETRY)
                 continue
@@ -260,7 +265,9 @@ class FastWorld:
         if order not in ("random", "engine", "keyed"):
             raise ValueError(order)
         self.rng = np.random.default_rng([seed, 11])
-        self.keyed, self.ageing = order == "keyed", ageing
+        self.keyed, self.ageing = order == "keyed", (END if ageing is True else float(ageing or 0.0))
+        if self.ageing and not DECLINE < self.ageing <= END:
+            raise ValueError(ageing)
         self.random, self.loss_factor, self.scatter, self.mutation = order == "random", loss_factor, scatter, mutation
         G, area = BASE_GRID * scale, scale * scale
         n0, n1, ng = (area * C[k] for k in ("n_initial_active_predator", "n_initial_active_prey", "initial_num_grass"))
@@ -268,7 +275,7 @@ class FastWorld:
         self._place(G, cells[:n0], cells[n0 : n0 + n1], cells[n0 + n1 :])
         self.a[4, :n0] = self.rng.permutation(np.arange(n0) % 2)
         self.a[KEY, : self.n] = [_hash(seed, s, k) for s, k in self.a[:2, : self.n].T]
-        if ageing:  # founders are adults of 15 to 40 years (uniform), so that births start at once
+        if self.ageing:  # founders are adults of 15 to 40 years (uniform), so that births start at once
             u = np.array([_uniform(k, 0, 2003) for k in self.a[KEY, :n0]])
             self.a[8, :n0] = -np.round((15 + 25 * u) * STEPS_PER_YEAR).astype(np.int64)
 
