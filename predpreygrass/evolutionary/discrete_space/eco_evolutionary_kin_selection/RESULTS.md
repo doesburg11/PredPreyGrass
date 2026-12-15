@@ -634,3 +634,9 @@ have risen above sham in KS-04, which showed no sign of it (+0.09 [−0.17, 0.36
 by itself make kin gifts more frequent (about one per helper lifetime). Judged not decisive, not a basis for a run. Predicted pass ~55%;
 met the bar conditionally, not accepted as a pass. Codex review: the competition correction and the 0.87 were unmeasured, and KS-04 does
 not exclude a response; wording fixed accordingly.
+
+## Kin-only forks, best case ([PREREG_KIN_FORKS.md](PREREG_KIN_FORKS.md)): running
+
+Started 2026-12-15 21:04 (unit `kin-forks`, code `d244f559`). Halfway (10 worlds) at 22:01, not stopped. **Partial results looked at**
+(22:52, at the user's status request; only predictions updated, nothing registered changed): F1 kin − none +0.93 family members
+[0.53, 1.34], 5/5 policies; F2 kin − any +0.68 [0.26, 1.12], 5/5. Predictions: F1 ~40% -> ~85%, F2 ~30% -> ~70%, both ~25% -> ~65%.
