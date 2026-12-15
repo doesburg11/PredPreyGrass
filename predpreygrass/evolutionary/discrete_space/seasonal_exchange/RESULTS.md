@@ -1,4 +1,16 @@
-# Hunters and gatherers with seasons and stored fruit: cancelled before the run (2026-12-14)
+# Hunters and gatherers with seasons and stored fruit
+
+## Run started after all (2026-12-15)
+
+**The user asked for the run on 2026-12-15 at 03:39 ("run the seasonal test now")**, after both runs of specialist_exchange had ended. Started 03:40 (unit `seasonal-exchange`), with the registered code and settings of
+[PREREG.md](PREREG.md) (commit 9bafcf1d; the code has not changed since). **One change from the registration: 16 workers instead of 28**, because another session's job was using about 18 of the 32 cores. Every task has its own seed, so the
+results do not depend on the number of workers; only the duration does.
+Since registering, the results of [specialist_exchange](../specialist_exchange/RESULTS.md) were seen in full. Nothing in the design, marks or stop rule was changed because of them.
+
+**Chance of passing, now:** ~8% (registered ~12%). Basis: with a wait of 200 steps giving was not shown to cost anything (mark 1 missed), and a store of fruit may make giving cheaper still; the wait here is shorter (100 steps), which may leave
+some cost.
+
+## Cancelled before the run (2026-12-14)
 
 **No registered run was made, so there is no verdict.** The user cancelled it on 2026-12-14 at about 22:25, while it was queued (unit `seasonal-exchange`, stopped while waiting). The question in [PREREG.md](PREREG.md) is unanswered, not answered "no".
 

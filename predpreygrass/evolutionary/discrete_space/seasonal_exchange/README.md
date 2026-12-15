@@ -2,7 +2,7 @@
 
 A predator needs both meat and fruit. Gatherers can store fruit in good times. When little fruit ripens, is sharing that reserve with a hunter worth enough to repay what it costs the giver?
 
-**Registered 2026-12-14 ([PREREG.md](PREREG.md)), cancelled by the user the same evening before it started** ([RESULTS.md](RESULTS.md)): there are no results. It was queued behind the runs of [specialist_exchange](../specialist_exchange/README.md). Nothing evolves here:
+**Registered 2026-12-14 ([PREREG.md](PREREG.md)), cancelled by the user the same evening before it started, then started at the user's request on 2026-12-15 at 03:40: running** ([RESULTS.md](RESULTS.md)). Hard stop after it. Nothing evolves here:
 whether cheaters are kept out is not tested.
 
 ## Method in short

@@ -248,7 +248,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   gifts were repaid by the rough guide, but giving was not shown to cost anything (no dilemma shown); with the same wait specialists did better than equal predators, among whom giving
   cost and was not repaid by that guide. Line at its hard stop. A screen of
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
-  ran (chance of passing about 8%); running it needs my approval. The stop holds for everything else.
+  ran (chance of passing about 8%); run after all at my request (2026-12-15), hard stop after it. The stop holds for everything else.
 - **Kin selection: REOPENED, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
   waiting periods). **Plan (2026-12-15, my decision): Codex's KS-00 to KS-05 with the roles swapped**: predators inherit their policy (starting from the trained one), prey keep a
   fixed trained policy, original discrete rules in a scaled-up world, no built-in preference for relatives; on branch `research/kin-selection-ks00-02`. Also still asked: the calculation below. History: costly help between
