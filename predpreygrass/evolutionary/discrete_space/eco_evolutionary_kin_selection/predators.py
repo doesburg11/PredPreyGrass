@@ -34,10 +34,15 @@ class Genomes:
             rows = [self.free.pop() for _ in new]
             idx = torch.as_tensor(rows, device=self.w[0].device)
             if self.keyed and self.sigma > 0:
+                # each child's noise from its own key, drawn on the CPU, sent in one copy per layer (since 2026-12-15, after KS-03; KS-03 ran with
+                # one torch generator per child on the graphics card, commit 29e3ccce: same design, other numbers)
+                noise = [np.empty((len(new), *w.shape[1:]), np.float32) for w in self.w]
                 for j, child in enumerate(new):
-                    g = torch.Generator(self.w[0].device).manual_seed(int(a[f.KEY, child]))
-                    for w, s in zip(self.w, self.scale, strict=True):
-                        w[rows[j]] = w[mums[j]] + self.sigma * s * torch.randn(w.shape[1:], generator=g, device=w.device)
+                    g = np.random.default_rng(int(a[f.KEY, child]))
+                    for z, w in zip(noise, self.w, strict=True):
+                        z[j] = g.standard_normal(w.shape[1:], dtype=np.float32)
+                for w, s, z in zip(self.w, self.scale, noise, strict=True):
+                    w[idx] = w[mums] + self.sigma * s * torch.from_numpy(z).to(w.device)
             else:
                 for w, s in zip(self.w, self.scale, strict=True):
                     x = w[mums]
