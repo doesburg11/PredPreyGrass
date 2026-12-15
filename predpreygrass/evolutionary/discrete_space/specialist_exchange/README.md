@@ -8,7 +8,8 @@ Registered in [PREREG.md](PREREG.md).
 
 **Second screen, with 200 steps of waiting after each birth ([PREREG2.md](PREREG2.md)): not passed, 2026-12-15, stopped halfway ([RESULTS.md](RESULTS.md#second-screen-a-wait-of-200-steps-between-births-2026-12-15)).** Gifts were now repaid by
 the rough guide, but giving was no longer shown to cost anything, so no dilemma is shown. The wait lowered both the cost and the benefit of a gift; that it helps on balance was not shown. Hard stop.
-A comparison group of equal predators with the same wait ([PREREG3.md](PREREG3.md)) is running.
+**Comparison, equal predators with the same wait ([PREREG3.md](PREREG3.md)), 2026-12-15: specialists did better**, mainly through a lower cost to the giver. Among equal predators that wait, giving cost the giver and was not repaid by the rough guide.
+All three screens are done; hard stop.
 
 ## Method in short
 

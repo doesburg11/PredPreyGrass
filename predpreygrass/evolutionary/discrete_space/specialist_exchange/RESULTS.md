@@ -1,7 +1,7 @@
 # Results: hunters and gatherers (2026-12-14 and 15)
 
-Two screens, both not passed: the [first](#first-screen-no-wait-2026-12-14), and one [with a wait between births](#second-screen-a-wait-of-200-steps-between-births-2026-12-15). A comparison group of equal predators with the same wait
-([PREREG3.md](PREREG3.md)) is running.
+Two screens, both not passed: the [first](#first-screen-no-wait-2026-12-14), and one [with a wait between births](#second-screen-a-wait-of-200-steps-between-births-2026-12-15). A comparison group of
+[equal predators with the same wait](#comparison-group-equal-predators-that-also-wait-2026-12-15): specialists did better. Line at its hard stop.
 
 # First screen: no wait (2026-12-14)
 
@@ -136,4 +136,48 @@ The registered 30% was too high: PREREG2.md counted on a lower cost to reach mar
 
 ## Decision
 
-Hard stop, as registered. Only the comparison group of PREREG3.md, approved before, is still running; anything else needs the user's approval.
+Hard stop, as registered. Only the comparison group of PREREG3.md, approved before, was still to run.
+
+# Comparison group: equal predators that also wait (2026-12-15)
+
+**Answer: yes, specialists did better than equal predators when both wait**, in both placements, by w x B - C. The difference was mainly a clearly lower cost to the giver; a larger benefit to the receiver was not established. Among equal predators that wait,
+giving did cost the giver and was **not** repaid by the rough guide (w x B - C clearly below zero).
+
+Registered in [PREREG3.md](PREREG3.md), commit 07d11111, which also holds the code that ran. 2026-12-15 00:42 to 03:29 on 28 workers (unit `specialist-equal-wait`); run command in PREREG3.md. Output: [data/equal_wait](data/equal_wait/).
+Specialists: the group with the wait from the second screen above. **Looked at during the run:** only the progress lines; no partial results.
+
+**Equal predators last without giving:** lowest number in 20 runs 941 near the parent and 936 on a random cell (50 needed), mean 1,035 and 1,038 (150 needed). Short of one food with spare of the other: about 16% for each label.
+
+Where everybody gives, wait of 200 steps, 200 populations per column, all complete. In brackets one-sided 95% limits.
+
+| | Specialists, near parent | Equal, near parent | Specialists, random cell | Equal, random cell |
+| --- | --- | --- | --- | --- |
+| Extra births of the receiver (B) | 0.103 | 0.086 (0.073 to 0.099) | 0.103 | 0.100 (0.089 to 0.112) |
+| Births the giver loses (C) | 0.008 | 0.059 (0.048 to 0.070) | 0.013 | 0.072 (0.059 to 0.084) |
+| Requests followed by one the other way (w) | 44% | 42% | 43% | 43% |
+| w x B - C | +0.037 | -0.023 (-0.037 to -0.008) | +0.032 | -0.028 (-0.043 to -0.012) |
+| Requests per life | 3.4 | 1.7 | 3.4 | 1.6 |
+| Mean number of predators | 959 | 1,039 | 965 | 1,040 |
+
+| Specialists minus equal | Near parent | Random cell |
+| --- | --- | --- |
+| w x B - C (the question) | **+0.036 to +0.085** | **+0.032 to +0.087** |
+| B | -0.002 to +0.036 | -0.017 to +0.021 |
+| C | -0.072 to -0.030 | -0.083 to -0.034 |
+
+## How to read it
+
+- **Consistent with specialization making exchange pay better also when everybody waits**, as in the first screen without a wait. It does not make up for the missed mark of the second screen.
+- **The two worlds now show the two halves of the problem apart.** Among equal predators that wait, giving costs and is not repaid by the rough guide. Among specialists, it is repaid by that guide but is not shown to cost: that
+  is closer to the easy case, where helping may pay the helper itself. Real repayment and resistance to cheaters were not tested in either.
+- Requests between specialists were twice as frequent per life (3.4 against 1.6 to 1.7), but only 42 to 44% were later followed by one the other way in both groups.
+
+## Prediction and outcome
+
+| | Registered | During the run | Outcome |
+| --- | --- | --- | --- |
+| Specialists better | ~75% | ~40% (status at 00:45; no partial results seen) | **Met** |
+
+## Decision
+
+Hard stop for the line, as registered: all three approved screens are done. The general stop on cooperation lines (CLAUDE.md section 6) holds; any follow-up needs the user's approval.
