@@ -121,8 +121,8 @@ def test_scale_and_founders():
 def test_books_balance():
     w = wander(f.FastWorld(1, scale=4), 150)
     for s in (0, 1):
-        b, c, d, _ = w.events[s].sum(0)
-        assert w.counts()[s] == (96, 128)[s] + b - c - d
+        b, c, d, _, o = w.events[s].sum(0)
+        assert w.counts()[s] == (96, 128)[s] + b - c - d - o
     assert w.events[1, 1].sum() == 0  # prey carry no allele
     occ = np.zeros_like(w.occ)
     np.add.at(occ, (w.a[2, : w.n], w.a[3, : w.n]), 1)

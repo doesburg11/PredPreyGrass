@@ -22,10 +22,32 @@ START = np.array([C["initial_energy_predator"], C["initial_energy_prey"]])
 GRASS_MAX, GRASS_GAIN = C["initial_energy_grass"], C["energy_gain_per_step_grass"]
 RANGE = (C["predator_obs_range"], C["prey_obs_range"])
 BASE_GRID = C["grid_size"]
-INT = ("species", "num", "x", "y", "allele", "lineage", "mother", "genome", "born", "key", "kids")
-KEY, KIDS = 9, 10
+INT = ("species", "num", "x", "y", "allele", "lineage", "mother", "genome", "born", "key", "kids", "ready")
+KEY, KIDS, READY = 9, 10, 11
 MASK = (1 << 62) - 1
-EVENTS = ("births", "caught", "starved", "steps_lived")
+EVENTS = ("births", "caught", "starved", "steps_lived", "old_age")
+
+# Humanlike ageing of predators (option `ageing`; prey do not age). Ages in years = steps / STEPS_PER_YEAR.
+# Fertility relative to ages 20-24: Coale & Trussell (1974) natural-fertility standard, by five-year group (20-24 1, 25-29 0.937,
+# 30-34 0.859, 35-39 0.700, 40-44 0.363, 45-49 0.052), placed at group midpoints and interpolated; 0 before 15, 0.5 at 17.5
+# (adolescent subfecundity, an assumption), 0 from 50. A birth attempt at the energy threshold succeeds with that chance; after a
+# failed attempt the predator waits a random time (exponential, mean RETRY steps) and keeps its energy. Death of old age: Gompertz
+# hazard a * exp(b * years), doubling every 8 years and with its mode at 72 years (Gurven & Kaplan 2007, foragers). After every
+# birth a random wait (exponential, mean POSTPARTUM steps) before the next attempt.
+STEPS_PER_YEAR = 2.5
+FERTILITY_AGE = np.array([15.0, 17.5, 22.5, 27.5, 32.5, 37.5, 42.5, 47.5, 50.0])
+FERTILITY = np.array([0.0, 0.5, 1.0, 0.937, 0.859, 0.700, 0.363, 0.052, 0.0])
+RETRY = 30.0
+POSTPARTUM = 3.0 * STEPS_PER_YEAR  # mean wait after a birth (exponential), as no new pregnancy while nursing; about 2-3 years in foragers
+GOMPERTZ_B = np.log(2) / 8
+GOMPERTZ_A = GOMPERTZ_B * np.exp(-GOMPERTZ_B * 72)  # hazard per year; the mode of deaths is where the hazard equals b
+
+
+@njit(cache=True)
+def fertility(years):
+    if years < FERTILITY_AGE[0] or years >= FERTILITY_AGE[-1]:
+        return 0.0
+    return np.interp(years, FERTILITY_AGE, FERTILITY)
 
 
 @njit(cache=True)
@@ -81,7 +103,7 @@ def _order(a, n, random, numeric, rng, keyed, now):
 
 
 @njit(cache=True)
-def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_factor, scatter, mutation, rng, forced, events, keyed, eaten):
+def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_factor, scatter, mutation, rng, forced, events, keyed, eaten, ageing):
     """a: whole numbers per animal (rows INT); e: energy; g: the engine's grid channels 1-3. Animals are kept in order of
     birth. events[species, allele, kind]; eaten[predator number]: prey energy eaten. Returns the number of animals and of forced birth places used."""
     G = g.shape[1]
@@ -118,9 +140,14 @@ def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_fa
         if dead[i]:
             continue
         s, x, y = a[0, i], a[2, i], a[3, i]
-        if e[i] <= 0:
+        old = False
+        if ageing and s == PRED and e[i] > 0:
+            years = (now - a[8, i]) / STEPS_PER_YEAR
+            hazard = GOMPERTZ_A * np.exp(GOMPERTZ_B * years) / STEPS_PER_YEAR
+            old = (_uniform(a[KEY, i], now, 2002) if keyed else rng.random()) < hazard
+        if e[i] <= 0 or old:
             dead[i] = True
-            events[s, a[4, i], 2] += 1
+            events[s, a[4, i], 4 if old else 2] += 1
             g[s, x, y] = 0
             occ[x, y] -= 1
         elif s == PRED:
@@ -143,6 +170,13 @@ def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_fa
         s = a[0, i]
         if dead[i] or e[i] < THRESHOLD[s]:
             continue
+        if ageing and s == PRED:
+            if now < a[READY, i]:
+                continue
+            if (_uniform(a[KEY, i], now, 2000) if keyed else rng.random()) >= fertility((now - a[8, i]) / STEPS_PER_YEAR):
+                u = _uniform(a[KEY, i], now, 2001) if keyed else rng.random()
+                a[READY, i] = now + 1 + np.int64(-np.log(u) * RETRY)
+                continue
         if n >= a.shape[1]:
             raise ValueError("too many animals")
         x, y = -1, -1
@@ -174,8 +208,10 @@ def _step(a, e, n, g, has_grass, occ, nxt, action, now, random, numeric, loss_fa
         e[n], e[i] = START[s], e[i] - START[s]
         a[:, n] = a[:, i]
         a[1, n], a[2, n], a[3, n], a[6, n], a[8, n] = nxt[s], x, y, a[1, i], now
-        a[KEY, n], a[KIDS, n] = _hash(a[KEY, i], a[KIDS, i], 7), 0
+        a[KEY, n], a[KIDS, n], a[READY, n] = _hash(a[KEY, i], a[KIDS, i], 7), 0, 0
         a[KIDS, i] += 1
+        if ageing and s == PRED:
+            a[READY, i] = now + 1 + np.int64(-np.log(_uniform(a[KEY, i], now, 2004) if keyed else rng.random()) * POSTPARTUM)
         if s == PRED and mutation > 0 and (_uniform(a[KEY, n], 0, 3) if keyed else rng.random()) < mutation:
             a[4, n] = 1 - a[4, n]
         nxt[s] += 1
@@ -220,11 +256,11 @@ def _observe(a, n, g, species, size):
 class FastWorld:
     """`scale` multiplies the side of the world; numbers of founders and grass grow with its area."""
 
-    def __init__(self, seed, scale=1, order="random", loss_factor=0.0, scatter=False, mutation=0.0):
+    def __init__(self, seed, scale=1, order="random", loss_factor=0.0, scatter=False, mutation=0.0, ageing=False):
         if order not in ("random", "engine", "keyed"):
             raise ValueError(order)
         self.rng = np.random.default_rng([seed, 11])
-        self.keyed = order == "keyed"
+        self.keyed, self.ageing = order == "keyed", ageing
         self.random, self.loss_factor, self.scatter, self.mutation = order == "random", loss_factor, scatter, mutation
         G, area = BASE_GRID * scale, scale * scale
         n0, n1, ng = (area * C[k] for k in ("n_initial_active_predator", "n_initial_active_prey", "initial_num_grass"))
@@ -232,6 +268,9 @@ class FastWorld:
         self._place(G, cells[:n0], cells[n0 : n0 + n1], cells[n0 + n1 :])
         self.a[4, :n0] = self.rng.permutation(np.arange(n0) % 2)
         self.a[KEY, : self.n] = [_hash(seed, s, k) for s, k in self.a[:2, : self.n].T]
+        if ageing:  # founders are adults of 15 to 40 years (uniform), so that births start at once
+            u = np.array([_uniform(k, 0, 2003) for k in self.a[KEY, :n0]])
+            self.a[8, :n0] = -np.round((15 + 25 * u) * STEPS_PER_YEAR).astype(np.int64)
 
     def _place(self, G, predators, prey, grass):
         n0, n1 = len(predators), len(prey)
@@ -259,7 +298,7 @@ class FastWorld:
         if self.next[PRED] + self.n >= len(self.eaten):
             self.eaten = np.r_[self.eaten, np.zeros(len(self.eaten))]
         self.n, used = _step(self.a, self.e, self.n, self.g, self.has_grass, self.occ, self.next, action, self.t, self.random, self.t == 1,
-                             self.loss_factor, self.scatter, self.mutation, self.rng, forced, self.events, self.keyed, self.eaten)
+                             self.loss_factor, self.scatter, self.mutation, self.rng, forced, self.events, self.keyed, self.eaten, self.ageing)
         return used
 
     def get(self, name, species=PRED):

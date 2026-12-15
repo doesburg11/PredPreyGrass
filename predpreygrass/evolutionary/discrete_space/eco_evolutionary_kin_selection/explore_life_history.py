@@ -7,8 +7,8 @@ import numpy as np
 from . import competition as c
 
 
-def life_history(runs_dir, policy, seed, scale=4, steps=2000, first=300, last=1000):
-    s = c.Sim(runs_dir, policy, seed, scale, 0.03)
+def life_history(runs_dir, policy, seed, scale=4, steps=2000, first=300, last=1000, **world):
+    s = c.Sim(runs_dir, policy, seed, scale, 0.03, **world)
     born, died, births = {}, {}, {}
     for t in range(1, steps + 1):
         before = set(s.w.get("num").tolist())
@@ -29,15 +29,20 @@ def life_history(runs_dir, policy, seed, scale=4, steps=2000, first=300, last=10
             "age at first birth q10/50/90": q([births[n][0] - born[n] for n in rep]),
             "gap between births q10/50/90": q(np.concatenate([np.diff(births[n]) for n in rep if len(births[n]) > 1])),
             "life of those that reproduce q10/50/90": q([died[n] - born[n] for n in rep]),
-            "children of those that reproduce": float(np.mean([len(births[n]) for n in rep]))}
+            "children of those that reproduce": float(np.mean([len(births[n]) for n in rep])),
+            "mother's age at birth in years q10/50/90": q([(t - born.get(m, -10**6)) / 2.5 for m, ts in births.items() if m in born for t in ts]),
+            "steps from last birth to death q10/50/90": q([died[n] - births[n][-1] for n in rep]),
+            "predators, prey at the end": s.w.counts(), "old-age deaths": int(s.w.events[0, :, 4].sum())}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--runs-dir", required=True)
+    ap.add_argument("--ageing", action="store_true")
+    ap.add_argument("--steps", type=int, default=2000)
     a = ap.parse_args()
     for policy, seed in ((43, 31), (45, 32)):
-        print(life_history(a.runs_dir, policy, seed))
+        print(life_history(a.runs_dir, policy, seed, steps=a.steps, last=a.steps // 2, ageing=a.ageing))
 
 
 if __name__ == "__main__":
