@@ -450,3 +450,65 @@ Described (10 runs, 15 forks each; means over runs with 95% intervals over runs)
 - Gift and cost are measured in different copies; interactions are not measured.
 - Only half the registered runs; the stop was by the registered rule.
 - These are effects of moving energy, not Hamilton's regression b and c.
+
+## Two follow-up screens of help by older predators (2026-12-15; [PREREG_AGEING2.md](PREREG_AGEING2.md)): both met
+
+Requested by the user after the first screen ("do 1 and 2"). `old`: predators of 50+ bear the cost, world unchanged. `early`:
+fertility ends at 45 instead of 50, predators of 40-50 bear the cost. In both, unlike the first screen, only the giving group loses
+energy in the cost copy and only young mothers (20-30) get gifts in the gift copy, so effects of treating several groups do not mix.
+
+- Code: commit `8689ba8f` (Codex review before the run: three findings fixed, see the registration). Run: unit `ageing-screen2`,
+  `old` 10:18-11:52, `early` 11:52-13:14, 4 workers on the graphics card; command in PREREG_AGEING2.md.
+- Raw output: `data/ageing_old/` and `data/ageing_early/` (`runs.jsonl.gz`, `verdict.json`).
+- Halfway checks passed (mean margin 0.57 in both after 20 runs); both screens ran all 40 runs. The partial results were looked
+  at only through the registered halfway rule.
+
+| Test | Bar | `old` (50+ give) | `early` (fertility ends at 45, 40-50 give) |
+|---|---|---|---|
+| S1 viable | ≥ 36 of 40 runs | 40 of 40: met | 40 of 40: met |
+| S2 storage | ≥ 50% of givers hold more than two gifts | 88% (50+): met | 89% (40+): met |
+| S3 margin b − 6c > 0 | p < 0.05, ≥ 4 of 5 policies | +0.71 [0.50, 0.92], p = 5e-6, 5 of 5: **met** | +0.65 [0.31, 0.98], p = 5e-4, 5 of 5: **met** |
+| Predicted chance of S3 | | ~35% | ~30% |
+
+Described (means over 40 runs, 95% intervals over runs; descendants per 2.5 energy):
+
+| | `old` | `early` |
+|---|---|---|
+| gain of a helped young mother (b) | 0.72 [0.66, 0.77] | 0.75 [0.70, 0.81] |
+| loss of a treated giver (c) | 0.001 [−0.03, 0.03] (50+) | 0.018 [−0.04, 0.07] (40-50) |
+| predators / prey | 477 / 2,990 | 383 / 3,340 |
+| median energy 40-50 / 50+ | 8.7 / 12.1 | 9.5 / 13.6 |
+| young mothers in view of a 40-50-year-old at a fork | 0.10, 19% its own descendants | 0.09, 21% its own descendants |
+
+### Reading
+
+- **The registered bar is met, but because the cost is about zero, not because the gain is large.** The gain of a mother is the
+  same as in the first screen (about 0.7). What changed is the cost: about 0 for predators of 50+ and for 40-50-year-olds whose
+  fertility ends at 45 (both intervals include 0). Energy held by a predator that can no longer (or hardly) reproduce is worth
+  almost nothing to its own descendants in this world. The ratio b/c is not informative when c is about 0 (point values 980 and 43).
+- **What this means for kin selection.** Even taking these numbers as rough stand-ins for b and c (they are not Hamilton's
+  regression coefficients), r·b > c would need only a small r (about 0.001 for `old`, 0.02 for `early` at the point estimates;
+  the cost intervals reach 0.035 and 0.074). The results are consistent with little direct cost of a single withdrawal for
+  these predators: help by them would be cheap, and non-helpers would gain little by keeping their energy. That would be help
+  with at most a weak dilemma, close to the easy case of PredPreyGrass/CLAUDE.md section 1, and in line with the grandmother
+  hypothesis in humans, where post-reproductive help is thought cheap for the helper. It does not show kin selection, and it
+  does not exclude a dilemma. Help at younger ages is likely costlier (the first screen: 0.15 at 40-50 with fertility ending at
+  50, but measured with mixed treatments).
+- **Spillovers remain within the treated group.** Only one age group is treated now, but half of it is treated at once, and
+  treated predators can be related or compete with each other, so an individual's measured loss can hold effects of other
+  treated predators. This does not change the registered verdicts; it limits reading them as individual costs.
+- **The two screens do not isolate their reasons.** Compared with the first screen, each changed two things: the giving group or
+  the world, and the isolated treatment. In the first screen the 40-50 and 50+ losses (0.15, 0.07) also held effects of energy
+  taken from their younger descendants at the same time; how much of the drop to about 0 comes from that is not known. So `early`
+  does not show that ending fertility at 45 is what made help cheap; one plausible part is, since fertility at 40-50 is lower there.
+- With fertility ending at 45, there were fewer predators (383 against 477) and more prey.
+- Opportunity is still rare: at a given moment a 40-50-year-old has about 0.1 young mothers in its 7 × 7 view, one in five of them its
+  own descendant.
+
+### Limits
+
+- Energy is moved by hand, once per fork; no help gene, no choice of receiver.
+- The gain is that of a random young mother, not of one an older predator could reach.
+- `old` was chosen after seeing the first screen's data (new seeds). Up to about 10% chance that one of two screens passes by luck
+  if neither effect is real; both passed with small p-values.
+- These are effects of moving energy, not Hamilton's regression b and c.
