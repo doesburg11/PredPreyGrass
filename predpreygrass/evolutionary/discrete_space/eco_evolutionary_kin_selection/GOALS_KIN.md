@@ -11,6 +11,7 @@ The user asked to start over and fix the goals in one place. Every later step is
 | How helpers find kin | **by place only**: help goes to neighbours; relatives are neighbours because newborns stay near their mother. No recognition |
 | World | **a smaller PPG world**, so that the tests can finish |
 | Which result counts | not chosen; by default (CLAUDE.md): a measured milestone first, then level 2 as fallback and level 1 as the target |
+| How levels 1 and 2 are tested | **growth of a rare lineage over a fixed time** (about 5 generations) against neutral markers, instead of full takeover (rho_C > 1/N): the user's decision, 2026-12-15, because full takeovers take too long |
 
 ## Goal
 

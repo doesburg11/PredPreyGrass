@@ -12,10 +12,8 @@ from ..eco_evolutionary_kin_selection.simulation import run_jobs
 POLICIES, SEEDS, FIRST_SEED = (43, 44, 45, 46, 47), 4, 10000
 MIN_ALIVE = 18  # of 20 runs per placement
 NIGHT = 28 * 10 * 3600  # core-seconds in one night: 28 single-thread workers, 10 hours
-ARMS, NEED = 4, 2000  # resolved trials needed per arm per night
-MAX_CENSORED = 0.05
+ARMS, DIFF = 4, 0.20  # arms sharing one night; relative difference in mean growth the later tests must detect
 R_NEAR, R_SCATTER = 0.10, 0.03
-MAX_TMRCA, FROM = 15000, 10000  # P5: mean TMRCA (steps) at snapshots from this many steps after burn-in
 
 
 def seed_of(policy, i):
@@ -31,6 +29,36 @@ def one(job):
 
     runs, (k, i, s) = job
     return {"i": i, **m0.run(runs, k, seed_of(k, i), s)}
+
+
+def growth_values(runs, mark=750):
+    """Per finished neutral marker: carriers' share of predators at `mark` steps, relative to 1 / N at its start (1 = kept its share)."""
+    out = []
+    for r in runs:
+        if r["end"] != "step limit":
+            continue
+        for g in r.get("growth", []):
+            m = g["marks"].get(str(mark))
+            if m and m["predators"]:
+                out.append(m["carriers"] / m["predators"] * g["n0"])
+    return out
+
+
+def power(runs):
+    """With the world as the unit (markers in one world are not independent): worlds needed per arm to detect a DIFF relative difference
+    in mean growth (two-sided 5%, 80% power, two equal arms), from the spread of per-world means; and the worlds per arm one night gives at
+    the measured core-seconds per world (all arms run alike, with as many markers per world)."""
+    done = [r for r in runs if r["end"] == "step limit"]
+    means = [float(np.mean(v)) for r in done for v in [growth_values([r])] if v]
+    seconds = sum(r["seconds"] for r in runs)  # time of every attempted world, extinct ones included
+    y = growth_values(done)
+    if len(means) < 5 or len(y) < 30 or not seconds or np.mean(means) <= 0:
+        return {"worlds": len(means), "markers": len(y), "needed": None, "projected": 0.0, "met": False}
+    m, sd = float(np.mean(means)), float(np.std(means, ddof=1))
+    needed = 2 * (1.96 + 0.8416) ** 2 * sd ** 2 / (DIFF * m) ** 2
+    projected = len(means) / seconds * NIGHT / ARMS
+    return {"worlds": len(means), "markers": len(y), "mean": m, "sd of world means": sd, "needed worlds": needed,
+            "needed": needed, "projected": projected, "met": projected >= needed}
 
 
 def mean_r(run):
@@ -50,13 +78,8 @@ def judge(rows, stopped=False):
     out["P1 predators persist"] = {"near mother": alive[False], "scatter": alive[True], "of": per,
                                    "met": alive[False] >= need_alive and alive[True] >= need_alive}
     near = [r for r in rows if not r["scatter"]]
-    done = [t for r in near for t in r["trials"]]
-    resolved = sum(t["end"] in ("lost", "fixed") for t in done)
-    seconds = sum(r["seconds"] for r in near)
-    per_night = resolved / seconds * NIGHT / ARMS if seconds else 0.0
-    out["P2 trials per arm per night"] = {"resolved": resolved, "core seconds": seconds, "projected": per_night, "met": per_night >= NEED}
-    cens = sum(t["end"] == "censored" for t in done) / len(done) if done else 1.0
-    out["P3 censored share"] = {"share": cens, "trials": len(done), "met": bool(done) and cens <= MAX_CENSORED}
+    y = growth_values(near)
+    out["P2 growth test has power"] = power(near)
     cell = {(r["policy"], r["i"], r["scatter"]): mean_r(r) for r in rows if r["end"] == "step limit"}
     pairs = [cell[(k, i, False)] - cell[(k, i, True)] for (k, i, s) in cell if not s and (k, i, True) in cell
              and None not in (cell[(k, i, False)], cell[(k, i, True)])]
@@ -67,14 +90,10 @@ def judge(rows, stopped=False):
           "difference": float(np.mean(pairs)) if pairs else None, "interval": interval(pairs) if pairs else None, "pairs": len(pairs)}
     p4["met"] = ok and p4["near mother"] >= R_NEAR and p4["scatter"] <= R_SCATTER and p4["interval"][0] > 0
     out["P4 neighbours related by place"] = p4
-    late = [x for r in near if r["end"] == "step limit" for k, x in enumerate(r.get("tmrca", []))
-            if (k + 1) * 2500 >= FROM]  # snapshots every 2,500 steps after burn-in
-    vals = [x if x is not None else float("inf") for x in late]  # not coalesced counts as longer than any bar
-    mt = float(np.mean(vals)) if vals else float("inf")
-    out["P5 takeover time"] = {"mean tmrca": mt, "snapshots": len(vals), "not coalesced": sum(x is None for x in late),
-                               "median": float(np.median(vals)) if vals else None, "met": bool(vals) and mt <= MAX_TMRCA}
     out["M0 passed"] = (not stopped) and all(v["met"] for k, v in out.items() if k.startswith("P"))
+    done = [t for r in near for t in r["trials"]]
     fx = [t for t in done if t["end"] in ("lost", "fixed")]
+    late = [x for r in near if r["end"] == "step limit" for k, x in enumerate(r.get("tmrca", [])) if (k + 1) * 2500 >= 10000]
     out["described"] = {
         "fixed share": float(np.mean([t["end"] == "fixed" for t in fx])) if fx else None,
         "mean 1/N at start": float(np.mean([1 / t["n0"] for t in fx])) if fx else None,
@@ -82,20 +101,24 @@ def judge(rows, stopped=False):
         "mean steps of fixed trials": float(np.mean([t["steps"] for t in fx if t["end"] == "fixed"])) if any(t["end"] == "fixed" for t in fx) else None,
         "predators": float(np.mean([x["predators"] for r in near for x in r["rows"]])) if near else None,
         "steps per second": float(np.mean([r["world steps"] / r["seconds"] for r in near if r["end"] == "step limit"])) if near else None,
-        "scatter runs, resolved trials": sum(t["end"] in ("lost", "fixed") for r in rows if r["scatter"] for t in r["trials"]),
+        "full-takeover trials resolved, censored": [len(fx), sum(t["end"] == "censored" for t in done)],
+        "tmrca from 10,000 steps (not coalesced)": [float(np.mean([x for x in late if x is not None])) if any(x is not None for x in late) else None,
+                                                     sum(x is None for x in late)],
+        "growth, mean ratio at 150 / 300 / 750": [float(np.mean(growth_values(near, m))) if growth_values(near, m) else None for m in (150, 300, 750)],
+        "growth, share of markers with no carriers at 750": float(np.mean([v == 0 for v in y])) if y else None,
+        "growth markers, scatter runs": len(growth_values([r for r in rows if r["scatter"]])),
     }
     return out
 
 
 def futile(rows):
-    """Halfway (seeds 0-1): stop if P1 can no longer be met, or the projected throughput is below half the bar."""
+    """Halfway (seeds 0-1): stop if P1 can no longer be met, or projected growth trials per arm are below half of those needed."""
     lost = {s: sum(r["end"] != "step limit" for r in rows if r["scatter"] == s) for s in (False, True)}
     if any(SEEDS * len(POLICIES) - v < MIN_ALIVE for v in lost.values()):
         return True
     near = [r for r in rows if not r["scatter"]]
-    resolved = sum(t["end"] in ("lost", "fixed") for r in near for t in r["trials"])
-    seconds = sum(r["seconds"] for r in near)
-    return not seconds or resolved / seconds * NIGHT / ARMS < NEED / 2
+    p = power(near)
+    return p["needed"] is None or p["projected"] < p["needed"] / 2
 
 
 def main():
