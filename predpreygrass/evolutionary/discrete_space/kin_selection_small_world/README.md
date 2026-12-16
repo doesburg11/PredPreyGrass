@@ -22,3 +22,6 @@ No help of any kind yet; this is the test bed only.
 neighbour, food sharing between equals, feeding a neighbour's young, help in catching prey) is shown on paper to meet r x b clearly above c
 (bar b/c about 3.3 without and about 9 with competition between relatives); so M1 is not built. Options for the user: measure the value
 of energy to newborns in this world first, change the hunt rules, or stop.
+
+**Newborn-value screen** (user's choice, 2026-12-16, [PREREG_NV.md](PREREG_NV.md)): is 2.5 energy worth at least 8.8 times more (in
+descendants after 750 steps) to a newborn neighbour than it costs a fertile adult? Forked copies of M0's world, no help gene. Running from 06:25.
