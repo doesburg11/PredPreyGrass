@@ -25,10 +25,14 @@ GIFT, ADULT, VIEW, DEPTH = 2.5, 50, 3, 500
 FORKS, WINDOW, MARKS, K_MAX = 10, 750, (200, 750), 4
 
 
-def eligible(t0, born, x, y, energy, nums, mother, depend):
-    """Indices (among living predators) of eligible infants and eligible adults (an adult never counts for its own child)."""
+def eligible(t0, born, x, y, energy, nums, mother, depend, hungry=None):
+    """Indices (among living predators) of eligible infants and eligible adults (an adult never counts for its own child).
+    hungry: if given, only infants with energy below it are eligible (PREREG_HUNGRY.md)."""
     age = t0 - born
-    young = np.flatnonzero((born > 0) & (age < depend))  # dependent during the next step
+    young = (born > 0) & (age < depend)  # dependent during the next step
+    if hungry is not None:
+        young &= energy < hungry
+    young = np.flatnonzero(young)
     old = np.flatnonzero((age >= max(ADULT, depend)) & (energy > GIFT))
     if not len(young) or not len(old):
         return young[:0], old[:0]
@@ -49,13 +53,13 @@ def kin_near(sim, donors, infants, nums, born, x, y, t0, mother):
     return pairs, int(own), int(same)
 
 
-def one_fork(sim, rng, window=WINDOW, marks=MARKS):
+def one_fork(sim, rng, window=WINDOW, marks=MARKS, hungry=None):
     """"none" if no eligible pair now (the caller steps on and tries again); {"extinct": [copies]} if a copy died out during the window."""
     w = sim.w
     t0 = w.t
     nums, born, x, y, mother = w.get("num"), w.get("born"), w.get("x"), w.get("y"), w.get("mother")
     energy = w.e[: w.n][w.a[0, : w.n] == f.PRED].copy()
-    young, old = eligible(t0, born, x, y, energy, nums, mother, w.depend)
+    young, old = eligible(t0, born, x, y, energy, nums, mother, w.depend, hungry)
     if not len(young):
         return "none"
     k = min(K_MAX, max(1, len(young) // 2), len(old))  # at most K_MAX gifts per fork, so help stays rare in the larger world
@@ -84,7 +88,7 @@ def one_fork(sim, rng, window=WINDOW, marks=MARKS):
     return out
 
 
-def run(runs_dir, policy, seed, forks=FORKS, burn=BURN, window=WINDOW, marks=MARKS, device="cpu", depend=h.DEPEND, reserve=h.RESERVE):
+def run(runs_dir, policy, seed, forks=FORKS, burn=BURN, window=WINDOW, marks=MARKS, device="cpu", depend=h.DEPEND, reserve=h.RESERVE, hungry=None):
     t0 = time.time()
     sim = h.Sim(runs_dir, policy, seed, SCALE, SIGMA, device, depend=depend, reserve=reserve)
     for _ in range(burn):
@@ -94,7 +98,7 @@ def run(runs_dir, policy, seed, forks=FORKS, burn=BURN, window=WINDOW, marks=MAR
     rng = np.random.default_rng([seed, 41])
     out, waits = [], 0
     while len(out) < forks:
-        r = one_fork(sim, rng, window, marks)
+        r = one_fork(sim, rng, window, marks, hungry)
         if isinstance(r, dict) and "extinct" in r:  # forks finished before stay counted; this one and later ones are lost
             return {"policy": policy, "seed": seed, "end": "extinct", "forks": out, "lost fork": r, "seconds": time.time() - t0, **infants(sim)}
         if r == "none":

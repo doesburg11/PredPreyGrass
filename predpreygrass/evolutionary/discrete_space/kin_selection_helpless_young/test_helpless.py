@@ -92,3 +92,40 @@ def test_judge():
     assert v["screen passed"] and np.isclose(v["described"]["infants that died before weaning (share, original copies, whole runs)"], 0.3)
     rows = [fake(k, i, [0.3], [0.2]) for i in range(R.SEEDS) for k in R.POLICIES]
     assert not R.judge(rows)["screen passed"] and R.futile(rows[: len(rows) // 2])
+
+
+def test_hungry_filter_keeps_only_hungry_infants_and_their_helpers():
+    t0, depend = 1000, 60
+    born = np.array([990, 990, 500, 500])  # 0, 1 infants; 2, 3 adults
+    nums = np.array([10, 11, 20, 21])
+    mother = np.array([-1, -1, -1, -1])
+    x = np.array([0, 30, 1, 31])
+    y = np.zeros(4, int)
+    energy = np.array([4.0, 1.0, 8, 8])
+    young, old = iv.eligible(t0, born, x, y, energy, nums, mother, depend, hungry=2.5)
+    assert list(young) == [1] and list(old) == [3]  # the fed infant 0 and its only helper 2 drop out
+    young, old = iv.eligible(t0, born, x, y, energy, nums, mother, depend)
+    assert list(young) == [0, 1] and list(old) == [2, 3]
+
+
+def test_hungry_runner_uses_new_seeds_and_the_filter():
+    from . import hungry_runs as H
+
+    assert H.HUNGRY == 2.5 and H.FORKS == 15 and H.FIRST_SEED not in (R.FIRST_SEED, 20000)
+    rows = [fake(k, i, [1.0, 0.8], [0.1, 0.1]) for i in range(H.SEEDS) for k in H.POLICIES]
+    for r in rows:
+        r["seed"] = H.seed_of(r["policy"], r["i"])
+    assert H.judge(rows)["screen passed"]
+
+
+def test_hungry_boundary_and_runner_forwarding(monkeypatch):
+    from . import hungry_runs as H
+
+    born, nums, mother = np.array([990, 500]), np.array([10, 20]), np.array([-1, -1])
+    x, y = np.array([0, 1]), np.zeros(2, int)
+    young, _ = iv.eligible(1000, born, x, y, np.array([2.5, 8.0]), nums, mother, 60, hungry=2.5)
+    assert len(young) == 0  # exactly 2.5 is not hungry
+    seen = {}
+    monkeypatch.setattr(iv, "run", lambda runs, k, seed, **kw: seen.update(kw, seed=seed) or {"policy": k, "seed": seed})
+    H.one(("runs", (43, 2)))
+    assert seen == {"forks": 15, "hungry": 2.5, "seed": H.seed_of(43, 2)}
