@@ -1,5 +1,8 @@
 # Kin selection in a small PPG world
 
+**Closed 2026-12-16 by the user, goal not reached**: the kin line stopped at its hard stop (M1 not reached). See the closing decision in
+[GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md).
+
 Restart of the kin line (2026-12-15, the user's decisions; goals in
 [GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md)): **costly help by fertile predators, given by place only (no kin
 recognition), in a smaller PPG world** so that tests of level 1 and level 2 can finish. Uses the keyed discrete world, inherited predator

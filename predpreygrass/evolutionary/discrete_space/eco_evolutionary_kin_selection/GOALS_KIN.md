@@ -1,5 +1,7 @@
 # Goals of the kin selection line in PPG (restart, 2026-12-15)
 
+**Closed by the user on 2026-12-16, goal not reached** (closing decision at the end).
+
 The user asked to start over and fix the goals in one place. Every later step is checked against this page. Earlier work in this module
 (KS-00 to KS-04, the ageing screens, the kin-only paper screen and forks) stays as background; it is summarised below, not continued.
 
@@ -68,3 +70,29 @@ attempt each. Compute: about one night per milestone.
 food instead of moving it: missing for gifts, possible with help in hunting. 4 protection acts often: by place, every step. 5 strict vs
 lenient: not applicable (no conditional strategy). 6 evolving traits from the start: yes (help amount evolves, partial helpers included).
 7 recovery: not applicable. 8 control loses cooperation and tests finish: M0 and the random-birth-place control.
+
+## Closing decision (2026-12-16): line closed by the user, goal not reached
+
+The user closed the kin line on 2026-12-16, at its agreed hard stop: M1 (Hamilton's rule shown for one costly help) was not reached, so M2 and M3
+(levels 2 and 1) were never built. No help gene was tested.
+
+| Step | Result |
+|---|---|
+| M0, small world | passed: predators persist, the growth test fits in one night, neighbours related by place (r 0.30, random birth places 0.005) |
+| Paper comparison of four helps | none shown to clear the corrected bar (b/c ≥ 8.8, with competition between relatives counted) |
+| Energy to newborn neighbours | stopped at halfway: b/c 2.9 (interval up to 34), inconclusive |
+| Helpless infants (new life history), gift to any dependent infant | stopped at halfway: b/c 1.7 (interval 0.6 to 9.3), inconclusive |
+| Gift only to hungry infants | stopped at halfway: b/c 1.0 (interval 0.6 to 2.9), this candidate falls short |
+| Value of a weaned infant (measured) | about 2.3 descendants per extra infant weaned (interval 1.1 to 3.6); about 15 needed at the lowest cost measured |
+
+**What was learned:**
+- For the first time in this line, losing energy had a cost to fertile adults with an interval above 0. A dilemma is possible.
+- But an energy gift was worth about one to three times its cost. Rescuing a hungry infant was worth about 2.3 descendants per extra infant
+  weaned, against about 15 needed.
+- One tentative interpretation, not demonstrated: in PPG's energy rules a saved life is worth roughly as much as the energy it costs. Local
+  competition takes a part of the gain.
+- This closes the tested approach: energy gifts chosen by place (and hunger). It does not establish that no form of help could work.
+
+Reopening needs the user's approval. Details: [kin_selection_small_world/RESULTS.md](../kin_selection_small_world/RESULTS.md) and
+[kin_selection_helpless_young/RESULTS.md](../kin_selection_helpless_young/RESULTS.md). The branch `research/kin-selection-ks00-02` stays unmerged
+(the user's standing instruction).

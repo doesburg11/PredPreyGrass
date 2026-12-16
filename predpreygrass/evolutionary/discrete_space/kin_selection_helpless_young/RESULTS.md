@@ -183,3 +183,8 @@ out more selective targeting or other gift rules.
 - 2.3 is now described as gain per additional weaning, not per saved infant.
 - The surplus-energy comparison is corrected: both rescue and gift can leave surplus.
 - The missed prediction (observed close to rescue value) is now scored.
+
+## Line closed (2026-12-16)
+
+The user closed the kin line on 2026-12-16 at its agreed hard stop (M1 not reached; goal not reached). Summary and what was learned:
+[GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md), closing decision. Related: [kin_selection_small_world](../kin_selection_small_world/RESULTS.md).

@@ -1,5 +1,8 @@
 # Kin selection with helpless infants
 
+**Closed 2026-12-16 by the user, goal not reached**: the kin line stopped at its hard stop (M1 not reached). See the closing decision in
+[GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md).
+
 Part of the restarted kin line ([GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md)). In PPG every energy gift between predators was
 worth about 1 to 3 times its cost, also gifts to newborns that hunt for themselves
 ([kin_selection_small_world](../kin_selection_small_world), newborn-value screen, b/c 2.9 against a bar of about 9). In foragers food is worth

@@ -46,6 +46,8 @@ evolutionary/
 │   ├── eco_evolutionary_erl_baldwin/
 │   ├── eco_evolutionary_erl_coevolution/
 │   ├── eco_evolutionary_kin_selection/
+│   ├── kin_selection_helpless_young/
+│   ├── kin_selection_small_world/
 │   ├── eco_evolutionary_metabolic_rate_positive_control/
 │   ├── stag_hunt_bystander_share/
 │   ├── stag_hunt_forward_view_nature_nurture/

@@ -79,3 +79,8 @@ Described (not tested):
 whether it reaches the corrected bar of about 9 remains unresolved. These are effects of a few sparse gifts per fork, not of one measured
 transfer between neighbours. The user had already chosen the next step (2026-12-16):
 a world in which infants cannot feed themselves (`kin_selection_helpless_young`).
+
+## Line closed (2026-12-16)
+
+The user closed the kin line on 2026-12-16 at its agreed hard stop (M1 not reached; goal not reached). Summary and what was learned:
+[GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md), closing decision. Related: [kin_selection_helpless_young](../kin_selection_helpless_young/RESULTS.md).
