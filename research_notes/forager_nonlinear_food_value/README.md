@@ -1,6 +1,6 @@
 # Forager models with non-linear food value: a paper comparison (2026-12-16)
 
-**Status: paper comparison only. No code, no runs.** Approved by the user on 2026-12-16 (CLAUDE.md section 6, "Forager model with non-linear
+**Status: a paper comparison (sections 1 to 8, no code) and a calculation (section 9).** Approved by the user on 2026-12-16 (CLAUDE.md section 6, "Forager model with non-linear
 food value"). Building anything needs the user's approval.
 
 **Short answer.** One candidate design may be worth a cheap theory screen, and it is only a candidate: **big game that spoils, so that
@@ -12,6 +12,11 @@ the world as sketched has no population regulation. The literature gives a clear
 the cooperators ("roving" free riders). Arm B has the strongest support in this project (targeted sharing rescued stag hunting in
 `stag_hunt_sharing`, as a fixed rule), but refusing a share brings the refuser nothing, so strictness may drift. Every other model compared here
 was already tried in this project and fell short, gives no dilemma, or puts the benefit outside the ecology.
+
+**Added the same day: a second candidate, gifts of meat that partly rots (section 9).** A calculation in births found a band of settings (big carcasses,
+slow eating, a half-life of at most about 4 days of upkeep) where a gift is worth at least 3 times a real cost and the same carcasses feed
+more foragers. It changes the lesson below: a gift can carry the dilemma after all, if the surplus rots neither at once nor never. Whether
+giving lasts against cheaters is untested.
 
 **The main lesson is not a design but a shift.** In the forms this project tried, making food value non-linear raised a gift's value to
 the receiver less than hoped, or lowered its cost to the giver as well. Spoilage and a full store make giving from a surplus free (rung
@@ -39,6 +44,7 @@ and the HBP Dropbox PDF collection (`01. HBP/External HBP Research/Documents`).
 | --- | --- | --- | --- |
 | Variance in returns + death near zero (insurance) | DR rung 9b; PPG `time_limited_births_screen`, `rescue_gift_screen`, `rescue_gift_simulation` | Not passed (all) | Gift mostly worth about 1-3x its cost; in the rescue simulation 4.4-5.1x when all give (2.3-3.1x when nobody else does), but a saved predator eats food another then lacks (+0.7 to 1.2% predators) |
 | Store capped, surplus spoils | IR rung 18b theory screen | Not passed at the screen | Either b/c about 1.2-1.3, or giving from above the cap is **free help, no dilemma** |
+| The whole store loses half per step, for giver and receiver alike | IR rungs 18a, 18b | 18b not passed at the screen | Decay hits both sides equally, so it adds no value to a gift by itself |
 | Store for fruit, seasons | PPG `seasonal_exchange` | Not passed | Gifts repaid by the rough guide, but **giving was not shown to cost anything**; seasons not shown to improve repayment |
 | A wait between births (time-limited births) | PPG `specialist_exchange` (second screen) | Not passed | As above: repaid by the rough guide, giving not shown to cost anything |
 | Lumpy food (large catches) | DR rung 8b theory screen | Little effect | Lumpy food does not change mean income; the insurance benefit needs starvation plus conserved transfers (9a, 9b) |
@@ -221,6 +227,132 @@ world had no population regulation, that the gift lesson was stated too generall
 that the assortment threshold needed a definition, that section 2 left out targeted sharing's success and the rescue simulation's
 higher ratios, that Lewis et al.'s trigger differs from arm A's, and that checks 4 and 5 were overstated. All were taken up in this version. A targeted re-review the same day found them resolved (population regulation acknowledged as open) and one new point: arm B
 produces no benefit when hunters are rare. That was fixed in checks 2 and 3.
+
+## 9. Partial decay of carried food: a check on paper (2026-12-16)
+
+**Status: a calculation for one forager at a time, not a simulation of a population and not a registered test. It met the bars fixed before its
+first run.** Asked for by the user, from their idea: limited intake plus food that degrades. Script: [partial_decay.py](partial_decay.py)
+(about 25 minutes on 28 cores, with `--wait` for the birth wait); output: [partial_decay_results.json.gz](partial_decay_results.json.gz).
+
+**Answer.** In a band of settings, meat that is slow to eat and quick to rot gives what the gift lines lacked: a gift worth at least 3 times
+its cost *in births*, a real cost to the giver, and more foragers fed from the same carcasses. Both of the user's ingredients are needed.
+**It does not show that giving lasts.** A forager that never gives does better among givers in every setting that met the bars, so everything
+depends on a protection, and none was tested.
+
+### The idea
+
+A forager carries more meat than it can eat today. What it keeps rots in part before it is eaten. Let f be the share of the gift that the giver
+would still have eaten later. With PPG's births as today, no other deaths, no wait between births, and a population that neither grows nor shrinks,
+a unit of food *eaten* is worth the same to everybody (1/5 birth). So a gift to somebody with empty hands, who eats it at once, is worth
+**1/f times its cost**. With other deaths or a wait the value differs somewhat by state, which the script includes: with other deaths a gift of 2
+is worth about 0.37 to 0.39 births instead of 0.40. Food that rots at once
+gives f = 0 (free, no dilemma); food that never rots gives f near 1 (moved energy, no benefit).
+
+As a check on the script: with no rot and no limit on eating, it gives b/c = 1.000 and 0.200 births per unit. This is the "moved energy"
+pattern in its pure form: it follows from PPG's birth rule, whoever is hungry.
+
+### The model
+
+Energy in days of upkeep (one day is about 100 steps in the base world): birth at 12, a newborn gets 5, death at 0, the body holds 24. Each day:
+catch a carcass of P days' food with a fixed chance; meet one other forager; eat at most A; pay 1; what is still carried rots with a given
+half-life. The chance of a catch is set so that a newborn has one birth on average. Gift rule: who carries at least 2 more than today's meal and
+a reserve ("keep") gives 2 to somebody with empty hands. Carried meat is capped at twice a carcass plus one gift, and rounded at random to whole days of
+food (right on average); both were varied (below). The births are exact for this model; only the exchange between two partners is drawn at random (20,000
+pairs). Mapped: P 5 to 40, A 2 to 8, half-life from a quarter of a day to never, keep 0 to 10.
+
+### Bars (fixed before the first run) and outcome
+
+| Bar | Asked | Outcome |
+| --- | --- | --- |
+| 1 Worth | b/c at least 3 in births, when nobody else gives and when everybody does | met in the band below |
+| 2 Costly | b/c at most 20, cost at least 0.01 births | met |
+| 3 Common | givers and receivers each at least 5% of forager-days | met; never the only bar missed |
+| 4 Repaid | two lasting partners who both give: gifts received later worth at least 1.5 times all gifts given (a count of gifts at average values) | met, with partners for life; in births, see below |
+| 5 More food | the same carcasses feed at least 5% more foragers | met: median +25% (middle 90%: 12 to 51%); rescue gifts gave about 1% |
+| **Together** | same "keep", two neighbouring half-lives, two neighbouring P or A, with and without 1% other deaths a day | **met** |
+
+133 of 864 cells met all five. With finer units of food (half days) 129 did and with a cap of four carcasses 133; 116 cells passed in all three versions. Half-lives (in days) where they were met both with and without other deaths, for at least one "keep":
+
+| Carcass P (days of food) | Eats at most 2 a day | 4 a day | 8 a day |
+| --- | --- | --- | --- |
+| 5 | 0.5 to 1 | none | none |
+| 10 | 0.5 to 2 | 0.5 | 0.5 |
+| 20 | 1 to 4 | 0.5 to 1 | 0.5 |
+| 40 | 0.5 to 4 | 0.25 to 1 | 0.25 |
+
+So the band needs big carcasses, slow eating and a half-life of at most about 4 days. The faster foragers eat, the narrower it gets: they turn the
+carcass into births themselves. An example (P = 20, A = 2, keep 2):
+
+| Half-life (days) | b/c, nobody / all give | Foragers fed | Bars |
+| --- | --- | --- | --- |
+| 0.5 | 18 / 42 | +35% | missed: almost free |
+| 1 | 7.4 / 12.7 | +43% | met |
+| 2 | 4.1 / 6.9 | +37% | met |
+| 4 | 2.7 / 4.3 | +29% | missed: worth too little |
+| never rots | 1.1 / 2.4 | +4% | missed |
+
+With a wait of 10 days between births more cells met the bars (227 of 864), and giving keeps its cost there.
+In `specialist_exchange` and `seasonal_exchange` the cost was no longer visible with a wait.
+
+### Added after the first result and a Codex review (reported, not part of the bars)
+
+- **Keeping up the exchange pays the giver, in births, if the partner does the same.** Compared are the giver's births if both go on giving as long as both live,
+  and its births if it refuses now and neither ever gives again. The difference was above zero in all 133 cells: median +0.87 (middle 90%: 0.18 to 8.4), where a
+  newborn has one birth on average. Without rot it is negative (-1.3 in the example). This assumes a partner that reacts without error. It is not yet a
+  protection: no strategies compete.
+- **There is a dilemma, and it is strong.** In all 133 cells a forager that never gives has more births among givers than a giver: median 1.17
+  against 1 (middle 90%: 1.02 to 1.53). A lone giver among non-givers has fewer: median 0.84 (0.66 to 0.98).
+- **Half-hearted givers are nearly as big a threat.** One that keeps 10 more than the rule asks had a median of 1.13, and at least as many births as a giver in all 133 cells. Milder
+  cheaters are what broke restrained grazing. A protection must notice *how much* somebody gives, not only whether.
+- **It needs partners that stay together.** With a 5% chance a day that they separate, keeping up the exchange still paid in births in 123 of the 133
+  cells; with 10% in 97; with 20% in 46 (in bar 4's terms: 99, 75 and 46).
+
+A second, separate piece of code that follows single random lives gave the same births in three cells (for example 1.382 against 1.382 for a never-giver).
+
+### What it does not show
+
+- **Nothing evolves and no population is simulated.** The exchange pays the giver when both partners are faithful and make no errors. That does not say that
+  strict partners beat lenient ones or that cheaters are kept out. That is where `joint_harvest_reciprocity` lost: work was kept in no run
+  once demands and forgiveness could evolve.
+- **Meeting is free and sure:** one other forager every day, always noticed, and the partner is known. Catches are independent of each other and of numbers.
+- **Feeding more foragers assumes the same number of carcasses.** More foragers may hunt the game down.
+- **Others cannot help themselves.** If camp-mates can take meat unasked (tolerated theft), giving is not a decision.
+- **The settings are far from PPG today**, where a catch is eaten at once and is worth about 2.3 days. A port needs big prey, a limit on eating, carried
+  meat and rot. These are realistic, but the numbers are chosen, not measured in real foragers.
+- 432 settings per death rate were looked at. The bars ask for neighbouring settings to agree, but this is a map, not a test.
+
+### A correction
+
+In the discussion before this check I (Claude) said that partial decay had never been tested here. That was too strong. In the indirect-reciprocity ladder
+(rungs 18a and 18b) a predator's *whole* store kept half its energy per step, for giver and receiver alike. New here is that *carried* food
+rots while *eaten* food keeps its value.
+
+### The eight entry checks, for gifts of rotting meat between partners
+
+| Check | State |
+| --- | --- |
+| 1. Cheating pays at the level really reached | **Met when all give or nobody does** (calculated, in births); the level a population reaches is unknown |
+| 2. Benefit from the ecology, clearly above the cost, rare and common | **Met in the band** (calculated, in births) |
+| 3. More food, not moved food | **Met in the band**: less meat rots |
+| 4. Protection acts many times per life | **Unknown**: no protection was built. Lasting partners give it chances to act: in half of the 133 cells at least 57% of gifts were followed by a return gift |
+| 5. Strict as good as lenient, with errors | **Unknown, the main risk** |
+| 6. Evolving traits, half-hearted cheaters, mutation | A requirement for the next step (how much to keep, how strict to be) |
+| 7. Run-down protection can recover | **Unknown** |
+| 8. Control loses cooperation; tests finish | **Unknown** |
+
+### Second opinion
+
+Codex (gpt-6.1-sol, medium) found no bug in the calculation and confirmed the numbers against the output. It found that bar 4 counts gifts and does not show a
+gain in births, that the pair draws were presented as exact, that the cap and rounding of carried meat were neither disclosed nor varied, and that the
+1/5-birth rule was stated too broadly. All were taken up: the gain in births was calculated and two versions were added. A targeted re-review found the new
+code correct. The verdict on the bars did not change.
+
+### Prediction against outcome
+
+| Prediction (2026-12-16, before the check) | Chance given | Outcome |
+| --- | --- | --- |
+| A range of retention with b/c of at least 3 in births and enough chances to repay | ~35% | **Yes** |
+| Level 2 later, if so | ~10% | Not tested |
 
 ## Sources
 
