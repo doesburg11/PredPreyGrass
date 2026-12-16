@@ -129,3 +129,25 @@ def test_hungry_boundary_and_runner_forwarding(monkeypatch):
     monkeypatch.setattr(iv, "run", lambda runs, k, seed, **kw: seen.update(kw, seed=seed) or {"policy": k, "seed": seed})
     H.one(("runs", (43, 2)))
     assert seen == {"forks": 15, "hungry": 2.5, "seed": H.seed_of(43, 2)}
+
+
+def test_weaned_value_need_and_summary():
+    from . import weaned_value as W
+
+    # an infant 40 steps old with 1.0 energy: 20 more dependent steps (1001 ... 1020) at 0.15, plus the margin
+    assert np.isclose(W.need(1000, np.array([960]), 60, np.array([1.0]))[0], 0.15 * 20 + W.MARGIN - 1.0)
+    assert W.need(1000, np.array([990]), 60, np.array([50.0]))[0] == 0.0
+    fork = {"observed": {"weaned": [6.0, 4.0], "died": [0.0]},
+            "rescue": {"gain": [5.0, 1.0], "weaned original": [False, True], "weaned rescue": [True, True], "extra energy": [3.0, 2.0],
+                       "living mother": [True, False], "others": -1.0}}
+    rows = [{"policy": 43, "i": i, "seed": 0, "end": "done", "forks": [fork] * 3, "seconds": 1.0} for i in range(4)]
+    v = W.summary(rows, boot=200)
+    assert np.isclose(v["observed, weaned infant"]["estimate"], 5.0) and np.isclose(v["share of dependent infants weaned"]["estimate"], 2 / 3)
+    assert np.isclose(v["deaths averted per rescue"]["estimate"], 0.5) and np.isclose(v["value per averted death"]["estimate"], 6.0)
+    # no death averted in a world: its resamples count as unbounded value, never silently dropped
+    none = {**fork, "rescue": {**fork["rescue"], "weaned original": [True, True]}}
+    rows = [{**rows[0], "i": i, "forks": [fork if i == 0 else none] * 3} for i in range(4)]
+    v = W.summary(rows, boot=400)
+    assert v["value per averted death"]["interval"][1] == np.inf and v["resamples with no death averted (value counted as unbounded)"] > 0
+    assert W.value(np.array([-1.0]), np.array([0.0]))[0] == np.inf
+    assert np.isinf(W.value(np.array([1.0]), np.array([0.0]))[0]) and W.value(np.array([6.0]), np.array([2.0]))[0] == 3.0
