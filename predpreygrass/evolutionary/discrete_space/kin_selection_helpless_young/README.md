@@ -19,4 +19,5 @@ neighbour's dependent infant than it costs a fertile adult? Forked copies, no he
 above 0 at halfway (c 1.7, interval 0.15 to 3.1). Details in [RESULTS.md](RESULTS.md).
 
 **Hungry-infant screen** ([PREREG_HUNGRY.md](PREREG_HUNGRY.md)): the same question, with gifts only to infants below 2.5 energy (15 forks
-per world, new seeds). Running from 10:01 on 2026-12-16 (about 3.8 hours; halfway about 11:55).
+per world, new seeds). **Stopped at halfway by its kill rule (2026-12-16, 12:01), not passed**: estimated b/c 1.0 (interval 0.6 to 2.9,
+bar 8.8); this candidate falls short. As registered, closing the kin line is proposed; the user decides. Details in [RESULTS.md](RESULTS.md) section 2.

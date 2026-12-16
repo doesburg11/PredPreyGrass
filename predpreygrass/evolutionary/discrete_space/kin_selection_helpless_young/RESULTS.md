@@ -56,3 +56,80 @@ were not met, and the point estimate (1.7) was below the expectation.
 **Codex check of this write-up** (gpt-6.1-sol, 2026-12-16): numbers, kill rule and the registered "inconclusive" reading confirmed. Three wording
 points fixed: the budget sentence used the wrong registered branch; the living-mother share does not show that infants were already fed; c is
 energy taken from an adult, not the loss of an adult.
+
+## 2. Hungry-infant screen (2026-12-16): stopped at halfway by its kill rule, not passed; this candidate falls short
+
+**Question** ([PREREG_HUNGRY.md](PREREG_HUNGRY.md)): as in section 1, but a gift can go only to a dependent infant with less than 2.5 energy (15
+forks per world, new seeds). The question is whether 2.5 energy to a neighbour's hungry infant is worth at least 8.8 times what it costs a
+fertile adult, counted in descendants after 750 steps.
+
+**Run**: registration and code `b8af0748`, unit `hungry`, 10:01-12:01 on 2026-12-16; raw output `data/hungry/runs.jsonl.gz`, verdict
+`data/hungry/verdict.json`.
+
+**Halfway (20 worlds), at 750 steps** (intervals from 10,000 resamples of worlds):
+
+| Quantity | Estimate | Interval |
+|---|---|---|
+| b (descendants gained per gift to a hungry infant) | 3.62 | 2.51 to 4.75 |
+| c (descendants lost per 2.5 energy taken from an adult) | 3.51 | 1.14 to 6.15 |
+| b/c | 1.03 | 0.58 to 2.90 |
+
+There were 461 gifts and 461 losses, and no fork was lost to extinction. The kill rule (b/c below 3.3 with c above 0) applied, and the run
+stopped.
+
+**Registered checks.** The screen did not pass; full-screen validity (36 of 40 worlds) was not reached. At halfway, N1's numerical condition held,
+while N2 and N3 fell below their bars.
+
+| Check | Predicted | Outcome |
+|---|---|---|
+| N1 cost is real | ~45% | not formally evaluable (too few worlds); its condition held at halfway (c interval 1.14 to 6.15) |
+| N2 b/c ≥ 8.8 | ~15% | not met (1.03) |
+| N3 lower end of b/c ≥ 3.3 | ~15% | not met (0.58) |
+| Screen passed | ~12% | no |
+
+**Reading fixed in advance**: the upper end of the b/c interval (2.9) lies below 8.8, so this candidate falls short of the corrected bar. The
+candidate is 2.5 energy to a neighbour's infant below 2.5 energy, with r and r_c assumed. This does not establish that no energy gift could
+reach Hamilton's rule. As registered, I propose closing the kin line on budget grounds; the user decides.
+
+**Described** (not tested):
+
+- **At 200 steps:** b 1.02, c 0.84, b/c 1.21 (interval 0.76 to 2.20).
+- **Point estimates differ between batches** (different seeds and settings; not shown to be caused by targeting hunger):
+  - b was 3.6 here against 2.9 for any infant in section 1;
+  - c was 3.5 against 1.7, with wide intervals;
+  - the median energy of the adults that lost energy was 6.6, against 6.1 in section 1 (birth threshold 12).
+- **The infants treated:** median energy at the gift 1.55; 66% had a living mother (92% in section 1); k averaged 1.5 per fork.
+- **Other predators, at 750 steps:** they lost 16.6 descendants per gift in the gift copy and 11.5 per loss in the cost copy. Both changes are
+  large and of the same sign. They may reflect noisy divergence of the copies; their interpretation is unresolved (no intervals were computed).
+- **Adult-infant pairs in view** (not mother-child; 1,151 pairs): 4% of the infants were the adult's own descendants, and 33% shared one
+  ancestor with the adult 500 steps back.
+- **Infants that died before weaning:** 35%. The run had 143 predators on average.
+
+**Partial results**: only the registered halfway check was looked at; no setting was changed.
+
+**Before the result**, asked why the run might fail, I gave a speculative calculation, not a bound. It assumed that one gift saves at most one
+infant, worth roughly one offspring (about 8 descendants after 750 steps, read from noisy estimates), and that c stays near section 1's 1.7. On
+those assumptions b/c would be about 5 at most. Neither assumption was measured; a gift can also change later survival and reproduction. The
+outcome does not test this calculation.
+
+**Prediction vs outcome**: passed predicted ~12%, not passed; N1 predicted ~45%, its condition held at halfway; N2 and N3 not met.
+
+**Across the restarted kin line.** In three gift screens, the point estimates of b/c were between 1 and 3:
+
+| Gift | Estimated b/c |
+|---|---|
+| To newborns | 2.9 |
+| To any dependent infant | 1.7 |
+| To hungry infants | 1.0 |
+
+The bar was 8.8. The interval of section 1 reached 9.3 (registered reading: inconclusive); the newborn screen was stopped at halfway with an
+interval reaching 34 (`kin_selection_small_world/RESULTS.md`); only this screen's interval lies wholly below 8.8. One tentative interpretation,
+not demonstrated: in this world energy turns into descendants at a similar rate for giver and receiver.
+
+**Codex check of this write-up** (gpt-6.1-sol, 2026-12-16): numbers, kill rule and the registered reading confirmed. Four wording points
+fixed:
+- The "poorer givers" explanation was unsupported: adult energy was 6.6, against 6.1 in section 1.
+- The ceiling was presented as a bound.
+- Attributing the others' changes to chaos was stronger than the evidence.
+- Validity and numerical conditions were mixed up in the checks.
+The cross-line summary now gives point estimates and keeps section 1's inconclusive reading.
