@@ -1,0 +1,60 @@
+{
+ "observed, weaned infant": {
+  "estimate": 5.891371182619389,
+  "interval": [
+   5.618418053339412,
+   6.137794496139378
+  ]
+ },
+ "observed, infant that died": {
+  "estimate": 0.0,
+  "interval": [
+   0.0,
+   0.0
+  ]
+ },
+ "share of dependent infants weaned": {
+  "estimate": 0.6899038461538461,
+  "interval": [
+   0.6769844545329481,
+   0.7030228758169934
+  ]
+ },
+ "rescue gain per rescue": {
+  "estimate": 1.4019292604501608,
+  "interval": [
+   0.6185567010309279,
+   2.1987951807228914
+  ]
+ },
+ "deaths averted per rescue": {
+  "estimate": 0.6012861736334405,
+  "interval": [
+   0.5402985074626866,
+   0.6655737704918033
+  ]
+ },
+ "value per averted death": {
+  "estimate": 2.3315508021390374,
+  "interval": [
+   1.0561224489795917,
+   3.632034632034632
+  ]
+ },
+ "resamples with no death averted (value counted as unbounded)": 0.0,
+ "forks lost to extinction, by copies that died": [],
+ "forks lost where only the rescue copy died": 0,
+ "counts": {
+  "worlds": 20,
+  "infants observed": 7072,
+  "rescues": 311,
+  "deaths averted": 187.0
+ },
+ "described": {
+  "extra energy per rescue (median)": 1.1500000000000004,
+  "rescued infants with a living mother (share)": 0.5980707395498392,
+  "others per rescue": -2.270096463022508,
+  "worlds done": 20,
+  "seconds per world (mean)": 2016.7603131771089
+ }
+}

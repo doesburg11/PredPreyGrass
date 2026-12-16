@@ -21,3 +21,8 @@ above 0 at halfway (c 1.7, interval 0.15 to 3.1). Details in [RESULTS.md](RESULT
 **Hungry-infant screen** ([PREREG_HUNGRY.md](PREREG_HUNGRY.md)): the same question, with gifts only to infants below 2.5 energy (15 forks
 per world, new seeds). **Stopped at halfway by its kill rule (2026-12-16, 12:01), not passed**: estimated b/c 1.0 (interval 0.6 to 2.9,
 bar 8.8); this candidate falls short. As registered, closing the kin line is proposed; the user decides. Details in [RESULTS.md](RESULTS.md) section 2.
+
+**Value of a weaned infant** ([MEASURE_WEANED.md](MEASURE_WEANED.md), described, not a registered test, 2026-12-16): giving hungry infants
+enough energy to wean gained about 2.3 descendants (after 750 steps) per extra infant weaned (interval 1.1 to 3.6). Reaching the bar would need
+about 15 at the lowest cost measured. This supports closing the tested approach (gifts to infants chosen by place and hunger); the user decides.
+Infants that wean on their own have about 5.9. Details in [RESULTS.md](RESULTS.md) section 3.

@@ -133,3 +133,53 @@ fixed:
 - Attributing the others' changes to chaos was stronger than the evidence.
 - Validity and numerical conditions were mixed up in the checks.
 The cross-line summary now gives point estimates and keeps section 1's inconclusive reading.
+
+## 3. Descendant value of a weaned infant (2026-12-16): described measurement; well below what the bar needs
+
+**Question** ([MEASURE_WEANED.md](MEASURE_WEANED.md); asked by the user after section 2): how many descendants after 750 steps is one infant
+that reaches weaning worth, compared with one that dies? This is not a registered test.
+
+**Run**: plan and code `74ef43fe`, unit `weaned`, 12:42-13:17 on 2026-12-16; 20 worlds x 6 forks, seeds 50000+; raw output
+`data/weaned/runs.jsonl.gz`, summary `data/weaned/summary.json`. All 20 worlds finished, and no fork was lost to extinction.
+
+**Results** (intervals from 10,000 resamples of worlds):
+
+| Quantity | Estimate | Interval |
+|---|---|---|
+| Observed: descendants of an infant that weaned (7,072 infants dependent at forks) | 5.9 | 5.6 to 6.1 |
+| Observed: descendants of an infant that died | 0 | — |
+| Share of dependent infants that weaned | 0.69 | 0.68 to 0.70 |
+| Rescue: descendants gained per rescue (311 rescues) | 1.4 | 0.6 to 2.2 |
+| Rescue: deaths averted per rescue | 0.60 | 0.54 to 0.67 |
+| **Value per averted death** (rescue gain / deaths averted) | **2.3** | **1.1 to 3.6** |
+
+No resample was without an averted death.
+
+**Reading fixed in advance.** The upper end of the interval, 3.6, lies below 15 (8.8 x 1.7, the lowest cost measured) and below 31
+(8.8 x 3.5). Rescuing randomly chosen hungry infants, as done here, is worth too little to reach the corrected bar at the costs measured, even if
+each rescue cost only 2.5 energy. This supports closing the tested approach: energy gifts to infants chosen by place and hunger. It does not rule
+out more selective targeting or other gift rules.
+
+**Prediction vs outcome.**
+- Value: I predicted about 8, with a ~70% chance that the upper end lies below 15. The outcome was 2.3, interval 1.1 to 3.6. The upper end
+  lies below 15, so the predicted reading held, but the value was lower than predicted.
+- Observed against rescue: I predicted the observed value would be close to the rescue value, perhaps a little higher. It was about
+  2.5 times higher (5.9 against 2.3), so that prediction missed.
+
+**Described** (not tested; possible explanations, not shown):
+
+- **Observed against rescue value.** The rescue gained about 2.3 descendants per additional infant weaned, while an infant that weans on its
+  own has about 5.9. The 2.3 is total gain over total extra weanings. It includes effects on rescued infants that would have weaned anyway,
+  surplus energy and changes in the ecology, so it is not the value of survival alone. Two plausible reasons for the gap, neither tested:
+  - infants that wean on their own may come from richer mothers or better places;
+  - a saved infant competes with others, who lost 2.3 descendants per rescue in the rescue copy (possibly noisy divergence of the copies).
+- **Extra energy needed.** A rescue needed a median of 1.15 extra energy, less than the 2.5 gift of the screens.
+- **The infants rescued.** 60% of them had a living mother.
+- **Comparison with the hungry-infant screen.** There, b per gift of 2.5 energy was 3.6, higher than the gain per rescue here (1.4). The batches
+  differ in seeds and in the amount and timing of the energy supplied (2.5 against a median of 1.15; both can leave surplus). Part of the
+  screen's b may therefore come from extra energy beyond survival, a head start after weaning. This is not shown.
+
+**Codex check of this write-up** (gpt-6.1-sol, 2026-12-16): numbers and the pre-stated reading confirmed. Fixed:
+- 2.3 is now described as gain per additional weaning, not per saved infant.
+- The surplus-energy comparison is corrected: both rescue and gift can leave surplus.
+- The missed prediction (observed close to rescue value) is now scored.
