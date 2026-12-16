@@ -69,7 +69,9 @@ def judge(rows, stopped=False):
     lost = [r["lost fork"]["extinct"] for r in rows if r["end"] == "extinct" and "lost fork" in r]
     out = {"worlds done": len(done), "of": len(rows), "estimate at 750": e,
            "forks lost to extinction, by copies that died": [", ".join(x) for x in lost]}
-    enough = (not stopped) and len(done) >= MIN_DONE and e is not None and min(e["treated newborns"], e["treated adults"]) >= MIN_TREATED
+    by_treatment = sum("original" not in x for x in lost)  # a gift or loss copy died while the original lived: treatment-dependent censoring
+    out["forks lost where only a treated copy died"] = by_treatment
+    enough = (not stopped) and by_treatment == 0 and len(done) >= MIN_DONE and e is not None and min(e["treated newborns"], e["treated adults"]) >= MIN_TREATED
     out["N1 the cost is real (c > 0)"] = {"met": bool(enough and e["c interval"][0] > 0)}
     out["N2 b/c at least the corrected bar"] = {"bar": BAR, "met": bool(enough and e["b/c"] >= BAR)}
     out["N3 b/c clearly above the bare bar"] = {"bar": BARE, "met": bool(enough and e["b/c interval"][0] >= BARE)}

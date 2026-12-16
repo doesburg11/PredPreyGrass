@@ -32,7 +32,8 @@ relatedness); not regressions on a gene.
 Seeds: policies 43-47 x 8 seeds (seed 20000 + 100 x policy index + i), 40 worlds, in two halves of 20 (seeds 0-3, then 4-7).
 
 If a copy dies out during a fork, that fork and the world's later forks are lost; its finished forks still count, and which copy died is
-reported (a collapse caused by the gift or the loss would otherwise bias the survivors).
+reported. If any fork is lost because only a treated copy (gift or cost) died while the original lived, the screen is **invalid** (dropping it
+would bias b or c); in M0 no world died out in 40 runs of 31,500 steps.
 
 ## Checks (pooled over all treated predators of all finished forks, at 750 steps; intervals from 10,000 resamples of worlds; a resample with c ≤ 0 has no defined ratio and counts as failing N3)
 
@@ -66,7 +67,7 @@ fork; k; predators.
 
 - r_c (competition among relatives) is not measured in this world; the corrected bar uses KS-03's value from the 200 x 200 world.
 - The keyed copies diverge chaotically once a change reaches an animal, so single outcomes vary widely (a pilot fork changed one adult's
-  descendants by 11 within 150 steps); pooled means are unbiased but noisy, and N1 may fail for noise alone.
+  descendants by 11 within 150 steps); pooled means are noisy, and N1 may fail for noise alone.
 - b and c are effects of a sparse batch: a treated newborn's gain includes effects of gifts to the other treated newborns of that fork (and
   likewise for losses); treated adults and newborns are drawn separately, not as matched helper-receiver pairs. So the screen estimates the
   value of a few rare gifts, not the b/c of one actual transfer, and with the borrowed r_c it is a screen, not a test of Hamilton's rule.
@@ -77,6 +78,7 @@ fork; k; predators.
 Found no indexing or counting bugs. Fixed: extinction no longer drops a world's finished forks (and the dying copy is reported); undefined ratios
 (c ≤ 0 in a resample) count as failing instead of as infinite, without NaN intervals; the readings separate evidence below the bar from an
 inconclusive estimate; the batch nature of b and c is stated; tests added (undefined ratios, extinct worlds, a non-skipping energy check).
+Targeted re-review: dropping a fork in which only a treated copy died would still bias b or c; such a loss now makes the screen invalid.
 
 ## Predictions
 

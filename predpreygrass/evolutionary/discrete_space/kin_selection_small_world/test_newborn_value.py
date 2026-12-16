@@ -93,9 +93,12 @@ def test_undefined_ratio_and_extinct_worlds():
     assert all(np.isfinite(v) or np.isneginf(v) for v in e["b/c interval"]) and not np.isnan(e["b/c interval"]).any()
     assert 0 < e["share of resamples with c <= 0"] < 1
     rows = [fake(k, i, [1.0, 0.8], [0.1, 0.1]) for i in range(R.SEEDS) for k in R.POLICIES]
-    rows[0] = {**rows[0], "end": "extinct", "lost fork": {"extinct": ["gift"], "step": 1, "after": 5}}
-    v = R.judge(rows)  # its finished forks still count; one lost world is allowed
-    assert v["estimate at 750"]["worlds"] == 40 and v["forks lost to extinction, by copies that died"] == ["gift"] and v["screen passed"]
+    rows[0] = {**rows[0], "end": "extinct", "lost fork": {"extinct": ["original", "gift", "cost"], "step": 1, "after": 5}}
+    v = R.judge(rows)  # its finished forks still count; one lost world is allowed when all copies died
+    assert v["estimate at 750"]["worlds"] == 40 and v["forks lost to extinction, by copies that died"] == ["original, gift, cost"] and v["screen passed"]
+    rows[0] = {**rows[0], "lost fork": {"extinct": ["gift"], "step": 1, "after": 5}}
+    v = R.judge(rows)  # only the gift copy died: treatment-dependent, invalid
+    assert v["forks lost where only a treated copy died"] == 1 and not v["enough data"] and not v["screen passed"]
     for j in range(5):
         rows[j] = {**rows[j], "end": "extinct"}
     assert not R.judge(rows)["enough data"]  # 35 of 40 worlds done
