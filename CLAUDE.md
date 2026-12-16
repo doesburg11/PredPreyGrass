@@ -249,7 +249,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   cost and was not repaid by that guide. Line at its hard stop. A screen of
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); run after all at my request (2026-12-15), hard stop after it. The stop holds for everything else.
-- **Kin selection: REOPENED, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
+- **Kin selection: CLOSED 2026-12-16** (my decision, goal not reached; closing at the end of this item). Earlier: **reopened, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
   waiting periods). **Plan (2026-12-15, my decision): Codex's KS-00 to KS-05 with the roles swapped**: predators inherit their policy (starting from the trained one), prey keep a
   fixed trained policy, original discrete rules in a scaled-up world, no built-in preference for relatives; on branch `research/kin-selection-ks00-02`. Also still asked: the calculation below. **Help for KS-04 (2026-12-15, my decision): help by predators whose fertility fades gradually, with a random element** (a wait between births that grows with age and is drawn at random), given to neighbours, with relatives **recognisable but no built-in preference** (2026-12-15, my decision: an imperfect cue such as own children and grandchildren, seen by the network and by the help decision; help to neighbours with and without the cue are separate inherited amounts that start equal, so selection decides whether recognition is used; control: the cue shuffled); asexual first, sexual later. This changes the original ecology (a departure from Codex's plan, accepted). b, c and r are measured as regressions on the help gene (`KS04_HAMILTON.md`, `PORT_KIN_MODELS.md` on the branch); first a screen of newborn value and stored energy, without help. History: costly help between
   relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
@@ -265,3 +265,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   in a smaller PPG world** so that the tests can finish. Milestones M0 (small world, tests finish), M1 (r x b > c measured there), M2
   (level 2), M3 (level 1); each needs my approval; if M1 fails the line stops. For this line, levels 1 and 2 are tested by the growth of a rare
   lineage over about 5 generations against neutral markers, not by full takeover (2026-12-15, my decision: takeovers take too long).
+  **Closed (2026-12-16, my decision)** at the hard stop. M0 passed (r 0.30 by place). M1 was not reached, so no help gene was built or tested. A paper
+  comparison and three gift screens (all stopped at halfway) fell short of the corrected bar of 8.8: b/c 2.9 for gifts to newborns, 1.7 to
+  helpless infants (a new life history) and 1.0 to hungry infants. A measurement then put the value of a rescue at about 2.3 descendants per extra
+  infant weaned; about 15 was needed. A cost to fertile helpers was shown, so a dilemma is possible, but the benefit was too small. This closes
+  energy gifts by place (and hunger), not every form of help. Details: `GOALS_KIN.md` on branch `research/kin-selection-ks00-02` (unmerged).
+  Reopening needs my approval.
