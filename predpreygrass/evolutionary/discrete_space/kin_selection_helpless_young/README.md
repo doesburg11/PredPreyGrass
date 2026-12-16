@@ -1,0 +1,18 @@
+# Kin selection with helpless infants
+
+Part of the restarted kin line ([GOALS_KIN.md](../eco_evolutionary_kin_selection/GOALS_KIN.md)). In PPG every energy gift between predators was
+worth about 1 to 3 times its cost, also gifts to newborns that hunt for themselves
+([kin_selection_small_world](../kin_selection_small_world), newborn-value screen, b/c 2.9 against a bar of about 9). In foragers food is worth
+far more to a dependent child than to an adult. The user chose (2026-12-16) to model **infants that cannot feed themselves for a while**: a
+change of life history and a departure from the original PPG rules.
+
+**World** (`helpless_world.py`): the keyed discrete world (fast_world, unchanged and imported) with one change. For 60 steps after birth an infant
+cannot catch prey, is carried next to its mother, and is fed by her while she has more than 3 energy; otherwise it lives on its own 5 energy
+and starves. With no dependency the world is identical to the original (tested). Scale 4 (100 x 100); about a third of infants starve before
+weaning, close to foragers (pilots in [PREREG_HI.md](PREREG_HI.md)).
+
+## Status
+
+**Helpless-infant screen** ([PREREG_HI.md](PREREG_HI.md)): is 2.5 energy worth at least 8.8 times more (in descendants after 750 steps) to a
+neighbour's dependent infant than it costs a fertile adult? Forked copies, no help gene yet. Running from 08:09 on 2026-12-16 (about 2.5 hours).
+If it passes, M1 is built around allocare (an inherited amount of feeding neighbours' infants), with the user's go.
