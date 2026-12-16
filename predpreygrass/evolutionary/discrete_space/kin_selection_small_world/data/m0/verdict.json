@@ -1,0 +1,53 @@
+{
+ "P1 predators persist": {
+  "near mother": 20,
+  "scatter": 20,
+  "of": 20,
+  "met": true
+ },
+ "P2 growth test has power": {
+  "worlds": 20,
+  "markers": 3900,
+  "mean": 0.8980554573250903,
+  "sd of world means": 0.23426677390335934,
+  "needed worlds": 26.705292735678004,
+  "needed": 26.705292735678004,
+  "projected": 44.88479452215162,
+  "met": true
+ },
+ "P4 neighbours related by place": {
+  "near mother": 0.30021452957459493,
+  "scatter": 0.005266465178585579,
+  "difference": 0.2949480643960093,
+  "interval": [
+   0.27888697169229615,
+   0.3109034245807975
+  ],
+  "pairs": 20,
+  "met": true
+ },
+ "M0 passed": true,
+ "described": {
+  "fixed share": 0.013486176668914362,
+  "mean 1/N at start": 0.013387207714769221,
+  "mean trial steps": 367.3553607552259,
+  "mean steps of fixed trials": 6047.7,
+  "predators": 75.17916666666666,
+  "steps per second": 5.612832788048944,
+  "full-takeover trials resolved, censored": [
+   1483,
+   1
+  ],
+  "tmrca from 10,000 steps (not coalesced)": [
+   6413.3966480446925,
+   1
+  ],
+  "growth, mean ratio at 150 / 300 / 750": [
+   0.9280680057760287,
+   0.9014224635559491,
+   0.8980554573250902
+  ],
+  "growth, share of markers with no carriers at 750": 0.8802564102564102,
+  "growth markers, scatter runs": 3900
+ }
+}

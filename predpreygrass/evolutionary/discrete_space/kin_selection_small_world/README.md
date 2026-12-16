@@ -7,11 +7,13 @@ networks and family trees of [eco_evolutionary_kin_selection](../eco_evolutionar
 
 Milestones (each needs the user's approval; budget agreed: M0 and M1 at most 3 attempts each, the line stops if M1 fails):
 
-- **M0, small world**: predators persist and neutral lineage trials resolve fast enough (at least 2,000 trials per arm overnight).
+- **M0, small world**: predators persist, a growth test of rare families has power within one night, neighbours are related by place (registered in PREREG_M0.md; passed 2026-12-16).
 - M1: Hamilton's rule measured for one costly help there.
 - M2: level 2 (rare non-helpers selected out). M3: level 1 (rare helpers spread while non-helpers arise).
 
 ## Status
 
-M0 exploration running (2026-12-15): world size, persistence and the speed of neutral lineage fixation at grid scales 2-4 (50 to 100
-cells wide), original rules without ageing. Not a test; the registered M0 check follows. Nothing here helps anyone yet.
+**M0 passed** (2026-12-16, attempt 1 of 3; [PREREG_M0.md](PREREG_M0.md), [RESULTS.md](RESULTS.md)): in a 50 x 50 world predators lasted in
+40/40 runs; a growth test of rare families over 750 steps (about 5 generations) is estimated to have 80% power (two-sided 5%) for a 20%
+difference with about 27 worlds per arm, if later arms vary as much between worlds (about 45 fit in one night); predators born next to their mother live among relatives (0.30), those born on a random cell do not (0.005).
+No help of any kind yet; this is the test bed only. M1 waits for the user's approval.

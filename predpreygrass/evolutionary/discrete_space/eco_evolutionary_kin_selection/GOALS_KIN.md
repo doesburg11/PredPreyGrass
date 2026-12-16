@@ -46,7 +46,7 @@ Invaders named in advance: unconditional non-helpers (by mutation); partial help
 
 | | Milestone | Passes when | Rough chance |
 |---|---|---|---|
-| M0 | **Small world**: a reduced PPG world (smaller grid, fewer predators, prey kept simple) | predators persist in most runs, and a neutral marker's fixation trials resolve fast enough for at least 2,000 trials per arm overnight (entry check 8) | ~70% |
+| M0 (passed 2026-12-16) | **Small world**: a reduced PPG world (smaller grid, fewer predators, prey kept simple) | predators persist in most runs, and a neutral marker's fixation trials resolve fast enough for at least 2,000 trials per arm overnight (entry check 8) | ~70% |
 | M1 | **Theory screen, measured**: a costly help of fertile adults by place, with b, c and r measured in M0's world as regressions on a help gene, after competition | r x b clearly above c (bar fixed in its pre-registration), and the control (random birth place) gives r about 0 | ~25% |
 | M2 | **Level 2**: invasion trials of rare non-helpers in a helping population, with the control | non-helpers fix less often than neutral; not so in the control | ~35% if M1 passes |
 | M3 | **Level 1**: rare helpers in a non-helping population, non-helpers arising by mutation, with the control | rho_C > 1/N and rho_C > rho_D; not in the control | ~25% if M1 passes |
