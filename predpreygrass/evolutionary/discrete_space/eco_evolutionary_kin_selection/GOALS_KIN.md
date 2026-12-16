@@ -86,9 +86,9 @@ The user closed the kin line on 2026-12-16, at its agreed hard stop: M1 (Hamilto
 | Value of a weaned infant (measured) | about 2.3 descendants per extra infant weaned (interval 1.1 to 3.6); about 15 needed at the lowest cost measured |
 
 **What was learned:**
-- For the first time in this line, losing energy had a cost to fertile adults with an interval above 0. A dilemma is possible.
-- But an energy gift was worth about one to three times its cost. Rescuing a hungry infant was worth about 2.3 descendants per extra infant
-  weaned, against about 15 needed.
+- In the two screens with infants, the halfway interval of the cost of losing energy to fertile adults lay above 0, so a dilemma appears possible.
+- But the point estimates of an energy gift's benefit over cost were about one to three (two of three screens inconclusive). Rescuing hungry
+  infants gained about 2.3 descendants per extra infant weaned (a measured gain, not the value of survival alone), against about 15 needed.
 - One tentative interpretation, not demonstrated: in PPG's energy rules a saved life is worth roughly as much as the energy it costs. Local
   competition takes a part of the gain.
 - This closes the tested approach: energy gifts chosen by place (and hunger). It does not establish that no form of help could work.
