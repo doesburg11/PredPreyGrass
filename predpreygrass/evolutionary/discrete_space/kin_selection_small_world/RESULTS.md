@@ -39,3 +39,10 @@ Relatedness by place (0.30) is spatial assortment of relatives at the registered
 reach kin; it is not evidence of kin selection.
 
 Next: M1 needs the user's approval.
+
+## Paper comparison before M1 (2026-12-16): no candidate shown to clear the bar
+
+Approved by the user after M0. [PAPER_M1.md](PAPER_M1.md), no run. Bar: b/c > 3.3 without competition between relatives, about 8.8 with
+the competition measured in KS-03 (an assumption here), with a margin 5 and 13. Energy gifts (to a starving neighbour, between equals) fell below
+3.3 in every earlier tested setting with PPG's births; feeding young and help in catching are not measured for fertile givers. **M1 not built.**
+Prediction ~40% that a candidate clears the bar on paper: not met. Codex second opinion: withholding M1 justified; wording and bar corrected.

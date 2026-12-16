@@ -16,4 +16,9 @@ Milestones (each needs the user's approval; budget agreed: M0 and M1 at most 3 a
 **M0 passed** (2026-12-16, attempt 1 of 3; [PREREG_M0.md](PREREG_M0.md), [RESULTS.md](RESULTS.md)): in a 50 x 50 world predators lasted in
 40/40 runs; a growth test of rare families over 750 steps (about 5 generations) is estimated to have 80% power (two-sided 5%) for a 20%
 difference with about 27 worlds per arm, if later arms vary as much between worlds (about 45 fit in one night); predators born next to their mother live among relatives (0.30), those born on a random cell do not (0.005).
-No help of any kind yet; this is the test bed only. M1 waits for the user's approval.
+No help of any kind yet; this is the test bed only.
+
+**Paper comparison before M1** (2026-12-16, [PAPER_M1.md](PAPER_M1.md)): approved by the user, but no candidate help (energy to a starving
+neighbour, food sharing between equals, feeding a neighbour's young, help in catching prey) is shown on paper to meet r x b clearly above c
+(bar b/c about 3.3 without and about 9 with competition between relatives); so M1 is not built. Options for the user: measure the value
+of energy to newborns in this world first, change the hunt rules, or stop.
