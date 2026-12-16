@@ -1,0 +1,75 @@
+{
+ "worlds done": 20,
+ "of": 20,
+ "estimate at 750": {
+  "b": 2.7579908675799087,
+  "b interval": [
+   0.9493087557603687,
+   4.536363636363636
+  ],
+  "c": 0.9383561643835616,
+  "c interval": [
+   -0.7482993197278912,
+   2.795045045045045
+  ],
+  "b/c": 2.9391727493917275,
+  "b/c interval": [
+   -Infinity,
+   34.39473684210527
+  ],
+  "share of resamples with c <= 0": 0.1452,
+  "treated newborns": 438,
+  "treated adults": 438,
+  "worlds": 20
+ },
+ "forks lost to extinction, by copies that died": [],
+ "forks lost where only a treated copy died": 0,
+ "N1 the cost is real (c > 0)": {
+  "met": false
+ },
+ "N2 b/c at least the corrected bar": {
+  "bar": 8.8,
+  "met": false
+ },
+ "N3 b/c clearly above the bare bar": {
+  "bar": 3.3,
+  "met": false
+ },
+ "enough data": false,
+ "screen passed": false,
+ "described": {
+  "estimate at 200": {
+   "b": 0.7191780821917808,
+   "b interval": [
+    0.3584474885844749,
+    1.0653153153153154
+   ],
+   "c": 0.4954337899543379,
+   "c interval": [
+    0.0066815144766146995,
+    1.0043956043956044
+   ],
+   "b/c": 1.4516129032258065,
+   "b/c interval": [
+    0.22522522522522523,
+    10.222222222222223
+   ],
+   "share of resamples with c <= 0": 0.0233,
+   "treated newborns": 438,
+   "treated adults": 438,
+   "worlds": 20
+  },
+  "others per gift, gift copy (750)": -0.2534246575342466,
+  "others per loss, cost copy (750)": 13.616438356164384,
+  "adult-newborn pairs in view, share own descendant, share same ancestor 500 steps back": [
+   1564,
+   0.46675191815856776,
+   0.5748081841432225
+  ],
+  "newborn energy at the gift (median)": 4.549999999999999,
+  "adult energy at the loss (median)": 7.330000000000009,
+  "k per fork (mean)": 2.19,
+  "predators (mean)": 76.5,
+  "seconds per world (mean)": 4425.698705744743
+ }
+}

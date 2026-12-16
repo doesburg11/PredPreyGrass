@@ -46,3 +46,36 @@ Approved by the user after M0. [PAPER_M1.md](PAPER_M1.md), no run. Bar: b/c > 3.
 the competition measured in KS-03 (an assumption here), with a margin 5 and 13. Energy gifts (to a starving neighbour, between equals) fell below
 3.3 in every earlier tested setting with PPG's births; feeding young and help in catching are not measured for fertile givers. **M1 not built.**
 Prediction ~40% that a candidate clears the bar on paper: not met. Codex second opinion: withholding M1 justified; wording and bar corrected.
+
+
+## Newborn-value screen (2026-12-16): stopped at halfway by the registered kill rule
+
+Registration: [PREREG_NV.md](PREREG_NV.md) (code at `538beb1f`). Run 06:25 to 07:42 (systemd unit `nv`, 20 workers), first half (20 worlds,
+policies 43-47 x seeds 0-3), 438 treated newborns and 438 treated adults; no extinction, no fork lost. Raw output: `data/nv/runs.jsonl.gz`,
+`data/nv/verdict.json`.
+
+| At 750 steps | Estimate [95% interval, resampling worlds] |
+|---|---|
+| b, gain in descendants per gift of 2.5 energy to a newborn (at most 10 steps old) | 2.76 [0.95, 4.54] |
+| c, loss in descendants per 2.5 energy taken from an adult with a newborn in view | 0.94 [-0.75, 2.80] (c ≤ 0 in 15% of resamples) |
+| b/c | **2.9** [undefined, 34] |
+
+**Kill rule met** (b/c with c above 0 below the bare bar 3.3), so the second half did not run. N1-N3 were not evaluated (the stop came first); a positive cost was
+not shown either (c's interval includes 0). The registered screen is **not passed**. The interval of b/c still reaches 8.8, so by the reading fixed in advance this is
+**inconclusive**, not evidence against; the point estimate lies below even the bare bar.
+
+Predicted: N1 ~55%, N2 ~8%, N3 ~10%, passed ~6%. Outcome: stopped at halfway, not passed.
+
+Described (not tested):
+
+- At 200 steps: b 0.72 [0.36, 1.07], c 0.50 [0.01, 1.00], estimated b/c 1.45.
+- Other predators' descendants changed by -0.25 per gift and by +13.6 per adult's loss (very noisy: once a change reaches an animal, the keyed
+  copies diverge).
+- Of 1,564 adult-newborn pairs within 3 cells, the newborn was the adult's own descendant in 47%, and both descended from one ancestor 500 steps
+  back in 57%: by place, a nearby newborn is often the adult's own young.
+- Median energy at the fork: newborn 4.55, adult 7.33; k 2.2 per fork; predators about 77.
+
+**Reading.** For newborns that can hunt for themselves, the estimated b/c was 1.45 at 200 steps and 2.9 at 750 steps, with wide intervals;
+whether it reaches the corrected bar of about 9 remains unresolved. These are effects of a few sparse gifts per fork, not of one measured
+transfer between neighbours. The user had already chosen the next step (2026-12-16):
+a world in which infants cannot feed themselves (`kin_selection_helpless_young`).

@@ -24,4 +24,5 @@ neighbour, food sharing between equals, feeding a neighbour's young, help in cat
 of energy to newborns in this world first, change the hunt rules, or stop.
 
 **Newborn-value screen** (user's choice, 2026-12-16, [PREREG_NV.md](PREREG_NV.md)): is 2.5 energy worth at least 8.8 times more (in
-descendants after 750 steps) to a newborn neighbour than it costs a fertile adult? Forked copies of M0's world, no help gene. Running from 06:25.
+descendants after 750 steps) to a newborn neighbour than it costs a fertile adult? Forked copies of M0's world, no help gene. **Stopped at halfway** by its kill rule (2026-12-16 07:42): b/c 2.9 [undefined, 34] after
+750 steps (1.45 after 200), below the bare bar 3.3; inconclusive, not passed. Next: helpless infants ([kin_selection_helpless_young](../kin_selection_helpless_young)).
