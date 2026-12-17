@@ -616,13 +616,31 @@ longitudinal genetic-assimilation study was run later (one seed, 3M steps, analy
 
 ## Trial 12 — `eco_evolutionary_erl_baldwin` §17 — proximate vs. ultimate reward
 
-Numbering stub. In this project's other documents (erl_flagship's README and code, the
-human-cooperation site), "Trial 12" is erl_baldwin's §17 analysis: evolution's innate
+Numbering stub. This entry stands for erl_baldwin's §17 analysis: evolution's innate
 reward (`eval_weights`) diverges from the fitness it is selected for (Singh, Lewis, Barto &
 Sorg 2010 pattern, confirmed at n=30). This log reports it under Trial 11 above and in
-`eco_evolutionary_erl_baldwin/RESULTS.md` §17. Renumbered 2026-10-02 so this log matches
-the rest of the project. Until then, this log called erl_flagship "Trial 12" and
-erl_coevolution "Trial 13".
+`eco_evolutionary_erl_baldwin/RESULTS.md` §17. Renumbered 2026-10-02 so that Trials 13 and
+later match the rest of the project. Until then, this log called erl_flagship "Trial 12"
+and erl_coevolution "Trial 13".
+
+**Trials 8 to 11 of this log are Trials 9 to 12 on the website** (corrected 2026-12-17), and
+the website's Trial 12 covers both Trial 11 and Trial 12 of this log.
+The [trial log on the website](https://humanbehaviorpatterns.org/learning-selection-interaction/darwin-baldwin-trial-log)
+counts the nuptial-gift module as its Trial 8; this log has no entry for it. Check this
+table before copying a trial number from one to the other:
+
+| This log | Website | Module |
+| --- | --- | --- |
+| 1 to 7 | 1 to 7 | the same |
+| no entry | 8 | `eco_evolutionary_nuptial_gift` |
+| 8 | 9 | `eco_evolutionary_cultural_plasticity` |
+| 9 | 10 | `eco_evolutionary_cultural_plasticity_seasonal` |
+| 10 | 11 | `eco_evolutionary_metabolic_rate_positive_control` |
+| 11 | 12 | `eco_evolutionary_erl_baldwin`, the 500-run comparative study (§9) |
+| 12 (this stub) | 12 | `eco_evolutionary_erl_baldwin`, the reward analysis (§17) |
+| 13 to 15 | 13 to 15 | the same |
+
+The README of `eco_evolutionary_erl_flagship` uses "Trial 12" for erl_baldwin, as the website does.
 
 ---
 
