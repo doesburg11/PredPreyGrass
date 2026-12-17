@@ -167,9 +167,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    4. The protection can act many times per life, if possible before a cheater has reproduced.
    5. Strict cooperators do at least as well as lenient ones, with errors included.
    6. The first screen already has evolving traits (cooperation by degrees and every part of the protection), half-hearted
-      cheaters and continuing mutation. Before registering it, follow small steps in each trait from the starting type until
-      they stop paying, and see whether cooperation is left there (added 2026-12-17: in `rotting_meat_exchange` givers
-      became stingy, by small steps or large jumps, not measured which; the check beforehand had tried only one of each).
+      cheaters and continuing mutation. Before registering it, let the traits evolve in a few settings with the screen's own
+      mutation, and see whether cooperation is left there (changed 2026-12-17). Following small steps by hand is not enough:
+      tried in `rotting_meat_exchange`, it said go on for level 2 in 18 of 24 settings, and giving lasted in none.
    7. Protection that has run down can recover.
    8. The control loses cooperation, also when newborns start next to their parent, and the tests can finish (neutral
       trials resolve in time).
@@ -263,7 +263,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   received, so true never-givers were never tested; with them, rare givers have fewer births in all 24 settings (fixed types). **Repaired and run again the
   same day** (my decision), hard stop after it. Done, not passed (level 1 and 2): giving again held in 0 of 24 settings, at 2 to 53% of the generous start; never-givers came back
   (14 to 95%), givers were stingy, and memory of the partner did not keep cheaters out. The small-steps sentence in entry check 6 was tried before that run and failed: it said go on
-  for level 2 in 18 of 24 settings (for level 1 it said stop, rightly). Other wording is proposed in the module's RESULTS.md, section 2. Line closed; more needs my approval.
+  for level 2 in 18 of 24 settings (for level 1 it said stop, rightly). That sentence was replaced the same day (my decision). Line closed; more needs my approval.
 - **Kin selection: CLOSED 2026-12-16** (my decision, goal not reached; closing at the end of this item). Earlier: **reopened, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
   waiting periods). **Plan (2026-12-15, my decision): Codex's KS-00 to KS-05 with the roles swapped**: predators inherit their policy (starting from the trained one), prey keep a
   fixed trained policy, original discrete rules in a scaled-up world, no built-in preference for relatives; on branch `research/kin-selection-ks00-02`. Also still asked: the calculation below. **Help for KS-04 (2026-12-15, my decision): help by predators whose fertility fades gradually, with a random element** (a wait between births that grows with age and is drawn at random), given to neighbours, with relatives **recognisable but no built-in preference** (2026-12-15, my decision: an imperfect cue such as own children and grandchildren, seen by the network and by the help decision; help to neighbours with and without the cue are separate inherited amounts that start equal, so selection decides whether recognition is used; control: the cue shuffled); asexual first, sexual later. This changes the original ecology (a departure from Codex's plan, accepted). b, c and r are measured as regressions on the help gene (`KS04_HAMILTON.md`, `PORT_KIN_MODELS.md` on the branch); first a screen of newborn value and stored energy, without help. History: costly help between
