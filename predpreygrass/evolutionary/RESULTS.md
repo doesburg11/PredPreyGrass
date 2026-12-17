@@ -607,9 +607,10 @@ difficulty* doesn't. This is a new, parallel avenue, not a replacement for the P
 family — it tests a different architectural hypothesis than Trial 10 (which pointed at
 population size for the *existing* shared-policy architecture): whether genome can causally
 shape behavior at all via individually-owned, genome-initialized networks. It can, and
-combining it with learning measurably outperforms either alone. Full detail, significance
-tables, and what's still not attempted (the paper's deeper single-population longitudinal
-genetic-assimilation study) in `eco_evolutionary_erl_baldwin/RESULTS.md` §9.
+combining it with learning measurably outperforms either alone. Full detail and significance
+tables in `eco_evolutionary_erl_baldwin/RESULTS.md` §9. The paper's deeper single-population
+longitudinal genetic-assimilation study was run later (one seed, 3M steps, analyzed
+2026-08-26): the paper's crossover signature was not found (§15 there).
 
 ---
 
