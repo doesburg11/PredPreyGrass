@@ -19,6 +19,8 @@ more foragers. It changes the lesson below: a gift can carry the dilemma after a
 giving lasts against cheaters was tested in one screen (EvolvedCooperation `ecological_models/rotting_meat_exchange`, 2026-12-17): not passed. It was run
 twice, because the "never-givers" of the first run paid back gifts. With true never-givers giving held in none of 24 settings either: never-givers came
 back and givers were stingy. Memory of the partner went with more giving than shuffled memory in 22 settings, but did not keep cheaters out.
+In a short trial with lives 11 times as long and partnerships of about 60 days, giving averaged 94 to 105% of the generous start (1 to 6% with
+shuffled memory), but about a third stayed cheaters; by its registered criteria that trial was a stop too.
 
 **The main lesson is not a design but a shift.** In the forms this project tried, making food value non-linear raised a gift's value to
 the receiver less than hoped, or lowered its cost to the giver as well. Spoilage and a full store make giving from a surplus free (rung
