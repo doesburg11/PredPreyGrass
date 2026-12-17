@@ -176,10 +176,14 @@ publishes:**
   "stay"), effect determined by target-cell contents (Enter / Eat all /
   Climb / Damage self / Damage other / Eat some), including that carnivores
   structurally cannot target a wall or occupied tree ("as programmed").
-- Observation vector matches Figure 4's input panel: visual appearance in
-  4 directions + in-tree binary + health + energy (`OBS_DIM=7`; the paper's
-  explicit "bias" input unit is instead a standard network bias term --
-  behaviorally equivalent, not an extra input feature).
+- Observation vector: how close the nearest object is in 4 directions +
+  in-tree binary + health + energy (`OBS_DIM=7`; the paper's explicit "bias"
+  input unit is instead a standard network bias term). **Not the same as the
+  paper** (corrected 2026-12-17; this line used to say that it matches
+  Figure 4): the paper has separate visual inputs per kind of object (walls,
+  trees, plants, carnivores, agents), so its agents can tell a plant from a
+  carnivore. Here they only see that *something* is near. A goal such as
+  "plants are good" cannot be expressed through sight here.
 
 **Still not the same, and can't be, because the paper doesn't say:** damage
 amounts, energy thresholds, growth/birth/death probabilities, wall density,

@@ -260,6 +260,17 @@ encoding) may simply make a confidently-wrong policy harder to evolve here than 
 richer sensory-action space. Distinguishing these would need looking at what E's evolved
 policies actually do behaviorally, not just their survival-time distribution -- not done.
 
+**Added 2026-12-17 (check against the paper's text).** One difference was missed above: the
+paper's agents have separate visual inputs per kind of object (20 visual inputs, 84 weights, 336
+bits in all), while agents here see only how close the nearest object is, whatever it is. So the
+paper's own explanation of its result (one inherited weight such as "plants are good" can steer
+the learning of many action weights) cannot be tested through sight in this world. The main
+comparison (ERL above E, L, F and B) is not affected as a result, but it supports the paper's outcome,
+not its explanation. Whether the missing information contributes to E beating B, or to the much
+easier survival, has not been tested. The paper's long-term survival rate is 7 of 100 ERL
+populations at 1,000,000 steps; the 18% is for 10,000 steps and over all strategies. Details:
+the AckleyLittman1991 repository, RESULTS.md.
+
 **Also unresolved: overall survival difficulty is not calibrated to the paper's reported
 rate.** ERL reaches the 1M-step ceiling in 83% of runs here, versus their reported ~7%
 (comparative study) to ~18% (a different measure, 10,000-step survival) across their whole
