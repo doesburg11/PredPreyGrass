@@ -18,6 +18,7 @@ slow eating, a half-life of at most about 4 days of upkeep) where a gift is wort
 more foragers. It changes the lesson below: a gift can carry the dilemma after all, if the surplus rots neither at once nor never. Whether
 giving lasts against cheaters was tested in one screen (EvolvedCooperation `ecological_models/rotting_meat_exchange`, 2026-12-17): not passed. Giving
 held in none of 24 settings; givers became stingy, although memory of the partner went with more giving than shuffled memory.
+A fault was found afterwards: its "never-givers" paid back gifts, so true never-givers were not tested (see the correction in its RESULTS.md).
 
 **The main lesson is not a design but a shift.** In the forms this project tried, making food value non-linear raised a gift's value to
 the receiver less than hoped, or lowered its cost to the giver as well. Spoilage and a full store make giving from a surplus free (rung
