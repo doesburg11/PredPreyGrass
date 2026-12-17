@@ -1960,9 +1960,10 @@ easily as one that brings food home, so nothing ties a male's giving to his own 
 first module on this question (`predator_sexual_reproduction`) had the same gap.
 
 Step 1 rebuilt the model of Gavrilets (2012) in the sibling repository
-(`EvolvedCooperation/pair_bonding/gavrilets2012`, RESULTS.md there). Three of the paper's four published
-outcomes were reproduced and the fourth was unfinished, so the replication was not met in full; the user
-chose to go on. What step 1 showed in that abstract model: weak males switch to provisioning even without
+(`EvolvedCooperation/pair_bonding/gavrilets2012`, RESULTS.md there). Three of the four runs in the paper's
+Figure 1 were reproduced and the fourth was unfinished, so the replication was not met in full; the user
+chose to go on. (Wording corrected 2026-12-17: the paper's supplement shows 162 runs, and the rebuild is slower
+than the paper; see section 4 there.) What step 1 showed in that abstract model: weak males switch to provisioning even without
 female choice, and provisioning spreads to most males only when females end up with, and stay faithful to,
 the males that provision them.
 
