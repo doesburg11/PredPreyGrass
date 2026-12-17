@@ -167,7 +167,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    4. The protection can act many times per life, if possible before a cheater has reproduced.
    5. Strict cooperators do at least as well as lenient ones, with errors included.
    6. The first screen already has evolving traits (cooperation by degrees and every part of the protection), half-hearted
-      cheaters and continuing mutation.
+      cheaters and continuing mutation. Before registering it, follow small steps in each trait from the starting type until
+      they stop paying, and see whether cooperation is left there (added 2026-12-17: in `rotting_meat_exchange` many small
+      steps made givers stingy; the check beforehand had tried only one small step and one big jump).
    7. Protection that has run down can recover.
    8. The control loses cooperation, also when newborns start next to their parent, and the tests can finish (neutral
       trials resolve in time).
