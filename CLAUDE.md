@@ -11,31 +11,51 @@ Let human behaviour emerge, above all **human cooperation**. In PredPreyGrass th
 
 > Does this help cooperation among predators (humans) emerge, or explain why it does not?
 
-### Target, in order of preference
+### Target and levels (framework adopted 2026-12-19; full definitions in [RESEARCH_FRAMEWORK.md](RESEARCH_FRAMEWORK.md))
 
-1. **Emergence despite defectors** (best): starting rare, cooperation increases and
-   then persists while defectors keep arising (by mutation or immigration). In finite
-   populations: a rare cooperator fixes more often than a neutral mutant would
-   (rho_C > 1/N), and more often than defectors take over (rho_C > rho_D).
-2. **Maintenance as an ESS** (fallback): once cooperation is common, it cannot be
-   invaded. Rare defectors (and other listed invaders) are selected out.
+The project's first question has two parts: **when does cooperation arise, and when does it last?** Every
+cooperation experiment reports both parts separately (passed, failed, inconclusive or not tested) and is labelled
+by the highest level reached:
 
-Persistence without defectors (cooperation lasts only because no defectors appear)
-is **not a target** (level 3 removed 2026-12-11: it is not the goal, contradicts the
-core test in section 6, and drew effort to lines that could not answer it). Report
-such a result descriptively, never as progress toward the goal. A new line starts
-only if its design has a dilemma and defectors that arise.
+- **Level 1, arises and lasts (the target):** both parts pass in the same setting against the same invaders, and
+  cooperation starting rare keeps holding while defectors keep arising (by mutation or immigration in evolution;
+  fixed defectors and trained exploiters introduced during training, while cooperation is still rising, in learning).
+- **Level 2, lasts:** once cooperation is common, the tested defectors do not pay and do not spread (evolution: each
+  named invader, introduced rare and repeatedly, grows no faster than neutral markers and fixes less often than
+  they do; learning: a deviating policy earns no more than a cooperative one, and cooperation holds or recovers).
+- **Level 3, arises:** cooperation rises from a rare or low start, clearly above a control (evolution: rare
+  cooperators' lineages grow faster than neutral markers introduced the same way; learning: cooperation rises above
+  a same-batch control in which cooperating gives no extra benefit); defectors may stay alongside it.
+- **Initiation** (does the cooperative act occur at all?) is a precondition, not a level: free in evolution with
+  fixed strategy types, a real question in learning.
 
-Requirements for both levels:
+Level 1 includes levels 2 and 3. Levels 2 and 3 are separate halves; level 2 ranks above level 3 by value to the
+goal, not by difficulty. The target is level 1 for cooperation among predators, **by any process**.
 
-- **Mechanism-off control**: with the mechanism removed or its information shuffled,
-  the same invaders must take over. If invaders are also removed in the control, the
-  removal comes from something else (e.g. ecology, spatial structure), not the mechanism.
-- **Named invader set**, fixed in the pre-registration: at least unconditional
-  defectors; where relevant also cheaters of the mechanism itself (free riders on
-  punishment, fake tags or signals, unconditional cooperators that let defectors back
-  in by drift).
-- **Repeated invasions** over many seeds; one surviving run is not stability.
+A second label says whether there was a **dilemma** (measured with the protecting mechanism switched off: inside a
+mixed group a defector does better than a cooperator, while a group of cooperators does better than a group of
+defectors). Mutual benefit is "no dilemma": it counts, but it is the easy case, and it is a mark next to a level,
+not a level. Report both labels, e.g. "level 2, no dilemma"; the target is "level 1, dilemma".
+
+Not a level: spread from a foothold (only from a seeded group or cluster; reported by that name), and persistence
+without defectors (cooperation lasts only because no defectors appear; retired as a target on 2026-12-11, reported
+descriptively, never as progress). "Level 3" meant the latter before 2026-12-11; from 2026-12-19 it means "arises".
+Records before 2026-12-19 keep their wording and verdicts; they were judged with the older criteria (rho_C > 1/N
+and rho_C > rho_D, which do not by themselves imply "lasts"), and a re-grade is a separate, dated step. A new line
+starts only if its design has a dilemma and defectors that arise.
+
+Requirements for every level (the full pre-registration checklist is in RESEARCH_FRAMEWORK.md section 5):
+
+- **Controls** from the same batch and code version: with the mechanism removed or its information shuffled, the
+  same invaders must take over ("lasts"); in learning also a control in which cooperating gives no extra benefit
+  ("arises"). If invaders are also removed in the mechanism-off control, the removal comes from something else
+  (e.g. ecology, spatial structure), not the mechanism.
+- **Named invader set**, fixed in the pre-registration: at least unconditional defectors; where relevant also
+  cheaters of the mechanism itself (free riders on punishment, fake tags or signals, unconditional cooperators that
+  let defectors back in by drift); in learning also an exploiter trained against the cooperators.
+- **Neutral baseline**: 1/N only in a fixed-size population where individuals are interchangeable; otherwise
+  neutral markers introduced the same way.
+- **Repeated invasions** over many seeds for "lasts" and level 1; one surviving run is not stability.
 
 Means toward that goal, not ends in themselves:
 
@@ -190,7 +210,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 8. New lines, new rungs past a hard stop, and reopening closed lines need my approval.
 9. **Every fix serves the goal; next steps likewise** (full rule, with the two chance
    numbers and estimate tracking, in the global instructions). Here "goal" means a
-   target level in section 1 (1 or 2) or a part of the core test in section 6.
+   target level in section 1 (1, 2 or 3) or a part of the core test in section 6.
 10. **Designs from elsewhere pass the same entry checks** (added 2026-12-14). A design or branch from another chat or assistant is
     treated as a new line: before running it, search for earlier work (point 1), do the theory screen and the eight checks (point 2),
     and say which result would matter for the goal and whether the design can give it. If it cannot, say so first and let me decide.
@@ -223,8 +243,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 
 <!-- Keep short. Detailed status lives in each module's RESULTS.md. -->
 - **Core test**: predators reproduce more with cooperation than without it, *and*
-  cooperators are not out-reproduced by defectors living among them (section 1, levels
-  1-2). The first alone shows cooperation is useful; only both show it can last.
+  cooperators are not out-reproduced by defectors living among them (section 1; applies to every level
+  claimed in PredPreyGrass). The first alone shows cooperation is useful; only both show it can last.
 - **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
   `docs/evidence-so-far.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
