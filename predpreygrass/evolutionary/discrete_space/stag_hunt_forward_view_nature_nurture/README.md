@@ -421,6 +421,11 @@ uses a `min_steps` filter of 500 (kept 4 of 10 runs).
 
 ## Eval comparison summary (join_cost_0.02)
 
+> **Note (2026-12-19, site fact check):** `eval_comparison_report.md` lists as its source files the CSVs of the
+> ancestor module `predpreygrass/non_evolutionary/discrete_space/project_cooperation/stag_hunt_forward_view`
+> (no inherited trait), and its tables match that module's report. The summary below therefore describes the
+> ancestor's runs, not this module with the inherited cooperation trait.
+
 Condensed findings from `eval_comparison_report.md` (5 trainings, 30 eval runs each,
 1000 steps):
 
