@@ -35,6 +35,8 @@ So an experiment that passes both parts but not the level-1 run is labelled leve
 
 **Partial tests** (added 2026-12-19, user's decision). A part that passed only a weaker comparison than its definition asks for is a **partial test**. It is reported as "partial tests point to level 3" (or 2, or 1) next to the label, never as the level itself, and the entry names what was missing. Examples for arises: a rise above place-free chance (learning; for example the share of all time with a partner near), or a rise against a mechanism-off control or neutral markers but not both, or from a low start of the whole population rather than rare lineages (evolution). For lasts: invaders losing against a control without the full protocol (for example no neutral markers, or no repeated introductions). The level itself needs the full test of section 4.
 
+**Failed** (added 2026-12-19, user's decision). A part has failed when its test ran and missed its registered criterion, or, in an exploratory test without one, showed no detectable effect against its control or null baseline. That does not always mean cooperation was gone; the entry says what was measured. **Inconclusive**: the test ran but could not tell (for example neutral trials did not finish). **Not tested**: the line stopped before the test.
+
 **Not a level.**
 - *Spread from a foothold:* cooperation grows only from a seeded group or cluster. Reported by that name; weaker than "arises".
 - *Persistence without defectors:* cooperation lasts only because no defectors appear. Retired as a target on 2026-12-11; reported descriptively.
