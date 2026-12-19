@@ -33,6 +33,8 @@ So an experiment that passes both parts but not the level-1 run is labelled leve
 
 **Order.** Level 1 includes levels 2 and 3 by definition. Levels 2 and 3 are separate halves: neither includes the other. In some models cooperation resists invasion but cannot start from rare (some direct-reciprocity models); in others it starts but defectors stay alongside it. Level 2 ranks above level 3 by value to the goal, not by difficulty: the project asks whether cooperation lasts when cheating is tempting.
 
+**Partial tests** (added 2026-12-19, user's decision). A part that passed only a weaker comparison than its definition asks for is a **partial test**. It is reported as "partial tests point to level 3" (or 2, or 1) next to the label, never as the level itself, and the entry names what was missing. Examples for arises: a rise above place-free chance (learning; for example the share of all time with a partner near), or a rise against a mechanism-off control or neutral markers but not both, or from a low start of the whole population rather than rare lineages (evolution). For lasts: invaders losing against a control without the full protocol (for example no neutral markers, or no repeated introductions). The level itself needs the full test of section 4.
+
 **Not a level.**
 - *Spread from a foothold:* cooperation grows only from a seeded group or cluster. Reported by that name; weaker than "arises".
 - *Persistence without defectors:* cooperation lasts only because no defectors appear. Retired as a target on 2026-12-11; reported descriptively.
@@ -73,7 +75,7 @@ The current wording in PredPreyGrass/CLAUDE.md (rho_C > 1/N and rho_C > rho_D) d
 
 - **Initiation:** a real question: from a low start, do the learners find the cooperative act at all?
 - **Low start:** cooperation per opportunity below a pre-registered ceiling at the start, checked in every arm: untrained policies, or policies first trained to defect where untrained ones already cooperate by accident.
-- **Arises:** from a low start, cooperation per opportunity rises above a same-batch **benefit-removal control** (identical, except that cooperating gives no extra benefit) by a pre-registered margin, on saved policies evaluated on held-out seeds. Chance (for example random placement) is reported as a description, not as the test.
+- **Arises:** from a low start, cooperation per opportunity rises above a same-batch **benefit-removal control** (identical, except that cooperating gives no extra benefit) by a pre-registered margin, on saved policies evaluated on held-out seeds. Chance (for example random placement) is not the test: it ignores that agents gather where the food is. A rise above it counts as a partial test (section 2).
 - **Lasts:** once cooperation is established, the named invader set is introduced repeatedly over many seeds: at least a fixed defector, an exploiter trained against the cooperating agents, and where relevant cheaters of the mechanism itself. A deviating policy, in the same role and starting state as a cooperative one, earns no more than the cooperative policy on the payoff that matters (food, survival or births, not shaped reward); and cooperation stays above a floor or recovers within a pre-registered time. Where a mechanism is named, a **mechanism-off control** shows the same invaders gaining.
 - **Level 1:** arises and lasts both pass, with invaders introduced during training, while cooperation is still rising, and cooperation holds at the end.
 
