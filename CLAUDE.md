@@ -41,7 +41,7 @@ Not a level: spread from a foothold (only from a seeded group or cluster; report
 without defectors (cooperation lasts only because no defectors appear; retired as a target on 2026-12-11, reported
 descriptively, never as progress). "Level 3" meant the latter before 2026-12-11; from 2026-12-19 it means "arises".
 Records before 2026-12-19 keep their wording and verdicts; they were judged with the older criteria (rho_C > 1/N
-and rho_C > rho_D, which do not by themselves imply "lasts"), and a re-grade is a separate, dated step. A new line
+and rho_C > rho_D, which do not by themselves imply "lasts"), and a re-grade is a separate, dated step. Re-grade of 2026-12-19 (strict, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md)): none of the 53 cooperation entries reaches a level by the framework's test; older tests point to one for 20 (closest: restrained grazing, Pepper & Smuts). A new line
 starts only if its design has a dilemma and defectors that arise.
 
 Requirements for every level (the full pre-registration checklist is in RESEARCH_FRAMEWORK.md section 5):

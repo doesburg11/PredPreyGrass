@@ -37,7 +37,7 @@ So an experiment that passes both parts but not the level-1 run is labelled leve
 - *Spread from a foothold:* cooperation grows only from a seeded group or cluster. Reported by that name; weaker than "arises".
 - *Persistence without defectors:* cooperation lasts only because no defectors appear. Retired as a target on 2026-12-11; reported descriptively.
 
-**Dates of the labels.** Records before 2026-12-19 keep their wording and verdicts. They were judged with the older criteria (rho against 1/N, maintenance described as an ESS, levels not defined as nested), so they are not re-graded automatically; a re-grade is a separate, dated step. "Level 3" before 2026-12-11 meant persistence without defectors; from 2026-12-19 it means "arises".
+**Dates of the labels.** Records before 2026-12-19 keep their wording and verdicts. They were judged with the older criteria (rho against 1/N, maintenance described as an ESS, levels not defined as nested), so they are not re-graded automatically; a re-grade is a separate, dated step. The first re-grade (2026-12-19, the Experiment Map's cooperation entries, records read without new runs) is in [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md). "Level 3" before 2026-12-11 meant persistence without defectors; from 2026-12-19 it means "arises".
 
 ## 3. The dilemma
 
@@ -98,5 +98,5 @@ Each pre-registration states what is inherited and what is learned. Both kinds o
 ## 6. Where it shows
 
 - **Display 1:** the label of question 1 (and of the goal row) names its parts: *arises (level 3) · lasts (level 2) · both (level 1)*. Rows and columns stay as they are.
-- **Experiment Map** (Evidence So Far): each cooperation entry can show "arises" and "lasts" separately, next to its pass/fail colour. Optional; a later step.
+- **Experiment Map** (Evidence So Far): each cooperation entry shows its level, dilemma mark, "arises" and "lasts" separately, next to its pass/fail colour (since 2026-12-19).
 - **Question wording** everywhere: "When does cooperation arise, and when does it last?"
