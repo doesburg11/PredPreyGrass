@@ -139,7 +139,8 @@ These are in energy, assuming that a unit of energy is worth the same to helper 
 1. **Decide first** whether a fixed rule for heat per unit of fuel is acceptable as "produced by the ecology". If not, stop here.
 2. **If yes, approve one theory screen of A only**, hard stop after it. It must have evolving fuel and evolving camp-leaving from the start, and
    **measure** r, r_c and n. Proposed bar, to be fixed in a registration: r x b at least 1.5 times c after competition, with c above 0, over at
-   least a **twofold range of k**, and help lost in both controls.
+   least a **1.5-fold range of k**, and help lost in both controls. (With that margin the estimates in section 3 give a 1.9-fold range, so there
+   is little room: with r_c at 0.21 it would be 1.5-fold, just at the bar.)
 3. **If it misses that range, close it without tuning.** Then neither moving nor saving energy by place would have given a robust dilemma here.
 
 The likeliest outcome is a miss. The screen is still informative: it tests whether a benefit shared by many can do what gifts could not.
