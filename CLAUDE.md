@@ -235,6 +235,12 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   and `tests/`. See CONTRIBUTING.md and EXPERIMENTS.md.
 - Closed lines get a closing decision in RESULTS.md and, where relevant, a page on
   human-cooperation-site.
+- **Experiment names** (my decision, 2026-12-22): on human-cooperation-site an experiment gets a plain name a
+  first-time reader understands. Ladder steps are "Stage N. Plain title" in reading order ("stage", because
+  "step" means a model time step); items off the ladder are named for what they are ("side check", "screen",
+  "external check"). Repo codes (rung 6d1, R1-R4, KS, M0) appear only as small grey tags with the GitHub icon
+  (`<a className="repo-tag">`, `<p className="repo-tag-line">`) linking to the repo folder; in the Experiment
+  Map only through an entry's code links. Repo folders are not renamed; new ones get descriptive names.
 - Every experiment is documented and pushed without asking (rule in the global
   instructions). Parent READMEs here: `EXPERIMENTS.md`, and the family README
   (`predpreygrass/evolutionary/README.md` or the `non_evolutionary` equivalent).
