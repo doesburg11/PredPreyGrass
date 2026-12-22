@@ -3,6 +3,10 @@
 **Status: paper only.** No code was written and nothing was run; the numbers are hand calculations on stored results. The kin line stays closed
 (2026-12-16). Reopening it needs the user's approval; this note only proposes.
 
+**Outcome (2026-12-22):** the user accepted the warmth rule and approved the screen of candidate A. **Not passed, closed**: helping arose, stayed and was lost in
+both controls at fuel costs over a factor 1.36 (1.5 needed). Predators that follow warm camps went with the narrow range. Details: EvolvedCooperation
+`ecological_models/camp_fire_screen/RESULTS.md` (branch `claude/wonderful-keller-7qkkp9`). The text below is as written before the screen.
+
 ## Short answer
 
 - **Two candidates, one worth a cheap screen.** Candidate A is a **shared camp fire**: a predator pays energy for fuel, and everyone resting in
