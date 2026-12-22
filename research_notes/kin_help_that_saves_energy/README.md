@@ -4,7 +4,7 @@
 (2026-12-16). Reopening it needs the user's approval; this note only proposes.
 
 **Outcome (2026-12-22):** the user accepted the warmth rule and approved the screen of candidate A. **Not passed, closed**: helping arose, stayed and was lost in
-both controls at fuel costs over a factor 1.36 (1.5 needed). Predators that follow warm camps went with the narrow range. Details: EvolvedCooperation
+both controls at fuel costs over a factor 1.36 (1.5 needed). Predators that follow warm camps went with the narrow range. Closure confirmed by the user on 2026-12-22. Details: EvolvedCooperation
 `ecological_models/camp_fire_screen/RESULTS.md` (branch `claude/wonderful-keller-7qkkp9`). The text below is as written before the screen.
 
 ## Short answer

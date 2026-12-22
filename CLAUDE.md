@@ -310,4 +310,4 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   energy gifts by place (and hunger), not every form of help. Details: `GOALS_KIN.md` on branch `research/kin-selection-ks00-02` (unmerged).
   Reopening needs my approval. **One exception, approved 2026-12-22**: help that saves energy instead of moving it (`research_notes/kin_help_that_saves_energy`),
   a camp fire screen outside PPG (EvolvedCooperation `camp_fire_screen`), hard stop after it. Done, not passed: helping arose, lasted and was lost in both
-  controls over fuel costs 1.36 apart (1.5 needed); graded partial level 1 (my decision). Closed again.
+  controls over fuel costs 1.36 apart (1.5 needed); graded partial level 1 (my decision). Line closed (confirmed by me, 2026-12-22); more needs my approval.
