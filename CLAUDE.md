@@ -241,6 +241,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   "external check"). Repo codes (rung 6d1, R1-R4, KS, M0) appear only as small grey tags with the GitHub icon
   (`<a className="repo-tag">`, `<p className="repo-tag-line">`) linking to the repo folder; in the Experiment
   Map only through an entry's code links. Repo folders are not renamed; new ones get descriptive names.
+  A repo folder the site documents but that has no README of its own gets a short stub README that only links
+  to that site section (and to the RESULTS.md holding the detailed record), not a second write-up (my decision, 2026-12-22).
 - Every experiment is documented and pushed without asking (rule in the global
   instructions). Parent READMEs here: `EXPERIMENTS.md`, and the family README
   (`predpreygrass/evolutionary/README.md` or the `non_evolutionary` equivalent).
