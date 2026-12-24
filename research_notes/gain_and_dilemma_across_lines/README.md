@@ -104,6 +104,8 @@ reputation port).
 Rough chances, for the user's decision only: a design that passes the eight checks on paper ~25% (group C exists, but
 check 8 failed in the closest earlier attempt); if it does, level 2 with a dilemma in a screen ~15%; level 1 in PPG ~5%.
 Any such step needs the user's approval and reopens the search (PredPreyGrass `CLAUDE.md` section 6).
+Worked out on paper in [`../gain_with_reputation_design/README.md`](../gain_with_reputation_design/README.md) (2026-12-24): there,
+with the chances made conditional step by step, level 1 in PPG comes to about 1%.
 
 ## 5. Sources
 
