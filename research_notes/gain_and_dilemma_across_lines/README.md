@@ -4,7 +4,9 @@
 after stage 33 of the indirect-reciprocity ladder (EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit`). Building anything needs the user's
 approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6). Follows
-[`../benefit_needed_vs_found/README.md`](../benefit_needed_vs_found/README.md).
+[`../benefit_needed_vs_found/README.md`](../benefit_needed_vs_found/README.md). **Updated the same day** with the outcome of
+the camp fire gate trial (EvolvedCooperation `ecological_models/camp_fire_gate`, STOP): the table row, point 4 and section 4;
+the rest is as first written.
 
 **Question.** Stage 33 suggests, in one grid model, that helping by reputation needs more than a good ratio between
 receiver and helper: it appears to need cooperation that makes the population larger (consistent with that, not shown).
@@ -24,6 +26,10 @@ Which of the closed lines had **both** a clear gain to the population **and** a 
   camp, where relatives live). Of the two mechanisms that reached level 1 outside PPG, place (Kanwal & Gardner's island
   model) and reputation (the indirect-reciprocity grid model), only place was combined with a gain from the ecology, and
   there only over narrow bands; reputation was tried in PPG only with moved energy.
+- **Update:** reputation was then combined with such a gain once, in the camp fire gate trial (a camp refuses or expels
+  predators seen to bring too little fuel). Not passed: in that variant (with crowding) helping was kept only with the real
+  gate, consistent with standing mattering (6 runs per cell, no formal test), but the band of costs did not widen beyond
+  the camp fire's own (section 4).
 
 This is a reading across lines designed for different questions, made after their results; no experiment has tested it.
 
@@ -58,6 +64,7 @@ This is a reading across lines designed for different questions, made after thei
 | Restrained grazing, grid (Pepper & Smuts) | uniform world: restrained 102 foragers, unrestrained extinct in 16 of 20 runs | yes in one setting (switching paid +0.66 births) | every step | place (offspring in the parent's patch) | level 2 with a dilemma against the 99% over-grazer only; over-grazers taking 60-90% took over; evolved rate about 86% |
 | Restrained grazing, PPG map (one of 32 layouts) | restrainers alone 137 gatherers, over-grazers alone 28-30 (mixed 42-49) | yes against one over-grazer (stop at 0.35); milder ones not shown | every step | place | restraint kept in 18 of 20 runs (control 0 of 20), but as a mixture; 4 of 5 over-grazers not kept down; level tests invalid |
 | Camp fire screen (help that saves energy) | the same prey fed 26-27% more predators when all helped | yes (registered check 6 at the passing costs) | every rest | place (warmth stays in the camp) | helping arose and lasted over fuel costs from 1.7 to 2.3, a factor of 1.36 (1.5 needed); not passed; partial, level 1 |
+| Camp fire gate (help that saves energy, a gate by standing, with crowding) | not measured separately (the camp fire's warmth rule, with warmth per head cut above 7 at a fire) | by the camp fire's design; not measured separately | every rest | reputation (seen fuel) as a gate, plus place | helping kept only with real standing (shuffled gate and matched random refusal lost it), but at the bar only up to cost 2.3, as in the camp fire; STOP (fuel 0.23 at 2.9, 0.25 needed) |
 | Food calls (calls to short-lived food) | 14.2 times the food eaten with all calling (food never runs out in this model) | when all call yes (cheating gain g = 0.119); at the level reached small or not shown | many | none (place by hearing range) | calling lasted only as a minority of about 6%; never-callers spread when all called |
 | Punishment in a grass commons (Boyd et al.) | restraint raises the group's harvest by design (fixed group size, no population measure) | yes by design | every period | punishment, group conflict | defectors cut to about 0.2 (0.7 without), bar missed (9 and 12 of 20 runs) |
 | **Reference: grid models that held** | | | | | |
@@ -82,10 +89,13 @@ Numbers from each line's RESULTS.md (section 5), the comparison on human-coopera
    large and how built-in the gain was.
 3. **The acts were frequent** in group C (every grazing step, every rest) and rare in group A (a few gifts per life).
    So in this comparison frequency does not distinguish the outcomes within group C; it may separate group A from the rest.
-4. **Reputation, one of the two mechanisms that passed level 1 by the full test outside PPG, was never combined with a
-   gain produced by the ecology** (only with an assumed benefit, in the grid model).
-   In PPG it was tried only with moved energy (the reputation port, inconclusive: helping also lasted with shuffled
-   reputations; rescue gifts with inherited standing). Stage 33 suggests that combination is the weak one.
+4. **Reputation, one of the two mechanisms that passed level 1 by the full test outside PPG, was combined with a gain
+   produced by the ecology once, after this comparison was first written: the camp fire gate trial (not passed).** Before
+   that it had been combined only with an assumed benefit (the grid model), and in PPG only with moved energy (the
+   reputation port, inconclusive: helping also lasted with shuffled reputations; rescue gifts with inherited standing).
+   Stage 33 suggests the combination with moved energy is the weak one. In the gate trial (a variant with crowding at the
+   fire), helping was kept only with the real gate, consistent with standing mattering, but adding crowding went with the
+   loss of most of the camp fire's helping, and the gate kept helping at the bar only up to the camp fire's own cost (6 runs per cell, no formal test).
 5. **Caveat on "produced by the ecology":** in the camp fire the warmth per unit of fuel was set by hand; in food calls
    food never runs out; in the punishment commons the group size is fixed. So in group C the gain is partly built in by
    the design, as in the grid models.
@@ -105,7 +115,33 @@ Rough chances, for the user's decision only: a design that passes the eight chec
 check 8 failed in the closest earlier attempt); if it does, level 2 with a dilemma in a screen ~15%; level 1 in PPG ~5%.
 Any such step needs the user's approval and reopens the search (PredPreyGrass `CLAUDE.md` section 6).
 Worked out on paper in [`../gain_with_reputation_design/README.md`](../gain_with_reputation_design/README.md) (2026-12-24): there,
-with the chances made conditional step by step, level 1 in PPG comes to about 1%.
+with the chances made conditional step by step, level 1 in PPG comes to about 1%. The chances above are as first written.
+
+**Outcome (2026-12-24, camp fire gate trial, EvolvedCooperation `ecological_models/camp_fire_gate/RESULTS.md`): STOP.** The
+trial used the camp fire with a gate by seen fuel, crowding at the fire, and evolving strictness; registered go rule: mean
+fuel at least 0.25 with the gate at costs 2.9 and 3.5, controls at most 0.15.
+
+| Cost | Gate | Shuffled gate | Random refusal | No gate (crowding) | Camp fire (no gate, no crowding) |
+|---|---|---|---|---|---|
+| 1.7 | 0.85 | 0.12 | 0.13 | 0.14 | 0.49 |
+| 2.3 | 0.41 | 0.05 | 0.05 | 0.03 | 0.38 |
+| 2.9 | 0.23 | 0.03 | 0.02 | 0.03 | 0.09 |
+| 3.5 | 0.03 | 0.02 | 0.02 | 0.02 | 0.03 |
+
+Check 8 (the controls lose helping) was met in this variant, check 5 (strict at least as good as lenient) only weakly
+(strictness rose to 0.69 at cost 1.7 and stayed near its start of 0.5 at higher costs). The results are consistent with the
+obstacle the design note worked out on paper (not shown by the trial): warmth is shared by everyone at the fire, so on paper
+refusing a freeloader gives the judge almost nothing; crowding was added to give refusing a small payoff, and adding it went
+with the loss of more helping than the gate made up.
+
+**A tentative reading of the lines in this table, after the gate trial (not tested).** In group C the benefits produced by
+the ecology were mostly shared by those nearby (warmth at a fire, a restrained patch, a called food source), so they could
+be withheld mainly by keeping someone away, which on paper gave the one who did it little direct payoff (design note,
+section 3). In group A the benefits that could be aimed at one receiver (gifts) moved energy and were worth about 1 to 3
+times their cost (`../benefit_needed_vs_found/README.md`). None of the lines in this table had help that was both produced
+by the ecology and aimed at one receiver. The two level-1 models outside PPG give help its value by an assumed rule (in
+the grid model, help worth 3 times its cost; PredPreyGrass `CLAUDE.md` section 1). This comparison does not establish
+whether such aimed, produced help can arise in a forager ecology; that remains open.
 
 ## 5. Sources
 
@@ -123,10 +159,19 @@ with the chances made conditional step by step, level 1 in PPG comes to about 1%
   `predpreygrass/evolutionary/continuous_space/restrained_grazing_map/RESULTS.md`; EvolvedCooperation
   `ecological_models/camp_fire_screen/RESULTS.md` and `PREREG.md` (check 6); `ecological_models/food_calls/RESULTS.md`
   (registered screen table); `ecological_models/altruistic_punishment/RESULTS.md` and `PREREG.md`.
+- Gate trial: EvolvedCooperation `ecological_models/camp_fire_gate/RESULTS.md` and `PREREG.md`;
+  `../gain_with_reputation_design/README.md`.
 - References: EvolvedCooperation `.../indirect_reciprocity/ladder/rung17c_emergence/RESULTS.md`,
   `.../rung17e_moved_benefit/RESULTS.md`, `ecological_models/level1_kg/RESULTS.md`.
 
 ## Review
+
+Update (gate outcome): Codex (gpt-reserve, medium, 2026-12-24) checked the added lines against the gate trial's results.
+No numbers were wrong; it asked to limit "helping kept only with real standing" to the crowding variant with no formal
+test, to drop the stated purpose of crowding as an established mechanism, and to mark the reading across lines as
+tentative and limited to this table. All done.
+
+First version:
 
 Codex (gpt-reserve, medium, 2026-12-24) checked the wording, and the group B and C numbers against short source excerpts
 (those it had matched). Fixed: the reading that the failures lay in the protection "not in the gain" (now: this comparison
