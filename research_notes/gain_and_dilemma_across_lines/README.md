@@ -5,8 +5,9 @@ after stage 33 of the indirect-reciprocity ladder (EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit`). Building anything needs the user's
 approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6). Follows
 [`../benefit_needed_vs_found/README.md`](../benefit_needed_vs_found/README.md). **Updated the same day** with the outcome of
-the camp fire gate trial (EvolvedCooperation `ecological_models/camp_fire_gate`, STOP): the table row, point 4 and section 4;
-the rest is as first written.
+the camp fire gate trial (EvolvedCooperation `ecological_models/camp_fire_gate`, STOP): the table row, point 4 and section 4.
+**Updated again the same day** with the outcome of stage 34 (rung 17f, the partial charge; NO-GO): a short-answer
+bullet, a reference row in the table and a paragraph at the end of section 4; the rest is as first written.
 
 **Question.** Stage 33 suggests, in one grid model, that helping by reputation needs more than a good ratio between
 receiver and helper: it appears to need cooperation that makes the population larger (consistent with that, not shown).
@@ -30,6 +31,9 @@ Which of the closed lines had **both** a clear gain to the population **and** a 
   predators seen to bring too little fuel). Not passed: in that variant (with crowding) helping was kept only with the real
   gate, consistent with standing mattering (6 runs per cell, no formal test), but the band of costs did not widen beyond
   the camp fire's own (section 4).
+- **Update 2:** in the grid model where reputation holds, a gain of +16 to +51% to the population (help still worth 3
+  times its cost to the receiver) was not enough for helping to arise in most runs and last (stage 34, NO-GO; section 4).
+  So the candidate sketched in `../targeted_produced_help/README.md` (aimed help that lowers upkeep) was dropped.
 
 This is a reading across lines designed for different questions, made after their results; no experiment has tested it.
 
@@ -70,6 +74,7 @@ This is a reading across lines designed for different questions, made after thei
 | **Reference: grid models that held** | | | | | |
 | IR grid model, stages 29-31 (assumed benefit) | 320 against 97 (+230%, grid full) | yes | about 70 decisions | reputation | level 1 with a dilemma |
 | IR grid model, stage 33 (gain removed) | 95 against 97 | not shown | about 70 | reputation | arose from none in 12 of 100; lasted in 56 of 100 |
+| IR grid model, stage 34 (part of the gain kept) | +16, +30, +51% (and +87%, reported only) | yes by a check before the run, at every share: in mixed groups with shuffled reputations defectors did better, and worlds of helpers were larger by the gain | about 70 | reputation | arose from none in 11, 17, 31 (31) of 100; lasted in 73, 78, 75 (68) of 100; NO-GO |
 | Kanwal & Gardner island model | help raises survival by an assumed rule | yes | per generation | place (patch) | level 1 with a dilemma |
 
 Numbers from each line's RESULTS.md (section 5), the comparison on human-cooperation-site `docs/evidence-so-far.md`
@@ -144,6 +149,29 @@ as "none of the lines had help both produced and aimed"; see `../targeted_produc
 the grid model, help worth 3 times its cost; PredPreyGrass `CLAUDE.md` section 1). This comparison does not establish
 whether such aimed, produced help can arise in a forager ecology; that remains open.
 
+**Outcome of the follow-up step (2026-12-24, stage 34, EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17f_partial_charge/RESULTS.md`): NO-GO.** Background from the targeted
+help note (not a result of stage 34): it found one aimed candidate with a produced part (help that lowers one receiver's
+upkeep), with a gain of about +15 to 20% by a hand estimate. Stage 34 asked, in the grid model, whether a gain of that order is enough for reputation: it kept
+help worth 3 times its cost to the receiver and collected part of the energy each act creates from bystanders.
+
+| Gain to the population | Arose from none (of 100; 51 needed) | Lasted (of 100; 80 needed) |
+|---|---|---|
+| +231% (no charge; stages 31 and 33) | 190 of 200 | 99 |
+| +87% (reported only) | 31 | 68 |
+| +51% | 31 | 75 |
+| +30% | 17 | 78 |
+| +16% | 11 | 73 |
+| about 0 (full charge; stage 33) | 12 | 56 |
+
+As registered, this is consistent with reputation in that model needing a larger gain than such help plausibly gives; not
+shown, because the charge also changes the helpers' stores and who meets whom. Not registered: lasting stayed at 68 to 78
+of 100 whatever the gain; one plausible reading is that the charge itself wears helping down, untested because share and
+gain change together. For this table it adds a reference point, not a closed line: in the one model where reputation
+reached level 1 with a dilemma (cooperation starting rare arises and lasts while defectors keep arising), a moderate
+gain with a ratio of 3 did not suffice there. Helping met both registered bars (arose in most runs, lasted in at least 80 of 100) only at the largest gain
+tested (+231%), although at lower gains many runs still lasted; between +87% and +231% nothing was tested.
+
 ## 5. Sources
 
 - Group A: `../benefit_needed_vs_found/README.md` (sections 3-6 and their sources); PredPreyGrass
@@ -163,9 +191,14 @@ whether such aimed, produced help can arise in a forager ecology; that remains o
 - Gate trial: EvolvedCooperation `ecological_models/camp_fire_gate/RESULTS.md` and `PREREG.md`;
   `../gain_with_reputation_design/README.md`.
 - References: EvolvedCooperation `.../indirect_reciprocity/ladder/rung17c_emergence/RESULTS.md`,
-  `.../rung17e_moved_benefit/RESULTS.md`, `ecological_models/level1_kg/RESULTS.md`.
+  `.../rung17e_moved_benefit/RESULTS.md`, `.../rung17f_partial_charge/RESULTS.md`, `ecological_models/level1_kg/RESULTS.md`.
 
 ## Review
+
+Update 2 (stage 34 outcome): Codex (gpt-reserve, medium, 2026-12-24) checked the added lines against the run's numbers.
+No numbers were wrong. Fixed: the dilemma cell now names the check before the run and both of its parts; the dropped
+candidate is named instead of a class of help; the +15 to 20% is marked as background from the targeted help note; the
+last sentence says which bars were met only at +231%.
 
 Update (gate outcome): Codex (gpt-reserve, medium, 2026-12-24) checked the added lines against the gate trial's results.
 No numbers were wrong; it asked to limit "helping kept only with real standing" to the crowding variant with no formal
