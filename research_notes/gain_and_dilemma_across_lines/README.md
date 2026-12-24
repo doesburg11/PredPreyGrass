@@ -138,8 +138,9 @@ with the loss of more helping than the gate made up.
 the ecology were mostly shared by those nearby (warmth at a fire, a restrained patch, a called food source), so they could
 be withheld mainly by keeping someone away, which on paper gave the one who did it little direct payoff (design note,
 section 3). In group A the benefits that could be aimed at one receiver (gifts) moved energy and were worth about 1 to 3
-times their cost (`../benefit_needed_vs_found/README.md`). None of the lines in this table had help that was both produced
-by the ecology and aimed at one receiver. The two level-1 models outside PPG give help its value by an assumed rule (in
+times their cost (`../benefit_needed_vs_found/README.md`). The exception is partly rotting meat: aimed, with a produced part
+from meat that would rot (+25% foragers on paper), which failed on its protection (correction of the same day; first written
+as "none of the lines had help both produced and aimed"; see `../targeted_produced_help/README.md`). The two level-1 models outside PPG give help its value by an assumed rule (in
 the grid model, help worth 3 times its cost; PredPreyGrass `CLAUDE.md` section 1). This comparison does not establish
 whether such aimed, produced help can arise in a forager ecology; that remains open.
 
