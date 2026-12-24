@@ -172,6 +172,11 @@ reached level 1 with a dilemma (cooperation starting rare arises and lasts while
 gain with a ratio of 3 did not suffice there. Helping met both registered bars (arose in most runs, lasted in at least 80 of 100) only at the largest gain
 tested (+231%), although at lower gains many runs still lasted; between +87% and +231% nothing was tested.
 
+The large-gain route that remains (team hunting with teams chosen by standing) is worked out on paper in
+[`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md) (2026-12-24): level 1 in PPG about 0.7% by
+conditional judgements; the obstacles found are strictness (every earlier screen with evolving strictness lost it) and
+arising (no team, no benefit, when workers are rare).
+
 ## 5. Sources
 
 - Group A: `../benefit_needed_vs_found/README.md` (sections 3-6 and their sources); PredPreyGrass
