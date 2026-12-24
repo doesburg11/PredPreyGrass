@@ -4,7 +4,8 @@
 after stage 32 of the indirect-reciprocity ladder (EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17d_benefit_threshold`). Building anything needs the
 user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6). **Updated 2026-12-24** with
-stage 33 (rung 17e), the test that separates the two meanings of benefit (section 6).
+stage 33 (rung 17e), the test that separates the two meanings of benefit (section 6). Follow-up across all closed lines:
+[`../gain_and_dilemma_across_lines/README.md`](../gain_and_dilemma_across_lines/README.md) (2026-12-24).
 
 **Question.** Stage 32 measured how large the benefit of help must be for helping by reputation to arise and to last in
 the one model where it reached level 1. Did any of the giving designs tried for predator-prey-grass (PPG) produce a benefit
