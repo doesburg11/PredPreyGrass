@@ -137,6 +137,14 @@ If they do not, the requirement is supported and the team-hunt design must meet 
 wrong. This would be a rung of the indirect-reciprocity ladder and needs the user's approval under the stop. My chance that
 a lost turn clearly lowers lasting: ~50% (a reading of the rules); it could help explain, not move toward a level.
 
+**Outcome (2026-12-24, approved and run as rung 17g, site stage 35):** a refusal by standing was charged 0, half or all of
+the cost of helping (a charge instead of a lost turn). The run was **invalid** by its registered check at half length: more
+than 1% of the charges went unpaid (1.8%, 2.2%), so no reading applies. Descriptively, by state 100,000 helping had fallen
+below the floor in 54 of 100 runs with the full charge, 5 with half, 1 without, and help to those in bad standing rose from
+0.06 to 0.24. That fits the reading of section 2 but does not test it; the charge also took energy (about a fifth fewer
+individuals). EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17g_refusal_cost/RESULTS.md`.
+
 ## 7. Forager evidence (cited from memory, not re-checked for this note)
 
 - Large game is reportedly shared widely beyond the hunters among the Hadza, with the hunter's own family getting
