@@ -5,6 +5,14 @@ after the camp fire gate trial (EvolvedCooperation `ecological_models/camp_fire_
 [`../gain_and_dilemma_across_lines/README.md`](../gain_and_dilemma_across_lines/README.md). Building anything needs the
 user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6).
 
+**Outcome of the grid-model step (2026-12-24): NO-GO, candidate A dropped.** The partial charge of section 4 was run as
+rung 17f (EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17f_partial_charge`,
+stage 34 on the site). At gains of +16, +30 and +51% helping became established from none in 11, 17 and 31 of 100 runs
+(51 needed) and lasted in 73, 78 and 75 of 100 (80 needed); at +87% (reported only) 31 and 68. Consistent with reputation
+in that model needing a larger gain than an upkeep rule plausibly gives; not shown, since the charge also changes stores
+and encounters. The step's chance in section 6 (~25%) and its registered GO chance (~20%) were too optimistic. Details in
+section 4.
+
 **Question.** In the closed lines, help that the ecology produced was mostly shared by everyone nearby (warmth, a restrained
 patch, a called food source), so it could be withheld only by keeping someone away; help that could be aimed at one
 receiver (gifts) mostly moved energy. Is there help that is both **produced** (the receiver gains clearly more than the
@@ -155,6 +163,21 @@ If a gain of +20 to 50% is enough, candidate A is worth a design note. One cheap
 return a share of the created energy (stage 33 collected all of it from bystanders; collect half, a quarter, ...) and
 record arising and lasting against the measured gain. This would be a rung of the indirect-reciprocity ladder, not a new
 line, but it still needs the user's approval under the stop.
+
+**Done (2026-12-24, rung 17f, approved by the user, registered, run once): NO-GO.**
+
+| Ratio | Gain to the population | Arises from none | Lasts |
+|---|---|---|---|
+| 3 | +87% (share 0.5, reported only) | 31 of 100 | 68 of 100 |
+| 3 | +51% (share 0.6) | 31 of 100 | 75 of 100 |
+| 3 | +30% (share 0.7) | 17 of 100 | 78 of 100 |
+| 3 | +16% (share 0.8) | 11 of 100 | 73 of 100 |
+
+Arising rose with the gain but stayed far from most runs even at +87%; lasting stayed at 68 to 78 of 100 at every partial
+share (not registered: it did not rise with the gain; one plausible reading is that the charge itself, not the size of the
+remaining gain, wears helping down, untested because share and gain change together). As registered, candidate A is
+dropped and the search stays closed. Details: EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17f_partial_charge/RESULTS.md`.
 
 ## 5. The eight entry checks for candidate A
 
