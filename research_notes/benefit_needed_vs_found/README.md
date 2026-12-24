@@ -3,7 +3,8 @@
 **Status: a paper comparison, no runs.** Asked for by the user on 2026-12-23 ("do the benefit needed vs found comparison"),
 after stage 32 of the indirect-reciprocity ladder (EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17d_benefit_threshold`). Building anything needs the
-user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6).
+user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6). **Updated 2026-12-24** with
+stage 33 (rung 17e), the test that separates the two meanings of benefit (section 6).
 
 **Question.** Stage 32 measured how large the benefit of help must be for helping by reputation to arise and to last in
 the one model where it reached level 1. Did any of the giving designs tried for predator-prey-grass (PPG) produce a benefit
@@ -23,9 +24,12 @@ that large?
 - A third difference counts against every PPG design where it was measured: the grid model gives about 70 decisions to
   help per life, the PPG screens about 1.3 to 3.6 (rotting meat 25 to 43 with lives 11 times as long).
 
-So no PPG design is shown to clear the bar on every yardstick. Whether the two candidates clear it depends on an untested question: is
-what helping by reputation needs a large ratio between receiver and helper, or a large gain to the group? A test that
-separates the two in the grid model would answer it (next steps).
+So no PPG design is shown to clear the bar on every yardstick. Whether the two candidates clear it depended on a question
+that was then untested: is what helping by reputation needs a large ratio between receiver and helper, or a large gain to
+the group? **Stage 33 (2026-12-24, section 6) probed it in the grid model.** With the ratio kept at 3 and the energy that help
+creates collected again from bystanders (the measured gain to the population bounded at about 15 individuals), helping
+became established from none in 12 of 100 runs (190 of 200 in stage 31 without the charge, an earlier batch) and established helping lasted in 56 of 100 (99 of 100 on the same starts). In that
+model this is consistent with arising, and partly lasting, needing the gain as well as the ratio; it does not show it.
 
 ## 1. The bar, from stage 32
 
@@ -56,7 +60,7 @@ At the stage 32 settings, (i) and (ii) are the same knob.
 
 ## 3. What the PPG screens found
 
-All numbers from the screens' own RESULTS.md (paths in section 6). "Rare" means where nobody else gives, "common" where
+All numbers from the screens' own RESULTS.md (paths in section 7). "Rare" means where nobody else gives, "common" where
 everybody gives. The ratio is births gained by the receiver over births lost by the giver, unless stated.
 
 | Design | (i) Ratio, rare | (i) Ratio, common | (ii) Gain to the population | Gifts per life | Dilemma (cost to giver) |
@@ -103,14 +107,53 @@ times), the camp fire screen (help that saves energy, between relatives: r times
   rotting meat. Rotting meat is the only design that does so also when rare and that brings in clearly more food (+25%).
   Its own screen did not pass on other grounds: never-givers came back, givers became stingy, and memory of the partner did
   not keep cheaters out (2 to 4 gifts per life with generous givers).
-- **The decisive open question:** in the grid model, does helping by reputation need a large ratio between the two
-  individuals, a large gain to the population, or both? Stage 32 changed both together. If the ratio is what matters, the
+- **The decisive open question** (as written on 2026-12-23; partly answered by stage 33, section 6): in the grid model,
+  does helping by reputation need a large ratio between the two individuals, a large gain to the population, or both?
+  Stage 32 changed both together. If the ratio is what matters, the
   two candidates are worth a test with reputation. If the gain to the population matters, no measured, roughly comparable PPG result
   comes close, and the "moved energy" reading on the site (`human-cooperation-site/docs/evidence-so-far.md`) is strengthened.
 - This is consistent with the evidence page's reading that cooperation must bring in more food instead of moving it
   (entry check 3), but it does not show it.
 
-## 6. Sources
+## 6. Stage 33: the ratio kept, the gain removed (added 2026-12-24)
+
+EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit` (rung 17e),
+pre-registered after a disclosed pilot, run once, hard stop after it. Stage 31's model at b / c = 3, with one change: after
+each act of help the energy it created, (b − c) / k, is collected from bystanders (everyone else alive, drawn at random).
+The receiver still gains three times what the helper gives up; in pure worlds without mutation (Part B), a world of helpers was then no larger than one of defectors (95 against 97).
+
+| | Without the charge | With the charge |
+|---|---|---|
+| Part B, pure worlds: all helpers against all defectors (mean population; bound ±15 registered) | 320 against 97 | 95 against 97 |
+| Established helping lasts 200,000 states (same 100 starts and seeds) | 99 of 100 | **56 of 100** |
+| From no helping, established within 600,000 states | 190 of 200 (stage 31, earlier batch) | **12 of 100** (shuffled reputations: 0) |
+| Mean population while running | 319 | 95 |
+
+Both registered claims were supported: the charge lowered lasting by 43 runs (bar: 20; paired sign test p = 1.3 × 10⁻¹²),
+and helping was established from none in at most 20 of 100 runs. No run died out; nothing went unpaid.
+
+**What it changes in this note.**
+- **With the ratio at 3 but the gain removed by the charge, helping rarely arose from none in the grid model** (12 of 100
+  against 190 of 200 in stage 31, an earlier batch), and established helping lasted in 56 of 100 runs. So in that model,
+  under this charge, clearing the ratio between the two individuals (section 4, first two rows) was not enough for these
+  outcomes; the charge also changes stores and encounters, so this does not isolate the gain. As registered: a reputation test in a
+  PPG design that only moves energy (rescue gifts) is not proposed on the strength of its ratio between giver and receiver.
+- **The gain to the population now weighs as a yardstick** (section 4, third row): consistent with it mattering in the
+  grid model, not shown, because the charge also changes the helpers' stores and who meets whom. On it, no measured PPG
+  design comes near the grid model (rough guide only; the measures differ).
+- **Rotting meat** is the one candidate that clears the ratio and also brings in clearly more food (+25% foragers on
+  paper), but that is far below the grid model's gain (+230% at b / c 2.5 and 3, where helping lasted in most runs; +136% at 2, where it lasted in 37 of 100), and its
+  evolving screens did not pass on other grounds (section 5).
+- **Not settled:** the ratio still counted for a lot. With the measured gain bounded at about 15 individuals, established
+  helping lasted in 56 of 100 runs; in stage 32 at b / c = 1.5 (gain about 15) it lasted in none. One plausible reading is
+  that both the ratio and the gain contribute; this is speculative (across experiments, more than one thing changed).
+  The test says nothing about other ways of moving a benefit (for example, payment by neighbours), and under the charge
+  defectors were not shown to do better than helpers inside mixed groups (no dilemma shown in that setting).
+- **For entry check 3** (cooperation brings in more food instead of moving it; PredPreyGrass `CLAUDE.md` section 3): the
+  grid-model result is consistent with it for helping by reputation; it remains a screening priority, not a proven
+  condition.
+
+## 7. Sources
 
 - Bar: EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17d_benefit_threshold/RESULTS.md`
   (stage 32) and `.../rung17c_emergence/RESULTS.md` (stage 31); help mechanics in `.../ladder/level2_lasts/model.py` (docstring, rung 13).
@@ -127,6 +170,8 @@ times), the camp fire screen (help that saves energy, between relatives: r times
   `.../non_evolutionary/discrete_space/complementary_gift_screen/RESULTS.md`;
   kin branch `research/kin-selection-ks00-02`, `GOALS_KIN.md` (as summarised in PredPreyGrass `CLAUDE.md` section 6);
   `research_notes/forager_nonlinear_food_value/README.md` section 9; EvolvedCooperation `ecological_models/rotting_meat_exchange/RESULTS.md`.
+- Stage 33: EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit/RESULTS.md`
+  (numbers from its `data/analysis.json`, commit `64c578e`).
 
 ## Review
 
@@ -138,3 +183,9 @@ marked as such. A targeted re-review saw only the note, so it could not check fo
 outside its excerpts (441 of 587 rules: `rescue_gift_screen/RESULTS.md` section 1; lives 11 times as long, and never-givers
 coming back: `research_notes/forager_nonlinear_food_value/README.md`; rung 9b: PredPreyGrass `CLAUDE.md` section 1); they were
 checked there by hand.
+
+**Update of 2026-12-24 (section 6):** Codex (gpt-reserve, medium) checked the stage 33 additions against rung 17e's
+RESULTS.md. Fixed: "tested" softened to "probed", and the ratio-alone sentence limited to this charge, which also changes
+stores and encounters; the +15 stated as a bound, not as the gain; the stage 31 comparison labelled as an earlier batch;
+"about half" replaced by 56 of 100. Its point that 95 against 97 did not match was a mix-up of two comparisons (Part B's pure
+worlds, not M against X); the row is now labelled as Part B.
