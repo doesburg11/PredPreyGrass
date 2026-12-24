@@ -7,6 +7,13 @@ that reputation was never combined with a gain produced by the ecology. This not
 against the eight entry checks (PredPreyGrass `CLAUDE.md` section 3). Building or running anything needs the user's
 approval; it would reopen the search (section 6 of that file).
 
+**Outcome (2026-12-24):** the user approved the trial of section 6 ("run the camp fire gate trial"); registered and run in
+EvolvedCooperation `ecological_models/camp_fire_gate` (three seeds as sketched; strictness starting at 0.5). **STOP**: at cost
+2.9 the gate kept mean fuel at 0.23 (0.25 needed), at 3.5 helping was lost. Within the crowding variant the gate worked and
+its information mattered (shuffled gate and matched random refusal lost helping like no gate), but crowding alone took most
+of the camp fire's helping, and the gate kept helping only up to the same cost (2.3) as the camp fire without either.
+Strictness rose only where helping was cheap. Line closed (hard stop). The text below is as written before the trial.
+
 ## Short answer
 
 - **Candidate:** the camp fire world (EvolvedCooperation `ecological_models/camp_fire_screen`), with one new ingredient: a
