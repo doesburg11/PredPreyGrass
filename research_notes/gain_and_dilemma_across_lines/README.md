@@ -1,0 +1,136 @@
+# Gain and dilemma across the closed lines (2026-12-24)
+
+**Status: a paper comparison, no runs.** Asked for by the user on 2026-12-24 ("do the gain and dilemma comparison"),
+after stage 33 of the indirect-reciprocity ladder (EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17e_moved_benefit`). Building anything needs the user's
+approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6). Follows
+[`../benefit_needed_vs_found/README.md`](../benefit_needed_vs_found/README.md).
+
+**Question.** Stage 33 suggests, in one grid model, that helping by reputation needs more than a good ratio between
+receiver and helper: it appears to need cooperation that makes the population larger (consistent with that, not shown).
+Which of the closed lines had **both** a clear gain to the population **and** a dilemma, and what happened in them?
+
+**Short answer.**
+- **Lines that only moved energy** had a dilemma but almost no gain (about +1 to +3.5% where measured, +25% for rotting
+  meat on paper). None held.
+- **Lines with a large gain but no dilemma** (pair hunting, most joint harvests, restraint where over-grazing hurts the
+  over-grazer) held or would have held as mutual benefit: the easy case.
+- **Lines with both** are few: restraint in grazing on small patches (grid and one PPG layout), the camp fire, food
+  calls when everybody calls, and punishment in a grass commons. They are the lines that came closest: the two entries
+  graded "partial tests point to level 1" (restrained grazing, camp fire) are both in this group. None reached a level.
+  What failed there was not the gain but the protection: it held against one kind of cheater, or over a narrow band, or
+  only with relatives in the patch, and milder cheaters took over or stayed as a large minority.
+- In none of the lines with both was the protection reputation or memory. They relied on place (help stays in the patch or
+  camp, where relatives live). Of the two mechanisms that reached level 1 outside PPG, place (Kanwal & Gardner's island
+  model) and reputation (the indirect-reciprocity grid model), only place was combined with a gain from the ecology, and
+  there only over narrow bands; reputation was tried in PPG only with moved energy.
+
+This is a reading across lines designed for different questions, made after their results; no experiment has tested it.
+
+## 1. The yardsticks
+
+- **Gain to the population:** how much larger a population of cooperators is than one of defectors (or the same food
+  feeding more), as each line measured it. The measures differ (pure populations, foragers per carcass, harvest), so the
+  percentages are a rough guide, not a common scale.
+- **Dilemma:** inside a mixed group a defector does better than a cooperator, measured with the protection off where
+  possible (framework definition, PredPreyGrass `CLAUDE.md` section 1). "Yes" below means the line's own test showed it,
+  at least in some settings.
+- **Acts per life:** how often the cooperative act, and so the protection, can act.
+
+## 2. The table
+
+| Line | Gain to the population | Dilemma | Acts per life | Protection | What happened |
+|---|---|---|---|---|---|
+| **Group A: moved energy** | | | | | |
+| Rescue gifts, simulation (PPG rules) | +0.7 to +1.2% predators | yes | about 0.3 requests per birth | inherited standing | giving lasted in 0 of 40 runs, 1 of 28 after a repair |
+| Two necessary foods (PPG) | +2.3 to +3.5% | yes | - | memory of the partner | not passed: gift worth 1.3-1.6 when common, not shown repaid |
+| Specialist exchange (PPG) | none seen (946-958 against 963-970) | yes; with a birth wait or seasons not shown | 2.1-3.4 requests | memory | not passed |
+| Rotting meat (calculation; evolving screens) | +25% foragers per carcass, on paper | yes (fixed types) | 2-4 gifts; 25-43 with long lives | memory, keeping count | giving held in 0 of 24 and 0 of 8 settings |
+| Kin gifts to young (KS) | not measured | yes (cost to fertile helpers) | - | place | b/c 1-3, 8.8 needed; not built |
+| Food handed to children or grandchildren (family provisioning) | more food handed over went with fewer surviving children | - | - | family | mostly not met |
+| Insurance (stag-hunt sharing, DR 9b, IR 18b) | about none (energy worth as much to giver as to receiver) | yes | - | reciprocity, reputation | not passed at the screen |
+| **Group B: gain, no dilemma shown** | | | | | |
+| Pair hunting of adult deer (PPG, learning) | adults only catchable by two | no (mutual benefit) | many | none needed | pairing above chance 3/3 (partial, level 3) |
+| Inherited cheaters in the GIF hunt (PPG) | hunt yields food | no: refusing paid in 0.09% of encounters | many | none needed | cheaters selected out (partial, level 2, no dilemma) |
+| Joint harvest screens (kin, partner choice, reciprocity) | harvest 1.5-27 times at the best pair effort | in 481 of 513 settings where work held: no; where present, at most 3% | 2-20 rounds per partner | kin, leaving, memory | 0 robust settings in all three screens |
+| Restrained grazing, PPG screen | restrained populations about 110-120 | no: over-grazing cost the over-grazer 0.34 births | every step | place | not passed (also invalid neutral trials) |
+| **Group C: gain and dilemma** | | | | | |
+| Restrained grazing, grid (Pepper & Smuts) | uniform world: restrained 102 foragers, unrestrained extinct in 16 of 20 runs | yes in one setting (switching paid +0.66 births) | every step | place (offspring in the parent's patch) | level 2 with a dilemma against the 99% over-grazer only; over-grazers taking 60-90% took over; evolved rate about 86% |
+| Restrained grazing, PPG map (one of 32 layouts) | restrainers alone 137 gatherers, over-grazers alone 28-30 (mixed 42-49) | yes against one over-grazer (stop at 0.35); milder ones not shown | every step | place | restraint kept in 18 of 20 runs (control 0 of 20), but as a mixture; 4 of 5 over-grazers not kept down; level tests invalid |
+| Camp fire screen (help that saves energy) | the same prey fed 26-27% more predators when all helped | yes (registered check 6 at the passing costs) | every rest | place (warmth stays in the camp) | helping arose and lasted over fuel costs from 1.7 to 2.3, a factor of 1.36 (1.5 needed); not passed; partial, level 1 |
+| Food calls (calls to short-lived food) | 14.2 times the food eaten with all calling (food never runs out in this model) | when all call yes (cheating gain g = 0.119); at the level reached small or not shown | many | none (place by hearing range) | calling lasted only as a minority of about 6%; never-callers spread when all called |
+| Punishment in a grass commons (Boyd et al.) | restraint raises the group's harvest by design (fixed group size, no population measure) | yes by design | every period | punishment, group conflict | defectors cut to about 0.2 (0.7 without), bar missed (9 and 12 of 20 runs) |
+| **Reference: grid models that held** | | | | | |
+| IR grid model, stages 29-31 (assumed benefit) | 320 against 97 (+230%, grid full) | yes | about 70 decisions | reputation | level 1 with a dilemma |
+| IR grid model, stage 33 (gain removed) | 95 against 97 | not shown | about 70 | reputation | arose from none in 12 of 100; lasted in 56 of 100 |
+| Kanwal & Gardner island model | help raises survival by an assumed rule | yes | per generation | place (patch) | level 1 with a dilemma |
+
+Numbers from each line's RESULTS.md (section 5), the comparison on human-cooperation-site `docs/evidence-so-far.md`
+(Displays 7 and 8) and PredPreyGrass `CLAUDE.md` section 1. Where a cell says "-", the line did not measure it.
+
+## 3. What the comparison suggests
+
+1. **A gain and a dilemma together are rare, and the closest cases in this table are among them.** Both partial
+   level-1 entries (restrained grazing, camp fire) are in group C. In group A cooperation never held; in group B it held
+   as mutual benefit. Consistent with entry checks 1 and 3 (PredPreyGrass `CLAUDE.md` section 3) mattering; not shown,
+   since the lines differ in many things at once.
+2. **In group C a gain was measured (partly built in by the design, point 5), and the protection was weak.** Every group C line relied on place: help or restraint
+   benefits those nearby, who are often relatives. That kept out the most extreme cheater (the 99% over-grazer, one
+   over-grazer in the PPG layout) but not milder ones, and only over narrow bands of settings. In food calls there was no
+   protection as such: calling paid the caller while callers were rare, so it stayed as a minority. The observed failures
+   were in the protection; this comparison cannot separate that from the other ways these lines differ, including how
+   large and how built-in the gain was.
+3. **The acts were frequent** in group C (every grazing step, every rest) and rare in group A (a few gifts per life).
+   So in this comparison frequency does not distinguish the outcomes within group C; it may separate group A from the rest.
+4. **Reputation, one of the two mechanisms that passed level 1 by the full test outside PPG, was never combined with a
+   gain produced by the ecology** (only with an assumed benefit, in the grid model).
+   In PPG it was tried only with moved energy (the reputation port, inconclusive: helping also lasted with shuffled
+   reputations; rescue gifts with inherited standing). Stage 33 suggests that combination is the weak one.
+5. **Caveat on "produced by the ecology":** in the camp fire the warmth per unit of fuel was set by hand; in food calls
+   food never runs out; in the punishment commons the group size is fixed. So in group C the gain is partly built in by
+   the design, as in the grid models.
+
+## 4. What it points to (a tentative design idea, not an approved line)
+
+The combination not yet tried is **a gain-producing act from group C protected by a mechanism that does not depend on
+place**, for example restraint or fire-keeping that others can see, with reputation deciding who may share the camp or
+the patch. On the entry checks (PredPreyGrass `CLAUDE.md` section 3) such a design would start with 1 (cheating pays at the
+level reached: unknown), 2 and 3 (gain from the ecology, more food: met in group C, partly by design), 4 (many acts per
+life: met), 5 (strict at least as good as lenient: unknown), 6 (evolving traits, half-hearted cheaters: needed from the
+first screen), 7 (recovery: unknown) and 8 (control loses cooperation also with newborns next to their parent: the main
+risk, because place already protects some cooperation there, so a reputation control may not lose it, as in the PPG
+reputation port).
+
+Rough chances, for the user's decision only: a design that passes the eight checks on paper ~25% (group C exists, but
+check 8 failed in the closest earlier attempt); if it does, level 2 with a dilemma in a screen ~15%; level 1 in PPG ~5%.
+Any such step needs the user's approval and reopens the search (PredPreyGrass `CLAUDE.md` section 6).
+
+## 5. Sources
+
+- Group A: `../benefit_needed_vs_found/README.md` (sections 3-6 and their sources); PredPreyGrass
+  `predpreygrass/evolutionary/continuous_space/rescue_gift_simulation/RESULTS.md`,
+  `.../evolutionary/discrete_space/direct_reciprocity_two_foods/RESULTS.md`,
+  `.../evolutionary/discrete_space/specialist_exchange/RESULTS.md`; EvolvedCooperation
+  `ecological_models/rotting_meat_exchange/RESULTS.md`; family provisioning and insurance as summarised in PredPreyGrass
+  `CLAUDE.md` section 1.
+- Group B: human-cooperation-site `docs/evidence-so-far.md` (Display 7, "What was shown");
+  `predpreygrass/evolutionary/discrete_space/stag_hunt_inherited_defectors/RESULTS.md`; EvolvedCooperation
+  `ecological_models/joint_harvest_screen/RESULTS.md` and `.../joint_harvest_reciprocity/RESULTS.md`;
+  `predpreygrass/evolutionary/continuous_space/restrained_grazing_screen/RESULTS.md`.
+- Group C: EvolvedCooperation `ecological_models/restrained_grazing/RESULTS.md` (uniform world, step 4);
+  `predpreygrass/evolutionary/continuous_space/restrained_grazing_map/RESULTS.md`; EvolvedCooperation
+  `ecological_models/camp_fire_screen/RESULTS.md` and `PREREG.md` (check 6); `ecological_models/food_calls/RESULTS.md`
+  (registered screen table); `ecological_models/altruistic_punishment/RESULTS.md` and `PREREG.md`.
+- References: EvolvedCooperation `.../indirect_reciprocity/ladder/rung17c_emergence/RESULTS.md`,
+  `.../rung17e_moved_benefit/RESULTS.md`, `ecological_models/level1_kg/RESULTS.md`.
+
+## Review
+
+Codex (gpt-reserve, medium, 2026-12-24) checked the wording, and the group B and C numbers against short source excerpts
+(those it had matched). Fixed: the reading that the failures lay in the protection "not in the gain" (now: this comparison
+cannot separate that from the other differences); "never combined with a gain" (now: a gain produced by the ecology);
+section 4 labelled a tentative design idea; "the gain is real" (now: measured, partly built in); smaller wording. Two
+points were limits of the excerpts, not errors: the camp fire's 1.36 is a factor (2.32 / 1.71), and the food-call cheating
+gain of 0.119 is the registered line "cheating pays when all call" (`food_calls/RESULTS.md`, registered screen table).
+Not checked by the reviewer (no excerpt): pair hunting, inherited cheaters, punishment, the 1.5-27 harvest range and "4 of
+5 over-grazers"; these were taken from the evidence page (Displays 7 and 8) and PredPreyGrass `CLAUDE.md` section 1.
