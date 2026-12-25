@@ -159,6 +159,9 @@ control, which took about 30% more energy per state. Consistent with the reading
 be the only cause (the control also charged defectors and helpers). EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17i_refusal_matched_drain/RESULTS.md`.
 
+**Recheck of the earlier screens (2026-12-25):** [`../refusal_saving_recheck/README.md`](../refusal_saving_recheck/README.md)
+reads eleven screens from their code against this section's reading and stage 37.
+
 ## 7. Forager evidence (cited from memory, not re-checked for this note)
 
 - Large game is reportedly shared widely beyond the hunters among the Hadza, with the hunter's own family getting
