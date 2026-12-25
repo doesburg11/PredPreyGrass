@@ -34,7 +34,9 @@ design to pass them?
   - newborns next to their parent blur the controls (check 8);
   - small populations with long generations make neutral trials too slow (check 8);
   - the continuous base world caps predators at 50, a top-down rule that `CLAUDE.md` section 2 excludes, which can make a
-    birth cost nothing when the cap binds (check 10).
+    birth cost nothing when the cap binds (check 10). **Update (2026-12-25):** a count found it never reached in trained
+    play (predators peaked at 19 of 50 in 100 episodes; other modules' end counts and means far below it), so it is
+    unlikely to explain past results; it would matter only in a design that makes predators much more numerous.
 - **This is a reading made after the results, of screens that differ in many ways; no rule here was isolated by an
   intervention in PredPreyGrass.** It narrows where a design would have to change the world. It does not show that such a
   design exists.
@@ -86,7 +88,7 @@ table.
 | E2 death with nothing left | **3**: saving a life frees almost no food; the starving predator's food was already eaten | **2** only for rare, well-timed gifts (a rescue is worth more when births are scarce) | Rescue simulation: with all giving, the same food fed only 0.7 to 1.2% more predators. Gifts worth 2.3 to 3.1 times the cost when rare, 4.4 to 5.1 when common, with a long birth wait set by hand |
 | F1 catches alone, whole | **1**: when a catch needs two, each must be present to get a share, so there is nothing to free-ride on (mutual benefit) | **2, 3**: a catch only teams can make is new food, the clearest case of production | Deer in pairs: emerged, mutual benefit, no dilemma (prey only two could catch gave 3-10% of hunters' energy). Bystander share: cheating paid from a 30% share, with no protection |
 | F2 grass to a cap | **1**: on small patches the over-grazer harms its own patch, so restraint pays the restrainer (closer to the easy case) | **2, 3**: restraint keeps more grass growing, so it produces food | Restrained grazing: over-grazing cost the forager 0.6 to 0.8 offspring (grid), 0.34 (PPG screen); a dilemma in one narrow setting only |
-| B1 space or count cap | **10**: when space or the cap blocks a birth anyway, an act's cost costs nothing; when it does not, a small cost can cost a whole birth. Also section 2 realism (the 50-predator cap is top-down) | none found | Rung 19b (grid): helping rose without reputation too, one possible reason being costs that seldom cost a birth (not measured) |
+| B1 space or count cap | **10**: when space or the cap blocks a birth anyway, an act's cost costs nothing; when it does not, a small cost can cost a whole birth. Also section 2 realism (the 50-predator cap is top-down) | none found | Rung 19b (grid): helping rose without reputation too, one possible reason being costs that seldom cost a birth (not measured). The 50-predator cap never bound in trained continuous play (count of 2026-12-25: peak 19; PredPreyGrass `predpreygrass/non_evolutionary/continuous_space/base_environment_continuous/RESULTS.md` section 5) |
 | B2 newborns next to parent | **8**: help lands on relatives, so shuffling reputation or memory leaves it in place | "arises" by place, as with kin on islands (the easy route to level 3, not reciprocity) | Two foods: about half of the giving turns were between close relatives. PPG reputation sharing: defectors lost as fast with shuffled standing. Two foods with random newborns: numbers fell below 50 |
 | L1 no dependency | **2**: no stage of life in which food is worth more than its cost | none | Kin gifts to helpless infants 1.7 (a life history added for the screen); rotting meat: 3 times or more only in a calculation with spoiling and carrying added |
 | I1 no meetings | **4, 9**: any protection needs a meeting rule added, and those added were rare | none | PPG reputation sharing: 0.02 decisions per carnivore-step. Rescue gifts: about 0.3 requests per birth |
@@ -155,7 +157,7 @@ The other rule changes are needed for any design, not one in particular:
 
 | Change | Checks | Cost and evidence |
 |---|---|---|
-| Remove the 50-predator cap in continuous worlds; let food alone limit numbers | 10; section 2 realism | Changes calibration of every continuous module that keeps it; untested |
+| Remove the 50-predator cap in continuous worlds; let food alone limit numbers | 10; section 2 realism | Counted 2026-12-25: it never bound in trained play (peak 19 of 50), so removing it changes nothing in today's worlds; needed only in a design with many more predators |
 | Newborns dispersed (at random, or some distance away) as a same-batch arm | 8 | In the two-foods world, random placement made numbers fall below 50 on the small grid; the 4× grid (`PREREG2.md`) ran but the screen failed at its own stage 2 |
 | A larger world, or a screen outside PredPreyGrass under its rules, so neutral trials finish | 8 | Kin line M0: a smaller world with r 0.30 by place passed its own milestone; neutral trials in grazing screens did not finish |
 | Count, in the first screen, how often an act's cost changes the number of births (helpers and non-helpers, rare and common) | 10 | Proposed by the recheck note, point 5; not yet done in any world |

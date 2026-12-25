@@ -1,0 +1,2 @@
+2026-12-25 23:43:09,476	WARNING rl_module.py:463 -- DeprecationWarning: `RLModule(config=[RLModuleConfig object])` has been deprecated. Use `RLModule(observation_space=.., action_space=.., inference_only=.., model_config=.., catalog_class=..)` instead. This will raise an error in the future!
+base_environment_continuous_2026-10-14_21-35-40_020808: predators at cap in 0.0% of steps, mean 11.0; eligible parent-steps blocked 0.0%; births 30 per episode

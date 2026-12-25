@@ -345,3 +345,9 @@ much lower returns with more extinctions, also per hour: after 3 hours side by s
 still had frequent extinctions (17 episodes per iteration against 5) and
 about a third of the return. Stopped for futility after 3 hours (not met);
 the default stays 1024. Details in [RESULTS.md](RESULTS.md), section 4.
+
+
+## Population cap (count, 2026-12-25)
+
+The cap of 50 predators (100 prey) did not bind in 100 episodes of BE-01 to BE-05: predators peaked at 19, prey
+at 84, and no birth was blocked. The modules that keep the cap show the same from their records (RESULTS.md section 5).

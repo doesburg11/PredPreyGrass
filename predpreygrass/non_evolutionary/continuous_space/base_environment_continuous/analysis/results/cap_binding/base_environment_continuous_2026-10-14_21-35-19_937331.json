@@ -1,0 +1,530 @@
+{
+ "base_environment_continuous_2026-10-14_21-35-19_937331": {
+  "caps": {
+   "predator": 50,
+   "prey": 100
+  },
+  "episodes": [
+   {
+    "seed": 0,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 3.191773971746468,
+     "peak_population": 6,
+     "eligible_parent_steps": 7,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 7,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 65.77297162145268,
+     "peak_population": 81,
+     "eligible_parent_steps": 378,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 378,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 1,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 12.532191523940492,
+     "peak_population": 17,
+     "eligible_parent_steps": 39,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 39,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 17.290411301412675,
+     "peak_population": 31,
+     "eligible_parent_steps": 455,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 455,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 2,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 12.576697087135893,
+     "peak_population": 18,
+     "eligible_parent_steps": 35,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 35,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 16.461307663457934,
+     "peak_population": 43,
+     "eligible_parent_steps": 446,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 446,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 3,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 10.963995499437429,
+     "peak_population": 15,
+     "eligible_parent_steps": 34,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 34,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 26.388673584198024,
+     "peak_population": 49,
+     "eligible_parent_steps": 463,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 463,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 4,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.709963745468183,
+     "peak_population": 15,
+     "eligible_parent_steps": 32,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 32,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 20.058007250906364,
+     "peak_population": 42,
+     "eligible_parent_steps": 456,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 456,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 5,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.24153019127391,
+     "peak_population": 18,
+     "eligible_parent_steps": 28,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 28,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 23.344543067883485,
+     "peak_population": 48,
+     "eligible_parent_steps": 460,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 460,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 6,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.686960870108763,
+     "peak_population": 19,
+     "eligible_parent_steps": 40,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 40,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 22.526440805100638,
+     "peak_population": 49,
+     "eligible_parent_steps": 449,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 449,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 7,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.162645330666333,
+     "peak_population": 16,
+     "eligible_parent_steps": 36,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 36,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 24.081010126265785,
+     "peak_population": 51,
+     "eligible_parent_steps": 474,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 474,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 8,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 9.840605075634455,
+     "peak_population": 15,
+     "eligible_parent_steps": 35,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 35,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 30.650706338292288,
+     "peak_population": 53,
+     "eligible_parent_steps": 495,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 495,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 9,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.312914114264283,
+     "peak_population": 16,
+     "eligible_parent_steps": 30,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 30,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 22.12476559569946,
+     "peak_population": 47,
+     "eligible_parent_steps": 451,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 451,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 10,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.306538317289661,
+     "peak_population": 16,
+     "eligible_parent_steps": 33,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 33,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 24.080135016877108,
+     "peak_population": 49,
+     "eligible_parent_steps": 462,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 462,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 11,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.91611451431429,
+     "peak_population": 17,
+     "eligible_parent_steps": 27,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 27,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 20.892236529566194,
+     "peak_population": 47,
+     "eligible_parent_steps": 440,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 440,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 12,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 5.202650331291411,
+     "peak_population": 13,
+     "eligible_parent_steps": 17,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 17,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 53.10176272034004,
+     "peak_population": 72,
+     "eligible_parent_steps": 389,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 389,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 13,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.59219902487811,
+     "peak_population": 17,
+     "eligible_parent_steps": 34,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 34,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 20.840105013126642,
+     "peak_population": 48,
+     "eligible_parent_steps": 451,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 451,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 14,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.715589448681085,
+     "peak_population": 16,
+     "eligible_parent_steps": 34,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 34,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 18.83185398174772,
+     "peak_population": 45,
+     "eligible_parent_steps": 426,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 426,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 15,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 6.984748093511689,
+     "peak_population": 18,
+     "eligible_parent_steps": 27,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 27,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 45.687335916989625,
+     "peak_population": 81,
+     "eligible_parent_steps": 427,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 427,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 16,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 6.27940992624078,
+     "peak_population": 16,
+     "eligible_parent_steps": 23,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 23,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 49.66933366670834,
+     "peak_population": 71,
+     "eligible_parent_steps": 408,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 408,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 17,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 9.306788348543568,
+     "peak_population": 16,
+     "eligible_parent_steps": 28,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 28,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 34.66720840105013,
+     "peak_population": 66,
+     "eligible_parent_steps": 476,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 476,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 18,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 12.687335916989623,
+     "peak_population": 17,
+     "eligible_parent_steps": 30,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 30,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 16.546068258532316,
+     "peak_population": 39,
+     "eligible_parent_steps": 456,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 456,
+     "blocked_at_energy_cap": null
+    }
+   },
+   {
+    "seed": 19,
+    "physics_steps": 8000,
+    "predator": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 11.550818852356544,
+     "peak_population": 19,
+     "eligible_parent_steps": 33,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 33,
+     "blocked_at_energy_cap": 0
+    },
+    "prey": {
+     "share_steps_at_cap": 0.0,
+     "mean_population": 23.493686710838855,
+     "peak_population": 66,
+     "eligible_parent_steps": 453,
+     "blocked_parent_steps": 0,
+     "blocked_by_pool": 0,
+     "share_eligible_blocked": 0.0,
+     "births": 453,
+     "blocked_at_energy_cap": null
+    }
+   }
+  ]
+ }
+}

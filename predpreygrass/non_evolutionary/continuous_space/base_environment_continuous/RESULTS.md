@@ -454,3 +454,61 @@ side). The
 learning rate or more epochs without new approval. For faster training
 the remaining option is a full JAX pipeline (environment and learner),
 which keeps the PPO settings and only runs them faster; it is not started.
+
+## 5. How often the population cap binds (2026-12-25, a count, no test)
+
+**Why.** Asked for by the user on 2026-12-25 ("count how often the 50-predator cap binds"). The note
+`research_notes/base_rules_vs_entry_checks` found that this world allows no birth while 50 predators (100 prey) are alive
+(SPEC.md section 6). That is a top-down rule `CLAUDE.md` section 2 excludes, and while it binds a birth costs nothing
+(entry check 10). The question is whether it ever binds in play.
+
+**Method.** [`analysis/cap_binding.py`](analysis/cap_binding.py) is read-only. It wraps the environment's `_reproduce` and
+counts, every physics step before births:
+- whether a species is at its cap;
+- the parents at or above the birth threshold;
+- those the cap blocks.
+
+Final checkpoints of BE-01 to BE-05, 20 episodes each (seeds 0-19), actions sampled as in training. Command:
+`python -m predpreygrass.non_evolutionary.continuous_space.base_environment_continuous.analysis.cap_binding --episodes 20 --out <json> runs/<run>`.
+Output: `analysis/results/cap_binding/`. The two runs of section 4 (minibatch 4096) were left out: they have only early
+periodic checkpoints (iteration 40 at most).
+
+**Results.**
+
+| Run | Physics steps (20 episodes) | Predators: mean / highest peak | Steps at the predator cap | Parents at threshold / blocked | Prey: mean / highest peak | Steps at the prey cap |
+|---|---:|---|---:|---|---|---:|
+| BE-01 | 133,077 | 11.2 / 19 | 0 | 623 / 0 | 16.6 / 57 | 0 |
+| BE-02 | 132,589 | 11.2 / 18 | 0 | 559 / 0 | 17.1 / 70 | 0 |
+| BE-03 | 153,761 | 11.6 / 19 | 0 | 694 / 0 | 16.8 / 60 | 0 |
+| BE-04 | 160,000 | 10.2 / 19 | 0 | 602 / 0 | 28.8 / 81 | 0 |
+| BE-05 | 149,300 | 11.0 / 19 | 0 | 601 / 0 | 25.5 / 84 | 0 |
+
+Every animal that reached the threshold gave birth at once (parents at threshold = births); no birth was blocked by the
+cap or by the ID pool. "Steps at the cap" counts steps at the cap before births or reaching it through births. A first
+version of the script counted blocked parents from totals and checked the ID pool once per step; Codex pointed this out,
+the script now follows `_reproduce`'s own order, and the rerun gave the same numbers.
+
+**Other modules that keep the cap**, from their saved records (no new runs):
+- `predpreygrass/evolutionary/continuous_space/eco_evolutionary_aging`, step 2a (2026-12-04, `DESIGN.md`): predators at
+  the cap in 0% of decisions, prey in 0.3%.
+- `predpreygrass/evolutionary/continuous_space/eco_evolutionary_continuous_traits`: predators alive at the end of
+  69,506 island episodes, at most 32 (median 15).
+- `predpreygrass/evolutionary/continuous_space/eco_evolutionary_continuous_fov`: in 8,400 episodes the mean number of
+  predators was at most 17.8, and at the end at most 28.
+- The three deer modules (`deer_stag_hunt`, `eco_evolutionary_deer_stag_hunt`, `deer_food_sharing`): the mean number of
+  predators per episode was at most 13.3, over 35,650 episodes.
+- `aging_family_provisioning` and `family_reward_continuous`: mean predators 4 to 14 in their RESULTS.md tables.
+
+For these modules only end counts or episode means were saved, not peaks.
+
+**Reading.**
+- In the counted episodes (final trained checkpoints of BE-01 to BE-05) the cap was never reached, for predators or prey,
+  and no birth was blocked. Predator numbers stayed at about a quarter of it, with peaks below 40%. This is consistent
+  with food and starvation limiting numbers before the cap; it does not isolate them.
+- For the other modules only end counts and episode means were looked at, so a brief touch of the cap there cannot be
+  ruled out, but those values sit far below it.
+- So in the play counted, the cap was not what limited births, and it is unlikely to explain the results read here. It
+  was not checked for early training or untrained policies.
+- It would matter in a design that makes predators much more numerous (for example, help that raises the population by
+  a large factor). Such a design should remove the cap or show that it does not bind.
+- Not counted: untrained (random) policies, and early training iterations.
