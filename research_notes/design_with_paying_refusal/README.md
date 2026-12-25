@@ -4,7 +4,9 @@
 (EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help`). It gave the
 grid's gain in pure worlds (+235%, help worth 3.5 times its cost), but in the evolving pilot helping became established in 0 of 27 runs
 over 150,000 states, against 6 of 12 in the same harness with the chase rule off. The rung stopped before registration, and
-no level was tested; the cause is not known ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help/RESULTS.md)).
+no level was tested. A diagnostic the same day put rung 17c's own fixed help into the chase world's food economy: it also
+never became established (0 of 12). In these small comparisons the suppression went with that economy (prey met by random living
+individuals, little food stored on empty cells); helping without joining a chase did not rescue it ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help/RESULTS.md)).
 Prediction ~30% (section 6); outcome: not passed.
 
 **Status: a paper design.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
