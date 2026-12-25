@@ -1,5 +1,14 @@
 # A design whose refusal pays the refuser: help with a neighbour's chase of passing prey (2026-12-25)
 
+**CLOSED (2026-12-25, the user's decision).** Both grid steps stopped at their pilots, and no level was reached or tested.
+- In the chase world's own economy (rung 19a), helping never became established. The diagnostic traced this to the food
+  economy, not to the way of helping.
+- On the grid's food on cells (rung 19b), most runs died out, and helping rose without reputation too.
+
+A further version would have to change the energy rules: more carried energy or smaller catches so that the world
+persists, and births limited by energy instead of free space so that helping costs something. That would be tuning rather
+than a test of this design. No chase design goes to PredPreyGrass. Reopening needs the user's approval.
+
 **Outcome of the grid step (2026-12-25, approved by the user the same day):** the chase rule was built in the grid model
 (EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help`). It gave the
 grid's gain in pure worlds (+235%, help worth 3.5 times its cost), but in the evolving pilot helping became established in 0 of 27 runs
@@ -11,7 +20,7 @@ Prediction ~30% (section 6); outcome: not passed. A second grid step the same da
 own food on cells: 13 of 18 pilot runs died out, and in the 5 survivors helping rose with standing shuffled too, to values not far
 from those with it intact, so the pilot gave no evidence of a dilemma (few runs); stopped before registration ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19b_chase_located_food/RESULTS.md)).
 
-**Status: a paper design.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
+**Status (before closing): a paper design.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
 note"). Follows [`../refusal_saving_recheck/README.md`](../refusal_saving_recheck/README.md) (the four refusal features) and
 [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md) (layout and the eight entry checks). Building
 anything needs the user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6).
