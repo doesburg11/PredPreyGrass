@@ -277,6 +277,18 @@ inclusion probability n / (1 + K). Neither fix changed a rare-state result. A ta
 model's own assumptions. The rare-stage reading now says "individually profitable, not mutual benefit". The left-out
 mechanisms are listed.
 
+**Outcome of the grid test (2026-12-26, EvolvedCooperation rung 20a, approved 2026-12-25).** The band was tested in the
+grid model where helping by reputation reached level 1, with team hunting (this section's setting: n 4, h 2, a 4, V 10)
+and newborn dispersal tuned to the relatedness at the hunt. It was stopped before registration:
+- inside the band (r 0.10-0.16 measured in the runs) no run rose, in 54 pilot runs of any arm;
+- at r about 0.25 work rose in 3 of 6 runs in every arm, both controls included;
+- while workers were rare, a hunt had only 2.1-2.3 members (a sparse world of shirkers), not the 4 to 8 assumed here.
+  With two present, the same payoff model puts break-even near r 0.21, roughly where work started rising. That reading
+  was made after the fact.
+
+So in that world the band was not found. EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung20a_team_hunt/RESULTS.md`.
+
 ## Review
 
 Codex (gpt-reserve, medium, 2026-12-24) checked the note against a list of verified source facts. The numbers matched and

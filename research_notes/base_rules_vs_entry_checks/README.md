@@ -151,6 +151,8 @@ PredPreyGrass. It named two obstacles there that this note does not remove:
 - no team of workers forms while workers are rare (an Allee effect, against "arises");
   a paper check (2026-12-25, large-gain note section 10) found unrelated rare workers arise with choice only if a lone
   hunt repays its effort; where only teams can catch, only with relatives at r about 0.1-0.2;
+  a grid test of that band (2026-12-26, EvolvedCooperation rung 20a) found no arising inside it, and arising in the
+  controls too at r about 0.25;
 - teams must be large enough that one shirker barely lowers the catch, or there is no dilemma.
 
 The other rule changes are needed for any design, not one in particular:
