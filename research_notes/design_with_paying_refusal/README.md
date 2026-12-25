@@ -1,6 +1,13 @@
 # A design whose refusal pays the refuser: help with a neighbour's chase of passing prey (2026-12-25)
 
-**Status: a paper design, no runs, no code.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
+**Outcome of the grid step (2026-12-25, approved by the user the same day):** the chase rule was built in the grid model
+(EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help`). It gave the
+grid's gain in pure worlds (+235%, help worth 3.5 times its cost), but in the evolving pilot helping became established in 0 of 27 runs
+over 150,000 states, against 6 of 12 in the same harness with the chase rule off. The rung stopped before registration, and
+no level was tested; the cause is not known ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help/RESULTS.md)).
+Prediction ~30% (section 6); outcome: not passed.
+
+**Status: a paper design.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
 note"). Follows [`../refusal_saving_recheck/README.md`](../refusal_saving_recheck/README.md) (the four refusal features) and
 [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md) (layout and the eight entry checks). Building
 anything needs the user's approval; new cooperation lines are on hold (PredPreyGrass `CLAUDE.md` section 6).
