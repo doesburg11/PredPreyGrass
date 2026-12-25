@@ -145,6 +145,12 @@ below the floor in 54 of 100 runs with the full charge, 5 with half, 1 without, 
 individuals). EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17g_refusal_cost/RESULTS.md`.
 
+**Repeat with debts (2026-12-25, rung 17h, site stage 36):** unpaid charges carried as debts, new seeds. Invalid again by
+a small margin: with the full charge 1.025% of the charges went unpaid (1% allowed), mostly debt lost at death in runs whose
+helping had fallen. Descriptively, established helping lasted in 100, 71 and 3 of 100 runs at charges 0, half and full.
+Compatible with the reading of section 2; not tested. EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17h_refusal_debt/RESULTS.md`.
+
 ## 7. Forager evidence (cited from memory, not re-checked for this note)
 
 - Large game is reportedly shared widely beyond the hunters among the Hadza, with the hunter's own family getting
