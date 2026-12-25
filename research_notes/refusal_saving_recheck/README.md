@@ -96,6 +96,9 @@ These overlap PredPreyGrass entry checks 4 (the protection acts many times per l
 well as lenient ones), and make check 5 concrete. Whether to add them to the entry checks is the user's decision, in a chat
 about instructions.
 
+A paper design built to these four points (help with a neighbour's chase of passing prey):
+[`../design_with_paying_refusal/README.md`](../design_with_paying_refusal/README.md).
+
 ## 5. Chances (judgement)
 
 - That a design meeting these four on paper also has the large gain and the value of about three times its cost (the other
