@@ -111,8 +111,8 @@ result:
      and `.../rung19b_chase_located_food/RESULTS.md`.
 
 These overlap PredPreyGrass entry checks 4 (the protection acts many times per life) and 5 (strict cooperators do at least as
-well as lenient ones), and make check 5 concrete. Whether to add them to the entry checks is the user's decision, in a chat
-about instructions.
+well as lenient ones), and make check 5 concrete. The user added points 1-3 (with 4 already covered by entry check 4) as entry check 9
+and point 5 as entry check 10 on 2026-12-25 (PredPreyGrass `CLAUDE.md`, section 3).
 
 A paper design built to these four points (help with a neighbour's chase of passing prey):
 [`../design_with_paying_refusal/README.md`](../design_with_paying_refusal/README.md).

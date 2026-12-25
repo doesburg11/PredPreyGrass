@@ -178,8 +178,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    PredPreyGrass-archive for an existing implementation first.
 2. **Theory screen first**: a cheap CPU-only payoff or toy screen (no RL training) must
    show that cooperation can pay under the planned settings. If it fails, no training.
-   Before building any new line, check the design against these eight points (added 2026-12-13, from the comparison
-   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`). Say in the proposal which are met,
+   Before building any new line, check the design against these ten points (1-8 added 2026-12-13, from the comparison
+   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`; 9-10 added 2026-12-25). Say in the proposal which are met,
    unknown or missing. They are screening priorities, not proven conditions; a missing one needs a reason to go on.
    1. Cheating pays at the level of cooperation the population really reaches, not only at the best level.
    2. The ecology produces the benefit, clearly above the cost, both when cooperators are rare and when common.
@@ -193,6 +193,13 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    7. Protection that has run down can recover.
    8. The control loses cooperation, also when newborns start next to their parent, and the tests can finish (neutral
       trials resolve in time).
+   9. Refusing a cheater pays the refuser: it saves the full cost of the act withheld, costs no search, lost turn or lost
+      share, and a justified refusal is not held against the refuser (by third parties or the partner). Supported in one
+      model (IR grid, rung 17i: with the saving removed helping lasted in 4 of 100 runs, with it in 99-100); a pattern in
+      eleven earlier screens (`research_notes/refusal_saving_recheck`), not a tested cause elsewhere.
+   10. The cost of helping changes the number of births, for helpers and non-helpers, when helping is rare and when
+      common; count it in the first screen before any evolving run (births paid in lumps and capped by free space can
+      make the same act cost a whole birth or nothing). A reading from the chase pilots (rungs 19a, 19b), not tested.
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
    result is clearly positive.
@@ -212,7 +219,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    numbers and estimate tracking, in the global instructions). Here "goal" means a
    target level in section 1 (1, 2 or 3) or a part of the core test in section 6.
 10. **Designs from elsewhere pass the same entry checks** (added 2026-12-14). A design or branch from another chat or assistant is
-    treated as a new line: before running it, search for earlier work (point 1), do the theory screen and the eight checks (point 2),
+    treated as a new line: before running it, search for earlier work (point 1), do the theory screen and the entry checks (point 2),
     and say which result would matter for the goal and whether the design can give it. If it cannot, say so first and let me decide.
 
 ## 4. Scientific standards
@@ -264,7 +271,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   for non-helpers in the hunt of the README GIF: refusing pays from a share of 30%, cheaters that step back when not
   needed spread from 50%; a temptation and a control, no protection). Also approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
   2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
-  other new line needs my approval and the eight checks in section 3.
+  other new line needs my approval and the entry checks in section 3.
   **Stopped here** (2026-12-14, my decision): no follow-up to these screens; do not propose or start new cooperation lines
   until I reopen it. One exception, approved later that day: `direct_reciprocity_two_foods`, one second run of the same three stages on a grid
   four times as large (`PREREG2.md`), hard stop after it. Done 2026-12-14, not passed at stage 2: a gift was worth 1.3-1.6x its cost where all give,
@@ -304,7 +311,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   c: offspring the helper loses). All three are estimated from the ecology, not set by hand, and b and c are counted after
   competition between relatives for food and space. The helpers are **predators** (they stand for humans), not prey. This replaces the
   earlier "at least 3 times the cost", which ignored r. Meeting the condition allows a proposal, not a start: that still
-  needs my approval and the eight checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
+  needs my approval and the entry checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
   its world of about 21 prey is too small: chance often beats even a large advantage.
   **Restart (2026-12-15 evening, my decision)**: KS-04 (help by old predators) was not demonstrated and help past fertility showed no cost,
   so the goals were set afresh in `GOALS_KIN.md` on the branch: **costly help by fertile adults, given by place only (no recognition),
