@@ -151,6 +151,14 @@ helping had fallen. Descriptively, established helping lasted in 100, 71 and 3 o
 Compatible with the reading of section 2; not tested. EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17h_refusal_debt/RESULTS.md`.
 
+**Third run, with an energy control (2026-12-25, rung 17i, site stage 37):** a fourth arm took the full cost of helping from
+every meeting with someone seen in bad standing, whatever the donor did, so refusing still saved the cost; unpaid charges
+counted only up to each run's first fall (a rule chosen after seeing rung 17h, disclosed). Valid; all three registered claims
+supported: established helping lasted in 99, 78 and 4 of 100 runs at charges 0, half and full on refusals, and in 100 with the
+control, which took about 30% more energy per state. Consistent with the reading of section 2 in the grid model; not shown to
+be the only cause (the control also charged defectors and helpers). EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung17i_refusal_matched_drain/RESULTS.md`.
+
 ## 7. Forager evidence (cited from memory, not re-checked for this note)
 
 - Large game is reportedly shared widely beyond the hunters among the Hadza, with the hunter's own family getting
