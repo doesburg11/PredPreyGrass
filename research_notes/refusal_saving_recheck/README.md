@@ -117,6 +117,9 @@ and point 5 as entry check 10 on 2026-12-25 (PredPreyGrass `CLAUDE.md`, section 
 A paper design built to these four points (help with a neighbour's chase of passing prey):
 [`../design_with_paying_refusal/README.md`](../design_with_paying_refusal/README.md).
 
+PredPreyGrass's own base rules read against all ten entry checks (2026-12-25):
+[`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
+
 ## 5. Chances (judgement)
 
 - That a design meeting these four on paper also has the large gain and the value of about three times its cost (the other
