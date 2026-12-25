@@ -92,6 +92,24 @@ its first screen, for:
    retaliation), and errors do not start long echoes.
 4. **Refusals come many times per life**, and cheaters keep appearing, so the saving keeps applying.
 
+A fifth point, added on 2026-12-25 after the chase design's two grid steps. It is a reading from one pilot, not a tested
+result:
+
+5. **The cost of helping shows up in births**, the currency selection acts on, both when helping is rare and when it is
+   common. In the grid model births are paid in lumps of 4 from the store and are also capped by free cells. A small cost
+   then matters only when it pushes the store below a multiple of 4, or when space does not cap births first. Depending on
+   the store and on crowding, the same act can cost a whole birth or nothing.
+   - In rung 19b (the chase on the grid's food on cells), helping rose to about half or more of full helping with standing
+     shuffled too, in the few runs that survived. One possible reason is that its cost seldom cost a birth there; this was
+     not measured.
+   - In rung 19a the opposite happened: helping was held near zero. The diagnostic traced that to how food reached
+     individuals (prey met by random living individuals anywhere on the grid, little food stored on empty cells), not to
+     the help rule.
+   - A design's first screen would therefore count, for helpers and for non-helpers, how often an act's cost changed the
+     number of births. That check comes before any evolving run.
+   - Records: EvolvedCooperation `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help/RESULTS.md`
+     and `.../rung19b_chase_located_food/RESULTS.md`.
+
 These overlap PredPreyGrass entry checks 4 (the protection acts many times per life) and 5 (strict cooperators do at least as
 well as lenient ones), and make check 5 concrete. Whether to add them to the entry checks is the user's decision, in a chat
 about instructions.
