@@ -7,7 +7,9 @@ over 150,000 states, against 6 of 12 in the same harness with the chase rule off
 no level was tested. A diagnostic the same day put rung 17c's own fixed help into the chase world's food economy: it also
 never became established (0 of 12). In these small comparisons the suppression went with that economy (prey met by random living
 individuals, little food stored on empty cells); helping without joining a chase did not rescue it ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19a_chase_help/RESULTS.md)).
-Prediction ~30% (section 6); outcome: not passed.
+Prediction ~30% (section 6); outcome: not passed. A second grid step the same day (rung 19b, approved) put the chase on the grid's
+own food on cells: 13 of 18 pilot runs died out, and in the 5 survivors helping rose with standing shuffled too, to values not far
+from those with it intact, so the pilot gave no evidence of a dilemma (few runs); stopped before registration ([RESULTS.md there](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/rung19b_chase_located_food/RESULTS.md)).
 
 **Status: a paper design.** Asked for by the user on 2026-12-25 ("do the design with paying refusal
 note"). Follows [`../refusal_saving_recheck/README.md`](../refusal_saving_recheck/README.md) (the four refusal features) and
