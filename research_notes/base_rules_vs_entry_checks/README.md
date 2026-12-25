@@ -147,6 +147,8 @@ member's share: refusing pays the refuser (check 9). In PredPreyGrass terms this
 This is the design the large-gain note (`../large_gain_aimed_help/README.md`) put at about 0.7% for level 1 in
 PredPreyGrass. It named two obstacles there that this note does not remove:
 - no team of workers forms while workers are rare (an Allee effect, against "arises");
+  a paper check (2026-12-25, large-gain note section 10) found unrelated rare workers arise with choice only if a lone
+  hunt repays its effort; where only teams can catch, only with relatives at r about 0.1-0.2;
 - teams must be large enough that one shirker barely lowers the catch, or there is no dilemma.
 
 The other rule changes are needed for any design, not one in particular:

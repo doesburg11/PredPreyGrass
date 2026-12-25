@@ -36,6 +36,9 @@ teams, with teams formed by standing.
   rare (a predicted Allee effect), unlike the grid model, where one helper helps one receiver. (2) The dilemma needs teams large enough
   that one shirker barely lowers success; in small teams each member is needed and shirking does not pay (the joint-harvest
   screen: 481 of 513 settings where work held had no dilemma).
+- **Allee check (2026-12-25, section 10):** on paper, unrelated rare workers arise with choice only if a lone hunt of large
+  prey repays its effort (1 < P(1)V ≤ n); where only teams can catch, arising needs relatives at r about 0.1-0.2, and at
+  PredPreyGrass's 0.3 kin alone does it (the control would not lose).
 - **Chances (my judgement):** a design that passes the eight entry checks on paper ~15%; level 1 in PPG about 0.7% (roughly 1% or less;
   section 5). Not recommended as a line now; the note records why the obvious large-gain route is still unlikely.
 
@@ -199,6 +202,80 @@ reads eleven screens from their code against this section's reading and stage 37
 - Notes: `../gain_and_dilemma_across_lines/README.md`, `../targeted_produced_help/README.md`,
   `../gain_with_reputation_design/README.md`.
 - Literature: section 7.
+
+## 10. Paper check of the Allee effect (2026-12-25)
+
+Asked for by the user on 2026-12-25 ("do the paper check of the Allee effect in the team hunt"), option 2 after
+[`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md). A payoff calculation, no simulation:
+[`allee_check.py`](allee_check.py), output `allee_check.json`. Predicted before (in the proposal): a clear answer ~70%;
+that it shows arising possible ~25%.
+
+**Model.** One large prey per hunt, m predators present (m = n or 2n). Success depends on the number of workers k in the
+team, P(k) = k^a / (k^a + h^a), so P(0) = 0. The catch V (in units of a worker's cost of effort per hunt) is divided
+equally among the team. Without choice, the team is n predators drawn at random. With choice by standing (perfect
+information, no search or turn-away cost: the best case for arising), the team is at most n of the workers present, and
+shirkers are turned away. The comparison is between two rare mutants in a population of shirkers: a worker, each of
+whose companions at the hunt is a worker with probability r (relatives), and a shirker, whose companions are shirkers.
+Payoffs are per hunt; small food caught alone is the same for both and cancels. Grid: 900 settings (n 2-8, h 0.5-4,
+a 1-4, V 3-40, m n or 2n), r 0, 0.1, 0.2, 0.3 (0.30 is the relatedness by place measured in PredPreyGrass's kin line, M0).
+
+**Criteria, fixed before computing.** D: dilemma with the protection off (in a full team of workers, a shirker does better
+than a worker). G: a team of workers earns each member at least its cost of effort, net. A: with choice, a rare worker earns
+more from the hunt than a rare shirker. C: without choice, at the same r, it does not (the control loses). A setting allows
+arising if all four hold.
+
+**Results.**
+
+| | r = 0 | r = 0.1 | r = 0.2 | r = 0.3 |
+|---|---|---|---|---|
+| Settings with D and G (of 900) | 296 | 296 | 296 | 296 |
+| ... with all four | 70 | 52 | 30 | 13 |
+| ... of which a lone worker's hunt loses (P(1)V ≤ 1; 22 settings) | 0 | 14 | 16 | 5 |
+| ... where, in those 22, the control without choice also arises | 0 | 0 | 4 | 16 |
+
+- **Without relatives the answer is exact for this model:** among the 296 settings with a dilemma and a gain, all four
+  criteria hold exactly when **1 < P(1)V ≤ n** (296 of 296). A rare worker with choice hunts alone and keeps the lone
+  catch, P(1)V. Without choice it shares that catch with n − 1 shirkers, P(1)V / n. So arising among unrelated
+  predators needs a lone hunt of large prey that repays its effort, but not by more than n times.
+- **Where only teams can catch large prey** (a lone hunt does not repay its effort; 22 settings), workers gain only above a
+  threshold share of workers: 1.3% to 33%, median 7.7% (r = 0, choice on; on a grid of 0.001, no loss of the gain above the threshold was found). From a
+  single mutant, arising then needs relatives at the hunt: all four held in 14 of 22 at r = 0.1 and 16 at r = 0.2. At
+  r = 0.3, the PredPreyGrass value, kin alone made workers gain without choice in 16 of 22, so the control would not lose
+  (check 8).
+- **Reading.**
+  - The Allee effect is not fatal on paper, but it is avoided in only two ways. Either the large prey are not strictly
+    team-only (a lone worker repays its effort), or relatives are present in a narrow band (r about 0.1-0.2): enough to
+    form teams of workers, not so many that kin alone does the work.
+  - In the first way, the rare worker's act is individually profitable and needs no partners at rarity. That is not
+    mutual benefit: no partner gains, and a full team still has a dilemma (D). But it means "arises" there would rest on
+    lone hunting, and teams become a dilemma only once workers are common.
+  - In this model, the design premise of section 3, "large prey that only a team can catch", is exactly the case where unrelated rare
+    workers cannot arise.
+
+**What the calculation leaves out**, any of which could change it:
+- imperfect recognition of standing, and the cost of searching for or turning away partners;
+- effort by degrees and half-shirkers (here effort is 0 or 1);
+- repeated hunts and memory;
+- competition for prey and for places in teams;
+- the step from per-hunt payoffs to births. Per-hunt profit need not mean more births once handling time, starvation,
+  birth thresholds and crowding apply (entry check 10).
+
+So it is an optimistic bound for arising, not a prediction.
+
+**Prediction against outcome.** Clear answer (predicted ~70%): yes, exact for this model. Arising possible (~25%): yes on
+paper, but only in the two windows above, and not where large prey are team-only among unrelated predators.
+
+**Chances after this check (judgement).** The level-1 chance in PredPreyGrass for this design stays about 0.7% (roughly
+1% or less). The check removes neither obstacle; it shows where each could be avoided. Level 1 means cooperation starting
+rare arises and lasts while defectors keep arising. A first screen would have to test one of the two windows, with
+imperfect information and births, before any port.
+
+**Review.** Codex (gpt-reserve, medium, 2026-12-25), of the script and the reading. It found that the threshold bisection
+assumed a single crossing; this was replaced by a scan, and none of the 22 settings has a second crossing. It also found
+that the team cap gave every worker a full team when more than n were present; there is now one team per hunt, with
+inclusion probability n / (1 + K). Neither fix changed a rare-state result. A targeted re-review confirmed both fixes and the reported numbers. The window was stated as exact only under the
+model's own assumptions. The rare-stage reading now says "individually profitable, not mutual benefit". The left-out
+mechanisms are listed.
 
 ## Review
 
