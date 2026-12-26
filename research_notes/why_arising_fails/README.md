@@ -1,10 +1,10 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
 **Status: a short probe of four existing grid worlds, plus one intervention in rung 17c's world and one set of stronger
-help bands there (section 3b). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+help bands there, and one band with newborns placed at random (sections 3b and 3c). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
-`data/probe_dispersal.json`, `data/probe_bands.json`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
+`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
@@ -45,6 +45,11 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
     strength with every individual already helping, not helping becoming common from rare, so it bears on the second
     half only indirectly; help level, population size and relatedness also change together, so it does not isolate the
     cause.
+  - A third set (section 3c) placed newborns at random in the 0.4-0.6 band: then more help was selected against with
+    standing intact too (−7.0, against +10.8 with newborns beside the parent), less than with it shuffled (−24.1). In
+    that band, newborn placement mattered as well as standing. Placement also changes neighbour counts and population
+    size, so this does not say whether relatives in particular matter at strong help; with everyone starting in the
+    band, it says nothing direct about arising from rare.
 - **Reproductive skew is extreme in the worlds with located food.**
   - Of about 96 founders, about 9 lineages are left after 10 states, and one usually wins within 100-140 states. In the
     chase economy about 46 are left after 10 states.
@@ -190,6 +195,38 @@ at the band's strength):
 - **Still not a rare-invader test**: every individual got a gene in the band, so this is selection among helpers of
   different strength, not a rare helper among defectors, nor a defector among helpers.
 
+## 3c. Strong help with newborns placed at random (set "nokin", 2026-12-26)
+
+Asked for by the user after section 3b. In section 3b help strength, population size and relatedness changed together,
+so it could not say whether standing carries strong help without relatives. Here only newborn placement changes: the
+0.4-0.6 band in rung 17c's world, run through rung 20a's model as in table 2, with every newborn on a random empty cell
+(pdisp 1.0), against newborns beside the parent (pdisp 0) in the same batch. 200 runs per cell; predictions written in
+`probe.py` before the run.
+
+Table 4. grad ± SE (neutral 0), gene band 0.4-0.6.
+
+| Newborns | grad T | grad X | T − X (gap / its SE) | r T / X | n T / X | fixed T / X |
+|---|---|---|---|---|---|---|
+| beside the parent (pdisp 0) | +10.8 ± 1.1 | −19.9 ± 0.5 | +30.7 (+25) | 0.33 / 0.22 | 135 / 166 | 0.87 / 0.68 |
+| on a random cell (pdisp 1.0) | −7.0 ± 1.1 | −24.1 ± 0.4 | +17.1 (+14) | −0.01 / −0.01 | 127 / 157 | 0.93 / 0.87 |
+
+The pdisp 0 row matches section 3b's 0.4-0.6 row (T +12.2 ± 1.0, X −20.3 ± 0.5; gaps 0.9 and 0.5 SE), so the reference
+holds. No run went extinct. Predictions (written before): at pdisp 1.0, T above 0 ~55%, **not met** (−7.0, 6 SE below
+0); X below 0 ~85%, **met**; T above X by more than 3 SE ~75%, **met** (14 SE).
+
+Reading:
+- **With newborns placed at random, standing intact did not keep more help favoured in this band.** More help went from
+  favoured (+10.8) to selected against (−7.0) when newborn placement was the only setting changed. Placement lowered
+  relatedness on the help gene to about 0, but also changed neighbour counts and population size (table 4), so this is
+  not a clean test of whether relatives are needed.
+- **Standing still cut the penalty a lot:** with it shuffled, more help was selected against at −24.1 with newborns
+  placed at random and −19.9 with them beside the parent.
+- So in rung 17c's world, in this band, more help was favoured only with newborns beside the parent and standing intact;
+  with either changed it was selected against. Section 3b's "the direction followed standing" held only with newborns
+  beside the parent.
+- **Limits as for table 2:** placement changes the neighbourhood, interactions and later demography together; one band,
+  one world; every individual already helps, so this is not a test of helping arising from rare.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -203,6 +240,9 @@ at the band's strength):
   - In rungs 19b and 20a the controls rose too.
   - So a design might need relatives for the start, and a protection that relatives alone cannot replace for the rise to
     common. Rung 17c is the one world where both were seen.
+  - Section 3c adds that in rung 17c's world, in one strong band, standing did not keep more help favoured once newborns
+    were placed at random. Whether a design needs relatives as neighbours beyond the start is not shown (placement
+    changes more than relatedness, and helping was not followed from rare).
 - **For PredPreyGrass** (paper, not measured):
   - Newborns are placed beside the parent (discrete world) or 2 radii away (continuous world), so neighbours may be
     closely related.
@@ -215,10 +255,10 @@ at the band's strength):
 - **Not a rare-invader test.** Every individual got a weak gene, and helping was not followed from none.
 - **Weak help in sections 1-3,** at most 0.2 and strict, over 400 states. Section 3b adds bands up to 0.8 in rung 17c's
   world only; there standing mattered clearly in the bands from 0.4 (no threshold located), but band, population size
-  and relatedness change together.
+  and relatedness change together. Section 3c places newborns at random in one band (0.4-0.6) only.
 - **grad compares by sign** across the two groups of worlds (fixing and not fixing by state 400), not by size.
 - **r is identity by founder lineage** with mutation off, which is higher than relatedness in evolving runs.
-- **One intervention, in one world.**
+- **One intervention (newborn placement), in one world,** used in table 2 (weak help) and table 4 (one strong band).
   - Newborn placement changes the neighbourhood, interactions and later demography together.
   - It shows that placement can turn selection on weak help negative in rung 17c's world. It does not show which of
     those parts does it, nor that placement explains the chase economy.
@@ -239,6 +279,11 @@ at the band's strength):
   in this grid weak help was favoured where neighbours were relatives and strong help only with standing intact, which
   suggests (does not show) that a design may need both; rung 17c already had both, and how to get both into
   PredPreyGrass is the open part.
+- **Newborns placed at random (section 3c), proposal (2026-12-26):** a clear answer either way ~75%; a design reaching level 3 from
+  it ~5%. Registered predictions: T above 0 at pdisp 1.0 ~55% (not met), X below 0 ~85% (met), T above X by 3 SE ~75%
+  (met). **Outcome:** a clear answer for this band: with newborns placed at random, standing intact
+  did not keep more help favoured. Level 3 from it stays ~5%: it hints (does not show) that a design may need newborns
+  near the parent as well as a protection at strong help too.
 
 ## Review
 
@@ -281,3 +326,11 @@ at the band's strength):
   all taken: the gap column now carries the sign; a test now checks that `job()` uses `draw_genes`; the note and site no
   longer say the bands fit the "becoming common" half (they vary help strength with everyone helping); "relatedness did
   not by itself" became "the direction followed standing; the part played by relatives is left open".
+- **Codex, review of the nokin set** (gpt-6.2-sol, medium, 2026-12-26; `data/codex_review_nokin.txt`). No code or number
+  issue. Two wording points, both taken: random placement is not a direct test of whether relatives are needed (it also
+  changes neighbour counts and population size, and r is a regression on the help gene), so "relatives removed" and the
+  design claim "throughout" were replaced; the ladder README and site now say that only the 0.4-0.6 band was placed at
+  random, and the site no longer says "nothing else changed". 9 tests pass (exit 0).
+- **Codex, targeted re-review of these fixes** (gpt-6.2-sol, medium; `data/codex_rereview_nokin.txt`). One leftover,
+  taken: the short answer still used placement to weigh the kin-first hypothesis, and the chances heading said "no
+  relatives"; both now speak of placement only.
