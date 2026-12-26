@@ -178,8 +178,8 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    PredPreyGrass-archive for an existing implementation first.
 2. **Theory screen first**: a cheap CPU-only payoff or toy screen (no RL training) must
    show that cooperation can pay under the planned settings. If it fails, no training.
-   Before building any new line, check the design against these ten points (1-8 added 2026-12-13, from the comparison
-   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`; 9-10 added 2026-12-25). Say in the proposal which are met,
+   Before building any new line, check the design against these eleven points (1-8 added 2026-12-13, from the comparison
+   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`; 9-10 added 2026-12-25; 11 added 2026-12-26). Say in the proposal which are met,
    unknown or missing. They are screening priorities, not proven conditions; a missing one needs a reason to go on.
    1. Cheating pays at the level of cooperation the population really reaches, not only at the best level.
    2. The ecology produces the benefit, clearly above the cost, both when cooperators are rare and when common.
@@ -200,6 +200,13 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
    10. The cost of helping changes the number of births, for helpers and non-helpers, when helping is rare and when
       common; count it in the first screen before any evolving run (births paid in lumps and capped by free space can
       make the same act cost a whole birth or nothing). A reading from the chase pilots (rungs 19a, 19b), not tested.
+   11. Like sits next to like while helping is rare: when helping first appears, neighbours share the helping trait often
+      enough (relatedness of neighbours on that trait about 0.3 or more in the IR grid), and a protection works once
+      helping is there (related neighbours alone did not get helping going). Measure this relatedness in the first
+      screen. Supported in one model (IR grid, rung 17c's world, `research_notes/why_arising_fails`): helping became
+      established from none in 75, 43, 16 and 1 of 200 runs at relatedness 0.46, 0.35, 0.27 and 0.14, and in 80 when
+      newborns were moved but traded cells only with their like; the bar of 0.3 belongs to that world. Not tested
+      elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200.
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
    result is clearly positive.
