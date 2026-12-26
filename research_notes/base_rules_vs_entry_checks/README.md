@@ -40,6 +40,10 @@ design to pass them?
 - **This is a reading made after the results, of screens that differ in many ways; no rule here was isolated by an
   intervention in PredPreyGrass.** It narrows where a design would have to change the world. It does not show that such a
   design exists.
+- **Update (2026-12-26):** a probe of the grid worlds ([`../why_arising_fails/README.md`](../why_arising_fails/README.md))
+  found that weak help, given to everyone in a world of defectors, was neutral or favoured only where neighbours were
+  close relatives, and selected against elsewhere; help worth 3 times its cost did not make up for unrelated neighbours
+  there. How related PredPreyGrass predators' neighbours are has not been measured.
 
 ## 1. The base rules
 
