@@ -1,15 +1,19 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
-**Status: a short probe of four existing grid worlds (sections 1-3, with one placement test in rung 17c's world), then six follow-up sets there
-(sections 3b-3g): stronger help, newborns placed at random, neighbourhoods mixed with occupied cells kept, rung
-17c's runs from no helping with neighbourhoods mixed, and the same with only a share of newborns mixed (a quarter or more, then 5% and 10%). No rung's model was changed (the mixing runs in a tested copy);
+**Status: a short probe of four existing grid worlds (sections 1-3, with one placement test in rung 17c's world), then seven follow-up sets there
+(sections 3b-3h): stronger help, newborns placed at random, neighbourhoods mixed with occupied cells kept, rung
+17c's runs from no helping with neighbourhoods mixed, the same with only a share of newborns mixed (a quarter or more, then 5% and 10%), and a matched swap that moves
+individuals but keeps the map of strategies and genes. No rung's model was changed (the mixing runs in a tested copy);
 no level was tested. Main result: in rung 17c's world, with standing intact, helping did not become established from
 none by state 160,000 once neighbourhoods were mixed (0 of 200, against 75 of 200 in rung 17c's own runs; section 3e), and mixing a quarter of newborns was
 already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10% mixed it fell to 43 and 16 of 200,
-so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
+were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
+helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
-`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
+`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
@@ -69,6 +73,8 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
   - A sixth set (section 3f) mixed only a share of newborns: with a quarter mixed (neighbour relatedness 0.14 instead of
     0.46) helping became established in 1 of 200 runs, with half or three quarters in none.
   - A seventh set (section 3g) filled the gap: with 5% and 10% mixed (relatedness 0.35 and 0.27), 43 and 16 of 200.
+  - An eighth set (section 3h) moved every newborn about as far but kept the map of strategies and genes: 80 of 200,
+    as without a swap (75), against 0 with the random swap.
 - **Reproductive skew is extreme in the worlds with located food.**
   - Of about 96 founders, about 9 lineages are left after 10 states, and one usually wins within 100-140 states. In the
     chase economy about 46 are left after 10 states.
@@ -415,6 +421,63 @@ Reading:
 - **Limits:** one world (rung 17c's), one horizon (160,000 states), relatedness from a separate probe with everyone
   holding a gene; the curve is for this world's help (worth 3 times its cost by assumption) and is not a general bar.
 
+## 3h. A matched swap: individuals moved, strategies and genes kept on the map (set "match", 2026-12-26)
+
+Asked for by the user after section 3g, to separate the relatedness of neighbours from the swap's other changes (the
+individuals' position relative to food, the views others hold of them and their own views, their energy and age).
+Model `model_swap.py` with `swapmatch`: every newborn, after placement beside its parent, trades cells with the
+individual most like it, of the same strategy and with the nearest genes (ties drawn at random; a newborn alone in its
+strategy does not trade). The individuals move as with the random swap, while the strategy and genes held at each cell
+stay nearly as they were. Rung 17c's runs from none (standing intact, seeds 2000-2199, to state 160,000; arm M1), plus
+S1c, the random-swap runs rerun on seeds 2000-2019 with swap counters (`emerge_swap.py` set "match", 22.1 CPU-hours).
+Registration, analysis (`analyse_match.py`) and reading were committed before the run (EvolvedCooperation commit
+4f2e3c6), after a Codex review of the design. Valid: S1c reproduced the stored random-swap runs exactly on all 20 seeds,
+the seed sets are complete, and rung 17c's count agrees with its raw runs.
+
+Table 9. The swap's effect on the map and on the individuals, pooled over seeds 2000-2019 (per occupied cell, just
+before and after each swap; genes before mutation).
+
+| | Individuals moved per newborn | Mean move (cells) | Cells whose strategy changed | Mean change of gene G per cell |
+|---|---|---|---|---|
+| random swap (S1c) | 1.24 | 6.0 | 0.26% | 0.00105 |
+| matched swap (M1) | 1.39 | 5.9 | 0 | 7.2e-7 |
+
+Table 10. Runs out of 200, by state 160,000, standing intact.
+
+| | First rise | Established | Died out | Mean population |
+|---|---|---|---|---|
+| rung 17c, no swap (its stored runs) | 107 | 75 | 0 | not stored |
+| random swap (section 3e) | 1 | 0 | 0 | 96 |
+| matched swap | 109 | 80 | 0 | 148 |
+
+Paired by seed (exact McNemar, two-sided): matched against random swap 80 discordant pairs, all one way, p ≈ 2e-24;
+rung 17c against matched swap 44 and 49, p ≈ 0.68. In the probe (set "swapmatch", weak band, everyone with a gene)
+the matched swap left relatedness of neighbours at 0.46 (unswapped 0.46, random swap -0.01) and weak help favoured
+(grad +2.59, SE 1.24; unswapped +4.43, SE 1.24). The higher mean population goes with the larger number of runs in which helping
+became established.
+
+Predictions (written before the run):
+- at least 38 established ~45%: **met** (80);
+- more established than with the random swap (paired, p < 0.001) ~65%: **met**;
+- fewer established than rung 17c's 75 (paired, p < 0.05) ~50%: **not met** (80, p ≈ 0.68);
+- mean gene change per cell below a fifth of the random swap's ~70%: **met** (about 1/1,400);
+- probe: relatedness at least 0.40 ~70%, **met** (0.46); weak help favoured ~60%, **met**.
+
+Reading (band fixed before the run: 38 or more):
+- **Moving individuals about as far as the random swap did, while keeping strategies on the map and changing the gene
+  map very little, left arising from none about as common as without any swap** (80 against 75 of 200, paired p ≈
+  0.68), whereas the random swap stopped it (0). This weighs against the swap's other changes (position relative to
+  food, the views carried along, energy, age) being enough to stop arising, and is consistent with the mixing of
+  strategies and genes over the cells, that is the relatedness of neighbours on the traits, being an important part
+  of the explanation in this world; it does not isolate it as the only one.
+- It does not exclude every other change: the matched swap does not reproduce the random swap's moves exactly (who
+  moves and with whom differ; clones often trade with clones), and a newborn whose strategy no one else held (a
+  first strategy mutant) did not trade at all, so such first mutants stayed beside their parent in M1 as without a
+  swap. Within these limits, the loss under the random swap was associated with mixing the traits over the cells,
+  whereas moving individuals while largely keeping that map did not produce it.
+- **Limits:** one world (rung 17c's), one horizon (160,000 states); relatedness here is on the traits (identity of
+  strategy and genes), not on descent; a diagnostic, not a registered rung.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -444,6 +507,8 @@ Reading:
     was lost between 0.35 and 0.27. For a design this suggests (does not show) a rough first bar of about 0.3 for the
     relatedness of neighbours while helping is rare, in a world like rung 17c's; PredPreyGrass's 0.03-0.04 within 200
     is far below it (the comparison is qualitative).
+  - Section 3h adds that, in rung 17c's world, keeping like next to like while moving individuals kept arising (80 of
+    200); so what such a design would need to keep is the clustering of the traits, not individuals staying in place.
 - **For PredPreyGrass** (paper, then one measurement):
   - Newborns are placed beside the parent (discrete world) or 2 radii away (continuous world), so neighbours may be
     closely related.
@@ -461,7 +526,7 @@ Reading:
 ## 5. What this does not show
 
 - **Sections 1-3d are not rare-invader tests:** every individual got a gene, and helping was not followed from none.
-  Sections 3e-3g follow helping from none, but only in rung 17c's world and to state 160,000.
+  Sections 3e-3h follow helping from none, but only in rung 17c's world and to state 160,000.
 - **Weak help in sections 1-3,** at most 0.2 and strict, over 400 states. Section 3b adds bands up to 0.8 in rung 17c's
   world only; there standing mattered clearly in the bands from 0.4 (no threshold located), but band, population size
   and relatedness change together. Section 3c places newborns at random in one band (0.4-0.6) only. Section 3d mixes neighbourhoods in two bands (0-0.2 and 0.4-0.6) only.
@@ -523,6 +588,11 @@ Reading:
   arising. **Outcome:** the curve is placed (half lost between relatedness 0.35 and 0.27). Level 3 from it stays ~5%,
   PredPreyGrass level 1 ~0.7%: it gives a rough bar (about 0.3 in a world like rung 17c's) that PredPreyGrass's
   measured 0.03-0.04 is far below, but no design that would reach it.
+- **Matched swap (section 3h), proposal (2026-12-26):** a clear answer ~50% (in the next-step list); registered
+  predictions 45-70%. **Outcome:** a clear answer: arising kept (80 of 200) with the trait map kept and individuals
+  moved. Three of four registered predictions met; "fewer than rung 17c" (~50%) was not (no loss at all). Level 3
+  from it stays ~5%, PredPreyGrass level 1 ~0.7%: it narrows the factor to the clustering of like traits, which a
+  PredPreyGrass design would have to produce, but gives no design.
 
 ## Review
 
@@ -624,3 +694,19 @@ Reading:
   (here and in section 3f) became "not measured and may contribute"; p-values given to two figures. Its point on the
   populations of 96-97 and no deaths is answered by the dose and emerge analyses, which give them; its "incomplete
   sentence" was a cut in the extract sent for review.
+- **Codex, review of the matched-swap design before the run** (gpt-6.2-sol, medium, 2026-12-26;
+  `data/codex_review_match.txt`). Matching found correct (blocks, keys of survivors and newborns, ties, no new draws
+  when off). Points taken before the run: the reading claimed too much (now hedged, with a band 11-37 left undecided);
+  the trait map was not shown to be kept in the evolving runs (swap counters added, no draws, with a rule to draw no
+  reading if the map was not kept); the comparison with the random swap is a paired two-sided McNemar; a test of the
+  key routing (`test_swstat_counters_wiring`).
+- **Codex, targeted re-review** (gpt-6.2-sol, medium; `data/codex_rereview_match.txt`). Taken before the run: the
+  reading no longer says the other changes are excluded; the counter gate is pooled over runs on the same 20 seeds and
+  invalid if the random swap's change is 0; the S1c identity check is in `analyse_match.py`. Not taken: a job-level
+  test (the S1c identity check exercises the job path on 20 seeds). 32 tests pass (exit 0).
+- **Codex, wording review of section 3h and the site sentence** (gpt-reserve, medium;
+  `data/codex_review_match_wording.txt`). Numbers confirmed. Taken: "the main factor" became "an important part of the
+  explanation, not isolated as the only one"; "went with ... not with moving individuals" became an association
+  ("moving individuals while largely keeping that map did not produce it"); the site sentence now says the newborn
+  traded cells with the most similar individual and the gene map changed very little; the probe gradients are given
+  with their SE spelled out.
