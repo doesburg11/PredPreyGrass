@@ -351,3 +351,12 @@ the default stays 1024. Details in [RESULTS.md](RESULTS.md), section 4.
 
 The cap of 50 predators (100 prey) did not bind in 100 episodes of BE-01 to BE-05: predators peaked at 19, prey
 at 84, and no birth was blocked. The modules that keep the cap show the same from their records (RESULTS.md section 5).
+
+## Relatedness of neighbours (measurement, 2026-12-26)
+
+How related a predator's neighbours are, by founder lineage relative to the population (RESULTS.md section 6, asked
+for after `research_notes/why_arising_fails`): in BE-01 to BE-05, r was 0.03-0.04 within 200 (about 2.5 neighbours,
+about as many as in the grid model, where r was about 0.46), 0.08-0.09 within 100 and 0.14-0.16 within 50. Shuffled tags gave
+about 0. Per 2,000-step window, on average 35-40% of lineages were lost and the most fertile one had 41-54% of the
+window's births. The
+comparison with the grid is qualitative (different neighbourhoods; there r was a slope, here an identity measure).

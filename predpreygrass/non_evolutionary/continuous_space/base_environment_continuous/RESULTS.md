@@ -512,3 +512,80 @@ For these modules only end counts or episode means were saved, not peaks.
 - It would matter in a design that makes predators much more numerous (for example, help that raises the population by
   a large factor). Such a design should remove the cap or show that it does not bind.
 - Not counted: untrained (random) policies, and early training iterations.
+
+## 6. How related a predator's neighbours are (2026-12-26, a measurement, no test)
+
+Asked for by the user on 2026-12-26, after `research_notes/why_arising_fails` section 3e: in the indirect-reciprocity
+grid (EvolvedCooperation), helping became established from none only with neighbourhoods unmixed, where neighbours were
+related at about 0.46 by founder lineage, and in none of 200 runs with neighbourhoods mixed. Here a comparable quantity
+is measured in this world.
+
+**Method.** [`analysis/neighbour_relatedness.py`](analysis/neighbour_relatedness.py) is read-only. Final checkpoints of
+BE-01 to BE-05, 20 episodes each (seeds 0-19), actions sampled as in training.
+- Every W physics steps every living predator founds its own lineage, and each newborn takes its parent's tag.
+  W = 2000 was registered in the script before the run; W = 8000 (about one window per episode) was added after a
+  2-episode smoke run and is descriptive.
+- After every environment step, for each predator with at least one other predator within R (torus distance):
+  x = share of those neighbours in its lineage, p = share of all other living predators in its lineage. r = sum(x − p) /
+  sum(1 − p), pooled over predators and steps with 2 or more lineages alive. This is relatedness by lineage relative to
+  the population, and 0 when lineages are placed at random (tested).
+- Control from the same steps: r with tags shuffled among the living predators. SE: bootstrap over episodes of the
+  pooled r.
+- The grid probe measured r as a regression slope of neighbours' marker on own marker. With about 11 predators that
+  slope is biased downward (about −0.1 under random placement in a check, −0.4 in the smoke run), so it was replaced by
+  this identity measure, which estimates the same quantity in a large population. The comparison with the grid is
+  therefore approximate.
+- Commands: `python -m predpreygrass.non_evolutionary.continuous_space.base_environment_continuous.analysis.neighbour_relatedness --episodes 20 --window <W> --out <json> runs/<run>`.
+  Output: `analysis/results/neighbour_relatedness/` (with `codex_review.txt`). About 3 minutes in all.
+
+**Results** (W = 2000; nb is the mean number of neighbours of a predator that has any; the last two columns are over
+full 2,000-step windows only: mean lineages left and mean founders per window, and the mean over windows of the most
+fertile lineage's share of that window's births).
+
+| Run | r, R = 50 | r, R = 100 | r, R = 200 | nb at R = 50 / 100 / 200 | Shuffled tags (R = 50 / 200) | Lineages left after 2,000 steps / founders | Births by the most fertile lineage |
+|---|---|---|---|---|---|---|---|
+| BE-01 | 0.146 ± 0.008 | 0.085 ± 0.005 | 0.040 ± 0.002 | 1.12 / 1.39 / 2.47 | −0.002 / +0.000 | 5.7 / 10.1 | 41% |
+| BE-02 | 0.141 ± 0.007 | 0.081 ± 0.006 | 0.034 ± 0.003 | 1.12 / 1.42 / 2.54 | −0.001 / +0.001 | 6.0 / 9.9 | 43% |
+| BE-03 | 0.150 ± 0.010 | 0.090 ± 0.006 | 0.039 ± 0.003 | 1.11 / 1.40 / 2.56 | +0.001 / −0.000 | 5.8 / 10.1 | 43% |
+| BE-04 | 0.156 ± 0.010 | 0.084 ± 0.006 | 0.036 ± 0.004 | 1.12 / 1.43 / 2.60 | +0.001 / −0.000 | 5.2 / 8.7 | 54% |
+| BE-05 | 0.137 ± 0.009 | 0.076 ± 0.006 | 0.034 ± 0.003 | 1.13 / 1.46 / 2.82 | +0.003 / −0.000 | 5.7 / 9.3 | 50% |
+
+- With W = 8000 (descriptive), r was 0.13-0.17 at R = 50, 0.07-0.11 at R = 100 and 0.03-0.05 at R = 200, about the
+  same. Over full 8,000-step windows (11-20 per run), the mean share of the 6 founders' lineages left per window was
+  40-44%, and the most fertile lineage had on average 48-62% of a window's births.
+- By time since the tag (quarters of W = 2000), r showed no clear trend: at R = 50, 0.10-0.17 in the first quarter and
+  0.14-0.16 in the last.
+- Predictions (written in the script before the run):
+  - r below 0.2 at R = 200 in every run ~60%: **met** (0.03-0.04);
+  - r higher at R = 50 than at R = 200 in every run ~80%: **met**;
+  - r higher in the first quarter of a window than in the last ~70%: **not met** (lower in the first quarter in 4 of
+    5 runs at R = 50).
+- The first version of the script (filtering the living by the acting set, windows starting on nominal boundaries, an
+  unweighted SE, lineage summaries over partial windows) gave r within 0.002 of these values; its lineage summary was
+  also misreported here as "about 45% lost" (it was about 45% left, over windows of mixed length). Corrected after the
+  Codex review. After the re-review the script also refuses a window that is not a multiple of action_repeat, writes
+  None instead of NaN when no window is full, and the replay test checks that the last step is measured; these do not
+  change the output files.
+
+**Reading.**
+- Predators' neighbours are only weakly related by lineage in these replays. At R = 200 a predator with neighbours has
+  about 2.5 of them, close in number to the grid's 2.6 occupied Moore neighbours, and r is 0.03-0.04, against about
+  0.46 in the grid with newborns beside the parent. The two worlds' neighbourhoods differ in many ways (continuous
+  space, movement, how help would reach a neighbour), so the comparison is qualitative: these values are nearer the
+  grid's mixed cases (0.12 with half of the newborns placed at random, about 0 with all placed at random or with
+  neighbourhoods mixed) than its unmixed one.
+- Only at R = 50, where a predator with neighbours rarely has more than one, does r reach about 0.15. Newborns start 32
+  from their parent and predators move up to 5 per physics step in an 800 × 800 world, so this short-range relatedness
+  may come mostly from parents and recent newborns; that is not separated here.
+- Births are uneven: per 2,000-step window, on average 35-40% of the founders' lineages are lost (mean share left
+  60-65%), and the most fertile lineage has on average 41-54% of the window's births. With about 10 founders, drift alone would give part of this; no neutral reference was run.
+- Limits: trained, fixed policies (lineage is the only thing relatives share); no design fixes the radius at which help
+  would act; about 11 predators, so a design that raises numbers may change all of this.
+- For the cooperation goal: if a PredPreyGrass design needed related neighbours for helping to arise (the grid's
+  mixing stopped helping from becoming established, but did not separate relatedness from its other changes), this
+  world as trained would give them only at very short range. Whether relatives are needed here is not shown; a
+  design that wanted them would have to keep relatives together (for example slower movement, staying near the birth
+  place, or groups), and entry check 8 would then ask that its control still lose cooperation.
+- Prediction against outcome (estimate tracking): proposed with "the measurement works ~70%; that it leads to a design
+  reaching level 3 ~3%" (level 3: cooperation rises from a rare start, above a control). It worked; the level-3 chance
+  stays ~3%.

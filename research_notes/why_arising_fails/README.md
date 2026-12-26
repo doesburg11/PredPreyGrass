@@ -339,12 +339,19 @@ Reading:
     entry check 8 (the control must lose cooperation also with newborns next to the parent): in rung 17c, related
     neighbours alone did not get helping going (its shuffled control had no first rise in 200 runs, with newborns
     beside the parent). Whether that control loses helping once it is common is not tested here.
-- **For PredPreyGrass** (paper, not measured):
+- **For PredPreyGrass** (paper, then one measurement):
   - Newborns are placed beside the parent (discrete world) or 2 radii away (continuous world), so neighbours may be
     closely related.
   - But food is spread (grass everywhere, prey met by moving). In the grid, spread food went with less skew and less
     related neighbours.
-  - How related a PredPreyGrass predator's neighbours are, and how skewed its births are, has not been measured.
+  - Measured afterwards (2026-12-26, `predpreygrass/non_evolutionary/continuous_space/base_environment_continuous`
+    RESULTS.md section 6, trained policies of BE-01 to BE-05): within 200, where a predator has about 2.5 neighbours
+    (the grid's 2.6), relatedness by founder lineage was 0.03-0.04, against the grid's 0.46; 0.08-0.09 within 100 and
+    0.14-0.16 within 50 (possibly mostly parents and recent newborns; not separated). The comparison is qualitative
+    (different neighbourhoods, and an identity measure instead of the grid's slope), but these values are nearer the
+    grid's mixed cases, where weak help was selected against and, with neighbourhoods mixed, helping did not become
+    established from none. If a PredPreyGrass design needed related neighbours, it would have to keep relatives
+    together; whether it needs them is not shown.
 
 ## 5. What this does not show
 
@@ -394,7 +401,11 @@ Reading:
   rarely with it) ~60%; a design reaching level 3 from it ~5%. Registered predictions all met. **Outcome:** a clear
   difference (0 against 75 of 200 established). Level 3 from it stays ~5%, PredPreyGrass level 1 ~0.7%: it suggests a
   first check for a design (how related neighbours are while helping is rare), but the swap does not separate
-  relatedness from its other changes, and how related PredPreyGrass predators' neighbours are has not been measured.
+  relatedness from its other changes, and PredPreyGrass predators' neighbours were then measured at r 0.03-0.04 within 200 (section 4).
+- **PredPreyGrass measurement (section 4), proposal (2026-12-26):** the measurement works ~70%; a design reaching level
+  3 from it ~3%. **Outcome:** it worked (shuffled-tag control about 0; RESULTS.md section 6 of the base world): r 0.03-0.04
+  within 200, nearer the grid's mixed cases. Level 3 from it ~3%, unchanged: it says that a design relying on related
+  neighbours would first have to keep relatives together, which no design so far does.
 
 ## Review
 
