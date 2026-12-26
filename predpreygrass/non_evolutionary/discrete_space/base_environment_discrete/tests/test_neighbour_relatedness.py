@@ -43,3 +43,15 @@ def test_episode_matches_every_parent():
     e = NR.episode(env, NR.load_modules(ck), 0, 50)
     assert e["predator_births"] > 0 and e["unmatched_parents"] == 0
     assert e["steps"] >= 1 and all(w["founders"] >= 1 for w in e["windows"])
+
+
+def test_episode_stops_at_the_horizon():
+    import glob
+    ck = sorted(glob.glob(str(NR.Path(__file__).resolve().parents[1] /
+                              "runs/PPO_BASE_ENVIRONMENT_SEED43_MULTISEED/*/checkpoint_000029")))[0]
+    cfg = dict(NR.run_config(ck))
+    cfg["max_steps"] = 100
+    e = NR.episode(NR.PredPreyGrass(cfg), NR.load_modules(ck), 1, 50)
+    if e["steps"] == 100:                                              # survived to the horizon
+        assert [w["start"] for w in e["windows"]] == [0, 50] and all(w["length"] == 50 for w in e["windows"])
+        assert e["R1"]["steps"] <= 100

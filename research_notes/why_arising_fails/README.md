@@ -573,6 +573,8 @@ Reading (band fixed before the run: 38 or more):
     under a simple model fitted to that measurement, relatives stay within 200 for about 100 steps after a birth, and
     0.3 would need about 11-12 times longer; newborns placed closer would barely help, so only a structural change
     (home ranges, camps that offspring stay in, or copying of neighbours) could reach the bar.
+  - The discrete base world, measured on 2026-12-27 (its RESULTS.md section 1), comes much closer: 0.24-0.28 among the
+    8 Moore neighbours and 0.16-0.19 within 4 cells (about 2.6 neighbours), still below about 0.3.
 
 ## 5. What this does not show
 

@@ -21,6 +21,13 @@ actions and seed 42. Every fourth simulation step is shown at 10 frames per seco
 using the current human predator, deer, and grass icons. The chart legend identifies
 red as predators and blue as prey.*
 
+## Relatedness of neighbours (2026-12-27)
+
+How related a predator's neighbours are, by lineage, in replays of the six trained runs (a measurement, no test;
+details in [RESULTS.md](RESULTS.md) section 1): 0.24-0.28 among the 8 Moore neighbours (about 1.2 of them) and
+0.16-0.19 within 4 cells (about 2.6), against 0.03-0.04 at a similar neighbour count in the continuous base world.
+Close to, but below, the bar of about 0.3 of entry check 11 (`CLAUDE.md` section 3).
+
 ## Features base environment
 
 - At startup Predators, Prey and Grass are randomly positioned on the gridworld.

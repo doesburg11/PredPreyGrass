@@ -27,6 +27,9 @@ Measured after every step, for predators only, at Chebyshev radii R = 1 (the 8 M
   - births per predator-step; lineages left at the end of full windows and the most fertile lineage's share of births;
   - SE of the pooled r: bootstrap over episodes.
 Policies act as in training (actions sampled from the policy). Nothing is written to the run directories.
+Changed after the Codex review (2026-12-27): at the time limit the environment returns truncation without advancing;
+the first version measured that duplicate frame (and with W = 250 started a new window on it), which pulled r slightly
+toward 0. The loop now stops before that call. Rerun with the fix; the first outputs were replaced.
 
 Predictions (2026-12-27, written before running): r at R = 1 at least 0.2 in every run ~55% (newborns start next to
 the parent and predators move at most one cell per step on a small grid, more viscous than the continuous world);
@@ -139,6 +142,9 @@ def episode(env, modules, seed, window):
 
     seen.update(preds())
     while True:
+        if env.current_step >= env.max_steps:        # the next call would only return truncation, without a step
+            end_window(t)
+            break
         if win_start is None or t - win_start >= window:
             end_window(t)
             win_start = t

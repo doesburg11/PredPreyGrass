@@ -91,7 +91,11 @@ Levers, one at a time (paper estimates under the same model):
 ## 5. What this does not show
 
 No PredPreyGrass world was run for this note. The discrete base world (`predpreygrass/non_evolutionary/discrete_space/
-base_environment_discrete`, a 25 × 25 grid, 1,000 steps) was not measured; its relatedness of neighbours is unknown.
+base_environment_discrete`, a 25 × 25 grid, 1,000 steps) was measured afterwards (2026-12-27, its RESULTS.md section 1,
+six trained runs): 0.24-0.28 among the 8 Moore neighbours (about 1.2) and 0.16-0.19 within 4 cells (about 2.6
+neighbours), against 0.03-0.04 at a similar count in the continuous world. Newborns start next to the parent,
+predators move at most one cell per step and generations last about 125 steps there, which is consistent with the
+levers of section 3; the discrete world is close to, but below, the bar of about 0.3, without any change.
 The model in section 2 is fitted to three measured values of one world and uses rough numbers (11 predators, births
 counted per episode).
 
