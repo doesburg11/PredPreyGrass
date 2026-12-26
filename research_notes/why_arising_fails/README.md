@@ -1,11 +1,13 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
-**Status: a short probe of four existing grid worlds, plus one intervention in rung 17c's world and one set of stronger
-help bands there, one band with newborns placed at random, and a check that lowers relatedness with neighbour
-counts nearly held (sections 3b to 3d). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+**Status: a short probe of four existing grid worlds (sections 1-3, with one placement test in rung 17c's world), then four follow-up sets there
+(sections 3b-3e): stronger help, newborns placed at random, neighbourhoods mixed with occupied cells kept, and rung
+17c's runs from no helping with neighbourhoods mixed. No rung's model was changed (the mixing runs in a tested copy);
+no level was tested. Main result: in rung 17c's world, with standing intact, helping did not become established from
+none by state 160,000 once neighbourhoods were mixed (0 of 200, against 75 of 200 in rung 17c's own runs; section 3e).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
-`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `model_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
+`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
@@ -36,8 +38,8 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
   - Only in the team hunt with newborns beside the parent did the sign differ (+3.0 intact, −3.1 shuffled). In a first
     sample of the same probe that gap was absent.
   - In no world did standing turn strong selection against weak helping into selection for it.
-- **A hypothesis, not a result:** in this grid, relatives may carry the first steps of arising, and standing may matter
-  only as helping becomes common.
+- **A hypothesis from the base probe** (later sets bear on it, below): in this grid, relatives may carry the first steps
+  of arising, and standing may matter only as helping becomes common.
   - It fits rung 17c: weak help was favoured with standing shuffled too, while the registered shuffled control never
     passed a mean of 0.5 (highest window mean 0.49).
   - The base probe tested neither part. It did not follow helping from none.
@@ -58,6 +60,10 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
     (the swap also changes position relative to food and whom one meets). This fits "both at both strengths" better
     than "relatives first, standing later"; with everyone starting in the band, it says nothing direct about arising
     from rare.
+  - A fifth set (section 3e) followed helping from none in rung 17c's runs with neighbourhoods mixed: helping became
+    established in 0 of 200 runs by state 160,000, against 75 of 200 without the swap (p ≈ 1e-26), with standing intact
+    in both. In that world, then, establishment from none was seen only with neighbourhoods unmixed and standing
+    intact; whether lower relatedness or the swap's other changes stop it is not separated.
 - **Reproductive skew is extreme in the worlds with located food.**
   - Of about 96 founders, about 9 lineages are left after 10 states, and one usually wins within 100-140 states. In the
     chase economy about 46 are left after 10 states.
@@ -273,6 +279,43 @@ Reading:
   neighbourhoods, not only newborns'; every individual already helps at the band's strength, so this is not a test of
   helping arising from rare; r is relatedness on the help gene by founder lineage, with mutation off.
 
+## 3e. Arising from none with neighbourhoods mixed (set "emerge", 2026-12-26)
+
+Asked for by the user after section 3d. Sections 1-3d gave every individual a gene; this set follows helping from none.
+Rung 17c's own runs (start all defectors, mutation on, an immigrant defector every 200 states, standing intact, seeds
+2000-2199), with the cell swap of section 3d on for every newborn (`emerge_swap.py`, model `model_swap.py`), to state
+160,000. Reference: rung 17c's stored T runs with the same seeds, truncated at 160,000; a rerun of 20 of them without
+the swap reproduced them bit for bit (validity check, passed 20 of 20). Rung 17c's definitions: w is the mean help over
+1,000 states, a first rise is w ≥ 0.5, established is w ≥ 0.9. 11.5 CPU-hours.
+
+Table 6. Runs out of 200, by state 160,000. Both rung 17c rows are computed from its stored runs (same seeds), truncated
+at 160,000 with the same definitions (`analyse_emerge.py`, `data/emerge_swap_analysis.json`).
+
+| | First rise | Established | w ≥ 0.5 at 160,000 | Died out |
+|---|---|---|---|---|
+| rung 17c, standing intact (reference: its stored T runs) | 107 | 75 | 96 | 0 |
+| rung 17c, standing shuffled (its stored X runs) | 0 | 0 | 0 | 0 |
+| standing intact, cell swap on | 1 | 0 | 0 | 0 |
+
+Established, swap against reference: Fisher p ≈ 1e-26 (registered); paired by seed (exact McNemar, added after the
+Codex review of the script and before the results were read; weak pairing, since the runs diverge from the first birth)
+75 discordant pairs, all one way, p ≈ 5e-23. With the swap, the highest w in a run had a median of 0.14 (quartiles 0.10 and
+0.19); the single first rise (seed 2128) was at state 140,690, with a highest w of 0.51 (`data/emerge_swap.jsonl`). The mean
+population was 96, about that of the 10 rerun reference seeds (S0) in which helping was not established (95-103). Predictions (written before): at most 20 first rises ~60%, **met**
+(1); at most 5 established ~60%, **met** (0); fewer established than rung 17c at p < 0.001 ~80%, **met**.
+
+Reading:
+- **With neighbourhoods mixed, helping did not become established from none by state 160,000 in rung 17c's world, with
+  standing intact** (one run reached a first rise and fell back). The swapped runs looked like rung 17c's shuffled
+  control, in which no run even had a first rise. So in this world, establishment from none was seen only with
+  neighbourhoods unmixed and standing intact. Which part of the swap stops it, the lower relatedness of neighbours or
+  the other changes it brings (position relative to food, whom one meets), is not separated.
+- This is the first set of the probe that follows helping from none, so it bears on arising directly, not only on
+  selection among helpers already present.
+- **Limits:** one world (rung 17c's), one horizon (160,000 of rung 17c's 600,000 states); the swap also moves
+  individuals relative to food on cells and changes whom they meet, so it is not a pure change of relatedness (section
+  3d); a probe, not a registered rung.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -290,6 +333,12 @@ Reading:
     neighbours were unrelated, also with mean neighbour counts and population about held (3d). If that holds elsewhere, a
     design may need related neighbours at strong help too, not only at the start; this is not shown (helping was not
     followed from rare, one world, two bands).
+  - Section 3e adds a test from none: in rung 17c's world, with standing intact but neighbourhoods mixed, helping did
+    not become established by state 160,000 (0 of 200, against 75). For a design this suggests (does not show) a first
+    check: how related neighbours are while helping is rare, before any protection is tested. This need not clash with
+    entry check 8 (the control must lose cooperation also with newborns next to the parent): in rung 17c, related
+    neighbours alone did not get helping going (its shuffled control had no first rise in 200 runs, with newborns
+    beside the parent). Whether that control loses helping once it is common is not tested here.
 - **For PredPreyGrass** (paper, not measured):
   - Newborns are placed beside the parent (discrete world) or 2 radii away (continuous world), so neighbours may be
     closely related.
@@ -299,7 +348,8 @@ Reading:
 
 ## 5. What this does not show
 
-- **Not a rare-invader test.** Every individual got a weak gene, and helping was not followed from none.
+- **Sections 1-3d are not rare-invader tests:** every individual got a gene, and helping was not followed from none.
+  Section 3e follows helping from none, but only in rung 17c's world and to state 160,000.
 - **Weak help in sections 1-3,** at most 0.2 and strict, over 400 states. Section 3b adds bands up to 0.8 in rung 17c's
   world only; there standing mattered clearly in the bands from 0.4 (no threshold located), but band, population size
   and relatedness change together. Section 3c places newborns at random in one band (0.4-0.6) only. Section 3d mixes neighbourhoods in two bands (0-0.2 and 0.4-0.6) only.
@@ -339,6 +389,12 @@ Reading:
   to food and whom one meets). Level 3 from it stays ~5%:
   it sharpens what a PredPreyGrass design would need to check first (how related a predator's neighbours are), but
   does not give a design.
+
+- **From none with the swap (section 3e), proposal (2026-12-26):** a clear difference (helping rises without the swap,
+  rarely with it) ~60%; a design reaching level 3 from it ~5%. Registered predictions all met. **Outcome:** a clear
+  difference (0 against 75 of 200 established). Level 3 from it stays ~5%, PredPreyGrass level 1 ~0.7%: it suggests a
+  first check for a design (how related neighbours are while helping is rare), but the swap does not separate
+  relatedness from its other changes, and how related PredPreyGrass predators' neighbours are has not been measured.
 
 ## Review
 
@@ -405,3 +461,18 @@ Reading:
   excluded", and the heading says "nearly held"); the direct tests could not tell partners drawn from survivors only
   (a test now requires that another newborn is drawn as a partner, about half the time with three individuals); 19
   tests pass (exit 0).
+- **Codex, review of `emerge_swap.py` before its results were read** (gpt-6.2-sol, medium;
+  `data/codex_review_emerge.txt`). The copied run logic and the definitions were found faithful; two points, both
+  taken in a separate script (`analyse_emerge.py`, written before the results were read, the running script left
+  untouched): the run is marked invalid and no inference printed unless all 20 identity seeds match (they did); a paired
+  test by seed is reported next to the registered unpaired Fisher test. 23 tests pass (exit 0).
+- **Codex, review of the results** (gpt-6.2-sol, medium; `data/codex_review_emerge_results.txt`). Four points, all
+  taken: the validity gate now checks the exact seed sets and rejects duplicates (the result is unchanged: valid);
+  "needed related neighbours" and "removing either one stopped it" attributed the result to relatedness, which the swap
+  does not separate from its other changes (reworded); "did not arise" became "did not become established by
+  160,000" (one run had a first rise), and the shuffled control is described by its zero first rises; table 6 and the
+  population comparison now name their sources (rung 17c's stored T and X runs computed by `analyse_emerge.py`; the
+  10 unestablished S0 seeds).
+- **Codex, targeted re-review** (gpt-6.2-sol, medium; `data/codex_rereview_emerge_results.txt`). One leftover, taken: the
+  entry check 8 sentence read the shuffled control's zero first rises as losing cooperation; it now says only that
+  related neighbours alone did not get helping going there.
