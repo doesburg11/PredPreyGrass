@@ -569,6 +569,10 @@ Reading (band fixed before the run: 38 or more):
     grid's mixed cases, where weak help was selected against and, with neighbourhoods mixed, helping did not become
     established from none. If a PredPreyGrass design needed related neighbours, it would have to keep relatives
     together; whether it needs them is not shown.
+  - A paper check followed (2026-12-26, [`../like_with_like_in_ppg/README.md`](../like_with_like_in_ppg/README.md)):
+    under a simple model fitted to that measurement, relatives stay within 200 for about 100 steps after a birth, and
+    0.3 would need about 11-12 times longer; newborns placed closer would barely help, so only a structural change
+    (home ranges, camps that offspring stay in, or copying of neighbours) could reach the bar.
 
 ## 5. What this does not show
 
