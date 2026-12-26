@@ -1,10 +1,10 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
-**Status: a short probe of four existing grid worlds, plus one intervention in rung 17c's world. No model was changed and
-no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+**Status: a short probe of four existing grid worlds, plus one intervention in rung 17c's world and one set of stronger
+help bands there (section 3b). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
-`data/probe_dispersal.json`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
+`data/probe_dispersal.json`, `data/probe_bands.json`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
@@ -39,7 +39,12 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
   only as helping becomes common.
   - It fits rung 17c: weak help was favoured with standing shuffled too, while the registered shuffled control never
     passed a mean of 0.5 (highest window mean 0.49).
-  - The probe tested neither part. It did not follow helping from none, and it did not look above a gene of 0.2.
+  - The base probe tested neither part. It did not follow helping from none.
+  - A second set (section 3b) looked above 0.2: in the two bands from 0.4, more help was favoured with standing intact
+    and strongly selected against with it shuffled (gaps of 28 and 48 SE), at relatedness 0.10-0.33. This concerns help
+    strength with every individual already helping, not helping becoming common from rare, so it bears on the second
+    half only indirectly; help level, population size and relatedness also change together, so it does not isolate the
+    cause.
 - **Reproductive skew is extreme in the worlds with located food.**
   - Of about 96 founders, about 9 lineages are left after 10 states, and one usually wins within 100-140 states. In the
     chase economy about 46 are left after 10 states.
@@ -149,6 +154,42 @@ which is rung 17c's (tested).
   - Its registered shuffled control kept helping below 0.5 in all 200 runs.
   - Both fit the hypothesis in the short answer. Neither tests it.
 
+## 3b. Stronger help in rung 17c's world (set "bands", 2026-12-26)
+
+Asked for by the user after sections 1-3, to test the second half of the hypothesis: does standing start to matter as
+help grows? Rung 17c's own world, unchanged; only the gene draw moves: uniform in 0.2-0.4, 0.4-0.6 or 0.6-0.8 instead of
+0-0.2 (same width, so the same starting variance and a comparable grad). Standing intact (T) and shuffled (X), 200 runs
+each, seeds apart from the earlier sets. Predictions written in `probe.py` before the run.
+
+Table 3. grad ± SE (neutral 0). r is the relatedness of neighbours on the help gene, n the mean population over the
+probe, "fixed" the share of runs with one lineage left by state 400. The first row is table 1's rung 17c.
+
+| Gene band | grad T | grad X | T − X (gap / its SE) | r T / X | n T / X | fixed T / X |
+|---|---|---|---|---|---|---|
+| 0-0.2 (table 1) | +2.5 ± 1.1 | +5.1 ± 1.2 | −2.6 (−1.6) | 0.46 / 0.46 | | |
+| 0.2-0.4 | +5.3 ± 1.2 | +1.5 ± 1.2 | +3.8 (+2.3) | 0.43 / 0.38 | 104 / 117 | 0.97 / 0.94 |
+| 0.4-0.6 | +12.2 ± 1.0 | −20.3 ± 0.5 | +32.5 (+28) | 0.33 / 0.22 | 136 / 166 | 0.85 / 0.73 |
+| 0.6-0.8 | +15.6 ± 0.8 | −23.6 ± 0.3 | +39.2 (+48) | 0.15 / 0.10 | 245 / 319 | 0.17 / 0.05 |
+
+No run went extinct. Predictions (written before): T above X by more than 3 SE in at least one band ~60%, **met** (0.4-0.6
+and 0.6-0.8); X below 0 in the 0.4-0.6 band ~55%, **met**; T above 0 in every band ~50%, **met** (0.2-0.4 at 4.6 SE).
+
+Reading (not a test of the hypothesis, which is about helping becoming common; here every individual already helps,
+at the band's strength):
+- **Standing mattered clearly in the two bands from 0.4.** There more help was favoured with standing intact and strongly
+  selected against with it shuffled. In the two lowest bands the gaps had opposite signs (shuffled ahead at 0-0.2, intact
+  at 0.2-0.4), both within 3 SE, so the bands do not locate a threshold.
+- **In the strong bands the direction of selection followed standing:** with standing shuffled, help was selected
+  against at r 0.22 (0.4-0.6); with standing intact it was favoured at r 0.15 (0.6-0.8). These cells differ in band,
+  standing, population size and relatedness at once, so they leave the part played by relatives open. The pattern is
+  in line with rung 17c's registered run, where the shuffled control never passed a mean help of 0.5.
+- **Help level is not the only thing that changes across bands.** Stronger help also gave larger populations, more
+  neighbours, lower relatedness and fewer fixed runs, and these differ between T and X within a band too. So the bands
+  show where standing matters, not which of these makes it matter. grad sizes in the 0.6-0.8 band, where most runs had
+  not fixed, do not compare with those of the other bands.
+- **Still not a rare-invader test**: every individual got a gene in the band, so this is selection among helpers of
+  different strength, not a rare helper among defectors, nor a defector among helpers.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -172,8 +213,9 @@ which is rung 17c's (tested).
 ## 5. What this does not show
 
 - **Not a rare-invader test.** Every individual got a weak gene, and helping was not followed from none.
-- **Only weak help,** at most 0.2 and strict, over 400 states. Where standing starts to matter as helping grows is not
-  measured.
+- **Weak help in sections 1-3,** at most 0.2 and strict, over 400 states. Section 3b adds bands up to 0.8 in rung 17c's
+  world only; there standing mattered clearly in the bands from 0.4 (no threshold located), but band, population size
+  and relatedness change together.
 - **grad compares by sign** across the two groups of worlds (fixing and not fixing by state 400), not by size.
 - **r is identity by founder lineage** with mutation off, which is higher than relatedness in evolving runs.
 - **One intervention, in one world.**
@@ -192,6 +234,11 @@ which is rung 17c's (tested).
   - The factor suggests what to keep: newborns near the parent, and help that pays among relatives when weak.
   - But it was already present in rungs 19b and 20a, where the controls rose too.
 - **Level 1** (cooperation starting rare arises and lasts while defectors keep arising) in PredPreyGrass stays ~0.7%.
+- **Bands (section 3b), proposal (2026-12-26):** standing intact clearly beats shuffled in some band ~60%; a design
+  reaching level 3 from it ~5%. **Outcome:** met (bands 0.4-0.6 and 0.6-0.8, by 28 and 48 SE). Level 3 from it stays ~5%:
+  in this grid weak help was favoured where neighbours were relatives and strong help only with standing intact, which
+  suggests (does not show) that a design may need both; rung 17c already had both, and how to get both into
+  PredPreyGrass is the open part.
 
 ## Review
 
@@ -220,3 +267,17 @@ which is rung 17c's (tested).
   - The tables now give founders, say that r and lineages are from arm T, and flag rung 19b's fewer founders.
   - The zero-variance guard labelled excluded runs as extinct. It now marks them excluded; none occurred, and the rerun
     gave identical numbers.
+- **Codex, review of the bands set** (gpt-6.2-sol, medium, 2026-12-26; `data/codex_review_bands.txt`). Band draw
+  correct, earlier seeds unchanged, table and prediction verdicts match the raw output. All four points taken:
+  - the gap column is the gap divided by its SE, now labelled so;
+  - the test did not exercise the draw: the draw is now a function (`draw_genes`, same random calls, so the results are
+    unchanged) with its own test (8 tests pass after the re-review, exit 0);
+  - "the sign turned between 0.2 and 0.4" claimed a threshold the bands cannot locate (both low gaps within 3 SE): now
+    "mattered clearly in the two bands from 0.4";
+  - "relatives no longer carried it" and "what a design needs at each stage" went beyond a design in which help level,
+    population size and relatedness change together: now hedged, and the site sentence names that everyone started
+    with a gene in the band.
+- **Codex, targeted re-review of these fixes** (gpt-6.2-sol, medium; `data/codex_rereview_bands.txt`). Four leftovers,
+  all taken: the gap column now carries the sign; a test now checks that `job()` uses `draw_genes`; the note and site no
+  longer say the bands fit the "becoming common" half (they vary help strength with everyone helping); "relatedness did
+  not by itself" became "the direction followed standing; the part played by relatives is left open".
