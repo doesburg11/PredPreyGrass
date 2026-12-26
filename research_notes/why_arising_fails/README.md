@@ -1,6 +1,6 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
-**Status: a short probe of four existing grid worlds (sections 1-3, with one placement test in rung 17c's world), then seven follow-up sets there
+**Status: closed 2026-12-26 at the user's request; conclusion below. A short probe of four existing grid worlds (sections 1-3, with one placement test in rung 17c's world), then seven follow-up sets there
 (sections 3b-3h): stronger help, newborns placed at random, neighbourhoods mixed with occupied cells kept, rung
 17c's runs from no helping with neighbourhoods mixed, the same with only a share of newborns mixed (a quarter or more, then 5% and 10%), and a matched swap that moves
 individuals but keeps the map of strategies and genes. No rung's model was changed (the mixing runs in a tested copy);
@@ -15,6 +15,53 @@ hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
+
+## Conclusion (probe closed 2026-12-26)
+
+**What was found, in rung 17c's world** (the one grid world in which helping arose from none and held; help worth 3
+times its cost by assumption):
+- **Arising from none went with like individuals sitting next to like.** Runs in which helping became established by
+  state 160,000, out of 200, against the relatedness of neighbours (sections 3e-3g):
+
+  | Newborns mixed | 0 | 5% | 10% | 25% | 50% or more |
+  |---|---|---|---|---|---|
+  | Relatedness of neighbours | 0.46 | 0.35 | 0.27 | 0.14 | 0.05 or less |
+  | Established (of 200) | 75 | 43 | 16 | 1 | 0 |
+
+  The fall was gradual; half was lost between relatedness 0.35 and 0.27.
+- **Moving individuals did not by itself stop arising** (section 3h): newborns moved about as far, but trading cells
+  with the individual most like them, gave 80 of 200, about as without any swap. The loss was associated with mixing
+  unlike strategies and genes over the cells, not with moving individuals; the matched move does not reproduce every
+  other change of the random one.
+- **Related neighbours were not enough on their own:** with standing shuffled, rung 17c's control had no first rise in
+  200 runs, with newborns beside the parent (section 3e). So in this world arising from none was seen only with both:
+  like next to like, and standing that works.
+- **Selection among weak helpers was a poor guide to arising.** Across the four worlds its sign followed the
+  relatedness of neighbours (sections 1-3), but in rung 17c's world weak help was still favoured at 5% and 10% mixed,
+  where establishment had already fallen to 57% and 21% (section 3g).
+
+**For the three failed pilots (rungs 19a, 19b, 20a):** their low relatedness (0.12 in the chase economy, 0.24 in the
+team hunt with newborns moved) is consistent with their failure to arise, but not the whole story: in the team hunt at
+0.46 weak help was not favoured overall (section 2).
+
+**What it does not show:** one world, one horizon (160,000 states); relatedness on the traits (identity of strategy and
+genes), not on descent; no level was tested and no rung's model was changed; the bar of about 0.3 belongs to this
+world's help and population and is not a general threshold.
+
+**For future designs (a hypothesis, paper):** a first check, before any protection is tested, whether like individuals
+sit next to like while helping is rare, measured as the relatedness of neighbours on the helping trait, at about 0.3 or
+more in a world like rung 17c's; and a protection (here standing) that works once helping is there. PredPreyGrass's
+trained base world measured 0.03-0.04 within 200 (0.14-0.16 within 50; section 4, a qualitative comparison), far below
+that bar: a PredPreyGrass design relying on this route would first have to keep like with like. Whether to add this
+as an entry check is the user's decision (PredPreyGrass `CLAUDE.md` section 3).
+
+**Chances (estimate tracking):** the probe's proposal gave a clear common factor ~50%: found (the relatedness of
+neighbours, narrowed by interventions to the clustering of like traits). Level 3 from it stays ~5%, PredPreyGrass level
+1 ~0.7%: the probe says what a design must produce, not how. Of the predictions registered for the eight sets (section
+6 and the set sections), most were met; misses were too optimistic about arising under mixing (a quarter mixed: 20
+predicted, 1 seen) and, during the 5-10% run, a downgrade that was too pessimistic. Level 3 means cooperation rises from
+a rare start, clearly above a control; level 1 means cooperation starting rare arises and lasts while defectors keep
+arising.
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
 got started from none, or it rose with standing shuffled too. Rung 17c, in the same grid, passed: helping arose from none
