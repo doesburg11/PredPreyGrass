@@ -1,10 +1,11 @@
 # Why arising fails: selection on weak helping in the grid worlds (2026-12-26)
 
 **Status: a short probe of four existing grid worlds, plus one intervention in rung 17c's world and one set of stronger
-help bands there, and one band with newborns placed at random (sections 3b and 3c). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+help bands there, one band with newborns placed at random, and a check that lowers relatedness with neighbour
+counts nearly held (sections 3b to 3d). No model was changed and no level was tested.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
-`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
+`data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `model_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
 section 10 and [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
 
 **Question.** Rungs 19a, 19b and 20a of the indirect-reciprocity grid failed at arising, not at lasting: helping never
@@ -50,6 +51,13 @@ is not a test of one rare mutant, nor of how a world gets from no helping to som
     that band, newborn placement mattered as well as standing. Placement also changes neighbour counts and population
     size, so this does not say whether relatives in particular matter at strong help; with everyone starting in the
     band, it says nothing direct about arising from rare.
+  - A fourth set (section 3d) mixed who sits next to whom while keeping the occupied cells, so mean neighbour counts and
+    population stayed within 6%: relatedness fell to about 0 and the signs matched random placement (weak help selected
+    against in both arms; strong help selected against with standing intact too). In rung 17c's world, then, related
+    neighbours went with more help being favoured at both strengths, and standing intact went with it at strong help
+    (the swap also changes position relative to food and whom one meets). This fits "both at both strengths" better
+    than "relatives first, standing later"; with everyone starting in the band, it says nothing direct about arising
+    from rare.
 - **Reproductive skew is extreme in the worlds with located food.**
   - Of about 96 founders, about 9 lineages are left after 10 states, and one usually wins within 100-140 states. In the
     chase economy about 46 are left after 10 states.
@@ -227,6 +235,44 @@ Reading:
 - **Limits as for table 2:** placement changes the neighbourhood, interactions and later demography together; one band,
   one world; every individual already helps, so this is not a test of helping arising from rare.
 
+## 3d. Relatedness with neighbour counts nearly held (set "swap", 2026-12-26)
+
+Asked for by the user after section 3c. Random placement (tables 2 and 4) changed relatedness, neighbour counts and
+population size together. Here newborns are placed beside the parent as in rung 17c, and then, with pswap 1.0, every
+newborn exchanges cells with an individual drawn at random from all others alive. The occupied cells stay those of
+placement beside the parent; only who sits next to whom is mixed. Code: `model_swap.py`, a copy of rung 20a's model
+with this one parameter (pswap 0 reproduces rung 20a's model exactly, tested), in the EvolvedCooperation folder. Rung
+17c's world, gene bands 0-0.2 and 0.4-0.6, pswap 0 (same-batch reference) and 1.0, 200 runs per cell; predictions
+written in `probe.py` before the run.
+
+Table 5. grad ± SE (neutral 0); nb is the mean number of occupied neighbours, n the mean population.
+
+| Band | Cell swap | grad T | grad X | T − X (gap / its SE) | r T / X | nb T / X | n T / X |
+|---|---|---|---|---|---|---|---|
+| 0-0.2 | none | +4.4 ± 1.2 | +4.1 ± 1.2 | +0.3 (+0.2) | 0.46 / 0.45 | 2.59 / 2.61 | 96 / 97 |
+| 0-0.2 | every newborn | −7.9 ± 1.2 | −8.9 ± 1.1 | +1.0 (+0.6) | −0.01 / −0.01 | 2.59 / 2.60 | 95 / 96 |
+| 0.4-0.6 | none | +9.8 ± 1.1 | −20.4 ± 0.6 | +30.2 (+25) | 0.34 / 0.22 | 3.42 / 4.13 | 134 / 165 |
+| 0.4-0.6 | every newborn | −5.2 ± 1.2 | −24.3 ± 0.3 | +19.1 (+16) | −0.01 / −0.01 | 3.27 / 3.92 | 127 / 155 |
+
+No run went extinct. The rows without swap match the earlier runs of the same cells (tables 1-4) within 1.6 SE. Predictions (written before): r below 0.1 with the swap in every cell ~80%, **met**; in the 0.4-0.6 band T below
+0 with the swap ~55%, **met** (4.4 SE below 0); in the 0-0.2 band both arms below 0 with the swap ~60%, **met**;
+population within 15% of the unswapped cell in every cell ~60%, **met** (at most 6% lower).
+
+Reading:
+- **With mean neighbour counts and population close to where they were, mixing who sits next to whom turned the same
+  signs as random placement did** (tables 2 and 4): weak help went from favoured to selected against in both arms, and
+  strong help with standing intact went from +9.8 to −5.2, while relatedness on the help gene fell to about 0.
+- So in rung 17c's world the reversal came with only small changes in mean neighbour counts and population (up to 6%
+  lower in the strong band): a large part for them seems unlikely, but it is not excluded. Lower relatedness of
+  neighbours is consistent with the reversal. The swap is not a pure change of relatedness: each exchange
+  also moves individuals relative to food on cells and changes whom they meet and whose standing they see, and close
+  means can hide changes in who has many neighbours. One intervention, one world, two bands.
+- **Standing still cut the penalty on strong help** (−5.2 against −24.3), but with the swap it did not keep more help
+  favoured in this band.
+- **Limits:** the swap also moves the individual drawn (to a cell beside the newborn's parent), so it mixes all
+  neighbourhoods, not only newborns'; every individual already helps at the band's strength, so this is not a test of
+  helping arising from rare; r is relatedness on the help gene by founder lineage, with mutation off.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -240,9 +286,10 @@ Reading:
   - In rungs 19b and 20a the controls rose too.
   - So a design might need relatives for the start, and a protection that relatives alone cannot replace for the rise to
     common. Rung 17c is the one world where both were seen.
-  - Section 3c adds that in rung 17c's world, in one strong band, standing did not keep more help favoured once newborns
-    were placed at random. Whether a design needs relatives as neighbours beyond the start is not shown (placement
-    changes more than relatedness, and helping was not followed from rare).
+  - Sections 3c and 3d add that in rung 17c's world, in one strong band, standing did not keep more help favoured once
+    neighbours were unrelated, also with mean neighbour counts and population about held (3d). If that holds elsewhere, a
+    design may need related neighbours at strong help too, not only at the start; this is not shown (helping was not
+    followed from rare, one world, two bands).
 - **For PredPreyGrass** (paper, not measured):
   - Newborns are placed beside the parent (discrete world) or 2 radii away (continuous world), so neighbours may be
     closely related.
@@ -255,7 +302,7 @@ Reading:
 - **Not a rare-invader test.** Every individual got a weak gene, and helping was not followed from none.
 - **Weak help in sections 1-3,** at most 0.2 and strict, over 400 states. Section 3b adds bands up to 0.8 in rung 17c's
   world only; there standing mattered clearly in the bands from 0.4 (no threshold located), but band, population size
-  and relatedness change together. Section 3c places newborns at random in one band (0.4-0.6) only.
+  and relatedness change together. Section 3c places newborns at random in one band (0.4-0.6) only. Section 3d mixes neighbourhoods in two bands (0-0.2 and 0.4-0.6) only.
 - **grad compares by sign** across the two groups of worlds (fixing and not fixing by state 400), not by size.
 - **r is identity by founder lineage** with mutation off, which is higher than relatedness in evolving runs.
 - **One intervention (newborn placement), in one world,** used in table 2 (weak help) and table 4 (one strong band).
@@ -284,6 +331,14 @@ Reading:
   (met). **Outcome:** a clear answer for this band: with newborns placed at random, standing intact
   did not keep more help favoured. Level 3 from it stays ~5%: it hints (does not show) that a design may need newborns
   near the parent as well as a protection at strong help too.
+- **Cell swap (section 3d), proposal (2026-12-26):** a clean separation ~50%; a design reaching level 3 from it ~5%.
+  Registered predictions all met (r below 0.1 ~80%, T below 0 in the strong band ~55%, both arms below 0 in the weak
+  band ~60%, population within 15% ~60%). **Outcome:** a partial separation in this world: with mean neighbour counts
+  and population close, mixing neighbourhoods turned the same signs as random placement with only small changes in
+  those means, so a large part for them seems unlikely but is not excluded (the swap also changes position relative
+  to food and whom one meets). Level 3 from it stays ~5%:
+  it sharpens what a PredPreyGrass design would need to check first (how related a predator's neighbours are), but
+  does not give a design.
 
 ## Review
 
@@ -334,3 +389,19 @@ Reading:
 - **Codex, targeted re-review of these fixes** (gpt-6.2-sol, medium; `data/codex_rereview_nokin.txt`). One leftover,
   taken: the short answer still used placement to weigh the kin-first hypothesis, and the chances heading said "no
   relatives"; both now speak of placement only.
+- **Codex, review of the swap set** (gpt-6.2-sol, medium, 2026-12-26; `data/codex_review_swap.txt`). The swap itself
+  correct (grid and positions consistent, no self-swap, occupancy kept, placed after the placement checks and before
+  inheritance; no draw at pswap 0). Three points, all taken:
+  - "clean separation" and "unrelated neighbours alone" overstated what the swap isolates (it also moves individuals
+    relative to food and changes whom they meet; only the means were held): reworded in the note, folder README,
+    ladder README and site;
+  - four table entries were misrounded: fixed;
+  - the tests did not check the swap directly: it is now a function, `swap_cells`, with direct tests (no move at
+    pswap 0, one swap per newborn at 1, occupied cells kept, no self-swap, survivors drawn as partners, partner uniform
+    over the others); 18 tests pass (exit 0), and a rerun of the set gave a byte-identical output file.
+- **Codex, targeted re-review of these fixes** (gpt-6.2-sol, medium; `data/codex_rereview_swap.txt`). Three leftovers,
+  all taken: the folder README had the nokin predictions under the swap paragraph (moved); "not needed to explain"
+  still overstated, since the means fell up to 6% in the strong band (now "a large part for them seems unlikely, not
+  excluded", and the heading says "nearly held"); the direct tests could not tell partners drawn from survivors only
+  (a test now requires that another newborn is drawn as a partner, about half the time with three individuals); 19
+  tests pass (exit 0).
