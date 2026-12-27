@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -38,8 +38,10 @@ times its cost by assumption):
   like next to like, and standing that works.
 - **A second route, added 2026-12-27 (section 3i):** with newborns mixed, copying the genes of a neighbour that carried
   more energy was associated with helping becoming established in 35 of 200 runs (none without copying), at a probe
-  relatedness of only 0.07 (relatedness during those runs not measured); neutral copying gave none. Whether standing is
-  needed for this route was not tested.
+  relatedness of only 0.07; neutral copying gave none. With standing shuffled it gave 0 of 200, and relatedness of
+  neighbours during the runs stayed at about 0.08 while helping was rare (0.44 in rung 17c's own runs; section 3j). So
+  in this world arising from none was seen by two routes, like next to like or copying a richer neighbour, and in the
+  tests run only with standing intact.
 - **Selection among weak helpers was a poor guide to arising.** Across the four worlds its sign followed the
   relatedness of neighbours (sections 1-3), but in rung 17c's world weak help was still favoured at 5% and 10% mixed,
   where establishment had already fallen to 57% and 21% (section 3g).
@@ -623,6 +625,79 @@ emergence runs were going; they changed none of the registered tests.
   - relatedness only from the probe;
   - a diagnostic, not a level test.
 
+## 3j. Copying the richer neighbour with standing shuffled (set "copyx", 2026-12-27/28)
+
+**Why.** Asked for by the user on 2026-12-27, after section 3i. The arm that copies only a richer neighbour (E1) had
+helping established in 35 of 200 runs. Two questions were left open: does this route need standing that works, and did
+like come to sit next to like during those runs?
+
+**Design** (registered in `emerge_swap.py`, EvolvedCooperation commit 1dd0800, after a Codex design review and re-review):
+- **E1X:** E1 with standing shuffled, seeds 2000-2199.
+- **E1v:** E1 rerun with relatedness recorded. It had to equal the stored E1 rows, and it did on all 200 seeds.
+- **S0r:** rung 17c's own runs (no swap, no copying) on 20 seeds, as a reference. They had to equal the stored runs,
+  and they did on all 20.
+- **Relatedness during runs:** every 200 states, just before immigrants enter, the slope of the neighbours' mean help
+  gene on one's own, also at the final state. Pooled within states by phase of the population's mean gene (rare below
+  0.2, rising 0.2-0.9, common 0.9 or more), so states with more gene variation weigh more; not an equal-run average.
+- **Probe set "copyx":** the weak band, E1's rule, standing intact (T) and shuffled (X).
+
+**Results** (27.5 CPU-hours; systemd units `ir-copyx-emerge` and `ir-copyx-probe`; analysis `analyse_copyx.py`, valid):
+
+| | E1 (standing intact) | E1X (standing shuffled) | Rung 17c, no swap (20 seeds) |
+|---|---|---|---|
+| Established (of 200; reference of 20) | 35 | **0** | 10 of 20 |
+| First rise | 115 | 0 | 11 of 20 |
+| Highest 1,000-state mean gene, median (max) | 0.52 (1.00) | 0.35 (0.425) | |
+| Mean population | 128 | 105 | 147.5 |
+| Relatedness while helping rare (states sampled) | **0.08** (13,635) | 0.08 (15,372) | **0.44** (2,806) |
+| Same, established runs only | 0.06 (731) | – | 0.43 (806) |
+| Relatedness while helping rising | 0.075 | 0.074 | 0.22 |
+| Probe: relatedness, selection on weak help (± SE) | 0.07, +13.9 ± 0.8 | 0.08, +12.5 ± 0.8 | |
+
+- **Paired by seed** (exact McNemar): E1 against E1X, 35 against 0 (p ≈ 6e-11).
+- **E1X had a moderate help gene:** the 1,000-state mean was 0.23 at the end (median), and its highest value in any run
+  was 0.425.
+
+**Predictions (written before the run):**
+1. The reruns equal the stored runs ~95%: **met**.
+2. E1X at most 5 established ~75%: **met** (0).
+3. E1 above E1X (p < 0.01) ~80%: **met**.
+4. E1's relatedness while helping rare at least 0.30 ~30%: **not met** (0.08).
+5. E1's relatedness while helping rare below S0r's ~75%: **met** (0.08 against 0.44).
+6. The probe with standing shuffled gives selection below 0 ~70%: **not met** (+12.5).
+
+Four of six met. The status reply during the run had lowered predictions 2 and 3 to ~45% and ~50% after the shuffled
+probe came in; that downgrade was wrong. The partial results were looked at during the run and changed nothing
+registered.
+
+**Reading.**
+- **Registered reading:** establishment was strongly reduced when standing was shuffled (0 of 200, against 35).
+- **This tests shuffling standing given copying of the richer neighbour.** It does not show what copying does when
+  standing is shuffled, because there is no arm without copying with standing shuffled and newborns swapped. Shuffling
+  removes standing's information, but need not remove every effect of the mechanism.
+- **Like did not come to sit next to like.** In E1, relatedness of neighbours while helping was rare stayed at about
+  0.08, also in the runs that went on to establish (0.06), against 0.44 in rung 17c's own runs.
+  - Limits: the samples are taken every 200 states, just before immigrants enter, so short-lived clustering between
+    samples is not excluded; and the established-only value conditions on the outcome.
+  - Within these limits, in this world, helping arose from none by this route without high sampled relatedness of
+    neighbours, and in these runs only with standing intact (which does not show that standing is necessary).
+- **Weak help was favoured in the probe with standing shuffled too** (+12.5). In E1X the help gene reached at most 0.425
+  (1,000-state mean) and was 0.23 at the end (median); it went beyond 0.5 only with standing intact. Whether selection
+  favoured weak help throughout those runs was not measured. This matches the stronger
+  help bands (section 3b): there, in the bands from 0.4, more help was favoured with standing intact and selected
+  against with it shuffled.
+  - Why weak helping pays under copying by energy, with standing shuffled, is not known.
+  - Again, a positive probe gradient among weak helpers did not predict establishment.
+- **For entry check 11:** in this one world, like next to like (with standing) was one route to arising from none.
+  Copying the richer neighbour (with standing) was a second route, and it went without high sampled relatedness of
+  neighbours (about 0.08). In both, arising was seen only with standing intact in the tests run.
+- **Limits:**
+  - one world and one horizon;
+  - one copy rule at one rate;
+  - relatedness only sampled;
+  - a diagnostic, not a level test;
+  - help is worth 3 times its cost by assumption.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -750,6 +825,12 @@ emergence runs were going; they changed none of the registered tests.
   predictions were too pessimistic about payoff-biased copying and too optimistic about neutral copying raising
   relatedness. Level 3 from it ~5%, unchanged, and PredPreyGrass level 1 ~0.7%, unchanged: it points to a possible second route
   in the grid, but the route is untested without standing and in PredPreyGrass.
+- **Standing shuffled under copying (section 3j), proposal (2026-12-27):** a clear answer ~75%; level 3 from this route
+  in the grid ~10% if the control stays near 0. Registered predictions: four of six met. **Outcome:** a clear answer
+  (0 of 200 with standing shuffled; relatedness during the runs about 0.08). The mid-run downgrade of predictions 2 and 3
+  was wrong. Level 3 itself (cooperation rises from a rare start, clearly above a control) was not tested: this is a
+  diagnostic with an assumed benefit. PredPreyGrass level 1 (cooperation starting rare arises and lasts while defectors
+  keep arising) stays ~0.7%. The route was seen only with standing intact, which PredPreyGrass lines have not kept.
 
 ## Review
 

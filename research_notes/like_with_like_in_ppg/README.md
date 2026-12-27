@@ -10,7 +10,7 @@ levers considered, only a change in how predators move or live together (home ra
 line (the user's approval needed; the stop of 2026-12-14 holds) with its own problems, listed below. **Copying of neighbours (section 4b, 2026-12-27):** the
 imitation test of the IR grid (rung 17b) does not directly test this; under a rough analogy, copying would need high rates to reach 0.3
 (about 1.5-1.6 times the birth rate in the discrete base world, 20-30 times in the continuous one), and in one graph model (Ohtsuki et al. 2006)
-payoff-biased copying adds local competition of its own. **Grid test (2026-12-27, [`../why_arising_fails/README.md`](../why_arising_fails/README.md) section 3i):** in rung 17c's world with newborns mixed, neutral copying did not bring arising back (0 of 200 at each rate; the relatedness it gave stayed at 0.05-0.22, below the analogy's forecast), while copying only a richer neighbour did in part (35 of 200) at a probe relatedness of only 0.07 (not measured during those runs), against this section's expectation.
+payoff-biased copying adds local competition of its own. **Grid test (2026-12-27, [`../why_arising_fails/README.md`](../why_arising_fails/README.md) section 3i):** in rung 17c's world with newborns mixed, neutral copying did not bring arising back (0 of 200 at each rate; the relatedness it gave stayed at 0.05-0.22, below the analogy's forecast), while copying only a richer neighbour did in part (35 of 200) at a probe relatedness of only 0.07, against this section's expectation; with standing shuffled it gave 0 of 200, and relatedness during the runs stayed at about 0.08 while helping was rare (why_arising_fails section 3j).
 
 ## 1. What is known
 
