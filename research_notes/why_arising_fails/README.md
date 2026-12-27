@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -36,6 +36,10 @@ times its cost by assumption):
 - **Related neighbours were not enough on their own:** with standing shuffled, rung 17c's control had no first rise in
   200 runs, with newborns beside the parent (section 3e). So in this world arising from none was seen only with both:
   like next to like, and standing that works.
+- **A second route, added 2026-12-27 (section 3i):** with newborns mixed, copying the genes of a neighbour that carried
+  more energy was associated with helping becoming established in 35 of 200 runs (none without copying), at a probe
+  relatedness of only 0.07 (relatedness during those runs not measured); neutral copying gave none. Whether standing is
+  needed for this route was not tested.
 - **Selection among weak helpers was a poor guide to arising.** Across the four worlds its sign followed the
   relatedness of neighbours (sections 1-3), but in rung 17c's world weak help was still favoured at 5% and 10% mixed,
   where establishment had already fallen to 57% and 21% (section 3g).
@@ -525,6 +529,100 @@ Reading (band fixed before the run: 38 or more):
 - **Limits:** one world (rung 17c's), one horizon (160,000 states); relatedness here is on the traits (identity of
   strategy and genes), not on descent; a diagnostic, not a registered rung.
 
+## 3i. Copying a neighbour's genes with newborns mixed (set "copy", 2026-12-27)
+
+**Why.** Asked for by the user on 2026-12-27 (next step 1 of the paper check in
+[`../like_with_like_in_ppg/README.md`](../like_with_like_in_ppg/README.md) section 4b). It reopens the closed probe for
+this one set. Question: can copying a neighbour stand in for descent and keep like next to like?
+
+**Design** (registered in `emerge_swap.py`, EvolvedCooperation commit f22aee9, after a Codex design review):
+- **Common to all arms:** rung 17c's runs from no helping (seeds 2000-2199, to state 160,000), with every newborn's cell
+  swapped (S1: 0 of 200 established, relatedness about 0). After each state's movement, each individual picks a random
+  occupied Moore neighbour with probability p and copies its genes.
+- **The arms:**
+  - neutral copying (whatever the neighbour's energy) at p 0.25, 0.5 and 1.0 (C0.25, C0.5, C1), standing intact;
+  - C1X: as C1, with standing shuffled;
+  - E1: rung 17b's rule (copy only a neighbour that carries more energy, with probability min(1, d / 4)), at p 1.0,
+    standing intact.
+- **Gate:** S1 rerun on 20 seeds first; it had to equal the stored runs exactly, and it did.
+- **Probe:** set "copy" (weak band, everyone with a gene) gave relatedness and the selection gradient for each arm.
+
+**Results** (52.7 CPU-hours; systemd units `ir-copy-emerge` and `ir-copy-probe`; analysis `analyse_copy.py`, valid):
+
+| Arm | Copies per individual-state | Probe r | Probe grad (± SE) | First rise | Established (of 200) | Mean population |
+|---|---|---|---|---|---|---|
+| No copying (S1, stored) | 0 | -0.01 | -7.9 ± 1.2 | 1 | 0 | 96 |
+| Neutral, p 0.25 | 0.24 | 0.15 | -5.9 ± 1.3 | 1 | 0 | 96 |
+| Neutral, p 0.5 | 0.47 | 0.22 | -12.8 ± 1.2 | 2 | 0 | 96 |
+| Neutral, p 1.0 | 0.95 | 0.05 | -16.9 ± 0.9 | 0 | 0 | 97 |
+| Neutral, p 1.0, standing shuffled | 0.95 | 0.04 | -18.3 ± 0.8 | 0 | 0 | 97 |
+| Copy the richer neighbour (E1) | 0.13 | 0.07 | **+13.1 ± 0.8** | 115 | **35** | 128 |
+| Reference: rung 17c, no swap | 0 | 0.46 | +4.4 ± 1.2 | 107 | 75 | |
+
+- **Paired by seed** (exact McNemar, two-sided):
+  - C1 against S1: no discordant pair (p = 1);
+  - rung 17c against C1: 75 against 0 (p ≈ 5e-23);
+  - C1 against C1X: no discordant pair;
+  - E1 against S1 (not registered): 35 against 0 (p ≈ 6e-11).
+- **E1 in more detail (not registered):**
+  - 74 runs had the help gene at half or more at state 160,000; in all 35 established runs it was above 0.9 there
+    (median 0.9997).
+  - Helping was established between states 62,001 and 156,386 (median about 121,000).
+  - The mean population was 205 in the established runs and 112 in the others.
+- No run died out.
+
+**Predictions (written before the run):**
+1. Probe r for C1 at least 0.30 ~40%: **not met** (0.05).
+2. Probe r rises with the copying rate ~85%: **not met** (0.15, 0.22, 0.05).
+3. C1 at least 20 established ~20%: **not met** (0).
+4. C1 above S1 (p < 0.05) ~40%: **not met** (no difference).
+5. C1X at most 2 ~85%: **met** (0).
+6. E1 at most 5 ~85%: **not met** (35).
+
+Only one of six was met. Prediction 6 missed far, in the other direction. The probe results were seen while the
+emergence runs were going; they changed none of the registered tests.
+
+**Reading.**
+- **Registered reading of C1:** no detectable improvement over S1. The probe's relatedness for C1 did not reach 0.30.
+- **Neutral copying:**
+  - It did not bring arising back at any of the three rates.
+  - It raised the probe's relatedness to 0.15-0.22 at the two lower rates, but only to 0.05 at p 1.0.
+  - One plausible reason for the fall at p 1.0, not tested: all individuals copy from the same state at once, so
+    the pair whose genes are copied also changes in the same step.
+  - Selection on weak helping stayed negative at every rate (-5.9, -12.8 and -16.9, against -7.9 without copying):
+    less negative at the lowest rate, more negative at the two higher ones.
+  - The paper analogy (a copy counts like a birth beside the parent) asked for about 1.1 copies per individual-state
+    for relatedness 0.3. C1 reached 0.95, a little below that, so the threshold itself was not tested; but the
+    analogy predicted the pattern poorly (relatedness fell, not rose, from p 0.5 to 1.0).
+- **Copying the richer neighbour (E1):**
+  - Arising came back in part (35 of 200, against 0 without copying and 75 in rung 17c's own runs), with copies at
+    0.13 per individual-state: about the birth rate implied by background death of 0.1 per state (births were not
+    counted in this set).
+  - The probe's relatedness was only 0.07. So low relatedness in the weak-helping probe did not rule out arising.
+    Relatedness during the emergence runs was not measured: whether like came to sit next to like there, for
+    example in the runs that succeeded, is not known.
+  - Weak helping was favoured in the probe (+13, three times rung 17c's +4.4).
+  - This is a selection process of its own: genes spread when their carriers hold more energy.
+  - One plausible reading, not tested: with standing intact, a helper in good standing receives more help than it
+    gives, carries more energy, and is copied.
+  - Not tested: whether helpers in fact carried more energy, and whether standing is needed under E1 (the set has no
+    E1 arm with standing shuffled).
+- **Against the paper check:** note 4b expected copying by energy to work against helpers while they are rare, drawing
+  on Ohtsuki et al.'s graph models (b / c > k + 2 for imitation, weak selection, regular graphs). Here help is worth 3
+  times its cost with about 2.6 occupied neighbours, and yet weak helping was favoured. Putting 2.6 into that bar is only
+  a heuristic: the grid differs in its copying rule (a comparison of carried energy), in standing, and in its changing
+  neighbourhoods and numbers. The result goes against the note's expectation; it is not a counterexample to Ohtsuki et
+  al.'s result.
+- **For entry check 11:** E1 challenges the check but does not refute it. In this one world, low relatedness in the
+  probe did not rule out arising when copying followed energy; whether like came to sit next to like during those
+  runs is not known.
+- **Limits:**
+  - one world and one horizon;
+  - one rate and one rule for E1;
+  - no E1 control with standing shuffled;
+  - relatedness only from the probe;
+  - a diagnostic, not a level test.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -646,6 +744,12 @@ Reading (band fixed before the run: 38 or more):
   moved. Three of four registered predictions met; "fewer than rung 17c" (~50%) was not (no loss at all). Level 3
   from it stays ~5%, PredPreyGrass level 1 ~0.7%: it narrows the factor to the clustering of like traits, which a
   PredPreyGrass design would have to produce, but gives no design.
+- **Copying (section 3i), proposal (2026-12-27):** in the paper check (like_with_like_in_ppg section 6) a clear answer
+  ~60%; registered predictions 20-85%, one of six met. **Outcome:** a clear answer for neutral copying (no help to
+  arising), and an unexpected one for copying the richer neighbour (35 of 200; at most 5 predicted at ~85%). The
+  predictions were too pessimistic about payoff-biased copying and too optimistic about neutral copying raising
+  relatedness. Level 3 from it ~5%, unchanged, and PredPreyGrass level 1 ~0.7%, unchanged: it points to a possible second route
+  in the grid, but the route is untested without standing and in PredPreyGrass.
 
 ## Review
 

@@ -10,7 +10,7 @@ levers considered, only a change in how predators move or live together (home ra
 line (the user's approval needed; the stop of 2026-12-14 holds) with its own problems, listed below. **Copying of neighbours (section 4b, 2026-12-27):** the
 imitation test of the IR grid (rung 17b) does not directly test this; under a rough analogy, copying would need high rates to reach 0.3
 (about 1.5-1.6 times the birth rate in the discrete base world, 20-30 times in the continuous one), and in one graph model (Ohtsuki et al. 2006)
-payoff-biased copying adds local competition of its own.
+payoff-biased copying adds local competition of its own. **Grid test (2026-12-27, [`../why_arising_fails/README.md`](../why_arising_fails/README.md) section 3i):** in rung 17c's world with newborns mixed, neutral copying did not bring arising back (0 of 200 at each rate; the relatedness it gave stayed at 0.05-0.22, below the analogy's forecast), while copying only a richer neighbour did in part (35 of 200) at a probe relatedness of only 0.07 (not measured during those runs), against this section's expectation.
 
 ## 1. What is known
 
@@ -176,6 +176,11 @@ clustering came before helping.
   favourable benefit-to-cost ratio or additional protection; whether that holds in PredPreyGrass is not shown.
 - Any test (for example, in rung 17c's grid with newborns moved anywhere, plus neutral copying of a neighbour at rates
   around 1 per state) is a new probe and needs the user's approval; the why_arising_fails probe is closed.
+- **Tested in the grid afterwards (2026-12-27, why_arising_fails section 3i):** the analogy predicted the pattern poorly
+  (neutral copying at 0.95 per individual-state, a little below the 1.1 it asked for, gave relatedness 0.05, and no
+  arising), and the
+  expectation that copying by energy works against rare helpers did not hold either (35 of 200 established, weak
+  helping favoured in the probe). The second finding was not predicted (at most 5 at ~85%).
 
 ## 5. What this does not show
 
@@ -202,6 +207,9 @@ counted per episode).
   model payoff-biased copying adds local competition. Forecasts kept, not updated quantitatively: PredPreyGrass level 1
   ~0.7% and level 3 ~3% (no PredPreyGrass world was run, and the copying rate needed in the discrete world, about 1.5
   times the birth rate, is within reach of a design, so the note neither opens nor closes the route).
+- **Grid test of copying (why_arising_fails section 3i):** outcome in that note. Payoff-biased copying brought arising back in part
+  there at low probe relatedness; level forecasts unchanged (PredPreyGrass level 1 ~0.7%, level 3 ~3%) until the route is
+  checked without standing and in a PredPreyGrass world.
 
 ## Review
 
