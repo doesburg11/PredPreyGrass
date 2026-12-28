@@ -210,8 +210,13 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
       in 80 when newborns were moved but traded cells only with their like; the bar of 0.3 belongs to that world. Route b
       (sections 3i-3j, one copy rule at one rate, newborns mixed): with copying of a richer neighbour, helping was
       established in 35 of 200 runs at a sampled relatedness of about 0.08 while helping was rare, against 0 of 200
-      without copying, 0 with copying a random neighbour and 0 with standing shuffled; why weak helping paid there is not
-      known. Not tested elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200 (continuous) and
+      without copying, 0 with copying a random neighbour and 0 with standing shuffled. Caution (added 2026-12-28,
+      sections 3l-3m): the copy rule must not reward paying the cost itself. In the grid it compared energy kept after
+      births paid in lumps (4 per birth, food in lumps of 8), so the cost of helping could make a helper look richer by
+      costing it a birth; 62% of the copying gain was credited to such payers (a correlation). With the rule comparing the
+      store before births, helping was established in 13 of 200 runs at the same nominal copy probability and 0 of 200 at
+      a quarter of it, against 35 (the realised copy rates changed too; their parts not separated). Check what the copy
+      signal compares in the first screen. Not tested elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200 (continuous) and
       0.24-0.28 among Moore neighbours and 0.16-0.19 within 4 cells (discrete); neither has copying.
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
