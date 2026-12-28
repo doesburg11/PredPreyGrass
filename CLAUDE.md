@@ -218,8 +218,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
       a quarter of it, against 35. The realised copy rates changed too. With the overall rate matched (section 3n, a
       follow-up check on the same seeds), at about 0.13 copies per individual-step the store-before-births rule gave 2 of
       200 against 35 for the old rule (paired p about 2e-9); at about 0.055, 0 against 2 (p 0.5, too few to tell them
-      apart). Copy timing and who copies whom were not matched. Check what the copy
-      signal compares in the first screen. Not tested elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200 (continuous) and
+      apart). Copy timing and who copies whom were not matched. Route b closed 2026-12-28 (note section 3o): in the grid
+      it gives at most weak, model-specific evidence that helping itself pays. Check what the copy signal compares in
+      the first screen. Not tested elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200 (continuous) and
       0.24-0.28 among Moore neighbours and 0.16-0.19 within 4 cells (discrete); neither has copying.
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
