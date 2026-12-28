@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -42,6 +42,10 @@ times its cost by assumption):
   neighbours during the runs stayed at about 0.08 while helping was rare (0.44 in rung 17c's own runs; section 3j). So
   in this world arising from none was seen by two routes, like next to like or copying a richer neighbour, and in the
   tests run only with standing intact.
+- **A candidate reason for route b (paper, section 3k, 2026-12-28):** food comes in lumps of 8 and births cost 4
+  each, so a small cost of helping often turns a fed helper's second birth into 3 to 4 units of carried energy, and
+  the copy rule compares carried energy. A rough count does not settle whether this outweighs the lost birth, and it
+  was not measured. If it holds, route b partly rewards paying a cost rather than the help given.
 - **Selection among weak helpers was a poor guide to arising.** Across the four worlds its sign followed the
   relatedness of neighbours (sections 1-3), but in rung 17c's world weak help was still favoured at 5% and 10% mixed,
   where establishment had already fallen to 57% and 21% (section 3g).
@@ -698,6 +702,115 @@ registered.
   - a diagnostic, not a level test;
   - help is worth 3 times its cost by assumption.
 
+## 3k. Paper check: why weak helping can pay when the richer neighbour is copied (2026-12-28)
+
+**Why.** Asked for by the user on 2026-12-28, after section 3j. With standing shuffled and newborns mixed, the probe
+still favoured weak helping under copying of the richer neighbour (+12.5), while without copying it was disfavoured
+(-8.9) and with neutral copying more so (-18.3). Paper only: the model's rules were read and worked through by hand.
+No runs and no new code. Code read: EvolvedCooperation
+`ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails/model_swap.py`
+(`generation_sp`, `located_catch`, `play_sp`, `imitate`, the copy call in `run_sp`), with the settings of
+`probe.kw_17c_copy`.
+
+**The rules that matter** (rung 17c's world, settings as in the probe):
+- **Food comes in lumps:** 40 catches of 8 units fall on random cells each state (320 units), a catch is kept only on
+  an empty-stock cell, and an individual eats its cell's whole stock. So in a state an individual eats 0 or 8. With
+  about 96 individuals, on average at most about 0.42 of them eat in a state (320 units a state; stock left on cells
+  nobody visits stays, so in a single state more can eat).
+- **The store:** at the start of a state it is the food eaten plus half the energy carried from the last state
+  (lam 0.5). Help is paid from it during play: 10 rounds, each individual is donor once per round to a random occupied
+  neighbour (no turn without one), a help costs 0.1 and gives the receiver 0.3 (`store[i] -= c / k`,
+  `store[j] += b / k`). A helper with help gene G therefore pays about G per state on average (less when it has no
+  neighbour, consults and refuses, or cannot afford it; in a single state anything from 0 to 1).
+- **Births in lumps of 4:** after play, an individual with a store below 1 starves. Each individual's budget is
+  floor(store / 4) births at 4 units each; births are drawn from these budgets (also by individuals that then die by
+  background risk) up to the free cells after survival. With about 96 alive at least about 220 cells are free, against
+  about 2 births per fed individual, so I assume (not checked) that all budgeted births are funded. Newborns start
+  with 0 energy.
+- **What is carried:** survivors carry the store left after paying for their funded births, so carried energy is the
+  store minus 4 per funded birth.
+- **The copy step** (rung 17b's rule, after births, placement and movement): each individual looks at one random
+  occupied neighbour. If that neighbour carries more energy, it copies the neighbour's genes with probability
+  min(1, difference / 4). So copying compares energy carried after births, not births.
+
+**Step 1: a small cost turns a birth into carried energy.** Take a fed individual whose carried energy from the last
+state is below 2 (it then brings in h = half of that, below 1). I assume this is the common case: a fed individual
+that keeps both births carries h plus help received minus help paid, mostly below 2; this was not measured. Its store is 8 + h, so it
+pays for 2 births and carries h.
+- If it pays a cost x per state and h is below x, its store falls below 8. It then pays for 1 birth and carries
+  4 + h - x, about 3 to 4, instead of 0 to 1.
+- If h is above x, it still has 2 births and carries x less.
+- With h spread evenly over [0, 1), x up to 1, no help received and all budgeted births funded: births fall by x per
+  fed state, and the mean energy carried rises from 0.5 to 0.5 + 3x.
+  The energy balances: x paid, 4x not spent on births, 3x more carried.
+- Help received works the other way round. For an individual that keeps both births it adds a birth only if it
+  brings the store to 12, which at weak help (a few tenths per state) seems rare; for one whose cost took it below 8
+  it can restore the second birth. Help received partly offsets the effect above (not measured).
+
+**Step 2: carried energy is what copying rewards, and it also keeps an individual alive.**
+- **Copying:** an individual carrying 3 to 4 is copied by a poorer neighbour that picks it with probability about
+  (3 to 4 - the neighbour's energy) / 4. A newborn with 0 energy picking it copies it with probability about 0.75 to 1. One
+  carrying 0 to 1 is seldom copied and itself copies richer neighbours. As a rough count:
+  - each individual is picked by about one neighbour per state (about 2.6 occupied neighbours, each picking one of its
+    own about 2.6);
+  - so, in a neighbourhood where picks are about even and the min(1, ...) limit does not bind, one more unit carried
+    adds about a quarter of a copy per state: fewer copies lost, more gained. Neighbourhoods are uneven, and a copy
+    between individuals with the same genes changes nothing, so this is an order of magnitude only.
+  - At x per state, that is of the order of 3x / 4 copies gained per fed state, against x births lost.
+- **Survival:** in a state without food, an individual starves unless half its carried energy plus help received,
+  minus help paid, reaches 1. At weak help and little help received, one carrying 0 to 1 starves and one carrying 3
+  to 4 escapes starvation (background death still applies); enough net help received or paid can change either. A newborn that is not fed in its first state starves unless help received
+  reaches 1.
+- So the lost birth buys two things: more copies (of the order of 0.75 per unit of cost in a fed state), and escape
+  from starvation in the next state without food.
+
+**Step 3: what this does and does not explain.**
+- **Consistent with the probe signs.**
+  - Without copying, the survival part acts alongside births and help given and received, and weak helping was
+    disfavoured (-7.9 and -8.9 with newborns mixed).
+  - Copying the richer neighbour adds the copy part, and it was favoured (+13.9 intact, +12.5 shuffled).
+  - The copy rule ignores standing, and the copy part comes from the paying helper's own carried energy. Standing can
+    still change who pays and who receives, so it is not independent of standing; the close T and X values in the
+    probe are consistent with a small role for standing among weak helpers, and do not show it.
+- **The rough count does not settle the sign.** Copies gained of the order of 0.75 per unit of cost, against 1 birth
+  lost, cannot be compared at this precision. The other terms all have uncertain size:
+  - what a birth is worth against a copy is not known: newborns often copy a richer neighbour before they first eat,
+    and starve unless fed in their first state, but copied adults also die and are copied over;
+  - surviving a state without food is worth something;
+  - help paid in states without food lowers carried energy and raises the risk of starving;
+  - help given makes neighbours richer, and the helper may then copy a richer neighbour.
+  So this is a candidate mechanism found in the rules, not a measured cause.
+- **Why standing may matter for stronger help** (a reading, not tested). In the paper example the copy part grows with the
+  cost paid up to about 1 per state (whether it does in the runs is not known). The last term above grows with help given: a helper that also helps defectors makes them carry
+  more, and then copies them. With standing intact, a strict helper refuses those seen in bad standing, which limits
+  this. That fits help gene values staying at 0.2 to 0.43 with standing shuffled, and rising beyond 0.5 only with it
+  intact (section 3j), but none of it was measured.
+- **Why neutral copying hurt helping (-17 to -18) is not explained here.**
+
+**Relation to the entry checks.** This is the lumpy-births case of entry check 10 (PredPreyGrass `CLAUDE.md` section 3):
+the same small cost costs a whole birth in some fed states and no birth (only carried energy) in others. Here the
+birth not paid for stays as carried energy, and copying compares carried energy. Route b of entry check 11 may therefore depend on this
+mismatch between what copying compares and what reproduction counts, more than on copying as such.
+- This suggests (not tested) that a PredPreyGrass design using route b should first check what the copy rule compares
+  and how a cost shifts it.
+- The effect needs both: a cost that can push a store below a threshold for a funded birth, and a copy rule that
+  rewards the energy then kept. Where a design has both, a cost could make the payer look richer there too: a reward
+  for paying, not for the help given.
+
+**What would test it** (no run proposed here; the folder was reopened only for sets copy and copyx): a read-only
+replay of E1X runs recording, per state and by help gene, the share of fed individuals whose cost took them from
+2 births to 1, carried energy after births, copies made and copies received. A sharper test is a copy of the model in
+which copying compares the store before births, or births in the last state, instead of carried energy. If the
+mechanism carries much of the effect, the probe gradient of E1X should fall there, perhaps below zero; the other
+terms above could keep it positive.
+
+**Limits:**
+- paper only;
+- one world;
+- h assumed spread evenly over [0, 1);
+- the copy count is rough (it ignores the min(1, ...) cap and the changing neighbourhoods);
+- the share of individuals fed, newborns' copying and states without food were not measured.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -831,6 +944,13 @@ registered.
   was wrong. Level 3 itself (cooperation rises from a rare start, clearly above a control) was not tested: this is a
   diagnostic with an assumed benefit. PredPreyGrass level 1 (cooperation starting rare arises and lasts while defectors
   keep arising) stays ~0.7%. The route was seen only with standing intact, which PredPreyGrass lines have not kept.
+
+- **Paper check of route b (section 3k), proposal (2026-12-28):** a clear explanation ~50%; level 3 (cooperation rises
+  from a rare start, clearly above a control) from it ~5%. **Outcome:** partly met. A candidate mechanism was found
+  in the rules: births in lumps of 4 turn a small cost into carried energy, which copying compares. But a rough count
+  does not settle its sign, and it was not measured. Level 3 from it ~5%, unchanged; PredPreyGrass level 1 (cooperation
+  starting rare arises and lasts while defectors keep arising) stays ~0.7%. If the mechanism holds, route b is
+  weaker evidence for cooperation than it looked: it would partly reward paying a cost, not the help given.
 
 ## Review
 
