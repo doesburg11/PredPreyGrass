@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** **Measured 2026-12-28 (section 3l, read-only replays of the stored runs): consistent with the candidate; with standing shuffled the copy channel added +17.7 to the probe's gradient against -5.1 from births, 62% of it credited to sources that had lost a birth to net help.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -45,7 +45,11 @@ times its cost by assumption):
 - **A candidate reason for route b (paper, section 3k, 2026-12-28):** food comes in lumps of 8 and births cost 4
   each, so a small cost of helping often turns a fed helper's second birth into 3 to 4 units of carried energy, and
   the copy rule compares carried energy. A rough count does not settle whether this outweighs the lost birth, and it
-  was not measured. If it holds, route b partly rewards paying a cost rather than the help given.
+  was not measured. If it holds, route b partly rewards paying a cost rather than the help given. **Measured in the
+  stored runs (section 3l):** consistent with it. A fifth of fed individuals lost a birth to net help, and losing one
+  rose with the help gene. In the probe, copying added more to the help gene than births took away (+17.7 against
+  -5.1 with standing shuffled), and about 60% of the copying gain came from copies of such individuals (credited by a
+  rule). Correlations, not an intervention.
 - **Selection among weak helpers was a poor guide to arising.** Across the four worlds its sign followed the
   relatedness of neighbours (sections 1-3), but in rung 17c's world weak help was still favoured at 5% and 10% mixed,
   where establishment had already fallen to 57% and 21% (section 3g).
@@ -811,6 +815,95 @@ terms above could keep it positive.
 - the copy count is rough (it ignores the min(1, ...) cap and the changing neighbourhoods);
 - the share of individuals fed, newborns' copying and states without food were not measured.
 
+## 3l. Measuring the lumpy-births candidate in the stored runs (set "mech", 2026-12-28)
+
+**Why.** Asked for by the user on 2026-12-28, after the paper check of section 3k. That check found a candidate reason
+in the rules, but a rough count could not say whether it outweighs the lost birth.
+
+**What was done.** Read only: no model was changed and no random number was added.
+- **Recording:** inside each worker, three of the model's functions were wrapped to record, per state and individual:
+  food eaten, the store before and after play, births, energy kept after births, and copies made and received.
+- **Replays:**
+  - the probe of section 3j (`copyx`), standing intact (T) and shuffled (X), 200 seeds each;
+  - the 200 runs with standing shuffled (E1X), split by the mean help gene at play.
+- **Gate:** all 400 probe rows and all 200 E1X rows equalled the stored ones exactly. The measurement's own checks
+  held: food only 0 or 8, every changed copy matched to a source, and the parts of the copy channel summed to it.
+- **Predictions** were written before the run (EvolvedCooperation commit 4e16a95), after one test seed had been looked
+  at.
+- **Code and data:** EvolvedCooperation `.../diag_why_arising_fails/measure_copy.py` and `analyse_mech.py`, output
+  `data/measure_copy.json` and `data/measure_copy_analysis.json`. Run time 31 minutes, 12.1 CPU-hours.
+
+**Results (probe; per unit of help gene; mean over seeds, SE in brackets).**
+
+| | Standing intact (T) | Standing shuffled (X) |
+|---|---|---|
+| Fed individuals who lost a birth to net help | 21% | 21% |
+| Slope of losing a birth, among the fed | 1.31 (0.03) | 1.25 (0.03) |
+| Slope of births, among the fed | -1.31 (0.03) | -1.25 (0.03) |
+| Slope of energy kept after births, among the fed | 6.1 (0.1) | 5.5 (0.1) |
+| Slope of starving, among the unfed | -0.52 (0.01) | -0.48 (0.01) |
+| Slope of copies received, survivors | 0.70 (0.04) | 0.71 (0.04) |
+| Change in the mean gene: births channel | -5.3 (1.1) | -5.1 (1.0) |
+| Change in the mean gene: copy channel | +19.1 (0.9) | +17.7 (0.9) |
+| Probe gradient (last 10 states; the channels sum over all 400) | +13.9 | +12.5 |
+| Share of the copy channel credited to sources that lost a birth | 60% | 62% |
+
+- **Channels:** the change in the mean gene in gradient units, split into births (births, starvation and deaths)
+  and copying.
+- **Credit:** a copy is credited to the richer neighbours whose genes the copier took. About a fifth of the copy channel
+  came from copies with more than one such neighbour.
+- **Checks on assumptions in 3k:**
+  - the free-space cap on births never bound;
+  - help received almost never added a birth to a fed individual (31 times in about 5.4 million);
+  - about three quarters of the copies were made by newborns.
+
+**E1X runs (standing shuffled, from no helping), per run:**
+- **While helping was rare** (mean gene below 0.2): the same pattern.
+  - Slope of losing a birth 0.83 (SE 0.004); slope of energy kept 3.5 (SE 0.02).
+  - The copy channel added +2.0 to the mean gene and the births channel took away 0.5.
+- **While helping was higher** (mean gene at play 0.2 or more; in these runs the 1,000-state mean never passed 0.425):
+  the effect per unit of gene was about half.
+  - Slope of losing a birth 0.44; slope of energy kept 1.5.
+  - The two channels about cancelled: copy +2.2, births -2.2.
+  - This was looked at after the run, not registered. It is consistent with the help gene levelling off at 0.2 to
+    0.43 there (section 3j), but does not show why.
+
+**Predictions** (written before the run; probe X arm unless stated). All six met:
+
+| | Prediction | Chance | Outcome |
+|---|---|---|---|
+| m1 | births channel below 0 and copy channel above 0, each beyond 2 SE | ~70% | met (-5.1, +17.7) |
+| m2 | slope of losing a birth on the gene above 0, beyond 3 SE | ~90% | met (1.25, 50 SE) |
+| m3 | slope of energy kept on the gene above 0, beyond 3 SE | ~85% | met (5.5, 45 SE) |
+| m4 | copy channel summed over seeds above 0, and more than half of it from sources that lost a birth | ~55% | met (62%) |
+| m5 | free-space cap binds in under 1% of states, in each probe arm and in E1X | ~85% | met (never) |
+| m6 | E1X while helping was rare: both slopes above 0 beyond 3 SE, copy channel above 0 beyond 2 SE | ~60% | met |
+
+**Reading** (as registered): the measurement is consistent with the candidate carrying much of the copy channel,
+under the attribution rule.
+- In these runs a small cost of helping often took a fed helper from 2 births to 1. The birth not paid for stayed as
+  kept energy, and richer neighbours were copied.
+- Copying added more to the help gene than births took away. With standing intact the numbers were about the same.
+- **Not shown:**
+  - that the lost births cause the copies: an intervention would be needed, for example copying that compares the
+    store before births;
+  - what carries the other 40% of the copy channel;
+  - why standing mattered for helping to become established (section 3j).
+- **For the goal:** if this reading holds, route b is weaker evidence for cooperation in this world than it looked.
+  - The numbers fit the reading that paying the cost, by making the payer look richer to the copy rule, carried much
+    of the copying gain. The 62% is a net share credited by a rule; the measurement cannot separate this from other
+    benefits of helping that go with the same individuals.
+  - A PredPreyGrass design that relies on copying by success would first have to check what its copy rule compares
+    (entry check 10's lumpy births).
+
+**Limits:**
+- one world;
+- one copy rule at one rate;
+- the source of a copy is credited by a rule;
+- correlations within states, not an intervention;
+- help is worth 3 times its cost by assumption;
+- a diagnostic, not a level test.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -951,6 +1044,12 @@ terms above could keep it positive.
   does not settle its sign, and it was not measured. Level 3 from it ~5%, unchanged; PredPreyGrass level 1 (cooperation
   starting rare arises and lasts while defectors keep arising) stays ~0.7%. If the mechanism holds, route b is
   weaker evidence for cooperation than it looked: it would partly reward paying a cost, not the help given.
+
+- **Measurement of the candidate (section 3l), proposal (2026-12-28):** a clear measurement ~75%; level 3 from it ~5%.
+  Registered predictions 55-90%, all six met. **Outcome:** a clear measurement, consistent with the candidate. Level 3
+  (cooperation rises from a rare start, clearly above a control) from this route ~3%, down from ~5%: the numbers fit
+  the reading that the route partly rewards paying rather than helping. PredPreyGrass level 1 (cooperation starting rare arises and lasts
+  while defectors keep arising) stays ~0.7%.
 
 ## Review
 
