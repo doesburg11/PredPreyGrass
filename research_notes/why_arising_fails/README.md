@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** **Measured 2026-12-28 (section 3l, read-only replays of the stored runs): consistent with the candidate; with standing shuffled the copy channel added +17.7 to the probe's gradient against -5.1 from births, 62% of it credited to sources that had lost a birth to net help.** **Intervention, 2026-12-28 (section 3m): with copying that compares the store before births, helping was established in 13 of 200 runs at E1's copy probability and 0 of 200 at probability 0.25, against 35 of 200 (reduced in both arms, as registered).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** **Measured 2026-12-28 (section 3l, read-only replays of the stored runs): consistent with the candidate; with standing shuffled the copy channel added +17.7 to the probe's gradient against -5.1 from births, 62% of it credited to sources that had lost a birth to net help.** **Intervention, 2026-12-28 (section 3m): with copying that compares the store before births, helping was established in 13 of 200 runs at E1's copy probability and 0 of 200 at probability 0.25, against 35 of 200 (reduced in both arms, as registered).** **At matched copy rates (section 3n): at E1's copy rate the store-before-births signal gave 2 of 200 against 35; at the low rate both gave almost none (2 and 0); reading split.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -995,6 +995,81 @@ had 13.
 **Limits:** one world; one copy rule; two probabilities; help worth 3 times its cost by assumption; a diagnostic, not
 a level test.
 
+## 3n. The two copy signals at each other's copy rates (set "rate", 2026-12-28)
+
+**Why.** Asked for by the user on 2026-12-28, after section 3m: in set "pre" each new arm changed the realised copy
+rate as well as the copy signal, so the two could not be told apart.
+
+**What was done.** Only the copy probability p changed. Each signal ran at the other's realised whole-run copy rate:
+- **old signal** (energy kept after births, E1's rule) at the rate of "pre" at p 0.25 (0.0547 copies per
+  individual-state);
+- **new signal** (store before births) at E1's rate (0.127).
+- **Choice of p:** fixed before any test run, inside the same job. A calibration on other seeds (2200-2219, full runs)
+  gave each signal's rate at two values of p; p was read off the straight line through them. The old signal's p was
+  extrapolated (0.56, from 0.35 and 0.5), the new signal's interpolated (0.57, from 0.45 and 0.65). Then 200 runs each
+  on seeds 2000-2199, compared paired by seed with the stored runs (exact McNemar).
+- **Registered before the run** (EvolvedCooperation commit a164bf9), after a Codex design review and a targeted
+  re-review.
+- **Caveats in the design:** the match is of the aggregate rate only. When copying happens, who copies whom and the
+  direct effect of p are not matched. The targets came from stored runs on the same seeds, whose outcomes were known,
+  so the p-values are those of a follow-up diagnostic, not independent confirmation.
+- 25.1 CPU-hours; systemd unit `ir-rate-emerge`; analysis `analyse_rate.py`, output
+  `data/emerge_swap_rate_analysis.json`; valid.
+
+**Results** (established of 200 runs; copies per individual-state over whole runs):
+
+| Copy rate | Old signal (energy kept after births) | New signal (store before births) | Paired test |
+|---|---|---|---|
+| about 0.055 | **2** (p 0.56, this set; rate 0.057, +3.5% off target) | **0** (p 0.25, set "pre") | 2 vs 0, p = 0.5 |
+| about 0.127 | **35** (p 1.0, E1) | **2** (p 0.57, this set; rate 0.128, +1% off target) | 34 vs 1, p ≈ 2e-9 |
+| about 0.233 | not reachable (p would exceed 1) | 13 (p 1.0, set "pre") | |
+
+- Both test arms were matched (within 20% of their targets). First rises: 40 (old signal, p 0.56) and 13 (new
+  signal, p 0.57). No run died out.
+- **Calibration** (20 seeds each, not tested): no run established at any of the four calibration values.
+- **Secondary comparisons:**
+  - old signal at p 0.56 against E1: 2 vs 35, p ≈ 1e-8;
+  - new signal at p 0.57 against p 1.0: 2 vs 13, p ≈ 0.007;
+  - new signal at p 0.57 against p 0.25: 2 vs 0, p = 0.5.
+
+**Predictions** (written before the run):
+
+| | Prediction | Chance | Outcome |
+|---|---|---|---|
+| 1a | old signal's arm matched | ~75% | met (+3.5%) |
+| 1b | new signal's arm matched | ~80% | met (+1%) |
+| 2 | old signal above P0.25, p < 0.01 | ~65% | **not met** (2 vs 0) |
+| 3 | E1 above the new signal at E1's rate, p < 0.01 | ~75% | met |
+| 4 | new signal at E1's rate at most 10 | ~65% | met (2) |
+| 5 | old signal at the low rate below E1, p < 0.05 | ~55% | met (2 vs 35) |
+| 6 | reading "both persisted" | ~50% | **not met** |
+
+**Reading** (as registered): **split.** No difference was shown in the low-rate pair; in the high-rate pair the
+difference persisted.
+- **High-rate pair:** at similar aggregate copy rates (about 0.127), the old signal gave 35 established runs and the
+  new one 2. Matching the aggregate rate did not remove the difference there. This is consistent with the copy signal
+  mattering beyond the aggregate rate.
+- **Low-rate pair:** both signals gave almost none (2 and 0). This pair is near a floor: it cannot distinguish a
+  rate-only explanation of set "pre"'s 0 at p 0.25 from an additional effect of the signal.
+- **Under both signals establishment rose steeply as p increased:**
+  - old signal: 2 at a rate of 0.057, 35 at 0.127;
+  - new signal: 0 at 0.055, 2 at 0.128, 13 at 0.233.
+  So set "pre"'s 13 at p 1.0 came at almost twice E1's copy rate.
+- **Not separated:** when copying happens, who copies whom, the direct effect of p, and births lost to helping as
+  against other births.
+- **For the goal:** in this world establishment was sensitive to both the overall copy rate and the copy signal: at
+  about E1's rate, with a birth no longer counted against the parent in the signal, it went from 35 to 2 of 200.
+  Together with section 3l, this is consistent with some of route b's apparent copying gain going with copying that
+  compares energy kept after births. Because the 62% credited share is a correlation and the copying dynamics were not
+  matched, these results do not show how much; they do weaken route b as evidence that helping itself pays.
+
+**Limits:**
+- one world and one copy rule shape;
+- aggregate rates matched, nothing finer;
+- the old signal could not be run at the new signal's highest rate;
+- help worth 3 times its cost by assumption;
+- a diagnostic, not a level test.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -1149,6 +1224,13 @@ a level test.
   the copy signal, most established runs went (copy rates changed too). PredPreyGrass level 1 (cooperation starting rare arises and lasts while
   defectors keep arising) stays ~0.7%.
 
+- **The two signals at matched copy rates (section 3n), proposal (2026-12-28):** a clear answer ~65%; level 3 from
+  route b stays ~2%. Registered predictions 50-80%, five of seven met (the old signal above P0.25 and "both persisted"
+  not met). **Outcome:** a clear answer at E1's rate (35 against 2), none at the low rate (a floor). Level 3
+  (cooperation rises from a rare start, clearly above a control) from route b ~1.5%, down from ~2%: at a similar
+  aggregate copy rate, helping hardly arose once births no longer counted in the copy signal. PredPreyGrass level 1
+  (cooperation starting rare arises and lasts while defectors keep arising) stays ~0.7%.
+
 ## Review
 
 - **Tests:** 5 pass (exit 0): neighbour counts on a hand-made grid and across the torus edge, the within-state slope
@@ -1282,3 +1364,21 @@ a level test.
   correlation; "same copy probability" became nominal, with realised rates changed; "substantial sensitivity to how
   births are charged" became sensitivity to the copy signal and the copy rate that changed with it, parts not
   identified; the goal line no longer says route b "looks in large part like" rewarding the cost.
+- **Codex, review of the set "rate" design before the run** (gpt-6.3-astra, medium, 2026-12-28;
+  `data/codex_review_rate_design.txt`). Taken before the run: a bug if a chosen p equalled a calibration p (arms of the
+  same name mixed); readings per pair instead of a low-pair-only reading (the "at most 10" bar was redundant against 0);
+  the design described as a comparison at similar aggregate rates, not a clean separation; targets from the test seeds'
+  own history stated; interpolated, extrapolated or clipped p and the relative rate differences reported; predictions 2
+  and 3 scored as written, with eligibility reported. Targeted re-review (`data/codex_rereview_rate_design.txt`): a
+  significant reversal got its own reading; stricter checks of the stored comparators and the calibration record;
+  "clipped" judged on the unrounded p. 56 tests pass (exit 0).
+- **Codex, results review of set "rate"** (gpt-6.3-astra, medium, 2026-12-28; `data/codex_review_rate_results.txt`).
+  Reading and prediction scoring confirmed. Taken: the low-rate pair "cannot distinguish" a rate-only explanation
+  (instead of "consistent with the rate alone"); "rose as p increased"; "similar aggregate rates"; who copies whom
+  added to what is not matched; the p-values called a follow-up diagnostic; the secondary comparison of p 0.57 against
+  p 0.25 added.
+- **Codex, wording review of set "rate"** (gpt-reserve, medium, 2026-12-28; `data/codex_review_rate_wording.txt`), of
+  the site sentence, the ladder README sentence and the note's goal line. Numbers confirmed. Taken: the rise with the
+  copy rate stated as a pattern in these runs, not an isolated effect; "consistent with a difference between the copy
+  signals at the higher rate, not isolated"; the goal line no longer says route b "needs" both or that "much of" it went
+  with the birth-counting signal.
