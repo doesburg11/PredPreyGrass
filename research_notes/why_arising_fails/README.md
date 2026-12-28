@@ -10,7 +10,7 @@ already enough to stop it almost entirely (1 of 200; section 3f); with 5% and 10
 so the count fell below half of rung 17c's between neighbour relatedness 0.35 and 0.27 (section 3g). When newborns
 were moved just as far but only into the cell of the individual most like them (strategy and genes kept on the map),
 helping became established in 80 of 200 runs, about as without any swap (section 3h): in this world the loss was
-associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** **Measured 2026-12-28 (section 3l, read-only replays of the stored runs): consistent with the candidate; with standing shuffled the copy channel added +17.7 to the probe's gradient against -5.1 from births, 62% of it credited to sources that had lost a birth to net help.** **Intervention, 2026-12-28 (section 3m): with copying that compares the store before births, helping was established in 13 of 200 runs at E1's copy probability and 0 of 200 at probability 0.25, against 35 of 200 (reduced in both arms, as registered).** **At matched copy rates (section 3n): at E1's copy rate the store-before-births signal gave 2 of 200 against 35; at the low rate both gave almost none (2 and 0); reading split.** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
+associated with mixing strategies and genes over the cells, and moving individuals alone did not produce it.** **Reopened 2026-12-27 for one set (section 3i, copying a neighbour's genes with newborns mixed): neutral copying did not bring arising back (0 of 200 at each rate); copying only a neighbour that carried more energy (rung 17b's rule) did in part (35 of 200, against 0 without copying), with the probe's relatedness at only 0.07. With standing shuffled it gave 0 of 200, and relatedness of neighbours during the runs stayed at about 0.08 while helping was rare (section 3j).** **Paper check, 2026-12-28 (section 3k, no runs): a candidate reason for route b found in the rules (food in lumps of 8 and births at 4 units each turn a small cost into carried energy, which the copy rule compares); not measured, and a rough count does not settle its sign.** **Measured 2026-12-28 (section 3l, read-only replays of the stored runs): consistent with the candidate; with standing shuffled the copy channel added +17.7 to the probe's gradient against -5.1 from births, 62% of it credited to sources that had lost a birth to net help.** **Intervention, 2026-12-28 (section 3m): with copying that compares the store before births, helping was established in 13 of 200 runs at E1's copy probability and 0 of 200 at probability 0.25, against 35 of 200 (reduced in both arms, as registered).** **At matched copy rates (section 3n): at E1's copy rate the store-before-births signal gave 2 of 200 against 35; at the low rate both gave almost none (2 and 0); reading split.** **Copying route closed 2026-12-28 at the user's request, without further runs (section 3o).** Asked for by the user on 2026-12-26 (next step 2 after rung 20a). New cooperation lines stay on
 hold (PredPreyGrass `CLAUDE.md` section 6). Code and data: EvolvedCooperation
 `ecological_models/nowak_mechanisms/indirect_reciprocity/ladder/diag_why_arising_fails` (`probe.py`, `data/probe.json`,
 `data/probe_dispersal.json`, `data/probe_bands.json`, `data/probe_nokin.json`, `data/probe_swap.json`, `data/emerge_swap.json`, `data/emerge_swap_dose.json`, `data/probe_swapdose.json`, `data/emerge_swap_fine.json`, `data/probe_swapfine.json`, `data/emerge_swap_match.json`, `data/probe_swapmatch.json`, `model_swap.py`, `emerge_swap.py`, `tests/`). Follows [`../large_gain_aimed_help/README.md`](../large_gain_aimed_help/README.md)
@@ -1070,6 +1070,27 @@ difference persisted.
 - help worth 3 times its cost by assumption;
 - a diagnostic, not a level test.
 
+## 3o. The copying route closed (2026-12-28)
+
+Closed at the user's request, without further runs. What sections 3i-3n leave, in rung 17c's world with all newborns
+mixed (help worth 3 times its cost by assumption):
+- Copying the genes of a neighbour that carried more energy was associated with helping becoming established from
+  none in 35 of 200 runs; none without copying, with copying a random neighbour or with standing shuffled (3i-3j).
+- That copy rule compared energy kept after births paid in lumps. In the stored runs a crediting rule linked 62% of the copying gain to
+  sources that had lost a birth to net help (a correlation, not shown to be the cause; 3l). With the rule comparing the
+  store before births, helping was established in 13 of 200 runs at the same prescribed copy probability, at almost
+  twice the realised copy rate (0.233 against 0.127 copies per individual-step; 3m), and in 2 of 200 at the old rule's
+  realised rate, against 35 (paired McNemar, 34 against 1, p about 2e-9; 3n).
+- Reading: in this world route b gives at most weak, model-specific evidence that helping itself pays, and not a
+  clean test of it. Once the copy signal compared the store before births instead of the energy kept after them,
+  helping became established in 13 of 200 runs at the highest copy rate tried, and in 2 of 200 at the old rule's
+  rate.
+- Left open, not pursued: copy timing and who copies whom were not matched; one world, one copy rule shape.
+- For PredPreyGrass: neither of its base worlds has copying, so route b would first need copying of a neighbour's
+  traits, with the caution in entry check 11 (the copy signal must not reward paying the cost). Not proposed.
+
+Reopening needs the user's approval.
+
 ## 4. What this may mean for future designs (paper)
 
 - **In the worlds probed, weak helping was not favoured without close relatives as neighbours.**
@@ -1230,6 +1251,12 @@ difference persisted.
   (cooperation rises from a rare start, clearly above a control) from route b ~1.5%, down from ~2%: at a similar
   aggregate copy rate, helping hardly arose once births no longer counted in the copy signal. PredPreyGrass level 1
   (cooperation starting rare arises and lasts while defectors keep arising) stays ~0.7%.
+
+- **Copying route closed (section 3o, 2026-12-28):** no runs, no prediction (wording reviewed by Codex, gpt-reserve:
+  "prescribed" probability, realised rates and the paired test added, the reading limited to "at most weak,
+  model-specific evidence, not a clean test"). Level 3 (cooperation rises from a rare
+  start, clearly above a control) from route b stays ~1.5%; PredPreyGrass level 1 (cooperation starting rare arises
+  and lasts while defectors keep arising) stays ~0.7%.
 
 ## Review
 
