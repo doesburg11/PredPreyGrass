@@ -65,7 +65,7 @@ innate bias did not catch more adult deer than hunters with learning alone.
 
 **Costly cooperation has not been shown in this repository.** Where hunting together emerged, cheating did not pay;
 where cheating did pay, cooperation did not last or the test could not tell. The search was closed on 2026-12-13; the
-[conclusion](https://humanbehaviorpatterns.org/evidence-so-far#costly-cooperation-in-predpreygrass-conclusion)
+[conclusion](https://humanbehaviorpatterns.org/costly-cooperation-in-predpreygrass#conclusion)
 says what was shown, what was not, and why.
 
 ## Quick start: run a demo in under five minutes
