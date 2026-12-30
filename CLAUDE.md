@@ -179,7 +179,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 2. **Theory screen first**: a cheap CPU-only payoff or toy screen (no RL training) must
    show that cooperation can pay under the planned settings. If it fails, no training.
    Before building any new line, check the design against these eleven points (1-8 added 2026-12-13, from the comparison
-   "What wore the protection away" on human-cooperation-site, `docs/evidence-so-far.md`; 9-10 added 2026-12-25; 11 added 2026-12-26, route b added 2026-12-28). Say in the proposal which are met,
+   "What wore the protection away" on human-cooperation-site, `docs/costly-cooperation-in-predpreygrass.md`; 9-10 added 2026-12-25; 11 added 2026-12-26, route b added 2026-12-28). Say in the proposal which are met,
    unknown or missing. They are screening priorities, not proven conditions; a missing one needs a reason to go on.
    1. Cheating pays at the level of cooperation the population really reaches, not only at the best level.
    2. The ecology produces the benefit, clearly above the cost, both when cooperators are rare and when common.
@@ -284,7 +284,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   claimed in PredPreyGrass). The first alone shows cooperation is useful; only both show it can last.
 - **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
-  `docs/evidence-so-far.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
+  `docs/costly-cooperation-in-predpreygrass.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
   (2026-12-13, my decision: go on searching, with a changed environment). Three approved first screens are done and
   closed (2026-12-14; more needs my approval): `complementary_gift_screen` (gifts in the world with two foods that cannot
   replace each other: not passed; receivers gained 0.3 to 0.9 births, but meat showed no cost to the giver and fruit gifts
@@ -309,7 +309,7 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
   ran (chance of passing about 8%); run after all at my request (2026-12-15), hard stop after it. Done, not passed: as with the 200-step wait, gifts were repaid by the rough guide, but
   giving was not shown to cost anything (no dilemma shown); seasons were not shown to improve repayment. The stop holds for everything else.
-- **Forager model with non-linear food value (2026-12-16, my decision)**: after the gift lines (site: "Moved energy" on the evidence page) the
+- **Forager model with non-linear food value (2026-12-16, my decision)**: after the gift lines (site: "Moved energy" on the page Costly Cooperation in PredPreyGrass) the
   linear conversion of energy into births looks like the obstacle. Approved: a **paper comparison** of forager models (literature, EvolvedCooperation,
   the archive) where food value is strongly non-linear (food that spoils, long childhood dependency, limited storage), aiming at a design with a clear
   dilemma and a benefit produced by the ecology. In a new chat. A design or any building needs my approval after the comparison. Predicted: a suitable
