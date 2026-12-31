@@ -6,6 +6,14 @@
 (PredPreyGrass `CLAUDE.md` section 6). Building anything needs the user's approval; this note only reports. Follows
 [`../kin_help_that_saves_energy/README.md`](../kin_help_that_saves_energy/README.md), where the camp fire was first proposed.
 
+**Outcome (2026-12-31):** the user approved the step named in section 9 (hunting closer to home, in the camp fire's own model). **Not
+passed, closed**: at fuel cost 1.90 the screen's four checks held with the hunting ground drawn among 49 and among 25, and not among 9
+(helping arose in 11 of 20 runs and stayed in 17 of 20, 18 needed; mean fuel 0.29 to 0.36 against 0.47). With the own ground only, helping was
+lost. The room measured there was 3.45, 3.40, 3.32 and 0, as section 3 expected, so the room did not tell the range that failed from the two
+that held. In reported arms without following, helping stayed at every range, also on the own ground only. Registered decision: no further
+step towards camps in PredPreyGrass is proposed. Details: EvolvedCooperation `ecological_models/camp_fire_hunting_range/RESULTS.md`. The text
+below is as written before that step.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
@@ -214,6 +222,9 @@ Expected to hold 2, can be built in 1, partly 1, unknown 4, missing 2, does not 
 |---|---|---|
 | The note finds a design that meets the entry checks on paper | ~35% | **no**: as it is, PredPreyGrass falls short by a factor of 8 or more; with camps the room is 0.3 to 2.0 on borrowed numbers, four checks stay unknown and two are missing |
 | If so, level 1 in PredPreyGrass | ~8% | does not apply; nothing was built |
+
+Added 2026-12-31, the hunting range step proposed in section 9: predicted to hold at range 1 about 55%; it did not (see the outcome at the
+top). Its registered forecasts and their outcomes are in that module's RESULTS.md.
 
 New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
 room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
