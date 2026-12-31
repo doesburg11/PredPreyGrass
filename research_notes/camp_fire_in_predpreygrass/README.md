@@ -1,0 +1,261 @@
+# Can the camp fire's rule work in PredPreyGrass? A paper note (2026-12-31)
+
+**Status: paper only.** No code was written and nothing was run; the numbers are hand calculations on stored results. Asked for by the user on
+2026-12-31 ("do the paper note on the camp fire in PredPreyGrass"), after the camp fire reached level 1 with a dilemma outside PredPreyGrass
+(EvolvedCooperation `ecological_models/camp_fire_level_test`, 2026-12-31). The camp fire line is at its hard stop and the kin line is closed
+(PredPreyGrass `CLAUDE.md` section 6). Building anything needs the user's approval; this note only reports. Follows
+[`../kin_help_that_saves_energy/README.md`](../kin_help_that_saves_energy/README.md), where the camp fire was first proposed.
+
+**Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
+helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
+dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
+there, and what would a port have to add?
+
+## Short answer
+
+- **PredPreyGrass as it is (without camps): no.** The rule pays through the number of relatives that one fire warms. A camp fire predator
+  has about 9 camp-mates. A PredPreyGrass predator has on average about 0.3 predators next to it, and 2 to 2.5 within 4 cells. Counted in
+  units of the warmth one helper gives one camp-mate, the room for costly help is 3.4 in the camp fire and 0.08 to 0.4 in PredPreyGrass's
+  base world, before competition between relatives is counted; with the competition measured in the large PredPreyGrass world, about 0.05 to
+  0.15 (section 2).
+- **PredPreyGrass with camps added: not shown on paper, and not ruled out.** For a camp of 9 the room would be about 1.0 to 2.0 with the
+  relatedness and competition measured in PredPreyGrass's worlds without camps (0.3 to 2.0 over the interval of the competition measure), and up to
+  about 3 if camps turn out to concentrate relatives as they do in the camp fire and several camps share each hunting ground. Which of these
+  holds cannot be computed from stored results (section 3).
+- **Predators that move to warm camps went with less usable room.** In the camp fire, with predators that could follow warmth, helping was
+  kept only up to about two fifths of the room; trained PredPreyGrass predators would be expected to learn to follow (section 4).
+- **A port is most of the camp fire model, not one new ingredient**: resting places, warmth, newborns in the mother's camp, a world of 1,000
+  predators or more, and an inherited fuel trait (section 5).
+- **The test that gave the camp fire its level could not finish in PredPreyGrass.** By a rough scaling of measured speed, its 300 long runs
+  alone would take about 30 core-years (section 6).
+- **Outcome against the prediction** (the note finds a design that meets the entry checks on paper, about 35%): **no.** Of the eleven
+  checks, a port has 4 unknown and 2 missing. Two are expected to hold by the rule itself, 1 can be built in and 1 holds partly (none of
+  these measured); 1 does not apply (section 7).
+- **Recommendation:** no port now. If the question is taken further, the cheap step is the other way round: move the camp fire one step
+  towards PredPreyGrass (hunting closer to home), in its own fast model. That needs the user's approval (section 9).
+
+## 1. The yardstick: how much a fire may cost
+
+Write g for the warmth one full helper gives each member of its camp, itself included (in the camp fire 0.0064 energy per step, 4.3% of the
+upkeep of 0.15). Fuel costs the helper a multiple of g, called the cost. The helper gets g back from its own fire, so its net cost is
+(cost − 1) g, and with n camp-mates the others gain n g together. With r the relatedness of camp-mates and r_c the relatedness of the predators
+that compete for the same prey, help pays while it is rare if b (r − r_c) > c (1 − r_c), as in the earlier note. That gives
+
+> cost − 1 < n (r − r_c) / (1 − r_c)
+
+The right-hand side is called **the room** below: the largest net cost, in units of g, that kinship by place can repay. A dilemma needs a cost
+above 1 (the fire costs the helper more than it warms the helper), so a design needs room clearly above 0.
+
+**The camp fire's own numbers** (EvolvedCooperation `ecological_models/camp_fire_screen/data/verdict.json` and
+`ecological_models/camp_fire_level_test/RESULTS.md`):
+
+| | Value |
+|---|---|
+| Where nobody helps or follows: camp-mates, r, r_c | 9.15, 0.38, 0.015 |
+| The room there | **3.4** (so costs up to 4.4 on paper) |
+| Without following (reported arms, 5 seeds per start, not judged): mean fuel stayed at 0.46 to 0.58 at | every cost tested, up to 3.49 (net cost 2.5, 73% of the room) |
+| With following evolving: all six checks of the screen held at | costs 1.71 to 2.32 (net cost 0.7 to 1.3, 21 to 39% of the room) |
+| Below that band | the control with newborns in a random camp kept helping (cost 1.40 and 1.55) |
+| Above that band | helping collapsed (from cost 2.57, net cost 46% of the room) |
+| Level test at cost 1.90 (net cost 0.9): one helper's lineage against a neutral marker's | 9.9 times as large among residents that follow, 110 times among residents that stay |
+| Where helping lasted with following: camp-mates, relatedness by ancestry | about 11, 0.09 |
+
+Two things follow for a port.
+
+- The paper rule is consistent with what was seen without following: in those reported arms fuel stayed high up to the highest cost tested,
+  which lies inside the room. They were not judged against a bar, and no cost outside the room was tested.
+- It does not describe the evolved state. With following, relatedness by ancestry fell to 0.09 and the measured r x b over c was 0.58 to 0.69
+  at the four costs that passed, below 1, yet helping lasted. Helpers sat with helpers more than by chance (1.4 to 1.5 units of camp-mates'
+  fuel per unit of own fuel). What keeps helping there has not been isolated, so a paper calculation can check a port only at the start.
+
+## 2. PredPreyGrass as it is
+
+**The base world** (`predpreygrass/non_evolutionary/discrete_space/base_environment_discrete`, 25 x 25 cells, trained policies, six runs;
+[RESULTS.md section 1](../../predpreygrass/non_evolutionary/discrete_space/base_environment_discrete/RESULTS.md), stored outputs in
+`analysis/results/neighbour_relatedness/`). The stored results give the neighbours of a predator that has any; the mean over all predator-steps
+below was worked out from the stored row counts and is approximate.
+
+| Reach | Predator-steps with any predator in reach | Predators in reach, mean (none counted as 0) | r | n x r |
+|---|---|---|---|---|
+| Next door (8 cells) | 25 to 29% | 0.28 to 0.35 | 0.24 to 0.28 | 0.08 to 0.09 |
+| Within 2 cells | 52 to 59% | 0.77 to 0.93 | 0.20 to 0.23 | 0.17 to 0.19 |
+| Within 4 cells | 85 to 88% | 2.15 to 2.49 | 0.16 to 0.19 | 0.39 to 0.42 |
+
+n x r is the room if relatives did not compete at all (r_c = 0), the most favourable case; r_c was not measured in this world. It is 8 to 45
+times smaller than the camp fire's 3.4. Reaching further adds neighbours but lowers their relatedness. The world also holds only about 16 to
+18 predators, against 1,100 to 1,500 in the camp fire's tests; the kin pilot's world of about 21
+prey was judged too small because chance often beat even a large advantage there (`CLAUDE.md` section 6; an earlier result, not rechecked
+here).
+
+**The large world** (kin branch `research/kin-selection-ks00-02`, `predpreygrass/evolutionary/discrete_space/eco_evolutionary_kin_selection`,
+200 x 200 cells, about 1,250 predators, newborns next to the mother; the only PredPreyGrass world where competition between relatives was
+measured, KS-03):
+
+| | Value |
+|---|---|
+| Relatedness of next-door neighbours, r1 | 0.33 |
+| Relatedness of all predators 1 to 5 cells away | 0.24 |
+| r_c, relatedness of the local extra competition (1 to 5 cells) | 0.21 [0.14, 0.31]; 0.20 and 0.17 over 1 to 10 and 1 to 15 cells |
+| r1 − r_c | 0.12 [0.02, 0.20] |
+
+- Next door: (r1 − r_c) / (1 − r_c) is about 0.15 per neighbour. With about 0.3 neighbours (assumed from the base world, whose density is
+  similar; not measured here) the room is about **0.05**.
+- Within 5 cells: (0.24 − 0.21) / 0.79 is about 0.04 per neighbour. With about 4 neighbours (even spread; not measured) the room is about
+  **0.15**.
+
+So in PredPreyGrass as it is, a fire that warms the neighbours can cost the helper at most a few percent to a few tenths more than it gives the
+helper back. The camp fire's level was shown at a net cost of 0.9.
+
+**The continuous base world** measured a relatedness of 0.03 to 0.04 at about 2.5 neighbours within 200 units
+([`../like_with_like_in_ppg/README.md`](../like_with_like_in_ppg/README.md)): no room.
+
+## 3. PredPreyGrass with camps added
+
+A camp would change the first number: about 9 predators around one fire instead of 0.3 next door. What r and r_c would be among camp-mates in
+PredPreyGrass has not been measured. With the numbers that exist:
+
+| Camp of 9.15, with | r | r_c | Room |
+|---|---|---|---|
+| Camp fire (measured there) | 0.38 | 0.015 | 3.4 |
+| PredPreyGrass's next-door relatedness and competition | 0.33 | 0.21 | 1.4 |
+| The same, r within 3 cells in the small world M0 | 0.30 | 0.21 | 1.0 |
+| The camp fire's relatedness, PredPreyGrass's competition | 0.38 | 0.21 | 2.0 |
+| Ends of the interval of r_c (r 0.33) | 0.33 | 0.14 and 0.31 | 2.0 and 0.3 |
+
+So about 1.0 to 2.0 at the measured competition, 30 to 60% of the camp fire's room, and 0.3 to 2.0 over the interval of r_c.
+
+**One plausible reason for the difference in competition.** In the camp fire each hunt is on a ground drawn at random among the 49 around
+the camp, at no cost of travel. With camps of equal size, a predator's competitors would then be the predators of 49 camps, and its
+camp-mates about one in 49 of them; the measured r_c of 0.015 is consistent with that. In PredPreyGrass a predator eats where it walks, and
+relatives lie spread over the whole neighbourhood (0.24 within 5 cells), which is consistent with the higher r_c measured there (0.21).
+
+**How much sharing of hunting grounds is needed** (a rough formula, not a measurement). If m camps share each ground equally and predators of
+other camps are unrelated, r_c is about r/m, and the room for a camp of 9.15 with r 0.38 is:
+
+| Camps sharing a ground, m | 1 | 2 | 3 | 5 | 49 |
+|---|---|---|---|---|---|
+| Room | 0 | 2.1 | 2.7 | 3.0 | 3.4 |
+
+The formula is a little too favourable: neighbouring camps are somewhat related (at m = 49 it gives r_c 0.008; the camp fire measured 0.015).
+Its point is the shape: the room is lost only when a camp hunts mostly on ground of its own. PredPreyGrass's measured r_c of 0.21 would
+correspond to about half of a predator's competition falling on its own camp, but it was measured without camps.
+
+Three numbers would decide it, and none can be computed from stored results:
+
+1. how many predators a resting place holds, and what share of their steps they spend there;
+2. r among camp-mates when newborns start in the mother's camp and predators walk out to hunt;
+3. r_c with camps: whether hunters of several camps share the ground between them, or each camp hunts around itself.
+
+Time at the camp and wide hunting pull against each other on a grid where walking takes steps and energy. The camp fire has no such cost.
+
+## 4. Following
+
+In the camp fire, the trait to move to a warmer camp evolved to 0.80 to 0.85 at the costs where helping was kept. It went with a narrower band of costs
+(section 1): with following, helping collapsed between costs 2.32 and 2.57, while in the reported arms without following fuel stayed high
+up to 3.49; and at low cost the random-birth control kept helping. Whether following caused this was not isolated.
+
+In PredPreyGrass movement comes from a trained or inherited policy network. A predator that loses less energy at a warm camp has more births,
+so a policy would be expected to learn to seek warm camps as far as it can sense them. This is an expectation, not a test. If the camp fire's
+shares carried over (an assumption; they belong to that model), a room of 1.0 to 2.0 would leave net costs up to about 0.4 to 0.8 with
+following. The camp fire's level was shown at 0.9, and the lowest tested cost at which both controls (random fire and random birth) lost helping by the screen's bar was 1.71 (net cost 0.7). That lower
+edge probably depends on how strong selection is against mutation, so it may shift with the size of g and the mutation rate; if so, it is a
+property of the test, not a fixed number.
+
+## 5. What a port would add to PredPreyGrass
+
+The rules from [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md) that already fit: one energy store, upkeep
+of 0.15 per step, births at a store of 12, starvation, newborns near the mother (the camp fire copied these numbers). Births per predator-step
+are about 0.008 in both worlds. New for PredPreyGrass:
+
+1. resting places that hold about 10 predators, with a limit on places (in the camp fire the limit of 14 places was added after its first trial);
+2. warmth: fuel paid by a predator lowers the upkeep of everyone at its camp, up to a ceiling (set by hand, as in the camp fire);
+3. newborns start in the mother's camp;
+4. a world of 1,000 predators or more (the 200 x 200 world of the kin branch, unmerged);
+5. an inherited fuel trait by degrees, with mutation, on top of trained or inherited policies;
+6. policies that return to a camp to rest, which have to be trained or evolved first.
+
+That is most of the camp fire model placed in PredPreyGrass, against the rule of one new ingredient per rung (`CLAUDE.md` section 3, point 4).
+
+## 6. Could the tests finish?
+
+The camp fire's level test took 41 CPU-hours; its model is a short loop compiled with numba. It needed fixations in populations of more than 1,000 (trials of up to
+100,000 steps) and 300 long runs of 1,000,000 steps. Both worlds have about 0.008 births per predator-step, so a PredPreyGrass run needs
+about as many steps for the same number of generations.
+
+The small kin world (50 x 50, about 75 predators) ran at 5.6 steps per second per core. If time grows with the number of predators (assumed;
+the 200 x 200 world's speed is not in the write-up), a world of 1,250 predators runs at about 0.3 steps per second per core. The 300 long runs
+alone would then take about 30 core-years.
+
+- The "arises" part is a comparison of growth against neutral markers over a short horizon (15,000 steps in the camp fire) and might finish.
+- "Lasts" asks for fixations, and level 1 for a run in which defectors keep arising; by this scaling neither can finish in the camp fire's
+  form. A cut-down version would give at most "partial tests point to a level".
+
+## 7. The eleven entry checks, for a port with camps
+
+| | Check | On paper |
+|---|---|---|
+| 1 | Cheating pays at the level really reached | expected: by the rule, fuel costs more than the helper's own warmth at any cost above 1. To be measured |
+| 2 | The ecology produces the benefit, clearly above the cost, rare and common | **unknown**: the room is 1.0 to 2.0 with PredPreyGrass's measured numbers and cannot be measured without camps; warmth per fuel is set by hand (accepted for the screen, 2026-12-22) |
+| 3 | More food, not moved food | expected: upkeep is saved (the camp fire held 26 to 27% more predators on the same prey). Whether PredPreyGrass's living prey can carry more predators is not known |
+| 4 | The protection acts many times per life | partly: only on steps spent at the camp (every step in the camp fire) |
+| 5 | Strict at least as good as lenient | does not apply: nobody refuses |
+| 6 | Evolving traits, half-hearted cheaters, mutation in the first screen | can be built in for fuel; following would sit in the policy network, not in one trait |
+| 7 | Protection that ran down can recover | **unknown**: depends on the room while helping is rare |
+| 8 | The control loses cooperation, also with newborns next to the parent; tests finish | **missing** in the full form: fixations and long runs are out of reach (section 6). The random-fire control keeps newborns with the parent and would carry over |
+| 9 | Refusing a cheater pays the refuser | **missing**: nobody can refuse (the gate trial of 2026-12-24 stopped) |
+| 10 | The cost of helping changes the number of births | **unknown**: not counted in the camp fire either; in PredPreyGrass births come in lumps at 12 and need a free cell |
+| 11 | Helping can spread while rare | **unknown**: by place PredPreyGrass gives 0.30 to 0.33 next to the mother (0.38 in the camp fire's camp), but r − r_c is 0.12 [0.02, 0.20] there against 0.37 in the camp fire (0.38 − 0.015); no copying |
+
+Expected to hold 2, can be built in 1, partly 1, unknown 4, missing 2, does not apply 1.
+
+## 8. Prediction against outcome
+
+| Prediction (2026-12-31, in the proposal of this note) | Chance | Outcome |
+|---|---|---|
+| The note finds a design that meets the entry checks on paper | ~35% | **no**: as it is, PredPreyGrass falls short by a factor of 8 or more; with camps the room is 0.3 to 2.0 on borrowed numbers, four checks stay unknown and two are missing |
+| If so, level 1 in PredPreyGrass | ~8% | does not apply; nothing was built |
+
+New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
+room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
+2% (by section 6 the tests cannot finish in that form); partial tests pointing to level 1, about 5%.
+
+## 9. Recommendation
+
+- **No port into PredPreyGrass now.** It needs six new parts at once, rests on three unmeasured numbers, and its level could not be tested in full.
+- **If the question is taken further, go the other way round**, by the project's own rule of one ingredient per rung from a working model:
+  move the camp fire one step towards PredPreyGrass in its own fast model. The first step would be hunting closer to home. The hunting range
+  is a setting of that model (3 camps in every run so far; never varied). Section 3 predicts on paper that the room barely falls until a camp
+  hunts mostly its own ground. A run at ranges 2, 1 and 0 would test the number that differs most between the two worlds, in about an hour.
+  The camp fire line is at its hard stop, so this needs the user's approval.
+
+## 10. What this note does not show
+
+- That the rule fails in PredPreyGrass with camps: that case rests on numbers measured in worlds without camps.
+- That the room decides the outcome: in the camp fire's evolved state helping lasted where the ancestry-based ratio was below 1.
+- That the camp fire's shares with following (21 to 39% of the room) carry over to another world; they were seen in one model at one size.
+- The speed of a large PredPreyGrass world with camps; the 30 core-years are a scaling from a smaller world.
+- Anything about the camp fire's own result. Its limits stand: one fuel cost, one world size, two invaders, warmth per fuel set by hand,
+  kinship not separated from following.
+- The mean neighbour counts in section 2 are approximate, and the neighbour counts for the large world are assumed.
+
+## Sources
+
+- EvolvedCooperation `ecological_models/camp_fire_screen` (`world.py`, `RESULTS.md`, `data/verdict.json`) and
+  `ecological_models/camp_fire_level_test` (`PREREG.md`, `RESULTS.md`).
+- PredPreyGrass `predpreygrass/non_evolutionary/discrete_space/base_environment_discrete/RESULTS.md` section 1 and
+  `analysis/results/neighbour_relatedness/SEED4x_W250.json`.
+- Kin branch `research/kin-selection-ks00-02` (unmerged): `predpreygrass/evolutionary/discrete_space/eco_evolutionary_kin_selection/RESULTS.md`
+  (KS-03) and `predpreygrass/evolutionary/discrete_space/kin_selection_small_world/RESULTS.md`, `PAPER_M1.md`.
+- Notes [`../kin_help_that_saves_energy/README.md`](../kin_help_that_saves_energy/README.md),
+  [`../like_with_like_in_ppg/README.md`](../like_with_like_in_ppg/README.md),
+  [`../base_rules_vs_entry_checks/README.md`](../base_rules_vs_entry_checks/README.md).
+
+## Review
+
+Codex (gpt-reserve, medium, 2026-12-31) checked the numbers against a table of the source numbers and recomputed the room, the table for
+shared grounds, the percentages and the core-years: all agreed. It judged the verdict fair as long as it is read as "no design meets all
+eleven checks on paper", not as "the rule cannot work in PredPreyGrass". Fixed after it: the arms without following are described by their
+fuel, not as "helping kept" (they were not judged); the 0.37 in check 11 is explained; the reason for the difference in competition and the
+lower edge of the band are worded as readings; the new estimates are marked as judgements. A targeted re-review found the points resolved
+except two it could not check from its table, both checked here against the source: both controls lost helping at cost 1.71
+(`data/verdict.json`, checks 3 and 4), and the model's loop is compiled with numba (`world.py`).

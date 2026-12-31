@@ -7,6 +7,10 @@
 both controls at fuel costs over a factor 1.36 (1.5 needed). Predators that follow warm camps went with the narrow range. Closure confirmed by the user on 2026-12-22. Details: EvolvedCooperation
 `ecological_models/camp_fire_screen/RESULTS.md` (branch `claude/wonderful-keller-7qkkp9`). The text below is as written before the screen.
 
+**Later (2026-12-31):** the framework's full level test at one fuel cost passed (level 1 with a dilemma at cost 1.90; EvolvedCooperation
+`ecological_models/camp_fire_level_test/RESULTS.md`). Whether the rule could work in PredPreyGrass was then checked on paper:
+[`../camp_fire_in_predpreygrass/README.md`](../camp_fire_in_predpreygrass/README.md) (not as it is; with camps added, not shown).
+
 ## Short answer
 
 - **Two candidates, one worth a cheap screen.** Candidate A is a **shared camp fire**: a predator pays energy for fuel, and everyone resting in
