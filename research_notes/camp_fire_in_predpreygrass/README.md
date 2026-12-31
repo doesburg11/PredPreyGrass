@@ -34,6 +34,19 @@ is not confirmed as a whole, and why helping is lost on the own ground at every 
 number alone, set by hand, did not protect helping in the setting nearest to PredPreyGrass, where predators eat where they walk. It is a
 caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the second (2026-12-31):** the user approved one test of why helping is lost on the own ground: is the arrival of newcomers
+enough, or does it take their arriving where it is warm (EvolvedCooperation `ecological_models/camp_fire_random_moves`)? With hunting on the
+own ground only, predators moved to a camp drawn at random, at six fixed chances. **Passed, closed.** With random moves at least as frequent
+as moves to warmer camps at their most, helping arose and stayed in 20 of 20 runs from each start (fuel 0.44, against 0.52 with no moves);
+with moves to warmer camps it was lost again (0.006). Random moves lowered the fuel brought step by step, and at four times that rate helping
+missed the bars. Outside the verdict, helping was also lost when a predator that had seen a warmer camp left and landed in a camp drawn at
+random (0.018), in a world with more moves and a higher evolved tendency to move. So the verdict does not show that the choice of warm camps
+is the cause; a reading that fits all the worlds run, and was not tested, is that the loss goes with predators leaving once a warmer camp is
+in sight, wherever they land. For this note: the assumption under which helping held on the own ground weakens from "predators cannot move"
+to "predators move without regard to warmth", which is still set by hand. In PredPreyGrass predators learn where to go; whether a design can
+keep helping there while predators are free to leave for warmer places is an open obstacle. It is a caution, not a test of PredPreyGrass. No
+port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
@@ -245,7 +258,8 @@ Expected to hold 2, can be built in 1, partly 1, unknown 4, missing 2, does not 
 
 Added 2026-12-31, the hunting range step proposed in section 9: predicted to hold at range 1 about 55%; it did not (see the outcome at the
 top). Its registered forecasts and their outcomes are in that module's RESULTS.md. The same holds for the two steps after it: the following
-check (PASSED predicted 70%; passed) and the test of a limit on joining a camp (PASSED predicted 35%; not passed).
+check (PASSED predicted 70%; passed), the test of a limit on joining a camp (PASSED predicted 35%; not passed) and the test with moves to
+camps drawn at random (PASSED predicted 50%; passed).
 
 New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
 room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
