@@ -24,6 +24,16 @@ the yardstick of section 1 is not the whole story there. Second, predators in Pr
 setting in which helping was lost or unreliable in the camp fire; movement there is free and learned, not the rare look for a warmer camp of the
 model, so this is a caution and not a test. No port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that (2026-12-31):** the user approved one test of a reading the check had left open: a camp of 14 takes no newcomer, so full
+camps keep followers out, and with local hunting camps stay open (EvolvedCooperation `ecological_models/camp_fire_join_limit`). The limit on
+joining a camp became a setting of its own (no limit, 14, 10 or 7 members; newborns still by the 14 places). **Not passed, closed.** With 9
+grounds a limit of 7 or 10 met the four checks (helping arose and stayed in 20 of 20 runs each; fuel 0.54 against 0.36 with the limit of 14);
+those two limits turned away 97% and 90% of the looks at a warmer camp. With the own ground only helping was lost at every limit, also where
+85% of the looks were turned away. With 49 grounds fuel was lower without a limit (0.32 against 0.48), but the checks still held. The reading
+is not confirmed as a whole, and why helping is lost on the own ground at every limit was not tested. For this note: a limit on newcomers by
+number alone, set by hand, did not protect helping in the setting nearest to PredPreyGrass, where predators eat where they walk. It is a
+caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
@@ -234,7 +244,8 @@ Expected to hold 2, can be built in 1, partly 1, unknown 4, missing 2, does not 
 | If so, level 1 in PredPreyGrass | ~8% | does not apply; nothing was built |
 
 Added 2026-12-31, the hunting range step proposed in section 9: predicted to hold at range 1 about 55%; it did not (see the outcome at the
-top). Its registered forecasts and their outcomes are in that module's RESULTS.md.
+top). Its registered forecasts and their outcomes are in that module's RESULTS.md. The same holds for the two steps after it: the following
+check (PASSED predicted 70%; passed) and the test of a limit on joining a camp (PASSED predicted 35%; not passed).
 
 New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
 room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
