@@ -14,6 +14,16 @@ that held. In reported arms without following, helping stayed at every range, al
 step towards camps in PredPreyGrass is proposed. Details: EvolvedCooperation `ecological_models/camp_fire_hunting_range/RESULTS.md`. The text
 below is as written before that step.
 
+**Check after it (2026-12-31):** the user approved one check of what following does there (EvolvedCooperation
+`ecological_models/camp_fire_following_check`). **Passed, closed**: every arm was run with following and without, both controls included. With 9
+grounds and with the own ground only, all four checks held when nobody could follow, and the fuel brought was lower with following (0.35 against
+0.55, and 0.006 against 0.51; with 49 grounds 0.48 against 0.55). No run died out and the arms differed in that one switch, so the lower fuel is
+an effect of following in that model; which part of following does it was not tested. For this note it matters in two ways. First, on the own
+ground the room is 0, yet helping stayed without following: the room alone does not tell the arm that kept helping from the one that lost it, so
+the yardstick of section 1 is not the whole story there. Second, predators in PredPreyGrass eat where they walk and can move, which is the
+setting in which helping was lost or unreliable in the camp fire; movement there is free and learned, not the rare look for a warmer camp of the
+model, so this is a caution and not a test. No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
