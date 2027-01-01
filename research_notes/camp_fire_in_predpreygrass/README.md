@@ -6,6 +6,29 @@
 (PredPreyGrass `CLAUDE.md` section 6). Building anything needs the user's approval; this note only reports. Follows
 [`../kin_help_that_saves_energy/README.md`](../kin_help_that_saves_energy/README.md), where the camp fire was first proposed.
 
+## Closing summary of the follow-ups (2027-01-01)
+
+The camp fire follow-ups are closed (user's decision, 2027-01-01). Thirteen were run after the level test, all in EvolvedCooperation and
+none in PredPreyGrass; none tested a level. Together:
+
+- **What holds:** level 1 with a dilemma (cooperation starting rare arises and lasts while defectors keep arising) at one fuel cost, with
+  hunting on the 49 grounds around a camp. The screen's checks also held with 25 grounds.
+- **What is lost:** with moves to warmer camps as the model has them, helping missed the bar with hunting on 9 grounds. On the camp's own
+  ground, the setting nearest to PredPreyGrass, with the hunt going along with a mover, it was lost.
+- **What brought it back in the model:** nobody moving, moves to camps drawn at random (at the tested rate, not at four times that rate), or
+  newcomers that keep hunting at home while everybody follows at one fixed rate. That last world still missed its control with newborns in a
+  random camp. All are set by hand. A limit on joining helped with 9 grounds only; none of the five prices on a move brought helping back
+  from both starts.
+- **What moves do besides:** with newborns in a random camp, helping (under that last rule) keeps falling and coming back, and is lost
+  without moves. With the share of low-fuel predators set by hand, low fuel changed little at 2% to 20% and grew at 35% and 50%; without
+  moves it grew at every share, and faster.
+- **What stays open:** which part of leaving for warmth destroys helping on the own ground, how helping comes back after a fall, and
+  anything of this last world where following can evolve.
+- **For PredPreyGrass:** no design follows. It has no camps, the room for the rule is too small as it is (short answer below), and every
+  rule that kept helping with local hunting is an assumption in favour of helpers.
+
+The dated records of each follow-up come next; the paper note itself starts at **Question**.
+
 **Outcome (2026-12-31):** the user approved the step named in section 9 (hunting closer to home, in the camp fire's own model). **Not
 passed, closed**: at fuel cost 1.90 the screen's four checks held with the hunting ground drawn among 49 and among 25, and not among 9
 (helping arose in 11 of 20 runs and stayed in 17 of 20, 18 needed; mean fuel 0.29 to 0.36 against 0.47). With the own ground only, helping was
@@ -199,6 +222,14 @@ is taken at one moment, and the two questions look at different sets of lines. H
 usual rate the interval holds 1. Not shown: what carries a low-fuel line from rare to common, why falls were rarer with a tenth of the
 mutations (0.48 against 3.83 per 100 rows with helping up), and how helping comes back. For this note: nothing new towards PredPreyGrass;
 following held fixed stays a rule set by hand. No port and no further step is proposed. Details: that module's RESULTS.md.
+
+**Final follow-up (2027-01-01):** the user approved one test of what carries low fuel from rare to common: the share of
+low-fuel predators was set by hand in a settled world of helpers without mutation, newborns in a random camp (EvolvedCooperation
+`ecological_models/camp_fire_low_fuel_share`, 78,000 short runs). **GROWS AT THE HIGHER TESTED SHARES, closed** (forecast 35%). Low fuel
+grew at 35% and 50% of the predators, shrank at 5% and 10%, and at 2% and 20% the interval held 0; all changes at 2% to 20% were small. When
+nobody could move it grew at every share; with newborns near their mother it shrank at every share. Camp-mates left low-fuel predators 1.3
+to 1.4 times as often as helpers (counted, not tested as a cause). Not shown: why, what happens between the tested shares, whether the
+share or the mean fuel does it, how helping comes back. Details: that module's RESULTS.md.
 
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
