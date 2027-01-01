@@ -80,6 +80,29 @@ model when predators follow warmth and hunt where they live. It is a pattern tha
 gives no rule that would keep helping in a world where predators move freely, which is what PredPreyGrass is. No port and no further step is
 proposed. Details: that module's RESULTS.md.
 
+**Test after that, the fourth (2027-01-01):** the measurement could not show a cause, because no world had changed the food a newcomer takes.
+The user approved one test that changes one rule by hand (EvolvedCooperation `ecological_models/camp_fire_food_at_home`): with hunting on
+the own ground and moves to warmer camps, a predator keeps for life the hunting ground of the camp it started in, so a move adds no hunter
+to the ground of the camp joined and takes none from the ground of the camp left. **Not passed, closed.** The reference held (no moves:
+helping arose and stayed in 20 of 20 runs from each start; moves with the hunt going along: lost in 20 of 20, fuel 0.006). With the rule
+the fuel was higher (0.20 from nobody helping and 0.44 from everybody helping, by the registered comparison from each start) and predators
+moved more often (2.2 and 2.1 moves per 1,000 predator-steps against 0.5), but helping was kept in 5 and in 16 of 20 runs where 18 were
+needed from each start (lost in 13 and 3): the outcome the registration calls "in between". So in the model the rule raised the mean fuel
+without bringing helping back at the bars. Which of the things the rule changes raised it is not shown: besides the food a newcomer takes,
+the relief of the camp left, places held by predators that hunt elsewhere, how predators are spread over the grounds, and who shares a fire
+against who shares prey. Where helping was rare (predators of the same step compared, no test of a difference), one unit more of own fuel
+went with 0.6 times the fuel's cost less food (2.7 with the hunt going along, 2.0 without any moves) and with 1.4 costs more warmth (1.4 to
+1.5 with the hunt going along, 3.1 without moves): together 0.79, so more own fuel still went with a lower balance of energy. Outside the
+verdict, where the offspring a newcomer has in the camp keep her ground too, helping arose and stayed in 20 of 20 runs from each start (fuel
+0.58); that arm changes more, so it is a lead and not a cause. With the fire's warmth sent to a random camp both arms met the bar for
+helping lost; with newborns in a random camp helping was kept in 1 of 80 runs, but the count of lost runs missed its bar (17 and 16, and 18
+and 14, of 20), so the screen's four checks held in neither arm. A look after the verdict: 20 of the 40 runs of the test arm had fuel between
+0.47 and 0.55 over their second half, 16 had 0.15 or less and 4 lay in between, and in some runs helping came and went. For this note: a hunting ground that a predator keeps wherever it warms
+itself is set by hand and is not a rule a predator in PredPreyGrass could follow at no cost; there predators eat where they walk. The test
+shows that the level of fuel in the model's own-ground world with free moves depends on where a mover hunts, and leaves open why helping
+does not come back at the bars with that rule changed (the sharing of warmth with newcomers was changed in no world). It is a caution, not a test of PredPreyGrass.
+No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
