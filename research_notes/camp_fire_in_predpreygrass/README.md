@@ -47,6 +47,18 @@ to "predators move without regard to warmth", which is still set by hand. In Pre
 keep helping there while predators are free to leave for warmer places is an open obstacle. It is a caution, not a test of PredPreyGrass. No
 port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the third (2027-01-01):** the user approved one test of whether an ordinary cost of travel can stand in for those
+assumptions (EvolvedCooperation `ecological_models/camp_fire_travel_cost`). With hunting on the own ground only, a move to a warmer camp cost
+the mover energy, at five prices from the upkeep of 1 step to that of 16 steps. **Not passed, closed.** No price brought helping back. Up to
+8 steps it was lost as with free moves (fuel at most 0.15 in at least 19 of 20 runs from each start); at 16 steps it never arose from nobody
+helping, and from everybody helping 9 of 20 runs met the bar over the second half of the run (6 were above it at the end). Up to 8 steps
+the price lowered the rate of moves little (to 91 to 99% of the free rate); at 16 steps to 82% and 63%. Followers that can evolve a bar for the
+warmth a move must gain also missed the bars (2 and 16 of 20 runs at 16 steps, 18 needed). Why the price did so little was not tested; one
+reading worked out after the run is that moves are rare in a life (about one per 17 lives with free moves), so the price is a small cost
+averaged over a life. For this note: a flat price on travel, at the values run, does not remove the obstacle found on the own ground. Higher
+prices were not run, and a price that grows with distance or takes time was not modelled. It is a caution, not a test of PredPreyGrass. No port
+and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
@@ -258,8 +270,9 @@ Expected to hold 2, can be built in 1, partly 1, unknown 4, missing 2, does not 
 
 Added 2026-12-31, the hunting range step proposed in section 9: predicted to hold at range 1 about 55%; it did not (see the outcome at the
 top). Its registered forecasts and their outcomes are in that module's RESULTS.md. The same holds for the two steps after it: the following
-check (PASSED predicted 70%; passed), the test of a limit on joining a camp (PASSED predicted 35%; not passed) and the test with moves to
-camps drawn at random (PASSED predicted 50%; passed).
+check (PASSED predicted 70%; passed), the test of a limit on joining a camp (PASSED predicted 35%; not passed), the test with moves to
+camps drawn at random (PASSED predicted 50%; passed) and the test of a price on moving (PASSED predicted 17%, against 45% when it was
+proposed; not passed. Predicted at 78% that some price would bring helping back; none did).
 
 New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
 room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
