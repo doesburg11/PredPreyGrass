@@ -1,6 +1,6 @@
 # Social learning of where to hunt
 
-**Status (2027-01-01): first measurement done, STOP.** The place where another predator had just caught prey was on
+**Status (2027-01-01): first measurement done, STOP; line closed by the user.** The place where another predator had just caught prey was on
 average 18% poorer in food on arrival than places equally far away (poorer in all 22 worlds), so there is no sign that
 copying where others hunt would pay here.
 Details: [RESULTS.md](RESULTS.md).

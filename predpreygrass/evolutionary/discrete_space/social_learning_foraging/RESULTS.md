@@ -70,3 +70,9 @@ The forecast weighed patches of related prey against prey being removed at a kil
 
 Two pilot worlds (seeds 901, 902) were recorded and analysed just before the registered ones to check that the code ran.
 Their output was not read before the registered analysis, and nothing was changed.
+
+## 2. Closing decision (2027-01-01)
+
+**Line closed by the user** after the STOP verdict. Not run: a test of whether avoiding others' recent kill sites helps a
+predator. It was suggested by the data, and was given about 15% to help beyond avoiding the own kill sites, which were
+about as poor. Reopening needs the user's approval.
