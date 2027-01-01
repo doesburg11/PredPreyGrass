@@ -103,6 +103,27 @@ shows that the level of fuel in the model's own-ground world with free moves dep
 does not come back at the bars with that rule changed (the sharing of warmth with newcomers was changed in no world). It is a caution, not a test of PredPreyGrass.
 No port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the fifth (2027-01-01):** the test above left open what the sharing of warmth with newcomers does. The user approved one
+test that changes a second rule by hand on top of the first (EvolvedCooperation `ecological_models/camp_fire_warmth_at_home`): the fire of a
+camp warms only the predators that started there; a predator that moved in is warmed by its own fuel only (its fuel still burns in that fire,
+and the children it has in the camp are members). **Not passed, closed.** The reference held (no moves: helping arose and stayed; moves: lost
+in 20 of 20 runs from each start; the hunt at home alone: helping kept in 11 and 14 of 20 runs, 5 and 16 in the test above). With the rule
+for warmth added, helping met the bar in 0 of 20 runs from nobody helping (lost in 19) and in 15 of 20 from everybody helping (18 needed
+from each start). From nobody helping fuel was 0.06 against 0.31 with the hunt at home alone: the test asked whether it was higher, and it
+was lower (two arms that differ in that rule only; which of the things the rule changes lowered it is not shown). In no run was helping
+kept together with moves at the bar (at least the rate of the arm with moves): in the three arms where following evolves and the fire does
+not warm newcomers, 0 of 120 runs. Outside the verdict: where a newcomer's offspring in the camp are not warmed either, helping arose and
+stayed in 20 of 20 runs from each start (fuel 0.53), with few moves left (0.09 per 1,000 predator-steps, under a fifth of the bar; the trait
+for following at 0.02). A look after the verdict found the same in the test arm from everybody helping: the 15 runs with helping kept had
+0.23 moves per 1,000 predator-steps, the 5 with helping lost 1.74. The registration had named this possibility beforehand (the rule takes
+away what a mover gains and can lower the moves); that fewer moves are the reason for the helping is not shown. With following held fixed
+for every predator (outside the verdict), the hunt at home alone kept helping in 19 and 20 of 20 runs at 2.2 moves per 1,000 predator-steps,
+where the forecast was a miss; with the rule for warmth added, 12 and 20. Those arms differ from the others in more than one way and had no
+controls, so that is a lead and no more. For this note: keeping the fire's warmth from newcomers, in this one way, did not bring helping
+back at the registered bars in the model, and where helping stayed under that rule predators had mostly given up following. Both rules for
+newcomers are set by hand; whether a predator in PredPreyGrass could follow them, or a camp enforce them, and at what cost, was not looked
+at. It is a caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
