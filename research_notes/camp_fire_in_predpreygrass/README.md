@@ -144,6 +144,23 @@ held fixed is an intervention set by hand that takes a trait away from evolution
 and the rule for the ground is set by hand too; whether a predator in PredPreyGrass could follow either, and at what cost, was not looked
 at. It is a caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the seventh (2027-01-01):** the test above missed on its control with newborns in a random camp, and could not say
+whether helping holds there for another reason or falls too slowly for runs of 200,000 steps. The user approved one test that runs the
+tested arm and its two control worlds for 1,000,000 steps on new seeds, with two outcomes registered beforehand, falls or holds
+(EvolvedCooperation `ecological_models/camp_fire_random_birth_length`). **HOLDS, closed.** The reference held: over the rows the test above
+read, helping with random birth was again lost in 1 and 3 of 20 runs only (fuel 0.26 and 0.27). Over steps 500,001 to 1,000,000 the tested
+arm kept helping in 20 of 20 runs from each start (fuel 0.55) and the random fire lost it in 20 of 20 (fuel 0.06). With newborns in a
+random camp helping was lost in no run: fuel was above the bar for lost (0.15) in 20 of 20 runs from each start (0.27 and 0.26); over the
+last fifth it differed by -0.010 and +0.003 from its level at the length of the test above (a fall of 0.05 would have failed); and over the
+second half it was 0.21 and 0.19 above the random fire's. So by the registered bars the miss of the test above was not a matter of runs
+five times too short; a fall slower than those bars can see stays possible. Helping there was not kept at the screen's bar either (13 and 8
+of 20 runs, 18 needed) and stood 0.28 and 0.29 below the tested arm (outside the verdict; that control also changes a newborn's ground, so
+the difference is not shown to be kinship's). A look after the verdict: in every run of that control the rows of the second half reached
+both 0.15 or less and 0.25 or more, so 0.26 is a mean over swings. What holds helping there (the registration named fuel that keeps arising
+by mutation against a small loss, and a return on fuel that the control leaves in place) was not tested, and what drives the swings was not
+looked at. For this note: nothing new towards PredPreyGrass; following held fixed and the rule for the ground stay rules set by hand. No
+port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
