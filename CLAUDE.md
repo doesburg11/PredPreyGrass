@@ -46,15 +46,18 @@ only a weaker comparison (e.g. above chance in learning, above neutral markers w
 evolution) is a partial test: reported as "partial tests point to level N", never as the level (my decision,
 2026-12-19). A new line starts only if its design has a dilemma and defectors that arise.
 
-**Where we stand** (strict re-grade, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md), eleventh addendum,
-2026-12-31): 3 of 56 cooperation entries reach a level, all three **level 1, dilemma**, all outside PPG
-(EvolvedCooperation), against unconditional defectors and half-helpers:
+**Where we stand** (strict re-grade, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md), twelfth addendum,
+2027-01-01): 4 of 57 cooperation entries reach a level, all outside PPG (EvolvedCooperation), all with a dilemma, against
+full and half defectors. Three reach **level 1**:
 
 - Kanwal & Gardner: island model at 1,000 breeders (`level2_lasts_kg`, `level1_kg`).
 - Indirect reciprocity: at 320 cells, also from no helping at all; help worth 3 times its cost by assumption
   (`level2_lasts_ir`, `level1_ir`, ladder rung 17c).
 - Camp fire: at one fuel cost, 144 camps; warmth per unit of fuel set by hand, kinship not separated from following
   (`camp_fire_level_test`).
+
+One reaches **level 2**, with "arises" assumed: copying the majority on top of punishment (`conformist_punishment`). It keeps
+whatever is common, also defection.
 
 Partial tests point to a level for 21 entries (1 to level 1: restrained grazing (Pepper & Smuts); 6 to level 2; 14 to
 level 3).

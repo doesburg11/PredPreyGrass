@@ -126,7 +126,12 @@ Two met, three partly, one unknown, five missing.
   `EvolvedCooperation/ecological_models/altruistic_punishment`. Rough chances, judged from the numbers above: old bar met ~60%;
   level 2 in full ~30%; level 1 (arises and lasts) ~10%.
 
-New cooperation lines stay stopped (2026-12-14); the exception is for that one test.
+**Outcome of that test (2027-01-01): level 2 passed, arises assumed.** Cooperation held in 60 of 60 runs with majority copiers and 34 of 60 with random
+copiers. It also held in 60 of 60 runs without punishment, and without any gain from cheating; started from all defectors, 0 of 60 runs
+met the bar. That agrees with this note's reading: majority copying protects whatever is common. The old bar had been given ~60% here, level 2 ~30%.
+Details: [RESULTS](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/conformist_punishment/RESULTS.md).
+
+New cooperation lines stay stopped (2026-12-14); the exception was for that one test.
 
 ## A by-product: a second rebuild of Boyd 2003
 
