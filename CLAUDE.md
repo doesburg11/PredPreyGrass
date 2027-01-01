@@ -235,6 +235,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   and `tests/`. See CONTRIBUTING.md and EXPERIMENTS.md.
 - Closed lines get a closing decision in RESULTS.md and, where relevant, a page on
   human-cooperation-site.
+- **Closed lines in this file** (my decision, 2027-01-01): at most three lines each, with the outcome, the closing
+  decision and a pointer. Figures, forecasts and the history of approvals go in the module's RESULTS.md or the research
+  note. A rule that still binds future work may be added in full.
 - **Experiment names** (my decision, 2026-12-22): on human-cooperation-site an experiment gets a plain name a
   first-time reader understands. Ladder steps are "Stage N. Plain title" in reading order ("stage", because
   "step" means a model time step); items off the ladder are named for what they are ("side check", "screen",
