@@ -50,7 +50,7 @@ both behaviours are copied equally easily, cooperation spreads from any start if
 
 c < b · αT / (1 − T)
 
-So copying your own partner works like relatedness. Two warnings in the same paper:
+So copying your own partner works like relatedness. (Rebuilt 2027-01-02 in EvolvedCooperation `ecological_models/copying_your_partner`: replicated, all five checks passed.) Two warnings in the same paper:
 
 - **Without that link (α = 0) the benefit of cooperation does not help it at all.** Copying random others is therefore the natural control.
 - **The link is selected away.** When cooperators and defectors live side by side, individuals who copy their partner less do better, and cooperation declines. In the hunting model
