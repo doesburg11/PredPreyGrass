@@ -40,9 +40,24 @@ not a level. Report both labels, e.g. "level 2, no dilemma"; the target is "leve
 Not a level: spread from a foothold (only from a seeded group or cluster; reported by that name), and persistence
 without defectors (cooperation lasts only because no defectors appear; retired as a target on 2026-12-11, reported
 descriptively, never as progress). "Level 3" meant the latter before 2026-12-11; from 2026-12-19 it means "arises".
-Records before 2026-12-19 keep their wording and verdicts; they were judged with the older criteria (rho_C > 1/N
-and rho_C > rho_D, which do not by themselves imply "lasts"), and a re-grade is a separate, dated step. A part that passed only a weaker comparison (e.g. above chance in learning, above neutral markers without the mechanism-off control in evolution) is a partial test: reported as "partial tests point to level N", never as the level (my decision, 2026-12-19). Re-grade of 2026-12-19 (strict, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md)): none of the 55 cooperation entries (53 at the re-grade, 2 added the same day) reached a level by the framework's full test. Since the eleventh addendum (2026-12-31) **3 of 56 reach a level**, all outside PPG: Kanwal & Gardner **level 1, dilemma** (island model at 1,000 breeders, against unconditional defectors and half-helpers; lasts passed at the second attempt, EvolvedCooperation `level2_lasts_kg`; arises and a 200,000-generation run with these invaders arising passed in `level1_kg`), the indirect-reciprocity ladder **level 1, dilemma** since the ninth addendum (2026-12-22, at 320 cells, against unconditional defectors and half-helpers; lasts in `level2_lasts_ir`, arises and the run with invaders arising in `level1_ir`; since the tenth addendum (2026-12-23) also under the strict reading: from no helping at all, helping arose and held to state 600,000 in 177 of 200 runs, ladder rung 17c; help worth 3 times its cost by assumption) and the camp fire **level 1, dilemma** since the eleventh addendum (2026-12-31, at fuel cost 1.90 in a world of 144 camps, against never-helpers and half-helpers; EvolvedCooperation `camp_fire_level_test`: lasts among helpers that all bring the same fuel, arises from a single helper among non-helpers that follow warm camps, and from no helping mean fuel rose and held in 100 of 100 runs of 1,000,000 steps with these invaders arriving; warmth per unit of fuel set by hand, kinship not separated from following). Partial tests point to a level for 21 (1 to level 1: restrained grazing (Pepper & Smuts); 6 to level 2; 14 to level 3). A new line
-starts only if its design has a dilemma and defectors that arise.
+Records before 2026-12-19 keep their wording and verdicts; they were judged with the older criteria (rho_C > 1/N and
+rho_C > rho_D, which do not by themselves imply "lasts"), and a re-grade is a separate, dated step. A part that passed
+only a weaker comparison (e.g. above chance in learning, above neutral markers without the mechanism-off control in
+evolution) is a partial test: reported as "partial tests point to level N", never as the level (my decision,
+2026-12-19). A new line starts only if its design has a dilemma and defectors that arise.
+
+**Where we stand** (strict re-grade, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md), eleventh addendum,
+2026-12-31): 3 of 56 cooperation entries reach a level, all three **level 1, dilemma**, all outside PPG
+(EvolvedCooperation), against unconditional defectors and half-helpers:
+
+- Kanwal & Gardner: island model at 1,000 breeders (`level2_lasts_kg`, `level1_kg`).
+- Indirect reciprocity: at 320 cells, also from no helping at all; help worth 3 times its cost by assumption
+  (`level2_lasts_ir`, `level1_ir`, ladder rung 17c).
+- Camp fire: at one fuel cost, 144 camps; warmth per unit of fuel set by hand, kinship not separated from following
+  (`camp_fire_level_test`).
+
+Partial tests point to a level for 21 entries (1 to level 1: restrained grazing (Pepper & Smuts); 6 to level 2; 14 to
+level 3).
 
 Requirements for every level (the full pre-registration checklist is in RESEARCH_FRAMEWORK.md section 5):
 
@@ -79,83 +94,47 @@ that only this kind spread without a mechanism).
 
 ### Where cooperation can pay without prey (gatherer ecology)
 
-Gatherers do not need cooperation on evenly spread, reliable grass. The ecology must
-create the problem, for example:
+Gatherers do not need cooperation on evenly spread, reliable grass. The ecology must create the problem, for example
+as below. All four have been tried; the lines named are closed, more needs my approval, and the figures are in each
+module's RESULTS.md.
 
-- **Commons**: regrowing grass rewards each gatherer for grazing now and the group for
-  restraint (tragedy of the commons). Known to be hard: restraint was never learned in
-  the stag-hunt line (`stag_hunt_rule_prey`, `stag_hunt_continuous`, closed 2026-11-06,
-  archived): hunters overran their prey. That was restraint with prey. Restraint in
-  grazing regrowing grass was tested once, outside PPG, with punishment and group
-  conflict (EvolvedCooperation `altruistic_punishment`, 2026-12-11): the Boyd et al.
-  (2003) model replicated; in a grass commons, punishment cut defectors from about 0.7
-  to about 0.2 (neutral drift 0.33), but level 2 was not met, with imitation (9/20
-  seeds, 15 needed) or with births at an energy threshold (12/20). With births, spread
-  from one cooperative group was met (16/20, control 0/20; not spread from rare
-  mutants). Fixed group size, no starvation. A starvation step was stopped at design for
-  futility (2026-12-12: level 2 predicted ~8%); line closed, more needs my approval.
-  Restraint without punishment: Pepper & Smuts (2000), frequency patterns replicated
-  (EvolvedCooperation `restrained_grazing`, 2026-12-12): on small, well-separated grass
-  patches restraint fixes, also with offspring placed at random; in most such cells over-grazers also die
-  out alone. Step 2 (2026-12-12, one patch setting, over-grazers arising by mutation): level 2 and level 1
-  met, also with random offspring placement (single over-grazers 0/2000 fixed per placement; wide-patch
-  control 98%). Step 3 (registered dilemma test): within-patch selection favours over-grazers short-run,
-  but switching to over-grazing cost the forager 0.6-0.8 lifetime offspring (wide patches: it paid), so
-  restraint pays the restrainer there: closer to the easy case. Step 4 (80 settings mapped, 2 confirmed): level 2
-  WITH a dilemma met in one setting (patch 5, gap 6, offspring near the parent: over-grazing pays +0.64 lifetime
-  offspring, yet 0/6000 over-grazers fixed; narrow band), but step 5 limits it: only against the 99% harvester and
-  only with offspring in the parent's patch (kin); over-grazers taking 60-90% take over, evolved rate about 86%, so
-  restraint is not stable. Later tests need a range of invaders or an evolving trait; level 1 with a dilemma not met
-  (restraint pays the rare restrainer). Rule-based. First PPG
-  screen (`restrained_grazing_screen`, 2026-12-12): not passed; level 1 and 2 tests invalid (neutral trials too
-  slow), and over-grazing cost the over-grazer births, so no dilemma. A map of 32 layouts with an evolving
-  trait (`restrained_grazing_map`, 2026-12-13): one layout had restraint and a dilemma; there restraint was
-  kept in 18/20 runs (control 0/20), but the level 2 test was invalid (neutral trials too slow) and could not
-  have passed: four of five over-grazers were not kept down (share at most 0.25 in 1-6 of 20 runs, 15 needed).
-  Line closed (2026-12-13); more needs my approval.
-- **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real
-  foragers, large unpredictable windfalls are shared widely, reliable plant food less).
-  Screened three times, not passed: EvolvedCooperation `stag_hunt_sharing` (targeted
-  sharing needs stags 1.2-1.75x richer), DR ladder rung 9b (1:1 gifts give b/c about 1)
-  and IR ladder rung 18b (surplus above a cap gives b/c 1.2-1.33). The common reason:
-  with births at an energy threshold, energy is worth about as much to the giver as to
-  the receiver. Births limited by time, not store, were screened once
-  (`time_limited_births_screen`, 2026-12-12, not passed): b/c rose from about 0.9 to
-  1.7 (3 needed) and surplus to give arose in about 1% of predator-steps (5% needed).
-  Gifts to predators close to starving (`rescue_gift_screen`, 2026-12-13, not passed): worth
-  about their cost with births as today, and 4x but too rare with one birth per 1,120 steps;
-  with one per 2,240 steps many rules met the bars, but the registered candidate was not
-  stable (63/100 resamples, 95 needed); 492 other rules were (unregistered check). With shared, fixed food (`rescue_gift_simulation`,
-  2026-12-13, not passed) gifts let the same food support only about 1% more predators: in PPG's energy rules births
-  and deaths waste almost no energy, so saving a life frees almost none. A gift was worth 2.3-3.1x its cost when giving is
-  rare, 4.4-5.1x when common. Giving only to those in good standing (second check, 2026-12-13, not passed): with standing
-  inherited from the parent, single non-givers were kept out (0.6% took over, neutral 1.9%, shuffled control 9.8%), but giving
-  lasted in 0/40 runs once non-givers kept arising; a design flaw (standing cannot recover once nobody is in good
-  standing) was repaired in a pilot: 1/28 runs (14 needed), stopped for good. With personal standing non-givers took over. Closed; reopening this needs my approval.
-- **Dependent children**: provisioning and pair bonding (family-provisioning and
-  pair-bonding lines). Mostly not met: in `aging_family_provisioning` (sections 3-22)
-  most screens for food passed to children or grandchildren missed their bars, more food
-  handed over went with fewer surviving children, not more (section 21), and under
-  hard-coded rules a father who stayed had fewer surviving children than one who left
-  (section 22), so the fathers line closed
-  (2026-12-10). `family_reward_continuous` (a birth's reward shared in the family):
-  giving screens not passed, training without giving failed its halfway check (pair 2, outside the
-  registration, also missed its bar); line closed (2026-12-11).
-- **Joint harvest**: food only two can collect together (a stag hunt without prey).
-  Tested only with prey. `deer_stag_hunt` (closed positive 2026-11-10): pairs hunting
-  adult deer emerged and replicated 3/3, but as mutual benefit, without a dilemma.
-  `stag_hunt_rule_prey` (fat rabbits only two can catch): coexistence, no partnering
-  above chance. `deer_food_sharing` and `eco_evolutionary_deer_stag_hunt`: not met.
-  World of the README GIF (`stag_hunt_inherited_defectors`, 2026-12-13): inherited cheaters were selected out, but
-  refusing would have paid in only 0.09% of encounters, so consistent with mutual benefit, no dilemma found. Closed.
-  Without prey: payoff screen only (EvolvedCooperation `joint_harvest_screen`, 2026-12-12), not
-  passed: at kinship 0.2 with half of competition local (assumed), 0 of 1,350 ecologies were robust (68 needed); where joint work held
-  (513), 481 had no dilemma. Closed. With the option to leave a slacker
-  (`joint_harvest_partner_choice`, 2026-12-12, deterministic, choosiness evolving): not passed, 0 of
-  1,296 robust (65 needed); 9 held in all eight variants but not at neighbouring costs too. Closed. With work that
-  depends on the partner's last act (`joint_harvest_reciprocity`, 2026-12-13, finite populations, all traits evolving):
-  not passed, 0 of 414 robust (83 needed), work kept in no run. Closed. Diagnostic: work lasted in 63% of runs when
-  demand and forgiveness were both frozen, in at most 0.2% when either could evolve (241 selected settings).
+- **Commons**: regrowing grass rewards each gatherer for grazing now and the group for restraint (tragedy of the
+  commons). Known to be hard.
+  - With prey: restraint was never learned, hunters overran their prey (`stag_hunt_rule_prey`, `stag_hunt_continuous`,
+    archived).
+  - Grass, with punishment and group conflict (EvolvedCooperation `altruistic_punishment`): punishment cut defectors
+    from about 0.7 to 0.2, but level 2 (cooperation, once common, lasts) was not met. Cooperation did spread from one
+    cooperative group (a foothold, not from rare mutants).
+  - Grass, without punishment (EvolvedCooperation `restrained_grazing`): on small, well-separated patches restraint
+    held against the most extreme over-grazer, with a dilemma only in a narrow band and with kin in the patch; milder
+    over-grazers (taking 60-90%) took over, so it is not stable. Later tests need a range of invaders or an evolving
+    trait.
+  - The same in PPG (`restrained_grazing_screen`, `restrained_grazing_map`): not shown; the level tests were invalid
+    (neutral trials too slow), and in the one layout with restraint and a dilemma four of five over-grazers were not
+    kept down.
+- **Insurance**: patchy, variable food makes sharing pay as risk pooling (among real foragers, large unpredictable
+  windfalls are shared widely, reliable plant food less).
+  - Three screens not passed (EvolvedCooperation `stag_hunt_sharing`, DR ladder rung 9b, IR ladder rung 18b). The
+    common reason: with births at an energy threshold, energy is worth about as much to the giver as to the receiver.
+  - Births limited by time (`time_limited_births_screen`): a gift was worth up to 1.7 times its cost (3 needed), and
+    there was rarely surplus to give.
+  - Gifts to predators close to starving (`rescue_gift_screen`, `rescue_gift_simulation`): worth more (2.3-5.1 times
+    the cost with shared, fixed food) but they let the same food support only about 1% more predators, because births
+    and deaths in PPG waste almost no energy. Giving only to those in good standing kept single non-givers out, but
+    giving did not last once non-givers kept arising.
+- **Dependent children**: provisioning and pair bonding. Mostly not met: in `aging_family_provisioning` more food
+  handed over went with fewer surviving children, and under hard-coded rules a father who stayed had fewer surviving
+  children than one who left. A birth's reward shared in the family (`family_reward_continuous`): not met.
+- **Joint harvest**: food only two can collect together.
+  - With prey: pairs hunting adult deer emerged and replicated 3/3, as mutual benefit without a dilemma
+    (`deer_stag_hunt`, closed positive). `stag_hunt_rule_prey`, `deer_food_sharing` and
+    `eco_evolutionary_deer_stag_hunt`: no partnering above chance, or not met. In the world of the README GIF
+    (`stag_hunt_inherited_defectors`) inherited cheaters were selected out, but refusing would rarely have paid:
+    consistent with mutual benefit.
+  - Without prey, screens only (EvolvedCooperation `joint_harvest_screen`, `joint_harvest_partner_choice`,
+    `joint_harvest_reciprocity`): none passed, 0 robust settings in each; where joint work held in the first, it was
+    mostly without a dilemma. In the last, work lasted almost only
+    when demand and forgiveness were both frozen.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
@@ -205,23 +184,15 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
       on either route). Route a, like sits next to like: neighbours share the helping trait often enough (relatedness of
       neighbours on that trait about 0.3 or more in the IR grid). Route b, individuals copy the traits of a neighbour who
       does better (in the grid: carries more energy). Measure the relatedness, and any copying with its rule and rate, in
-      the first screen. Supported in one model (IR grid, rung 17c's world, `research_notes/why_arising_fails`). Route a:
-      helping became established from none in 75, 43, 16 and 1 of 200 runs at relatedness 0.46, 0.35, 0.27 and 0.14, and
-      in 80 when newborns were moved but traded cells only with their like; the bar of 0.3 belongs to that world. Route b
-      (sections 3i-3j, one copy rule at one rate, newborns mixed): with copying of a richer neighbour, helping was
-      established in 35 of 200 runs at a sampled relatedness of about 0.08 while helping was rare, against 0 of 200
-      without copying, 0 with copying a random neighbour and 0 with standing shuffled. Caution (added 2026-12-28,
-      sections 3l-3n): the copy rule must not reward paying the cost itself. In the grid it compared energy kept after
-      births paid in lumps (4 per birth, food in lumps of 8), so the cost of helping could make a helper look richer by
-      costing it a birth; 62% of the copying gain was credited to such payers (a correlation). With the rule comparing the
-      store before births, helping was established in 13 of 200 runs at the same nominal copy probability and 0 of 200 at
-      a quarter of it, against 35. The realised copy rates changed too. With the overall rate matched (section 3n, a
-      follow-up check on the same seeds), at about 0.13 copies per individual-step the store-before-births rule gave 2 of
-      200 against 35 for the old rule (paired p about 2e-9); at about 0.055, 0 against 2 (p 0.5, too few to tell them
-      apart). Copy timing and who copies whom were not matched. Route b closed 2026-12-28 (note section 3o): in the grid
-      it gives at most weak, model-specific evidence that helping itself pays. Check what the copy signal compares in
-      the first screen. Not tested elsewhere. PredPreyGrass's trained base world measured 0.03-0.04 within 200 (continuous) and
-      0.24-0.28 among Moore neighbours and 0.16-0.19 within 4 cells (discrete); neither has copying.
+      the first screen, and check what the copy signal compares: the copy rule must not reward paying the cost itself (in
+      the grid it compared energy after births paid in lumps, so the cost of helping could make a helper look richer
+      by costing it a birth). Supported in one model only (IR grid, rung 17c's world; the bar of 0.3 belongs to that
+      world). Route a: helping became established from none in 75, 43, 16 and 1 of 200 runs at relatedness 0.46, 0.35,
+      0.27 and 0.14. Route b, closed 2026-12-28: 35 of 200 runs with copying of a richer neighbour and 0 without, but
+      far fewer once the signal no longer rewarded paying the cost, so at most weak, model-specific evidence that
+      helping itself pays. PredPreyGrass's trained base world has no copying, and measured 0.03-0.04 within 200
+      (continuous) and 0.24-0.28 among Moore neighbours and 0.16-0.19 within 4 cells (discrete). Figures:
+      `research_notes/why_arising_fails`.
 3. **Budget and hard stop up front**: agree a budget per line (e.g. at most 3 iterations
    or one night of compute) and a hard stop. At the budget, close the line unless the
    result is clearly positive.
