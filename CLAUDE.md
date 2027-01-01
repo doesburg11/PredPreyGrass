@@ -282,70 +282,51 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 - **Core test**: predators reproduce more with cooperation than without it, *and*
   cooperators are not out-reproduced by defectors living among them (section 1; applies to every level
   claimed in PredPreyGrass). The first alone shows cooperation is useful; only both show it can last.
-- **Search for costly cooperation in PredPreyGrass closed** (2026-12-13, my decision): in every line cheating did not
+- **New cooperation lines: STOPPED** (2026-12-14, my decision): do not propose or start new ones until I reopen the
+  search; any exception needs my approval and the entry checks in section 3. The goal in section 1 stands. The items
+  below are closed; each module's RESULTS.md holds the figures, approvals and dates.
+- **Search for costly cooperation in PredPreyGrass: closed 2026-12-13** (my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
-  `docs/costly-cooperation-in-predpreygrass.md`. The goal in section 1 stands. Work on it was paused and **reopened the same day**
-  (2026-12-13, my decision: go on searching, with a changed environment). Three approved first screens are done and
-  closed (2026-12-14; more needs my approval): `complementary_gift_screen` (gifts in the world with two foods that cannot
-  replace each other: not passed; receivers gained 0.3 to 0.9 births, but meat showed no cost to the giver and fruit gifts
-  were too seldom or not stable), EvolvedCooperation `food_calls` (calls to short-lived food: not passed; calling lasted
-  only as a minority of about 6%, never-callers spread when all called) and `stag_hunt_bystander_share` (a larger share
-  for non-helpers in the hunt of the README GIF: refusing pays from a share of 30%, cheaters that step back when not
-  needed spread from 50%; a temptation and a control, no protection). Also approved (2026-12-13): `direct_reciprocity_two_foods` (two necessary foods, one screen of three stages, hard stop after it;
-  2026-12-14 not passed at stage 1: without giving, numbers swung below 50 with newborns on a random cell; giving never tested). Any
-  other new line needs my approval and the entry checks in section 3.
-  **Stopped here** (2026-12-14, my decision): no follow-up to these screens; do not propose or start new cooperation lines
-  until I reopen it. One exception, approved later that day: `direct_reciprocity_two_foods`, one second run of the same three stages on a grid
-  four times as large (`PREREG2.md`), hard stop after it. Done 2026-12-14, not passed at stage 2: a gift was worth 1.3-1.6x its cost where all give,
-  2.1-2.6x where nobody does (3 needed), and was not shown to be returned often enough. Reopened by me the same day
-  for one more test only: a call for help heard from afar (`PREREG3.md`), hard stop after it. Done, not passed: more calls
-  were followed by one the other way (53-55%), but not shown to repay the cost of giving. The stop holds again for everything,
-  with one more exception approved that day: `specialist_exchange` (is a gift worth more between a hunter and a gatherer?), one screen, hard stop after it.
-  Done, not passed: a gift was worth 2.2-2.4x its cost where all give, better than between equal predators (1.3-1.5x), but not
-  shown to be repaid often enough (undecided, just above zero). Reopened by me the same day for one more test only: the same with a
-  wait of 200 steps between births (`PREREG2.md`), with equal predators that also wait as a further comparison (`PREREG3.md`), hard stop after it. The wait: done 2026-12-15, not passed:
-  gifts were repaid by the rough guide, but giving was not shown to cost anything (no dilemma shown); with the same wait specialists did better than equal predators, among whom giving
-  cost and was not repaid by that guide. Line at its hard stop. A screen of
-  `seasonal_exchange` (seasons, stored fruit, a wait of 100 steps) was queued behind it and cancelled by me the same evening before it
-  ran (chance of passing about 8%); run after all at my request (2026-12-15), hard stop after it. Done, not passed: as with the 200-step wait, gifts were repaid by the rough guide, but
-  giving was not shown to cost anything (no dilemma shown); seasons were not shown to improve repayment. The stop holds for everything else.
-- **Forager model with non-linear food value (2026-12-16, my decision)**: after the gift lines (site: "Moved energy" on the page Costly Cooperation in PredPreyGrass) the
-  linear conversion of energy into births looks like the obstacle. Approved: a **paper comparison** of forager models (literature, EvolvedCooperation,
-  the archive) where food value is strongly non-linear (food that spoils, long childhood dependency, limited storage), aiming at a design with a clear
-  dilemma and a benefit produced by the ecology. In a new chat. A design or any building needs my approval after the comparison. Predicted: a suitable
-  design found ~30%; level 2 from there ~10-15%. Done 2026-12-17 (`research_notes/forager_nonlinear_food_value`): in a calculation, gifts of carried meat
-  that partly rots are worth 3 times their cost or more in a band of settings. **Approved 2026-12-17 (my decision): one screen** in which giving and
-  strictness both evolve (EvolvedCooperation `rotting_meat_exchange`), hard stop after it. Done the same day, not passed (level 1 and 2): giving held in 0 of 24
-  settings (5 needed); givers became stingy. **Fault found the same day, after the verdict**: the "never-givers" in that screen paid back gifts they had
-  received, so true never-givers were never tested; with them, rare givers have fewer births in all 24 settings (fixed types). **Repaired and run again the
-  same day** (my decision), hard stop after it. Done, not passed (level 1 and 2): giving again held in 0 of 24 settings, at 2 to 53% of the generous start; never-givers came back
-  (14 to 95%), givers were stingy, and memory of the partner did not keep cheaters out. The small-steps sentence in entry check 6 was tried before that run and failed: it said go on
-  for level 2 in 18 of 24 settings (for level 1 it said stop, rightly). That sentence was replaced the same day (my decision). Reopened by me the same day for one short evolving trial only,
-  with longer lives so that a life holds 25 to 43 gifts instead of 2 to 4 (`PREREG3.md`), hard stop after it. Done: STOP, giving lasted by the registered bar in 0 of 8 settings
-  (4 needed). It held up far better, though: with partnerships of about 60 days it averaged 94 to 105% of the generous start (1 to 6% with shuffled memory), but it came and went and about a third
-  were cheaters (25% allowed); with partnerships of 18 days 29 to 54%. Not level 2. Line closed (confirmed by me, 2026-12-17); more needs my approval.
-- **Kin selection: CLOSED 2026-12-16** (my decision, goal not reached; closing at the end of this item). Earlier: **reopened, started afresh** (2026-12-14 late evening, my decision; the one-week wait was removed, I do not want
-  waiting periods). **Plan (2026-12-15, my decision): Codex's KS-00 to KS-05 with the roles swapped**: predators inherit their policy (starting from the trained one), prey keep a
-  fixed trained policy, original discrete rules in a scaled-up world, no built-in preference for relatives; on branch `research/kin-selection-ks00-02`. Also still asked: the calculation below. **Help for KS-04 (2026-12-15, my decision): help by predators whose fertility fades gradually, with a random element** (a wait between births that grows with age and is drawn at random), given to neighbours, with relatives **recognisable but no built-in preference** (2026-12-15, my decision: an imperfect cue such as own children and grandchildren, seen by the network and by the help decision; help to neighbours with and without the cue are separate inherited amounts that start equal, so selection decides whether recognition is used; control: the cue shuffled); asexual first, sexual later. This changes the original ecology (a departure from Codex's plan, accepted). b, c and r are measured as regressions on the help gene (`KS04_HAMILTON.md`, `PORT_KIN_MODELS.md` on the branch); first a screen of newborn value and stored energy, without help. History: costly help between
-  relatives, starting rare, with a benefit that comes from the ecology, has not been shown in PPG, and in most screens help was worth too
-  little. Before a world is built or run, a calculation on paper must show that Hamilton's rule holds with room to spare:
-  **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra offspring of the receiver;
-  c: offspring the helper loses). All three are estimated from the ecology, not set by hand, and b and c are counted after
-  competition between relatives for food and space. The helpers are **predators** (they stand for humans), not prey. This replaces the
-  earlier "at least 3 times the cost", which ignored r. Meeting the condition allows a proposal, not a start: that still
-  needs my approval and the entry checks in section 3. The pilot on branch `research/kin-selection-ks00-02` (unmerged) tested no helping;
-  its world of about 21 prey is too small: chance often beats even a large advantage.
-  **Restart (2026-12-15 evening, my decision)**: KS-04 (help by old predators) was not demonstrated and help past fertility showed no cost,
-  so the goals were set afresh in `GOALS_KIN.md` on the branch: **costly help by fertile adults, given by place only (no recognition),
-  in a smaller PPG world** so that the tests can finish. Milestones M0 (small world, tests finish), M1 (r x b > c measured there), M2
-  (level 2), M3 (level 1); each needs my approval; if M1 fails the line stops. For this line, levels 1 and 2 are tested by the growth of a rare
-  lineage over about 5 generations against neutral markers, not by full takeover (2026-12-15, my decision: takeovers take too long).
-  **Closed (2026-12-16, my decision)** at the hard stop. M0 passed (r 0.30 by place). M1 was not reached, so no help gene was built or tested. A paper
-  comparison and three gift screens (all stopped at halfway) fell short of the corrected bar of 8.8: b/c 2.9 for gifts to newborns, 1.7 to
-  helpless infants (a new life history) and 1.0 to hungry infants. A measurement then put the value of a rescue at about 2.3 descendants per extra
-  infant weaned; about 15 was needed. A cost to fertile helpers was shown, so a dilemma is possible, but the benefit was too small. This closes
-  energy gifts by place (and hunger), not every form of help. Details: `GOALS_KIN.md` on branch `research/kin-selection-ks00-02` (unmerged).
-  Reopening needs my approval.
+  `docs/costly-cooperation-in-predpreygrass.md`.
+- **Screens with a changed environment (2026-12-13 to 2026-12-15): all closed, none showed
+  cooperation protected against cheaters.** In the gift screens the reasons were: a gift was worth too little against its cost, was not shown to be repaid, or was not
+  shown to cost the giver anything (then no dilemma).
+  - Two foods that cannot replace each other, gifts
+    (`predpreygrass/non_evolutionary/discrete_space/complementary_gift_screen`): no cost shown for meat; fruit gifts too
+    seldom or not stable.
+  - Calls to short-lived food (EvolvedCooperation `food_calls`): calling lasted only as a minority of about 6%.
+  - A larger share for non-helpers in the hunt of the README GIF
+    (`predpreygrass/evolutionary/discrete_space/stag_hunt_bystander_share`): refusing pays from
+    a share of 30%, cheaters that step back when not needed spread from 50%; no protection found.
+  - Direct reciprocity with two necessary foods
+    (`predpreygrass/evolutionary/discrete_space/direct_reciprocity_two_foods`, three runs, the last with a call for
+    help): a gift was worth 1.3-2.6x its cost (3 needed), not shown to be repaid.
+  - Hunters and gatherers (`predpreygrass/evolutionary/discrete_space/specialist_exchange`): 2.2-2.4x where all give,
+    better than between equal predators (1.3-1.5x), repayment undecided; with a wait of 200 steps between births gifts
+    were repaid by a rough guide, but no cost of giving was shown.
+  - Seasons and stored fruit (`predpreygrass/evolutionary/discrete_space/seasonal_exchange`): as with that wait; seasons
+    not shown to improve repayment.
+- **Food value that is strongly non-linear: closed 2026-12-17** (confirmed by me). The paper comparison
+  (`research_notes/forager_nonlinear_food_value`) found one candidate: gifts of carried meat that partly rots, worth 3
+  times their cost or more in a band of settings. With giving and strictness both evolving (EvolvedCooperation
+  `rotting_meat_exchange`) giving held in 0 of 24 settings, in the first run and again after a fault in its never-givers
+  was repaired. With longer lives it held up far better but met the bar in 0 of 8 settings (4 needed): it came and went,
+  with about a third cheaters. Not level 2 (cooperation, once common, lasts). More needs my approval.
+- **Kin selection in PredPreyGrass: closed 2026-12-16** (my decision, goal not reached). Costly help between relatives,
+  starting rare, with a benefit from the ecology, has not been shown in PPG. The last attempt (fertile adults helping by
+  place only, in a smaller world) passed its first milestone (relatedness 0.30 by place) and not the second: gifts were
+  worth 1.0-2.9x their cost (8.8 needed after competition between relatives), and a rescue about 2.3 descendants per
+  extra infant weaned (about 15 needed). No help gene was built or tested. This closes energy gifts by place (and
+  hunger), not every form of help. An earlier world of about 21 prey was too small: chance often beat even a large
+  advantage. Details, and my design decisions of 2026-12-15: `GOALS_KIN.md`, `PORT_KIN_MODELS.md` and
+  RESULTS.md on branch `research/kin-selection-ks00-02` (unmerged, stays so).
+  Reopening needs my approval, and these rules then still hold: (1) before a world is built or run, a calculation on
+  paper shows **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra
+  offspring of the receiver; c: offspring the helper loses), all three estimated from the ecology, not set by hand, with
+  b and c counted after competition between relatives for food and space; meeting it allows a proposal, not a start; (2)
+  the helpers are **predators** (they stand for humans), not prey; (3) levels 1 and 2 are tested by the growth of a rare
+  lineage over about 5 generations against neutral markers, not by full takeover; (4) no waiting periods before a line
+  is reopened.
   **One exception: the camp fire (2026-12-22 to 2027-01-01), CLOSED (my decision, 2027-01-01).** Help that saves energy instead of moving
   it, outside PPG (EvolvedCooperation `camp_fire_*`). The screen was not passed (graded partial level 1, my decision); the level test was
   passed: **level 1 with a dilemma** (cooperation starting rare arises and lasts while defectors keep arising) at one fuel cost (1.90),
