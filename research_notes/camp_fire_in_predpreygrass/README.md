@@ -309,7 +309,7 @@ below was worked out from the stored row counts and is approximate.
 n x r is the room if relatives did not compete at all (r_c = 0), the most favourable case; r_c was not measured in this world. It is 8 to 45
 times smaller than the camp fire's 3.4. Reaching further adds neighbours but lowers their relatedness. The world also holds only about 16 to
 18 predators, against 1,100 to 1,500 in the camp fire's tests; the kin pilot's world of about 21
-prey was judged too small because chance often beat even a large advantage there (`CLAUDE.md` section 6; an earlier result, not rechecked
+prey was judged too small because chance often beat even a large advantage there (RESULTS.md on the kin branch; an earlier result, not rechecked
 here).
 
 **The large world** (kin branch `research/kin-selection-ks00-02`, `predpreygrass/evolutionary/discrete_space/eco_evolutionary_kin_selection`,

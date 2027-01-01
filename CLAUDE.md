@@ -105,10 +105,9 @@ module's RESULTS.md.
   - Grass, with punishment and group conflict (EvolvedCooperation `altruistic_punishment`): punishment cut defectors
     from about 0.7 to 0.2, but level 2 (cooperation, once common, lasts) was not met. Cooperation did spread from one
     cooperative group (a foothold, not from rare mutants).
-  - Grass, without punishment (EvolvedCooperation `restrained_grazing`): on small, well-separated patches restraint
-    held against the most extreme over-grazer, with a dilemma only in a narrow band and with kin in the patch; milder
-    over-grazers (taking 60-90%) took over, so it is not stable. Later tests need a range of invaders or an evolving
-    trait.
+  - Grass, without punishment (EvolvedCooperation `restrained_grazing`): held on small patches against the most extreme
+    over-grazer only, not stable against milder ones (taking 60-90%). Later tests need a range of invaders or an
+    evolving trait.
   - The same in PPG (`restrained_grazing_screen`, `restrained_grazing_map`): not shown; the level tests were invalid
     (neutral trials too slow), and in the one layout with restraint and a dilemma four of five over-grazers were not
     kept down.
@@ -118,23 +117,18 @@ module's RESULTS.md.
     common reason: with births at an energy threshold, energy is worth about as much to the giver as to the receiver.
   - Births limited by time (`time_limited_births_screen`): a gift was worth up to 1.7 times its cost (3 needed), and
     there was rarely surplus to give.
-  - Gifts to predators close to starving (`rescue_gift_screen`, `rescue_gift_simulation`): worth more (2.3-5.1 times
-    the cost with shared, fixed food) but they let the same food support only about 1% more predators, because births
-    and deaths in PPG waste almost no energy. Giving only to those in good standing kept single non-givers out, but
-    giving did not last once non-givers kept arising.
-- **Dependent children**: provisioning and pair bonding. Mostly not met: in `aging_family_provisioning` more food
-  handed over went with fewer surviving children, and under hard-coded rules a father who stayed had fewer surviving
-  children than one who left. A birth's reward shared in the family (`family_reward_continuous`): not met.
+  - Gifts to predators close to starving (`rescue_gift_screen`, `rescue_gift_simulation`): the same food supported only
+    about 1% more predators, as births and deaths in PPG waste almost no energy; giving only to those in good standing
+    did not last.
+- **Dependent children**: provisioning and pair bonding. Mostly not met: more food handed over, or a father who stayed,
+  went with fewer surviving children (`aging_family_provisioning`); a birth's reward shared in the family not met
+  (`family_reward_continuous`).
 - **Joint harvest**: food only two can collect together.
   - With prey: pairs hunting adult deer emerged and replicated 3/3, as mutual benefit without a dilemma
-    (`deer_stag_hunt`, closed positive). `stag_hunt_rule_prey`, `deer_food_sharing` and
-    `eco_evolutionary_deer_stag_hunt`: no partnering above chance, or not met. In the world of the README GIF
-    (`stag_hunt_inherited_defectors`) inherited cheaters were selected out, but refusing would rarely have paid:
-    consistent with mutual benefit.
+    (`deer_stag_hunt`). Not met, or no dilemma: `stag_hunt_rule_prey`, `deer_food_sharing`,
+    `eco_evolutionary_deer_stag_hunt`, `stag_hunt_inherited_defectors`.
   - Without prey, screens only (EvolvedCooperation `joint_harvest_screen`, `joint_harvest_partner_choice`,
-    `joint_harvest_reciprocity`): none passed, 0 robust settings in each; where joint work held in the first, it was
-    mostly without a dilemma. In the last, work lasted almost only
-    when demand and forgiveness were both frozen.
+    `joint_harvest_reciprocity`): none passed, 0 robust settings in each.
 
 Middle option: keep prey as a fixed, rule-based food source (as in
 stag_hunt_rule_prey) to allow hunting without coevolution.
@@ -262,9 +256,9 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
 - **Search for costly cooperation in PredPreyGrass: closed 2026-12-13** (my decision): in every line cheating did not
   pay, cooperation did not last, or the test could not tell. Conclusion on human-cooperation-site,
   `docs/costly-cooperation-in-predpreygrass.md`.
-- **Screens with a changed environment (2026-12-13 to 2026-12-15): all closed, none showed
-  cooperation protected against cheaters.** In the gift screens the reasons were: a gift was worth too little against its cost, was not shown to be repaid, or was not
-  shown to cost the giver anything (then no dilemma).
+- **Screens with a changed environment (2026-12-13 to 2026-12-15): all closed, none showed cooperation protected against
+  cheaters.** Gifts were worth too little against their cost, or not shown to be repaid, or not shown to cost the giver
+  anything (then no dilemma).
   - Two foods that cannot replace each other, gifts
     (`predpreygrass/non_evolutionary/discrete_space/complementary_gift_screen`): no cost shown for meat; fruit gifts too
     seldom or not stable.
@@ -275,25 +269,16 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   - Direct reciprocity with two necessary foods
     (`predpreygrass/evolutionary/discrete_space/direct_reciprocity_two_foods`, three runs, the last with a call for
     help): a gift was worth 1.3-2.6x its cost (3 needed), not shown to be repaid.
-  - Hunters and gatherers (`predpreygrass/evolutionary/discrete_space/specialist_exchange`): 2.2-2.4x where all give,
-    better than between equal predators (1.3-1.5x), repayment undecided; with a wait of 200 steps between births gifts
-    were repaid by a rough guide, but no cost of giving was shown.
+  - Hunters and gatherers (`predpreygrass/evolutionary/discrete_space/specialist_exchange`): better than equal predators
+    (2.2-2.4x against 1.3-1.5x), repayment undecided; with a wait between births no cost of giving was shown.
   - Seasons and stored fruit (`predpreygrass/evolutionary/discrete_space/seasonal_exchange`): as with that wait; seasons
     not shown to improve repayment.
-- **Food value that is strongly non-linear: closed 2026-12-17** (confirmed by me). The paper comparison
-  (`research_notes/forager_nonlinear_food_value`) found one candidate: gifts of carried meat that partly rots, worth 3
-  times their cost or more in a band of settings. With giving and strictness both evolving (EvolvedCooperation
-  `rotting_meat_exchange`) giving held in 0 of 24 settings, in the first run and again after a fault in its never-givers
-  was repaired. With longer lives it held up far better but met the bar in 0 of 8 settings (4 needed): it came and went,
-  with about a third cheaters. Not level 2 (cooperation, once common, lasts). More needs my approval.
-- **Kin selection in PredPreyGrass: closed 2026-12-16** (my decision, goal not reached). Costly help between relatives,
-  starting rare, with a benefit from the ecology, has not been shown in PPG. The last attempt (fertile adults helping by
-  place only, in a smaller world) passed its first milestone (relatedness 0.30 by place) and not the second: gifts were
-  worth 1.0-2.9x their cost (8.8 needed after competition between relatives), and a rescue about 2.3 descendants per
-  extra infant weaned (about 15 needed). No help gene was built or tested. This closes energy gifts by place (and
-  hunger), not every form of help. An earlier world of about 21 prey was too small: chance often beat even a large
-  advantage. Details, and my design decisions of 2026-12-15: `GOALS_KIN.md`, `PORT_KIN_MODELS.md` and
-  RESULTS.md on branch `research/kin-selection-ks00-02` (unmerged, stays so).
+- **Food value that is strongly non-linear: closed 2026-12-17** (confirmed by me). Gifts of meat that partly rots
+  (EvolvedCooperation `rotting_meat_exchange`, from `research_notes/forager_nonlinear_food_value`): worth enough on
+  paper, but giving did not last, or came and went with about a third cheaters. Not level 2.
+- **Kin selection in PredPreyGrass: closed 2026-12-16** (my decision, goal not reached): gifts by place worth too little
+  (1.0-2.9x their cost, 8.8 needed); closes such gifts, not every form of help. Details: `GOALS_KIN.md`,
+  `PORT_KIN_MODELS.md`, RESULTS.md on branch `research/kin-selection-ks00-02` (unmerged, stays so).
   Reopening needs my approval, and these rules then still hold: (1) before a world is built or run, a calculation on
   paper shows **r x b clearly above c** (r: relatedness of helper and receiver compared with the population; b: extra
   offspring of the receiver; c: offspring the helper loses), all three estimated from the ecology, not set by hand, with
@@ -301,13 +286,6 @@ stag_hunt_rule_prey) to allow hunting without coevolution.
   the helpers are **predators** (they stand for humans), not prey; (3) levels 1 and 2 are tested by the growth of a rare
   lineage over about 5 generations against neutral markers, not by full takeover; (4) no waiting periods before a line
   is reopened.
-  **One exception: the camp fire (2026-12-22 to 2027-01-01), CLOSED (my decision, 2027-01-01).** Help that saves energy instead of moving
-  it, outside PPG (EvolvedCooperation `camp_fire_*`). The screen was not passed (graded partial level 1, my decision); the level test was
-  passed: **level 1 with a dilemma** (cooperation starting rare arises and lasts while defectors keep arising) at one fuel cost (1.90),
-  against never-helpers and half-helpers, with hunting on the 49 grounds around a camp; warmth per unit of fuel is set by hand. Thirteen
-  follow-ups, none of which tested a level: with hunting on the 9 nearest grounds helping missed the bar, and on the camp's own ground
-  (nearest to PPG) it was lost when predators could move to warmer camps and take their hunt along. What brought it back there (nobody
-  moving, random moves, or hunting at home with following held fixed) is set by hand, so no design for PredPreyGrass follows, and no further
-  step towards camps in PPG is proposed. Open: which part of moving to warmer camps does it, and how helping comes back after a fall.
-  Closing summary and the record of each follow-up: `research_notes/camp_fire_in_predpreygrass`. The hard stop holds; more needs my
-  approval.
+- **Camp fire, outside PPG: closed 2027-01-01** (my decision; EvolvedCooperation `camp_fire_*`): level 1 with a dilemma
+  at one fuel cost, hunting far from camp; lost with hunting at the own camp and moves to warmer camps. No design for
+  PPG follows; more needs my approval. Summary: `research_notes/camp_fire_in_predpreygrass`.
