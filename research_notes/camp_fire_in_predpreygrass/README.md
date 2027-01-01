@@ -185,6 +185,21 @@ fall was not looked at. For this note: nothing new towards PredPreyGrass; follow
 could evolve and the hunt went along with the mover, helping was lost on the own ground. No port and no further step is proposed. Details:
 that module's RESULTS.md.
 
+**Test after that, the ninth (2027-01-01):** the test above ended with falls of the fuel brought that were rarer with fewer fuel mutations,
+and with one reading it could not check: a low-fuel newborn appears among helpers, gains, and its line takes over. The user approved one
+measurement that changes no rule: the two random-birth settings (the usual rate of fuel mutations, and a tenth of it) run again with a
+record of descent, in which every newborn whose fuel changed is set against a twin, a newborn of about the same moment whose fuel did not
+(EvolvedCooperation `ecological_models/camp_fire_fall_trace`, 720 runs). **NO EXCESS FOUND, closed** (forecast 61%). Low-fuel newborns of
+helpers, born while helping was up and at most 5% of predators brought low fuel, had 5,000 steps later 0.97 times the descendants of their
+twins at the usual rate (95% interval 0.86 to 1.10) and 0.87 times with a tenth (0.78 to 0.97). The same count gave 4.90 (4.06 to 6.02) with
+the fire's warmth sent to a random camp, the registered check that it can see a large excess, and 0.52 (0.48 to 0.56) with newborns near
+their mother. Falls in which more than half of the low-fuel predators were of lines that came to low fuel after helping last came up: 172 of
+325 (53%) and 99 of 133 (74%, just under the 75% asked for the outcome "new"). So that reading is not supported, and not excluded: the count
+is taken at one moment, and the two questions look at different sets of lines. Helping is not shown to be protected there either: at the
+usual rate the interval holds 1. Not shown: what carries a low-fuel line from rare to common, why falls were rarer with a tenth of the
+mutations (0.48 against 3.83 per 100 rows with helping up), and how helping comes back. For this note: nothing new towards PredPreyGrass;
+following held fixed stays a rule set by hand. No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
