@@ -76,3 +76,7 @@ Their output was not read before the registered analysis, and nothing was change
 **Line closed by the user** after the STOP verdict. Not run: a test of whether avoiding others' recent kill sites helps a
 predator. It was suggested by the data, and was given about 15% to help beyond avoiding the own kill sites, which were
 about as poor. Reopening needs the user's approval.
+
+**Added 2027-01-01, from reading, no new run** ([paper note](../../../../research_notes/social_learning_under_competition/README.md)): the bar of test 1 counted
+food and ignored rivals. With 1.6 times the predators at the site, food per predator was roughly half that of an average place (0.82 / 1.57 = 0.52, a
+sum from averages). The verdict stays STOP; a later test should measure food per predator.
