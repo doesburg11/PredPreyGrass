@@ -161,6 +161,30 @@ by mutation against a small loss, and a return on fuel that the control leaves i
 looked at. For this note: nothing new towards PredPreyGrass; following held fixed and the rule for the ground stay rules set by hand. No
 port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the eighth (2027-01-01):** the test above left open what holds helping in the control with newborns in a random camp; its
+registration had named two readings, fuel that keeps arising by mutation against a small loss, and a return on fuel that the control leaves
+in place. The user approved one test that changes one thing at a time in that control: fuel that mutates a tenth as often (from step 200,001
+of 1,000,000), and nobody able to move. Each change was also made where newborns start near their mother, and each had two outcomes
+registered beforehand, lost or holds (EvolvedCooperation `ecological_models/camp_fire_random_birth_cause`). **MOVES, closed** (the
+registered name for lost without moves and holds with a tenth of the mutations; the name says which change lost helping, not that moving is
+shown to be what holds it). Over steps 500,001 to 1,000,000 the three arms of the test above came back: the tested arm kept helping in 20 of
+20 runs from each start (fuel 0.55), the random fire lost it in 20 of 20 (fuel 0.06), and with random birth the fuel was 0.27 and 0.29,
+above 0.15 in every run. With nobody able to move, helping with random birth was lost in 20 of 20 runs from each start (fuel 0.04), while
+without moves and with newborns near their mother it was kept in 20 of 20 (fuel 0.52). With a tenth of the fuel mutations helping with
+random birth was lost in 1 and 0 of 20 runs and the fuel stood higher, not lower: 0.44 from each start, which is 0.17 and 0.15 above the
+usual rate (at the bar for kept in 19 and 18 of 20 runs, and with a tenth from the start of the runs in 20 and 18; counts outside the
+registered tests). With the random fire a tenth of the mutations did lower the fuel (0.008 against 0.06). So the level with random birth did
+not need the usual supply of fuel mutations, and it goes with moves to warmer camps, at a measured kinship among camp mates close to zero
+(-0.0002 to +0.0001). The forecast gave this outcome 6% and helping lost with either change 57%: a miss on the main point. What holds the
+level, and what part the remaining mutations play, is not resolved. Not shown: that moving makes fuel pay the predator that brings it (among
+predators of the same step more own fuel still went with a lower balance of energy and with fewer births less deaths; predators compared,
+not a measured cost of helping); what about moving matters (taking all moves away also changes who shares a camp and how full camps are);
+how the two changes work together (no moves with a tenth was not run). A look after the verdict: at the usual rate the fuel with random
+birth fell from 0.25 or more to 0.15 or less 2.6 and 2.7 times per run over the second half, with a tenth 0.35 and 0.45 times; what starts a
+fall was not looked at. For this note: nothing new towards PredPreyGrass; following held fixed is a rule set by hand, and where following
+could evolve and the hunt went along with the mover, helping was lost on the own ground. No port and no further step is proposed. Details:
+that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
