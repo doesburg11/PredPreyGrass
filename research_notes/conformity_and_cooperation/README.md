@@ -131,7 +131,8 @@ copiers. It also held in 60 of 60 runs without punishment, and without any gain 
 met the bar. That agrees with this note's reading: majority copying protects whatever is common. The old bar had been given ~60% here, level 2 ~30%.
 Details: [RESULTS](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/conformist_punishment/RESULTS.md).
 
-New cooperation lines stay stopped (2026-12-14); the exception was for that one test.
+New cooperation lines stay stopped (2026-12-14); the exception was for that one test, and the user closed its line on
+2027-01-01.
 
 ## A by-product: a second rebuild of Boyd 2003
 
