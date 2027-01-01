@@ -120,7 +120,8 @@ away what a mover gains and can lower the moves); that fewer moves are the reaso
 for every predator (outside the verdict), the hunt at home alone kept helping in 19 and 20 of 20 runs at 2.2 moves per 1,000 predator-steps,
 where the forecast was a miss; with the rule for warmth added, 12 and 20. Those arms differ from the others in more than one way and had no
 controls, so that is a lead and no more. For this note: keeping the fire's warmth from newcomers, in this one way, did not bring helping
-back at the registered bars in the model, and where helping stayed under that rule predators had mostly given up following. Both rules for
+back at the registered bars in the model, and, where following could evolve, the runs in which helping stayed under that rule had few
+moves (with following held fixed that does not hold). Both rules for
 newcomers are set by hand; whether a predator in PredPreyGrass could follow them, or a camp enforce them, and at what cost, was not looked
 at. It is a caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
 
