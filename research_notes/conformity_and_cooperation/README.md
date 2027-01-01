@@ -138,7 +138,7 @@ at 99% cheaters for 10,000 periods or more. Keeping cheaters out may still be mo
 strongly than a harmless newcomer. The no-go for PredPreyGrass stands.
 Details: [RESULTS](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/conformity_after_cooperation/RESULTS.md).
 
-New cooperation lines stay stopped (2026-12-14); each exception was for one test. The user closed the line of the first on
+New cooperation lines stay stopped (2026-12-14); each exception was for one test. The user closed both lines on
 2027-01-01.
 
 ## A by-product: a second rebuild of Boyd 2003
