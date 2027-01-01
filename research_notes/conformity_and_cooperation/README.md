@@ -131,7 +131,14 @@ copiers. It also held in 60 of 60 runs without punishment, and without any gain 
 met the bar. That agrees with this note's reading: majority copying protects whatever is common. The old bar had been given ~60% here, level 2 ~30%.
 Details: [RESULTS](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/conformist_punishment/RESULTS.md).
 
-New cooperation lines stay stopped (2026-12-14); the exception was for that one test, and the user closed its line on
+**Second test, from cheaters only (2027-01-01): level 1 passed**, in one setting. Here the habit could appear only by mutation and was inherited. Cooperation rose and held in 59 of 60
+long runs, with random copying in none. A lone punisher's lineage spread among cheaters, and lone cheaters did not spread afterwards. So a majority habit did not stand in the way of cooperation
+that starts rare when it was itself rare at first, and mostly not when it was common. With everybody a majority copier at the start, 57 of 60 runs held, though three stayed
+at 99% cheaters for 10,000 periods or more. Keeping cheaters out may still be mostly habit: a defector was not shown to be kept out more
+strongly than a harmless newcomer. The no-go for PredPreyGrass stands.
+Details: [RESULTS](https://github.com/doesburg11/EvolvedCooperation/blob/main/ecological_models/conformity_after_cooperation/RESULTS.md).
+
+New cooperation lines stay stopped (2026-12-14); each exception was for one test. The user closed the line of the first on
 2027-01-01.
 
 ## A by-product: a second rebuild of Boyd 2003
