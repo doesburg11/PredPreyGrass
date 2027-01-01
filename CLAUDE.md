@@ -46,8 +46,8 @@ only a weaker comparison (e.g. above chance in learning, above neutral markers w
 evolution) is a partial test: reported as "partial tests point to level N", never as the level (my decision,
 2026-12-19). A new line starts only if its design has a dilemma and defectors that arise.
 
-**Where we stand** (strict re-grade, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md), thirteenth addendum,
-2027-01-01): 4 of 57 cooperation entries reach a level, all outside PPG (EvolvedCooperation), all **level 1** with a
+**Where we stand** (strict re-grade, my choice; [REGRADE_2026-12-19.md](REGRADE_2026-12-19.md), fourteenth addendum,
+2027-01-02): 5 of 58 cooperation entries reach a level, all outside PPG (EvolvedCooperation), all **level 1** with a
 dilemma, against full and half defectors:
 
 - Kanwal & Gardner: island model at 1,000 breeders (`level2_lasts_kg`, `level1_kg`).
@@ -57,6 +57,8 @@ dilemma, against full and half defectors:
   (`camp_fire_level_test`).
 - Majority copying on top of punishment: grass commons, groups that replace each other by an assumed rule, one setting
   (`conformist_punishment`, `conformity_after_cooperation`). Keeping cheaters out may be mostly habit.
+- Copying the partner one interacts with, also against cheaters who refuse to copy: lattice with local births, one
+  setting, help costs only 2.3% of what it gives (`evolving_willingness_to_copy`).
 
 Partial tests point to a level for 21 entries (1 to level 1: restrained grazing (Pepper & Smuts); 6 to level 2; 14 to
 level 3).
