@@ -93,7 +93,7 @@ checkpoint loaders use.
 * **Moved to [PredPreyGrass-archive](https://github.com/doesburg11/PredPreyGrass-archive)** —
   `eco_evolutionary_cultural_plasticity` (Trial 8, gene-culture coevolution/dual
   inheritance), `eco_evolutionary_cultural_plasticity_seasonal` (Trial 9, the same
-  mechanism with a flipping target dialect, testing Rogers' Paradox), and
+  mechanism with a flipping target dialect), and
   `eco_evolutionary_nuptial_gift` (obligate male provisioning) all reached a real,
   concluded null result and were archived out of this repo to keep it uncluttered.
   Full code, tests and commit history preserved there; see that repo's README for

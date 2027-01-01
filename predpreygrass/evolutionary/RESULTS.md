@@ -490,6 +490,12 @@ real-seed numbers, the stop rationale, and candidate next steps.
 
 ## Trial 9 — `eco_evolutionary_cultural_plasticity_seasonal` — closed, null (archived)
 
+**Correction (2027-01-01):** the account of Rogers' paradox in this entry is wrong, checked against the paper. In Rogers
+(1988) copying spreads from rare, more so the slower the environment changes, until copiers do no better than individual
+learners; the population then does no better than one of
+individual learners only, but the trait is not flat. Trials 8 and 9 had no individual learning, so they do
+not test it. Why the trait stayed flat is open.
+
 **Targets the actual diagnosis behind Trial 8's null result, not just the trait shape again.**
 Trial 8's postmortem pointed to Rogers' Paradox (Rogers, 1988): a gene for social-vs-individual
 learning has no fitness advantage in a *static* environment, because Trial 8's coordination bonus
@@ -522,8 +528,8 @@ pause; corrected.) See `eco_evolutionary_cultural_plasticity_seasonal/RESULTS.md
 inventory.
 
 **Verdict:** closed as null after the completed seed; seeds 43/44 and the neutral-control
-replication were not run. The flat result matches Trial 8's, consistent with Rogers' Paradox
-explaining both. The module now lives in
+replication were not run. The flat result matches Trial 8's; Rogers' paradox does not
+explain them (correction above). The module now lives in
 [PredPreyGrass-archive](https://github.com/doesburg11/PredPreyGrass-archive/tree/main/eco_evolutionary_cultural_plasticity_seasonal).
 
 ---
