@@ -3,7 +3,7 @@
 **Paper note: nothing was simulated.** Asked for by the user on 2027-01-01, after the first measurement of copying *where to hunt* in
 PredPreyGrass ended in STOP.
 
-**Conclusion: no new design.**
+**Conclusion: no new design.** The user decided the same day to stop reading on copying *where to hunt*.
 
 - The paper offers a plausible reason for half of our result. Copying leads you to places where others already are, so you have to share. That is
   consistent with our kill sites, where there were 1.6 times as many predators as elsewhere.
