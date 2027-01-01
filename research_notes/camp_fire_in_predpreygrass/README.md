@@ -59,6 +59,27 @@ averaged over a life. For this note: a flat price on travel, at the values run, 
 prices were not run, and a price that grows with distance or takes time was not modelled. It is a caution, not a test of PredPreyGrass. No port
 and no further step is proposed. Details: that module's RESULTS.md.
 
+**Measurement after that (2027-01-01):** none of these tests showed why helping is lost on the own ground once predators can leave for a
+warmer camp. The user approved one measurement of one explanation: predators pile up in the warmer camps, and on the own ground every extra
+member takes food from the others, so that a helper loses in food what it saves in warmth (EvolvedCooperation
+`ecological_models/camp_fire_crowding_check`). It adds no rule; seven earlier settings were run again and the world counted, for every
+predator in every step, its fuel, the food its hunt could be expected to bring, its warmth, the members of its camp and the moves into and
+out of its camp. **The registered verdict step gave no verdict** (it stopped at a check of the data: two sums of the same numbers, added in
+another order, differed by 1.12 parts in a billion in one run, and 1 was allowed). **An amended step gave PASSED** on the same runs with the
+registered test and bars; the amendment was fixed and reviewed before it ran, and was made after a limited look at the figures of that check,
+so it is a deviation from the registration. With hunting on the own ground and moves to warmer camps helping was lost in 20 of 20 runs from
+each start, and in every run, among predators of the same step, those with more fuel sat in camps with a higher balance of moves in over
+moves out, with more members and a hunt that brought less, and they lost more in food than they got in warmth (per unit of fuel 2.65 and
+2.75 times the fuel's cost in food, against 1.45 and 1.36 in warmth). With no moves and with random moves helping arose and stayed and food
+and warmth together rose with own fuel (1.13 and 1.01 times the fuel's cost). Limits, from comparisons made after the run: with no moves the
+hunt of a predator with more fuel also brought less (1.98 costs); set against no moves the warmth that goes with own fuel differed by more
+(1.66 to 1.76 costs lower) than the food (0.67 to 0.77); helping was also lost with a random landing and with a limit of 7 on joining, where
+the food lost only about equalled the warmth; and with 9 grounds helping was kept in 17 of 20 runs from each start although food and warmth
+together fell short of the fuel's cost where helping was rare. For this note: the measurement describes where the return on fuel goes in the
+model when predators follow warmth and hunt where they live. It is a pattern that goes together with the loss, not a shown cause, and it
+gives no rule that would keep helping in a world where predators move freely, which is what PredPreyGrass is. No port and no further step is
+proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
@@ -272,7 +293,9 @@ Added 2026-12-31, the hunting range step proposed in section 9: predicted to hol
 top). Its registered forecasts and their outcomes are in that module's RESULTS.md. The same holds for the two steps after it: the following
 check (PASSED predicted 70%; passed), the test of a limit on joining a camp (PASSED predicted 35%; not passed), the test with moves to
 camps drawn at random (PASSED predicted 50%; passed) and the test of a price on moving (PASSED predicted 17%, against 45% when it was
-proposed; not passed. Predicted at 78% that some price would bring helping back; none did).
+proposed; not passed. Predicted at 78% that some price would bring helping back; none did). The measurement of what goes together with a
+predator's own fuel: PASSED predicted 50%; the registered verdict step gave no verdict and an amended step gave PASSED. When it was proposed:
+a clear pattern about 50% (found in the setting it was made for), and if so a design for PredPreyGrass about 10% (none follows).
 
 New estimates, for the record (rough judgements, not calculations): a measurement in a PredPreyGrass world with camps and no helping finds a
 room of 2 or more, about 20% (2 lies at the top of the range in section 3); level 1 in PredPreyGrass by the full test in the end, about 1 to
