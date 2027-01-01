@@ -125,6 +125,25 @@ moves (with following held fixed that does not hold). Both rules for
 newcomers are set by hand; whether a predator in PredPreyGrass could follow them, or a camp enforce them, and at what cost, was not looked
 at. It is a caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
 
+**Test after that, the sixth (2027-01-01):** the test above had one arm, outside its verdict and without controls, in which helping met the
+bar while predators kept moving: the hunt at home with following held fixed for every predator. The user approved one test that runs it
+again on new seeds with its two control worlds (EvolvedCooperation `ecological_models/camp_fire_fixed_following`). **Not passed, closed.**
+The reference held. With following held fixed at 1 and newcomers that hunt at home, helping arose and stayed in 20 of 20 runs from each
+start (fuel 0.51 and 0.55) in runs with 2.27 and 2.15 moves per 1,000 predator-steps (the bar, the rate of the arm with moves, was 0.48),
+and it was lost in 20 of 20 runs from each start with a random fire. The part that missed: with newborns in a random camp helping was lost
+in 3 and 2 of 20 runs only (18 needed from each start; kept in 8 and 11, in between in 9 and 7; fuel 0.26 and 0.27). So the run does not
+show that helping there needs newborns to start near their mother. Whether helping holds in that control for another reason, or falls too
+slowly for runs of this length, the registered test does not tell apart, and a look after the verdict did not settle it (the mean fuel was
+not lower in the fourth quarter of the runs than in the third, but in 7 and 10 of the 20 runs it was). Outside the verdict: with following
+held fixed at 1 and the hunt going along, helping was lost in 20 of 20 runs from each start; the two arms differ in the rule for the ground
+only, so with following held fixed at 1 helping met the bar with the hunt at home and not without it, in the model (what about
+that rule makes the difference is not shown). Held fixed at 0.9, or evolving from a start at 1 or at 0, helping met the bar from everybody
+helping (20, 19 and 18 of 20 runs) and missed it from nobody helping (13, 14 and 15); the three registered readings of why (the level, the
+start, a trait that can change) each needed a registered difference in fuel from each start, and none is made. For this note: following
+held fixed is an intervention set by hand that takes a trait away from evolution (a defector cannot follow more or less than a helper),
+and the rule for the ground is set by hand too; whether a predator in PredPreyGrass could follow either, and at what cost, was not looked
+at. It is a caution, not a test of PredPreyGrass. No port and no further step is proposed. Details: that module's RESULTS.md.
+
 **Question.** In the camp fire model a predator pays energy for fuel, and everyone resting in its camp then loses less energy. In that model
 helping reached level 1 (it arises from rare and lasts, in the same setting against the same invaders, while defectors keep arising), with a
 dilemma, at one fuel cost. PredPreyGrass has no camps. Do the numbers already measured in PredPreyGrass's worlds leave room for the same rule
