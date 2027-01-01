@@ -3,7 +3,7 @@
 **Paper note: nothing was simulated.** Asked for by the user on 2027-01-01, after a search for cultural-learning simulations
 this project had not read.
 
-**Conclusion: no-go for PredPreyGrass, and no proposal for the simple model now.**
+**Conclusion: no-go for PredPreyGrass; a test in the simple model is worth doing** (the second half changed the same day, see below).
 
 - The papers hardly contradict each other. Copying the majority (conformism) helps cooperation when a cooperative group
   already exists **and** whole groups replace each other. It hinders cooperation that has to start without such a group.
@@ -111,18 +111,22 @@ Two met, three partly, one unknown, five missing.
 
 - **PredPreyGrass: no-go.** It has no groups that replace each other, and predators there do not copy each other's strategies.
   Both would have to be added by hand, and check 2 would then still be missing.
-- **The simple model: possible, not proposed.** The commons missed level 2 narrowly (9 of 20 runs, 15 needed; defectors 0.23). In
+- **The simple model: first "possible, not proposed", then changed.** I had advised against it because majority copying works against
+  cooperation that starts rare. The user's objection: a test of an advanced mechanism may take basic cooperation as given. That is right;
+  lasting (level 2) is a result of its own. The user made an exception to the stop for one test, and it is pre-registered in
+  [`EvolvedCooperation/ecological_models/conformist_punishment`](https://github.com/doesburg11/EvolvedCooperation/tree/main/ecological_models/conformist_punishment).
+  The reasoning at the time: the commons missed level 2 narrowly (9 of 20 runs, 15 needed; defectors 0.23). In
   Guzmán's figure conformism lowered defectors in groups of 32 from about 0.27 to about 0.06, so conformists might carry the
   commons over the old bar. That would answer a smaller question (does a habit of copying the majority keep an existing norm in
   place?) and would leave "arises" open.
-- **If the user ever reopens this,** the test needs at least: random copiers in the same share as control; conformists that
+- **What was written here before the exception:** if the user ever reopens this, the test needs at least: random copiers in the same share as control; conformists that
   innovate as often as others; wars decided by chance as control; starts from all punishers **and** from all defectors; milder
   over-grazers; rare invaders against neutral markers. Place: a new module
   `EvolvedCooperation/ecological_models/conformist_punishment`, cloned from
   `EvolvedCooperation/ecological_models/altruistic_punishment`. Rough chances, judged from the numbers above: old bar met ~60%;
   level 2 in full ~30%; level 1 (arises and lasts) ~10%.
 
-New cooperation lines are stopped (2026-12-14); starting this needs the user's approval.
+New cooperation lines stay stopped (2026-12-14); the exception is for that one test.
 
 ## A by-product: a second rebuild of Boyd 2003
 
