@@ -1,6 +1,9 @@
 # Copying a hunting skill
 
-**Status (2027-01-02): registered, running.** Registration: [PREREG.md](PREREG.md).
+**Status (2027-01-02): done, GO, also at the world's own learning speed.** After ten generations of copying what a surviving elder had learned,
+predators ate 1.28 times as much as when only inborn behaviour was copied (23 of 25 worlds), and 1.99 times with ten times faster learning (25 of 25).
+With rewards mixed up between predators the gain disappeared. One generation gave little. Copying was free, perfect and laid down by us, and the predators were made unskilled at birth.
+No cooperation, so no level. Details: [RESULTS.md](RESULTS.md), registration: [PREREG.md](PREREG.md).
 
 Does hunting skill build up over generations when newborn predators copy the learned behaviour of a surviving elder? A first check
 for culture in PredPreyGrass, without evolution and without cooperation. Built on
