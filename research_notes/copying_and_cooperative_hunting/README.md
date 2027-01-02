@@ -102,7 +102,7 @@ cheater), 10.
 
 ## What it means for this project
 
-- **No design follows for PredPreyGrass**, and new cooperation lines stay stopped (2026-12-14).
+- **No design follows for PredPreyGrass**, and new cooperation lines stay stopped (2026-12-14). Followed by [a wider check](../copied_behaviour_and_cooperation/README.md) (2027-01-02), after copying the parent had been shown to spread there: again no design ready to test.
 - **If the user ever reopens this**, a first screen should be a simple model outside PredPreyGrass, with: willingness to copy as an evolving trait from the start; a control that copies somebody
   *outside* the own hunting group; full and half cheaters; and copying by success as a variant. Rough chances: cooperation arises above that control ~60%; it lasts against cheaters with
   evolving copying ~10%; a step toward level 1 in PredPreyGrass ~2%.
