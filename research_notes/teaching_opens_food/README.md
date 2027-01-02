@@ -5,7 +5,7 @@ Building anything needs a new decision.
 
 ## Conclusion: not as proposed; a changed design could be worth one cheap screen
 
-- **The proposal was half wrong.** It said that teaching failed in PredPreyGrass because the group did not gain, and that knowledge which opens up new food would repair that. New food does give the group a
+- **The proposal was half wrong.** It said that what teaching lacked in PredPreyGrass (where it was never tested) was a gain to the group, and that knowledge which opens up new food would repair that. New food does give the group a
   gain. It does not by itself protect the teacher: whoever learns without teaching can enjoy the same food. In the closest published model the size of the benefit even drops out of the comparison between sharers and
   freeloaders (Mesoudi et al.; sharing costs nothing there, so this is a guide, not a proof for costly teaching).
 - **What can protect is choosing the pupil.** In that model sharing spread among non-relatives when people shared with those known to share.
