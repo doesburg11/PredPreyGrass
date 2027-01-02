@@ -57,6 +57,7 @@ Partial results were looked at twice during the run (11:43 and 11:53), for statu
 - That Swapped failed *because* bad habits were copied: all predators learn badly in it, also the unwilling.
 - Anything about cooperation.
 
-**Decision.** The registered question is answered; one attempt was approved and it is used. Any next step needs the user's approval.
+**Decision.** The registered question is answered. **Line closed by the user on 2027-01-02**, together with `erl_skill_copying`: more runs on hunting skill would refine
+the result on culture without bringing cooperation closer. Reopening needs the user's approval.
 
 **Raw data:** `data/result.json` (every population, every 250 steps). Pilots: `runs/` (not in git).

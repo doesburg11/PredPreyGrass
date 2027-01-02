@@ -74,3 +74,5 @@ means, not cooperation. The registered next step is a proposal, for the user to 
 - Commands: `python -m predpreygrass.evolutionary.discrete_space.erl_skill_copying.worlds`, then `....run`; systemd unit `skillcopy-run`, result success.
 - Raw values: `data/result.json`. Saved worlds: `runs/worlds` (not in git).
 - The verdict was recomputed from the raw values with separate code: same.
+
+**Closed.** The follow-up ([erl_evolving_skill_copying](../erl_evolving_skill_copying/RESULTS.md)) passed, and the user closed the line on 2027-01-02.

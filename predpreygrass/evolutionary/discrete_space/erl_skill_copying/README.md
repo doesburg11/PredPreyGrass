@@ -13,4 +13,4 @@ and lose what they learned when they die.
 Files: `worlds.py` (grow and save the worlds), `assay.py` (one cohort of test predators in a saved world), `run.py` (chains of cohorts,
 tests and verdict), `tests/`.
 
-**Follow-up:** [erl_evolving_skill_copying](../erl_evolving_skill_copying), where willingness to copy the parent is inherited, and spread (2027-01-02).
+**Follow-up:** [erl_evolving_skill_copying](../erl_evolving_skill_copying), where willingness to copy the parent is inherited, and spread (2027-01-02). Line closed by the user that day.
