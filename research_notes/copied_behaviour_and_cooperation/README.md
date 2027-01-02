@@ -86,6 +86,7 @@ own speed. There, handing on skill may decide whether a population exists. But t
 ## What it means
 
 - **No design is ready**, and new cooperation lines stay stopped. This is not proof that teaching, or copied behaviour in general, cannot carry cooperation.
+- **Follow-up (2027-01-02):** [teaching when knowledge opens up new food](../teaching_opens_food/README.md). More food alone does not protect the teacher; choosing pupils might, with many small lessons.
 - **What would change this:** a world in which more skill means *more predators*, for example because skilled predators reach food that is otherwise lost, or need less. That is a question about the food, not about copying.
   Earlier searches for such food (joint harvest, rotting meat) did not pass.
 - **Forecast against outcome.** "The note finds a design worth testing" was given about 10%. Outcome: no.
